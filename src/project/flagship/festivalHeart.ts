@@ -2087,125 +2087,142 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
         playSe(FH_AUDIO.seFirework),
         flash("white", 320),
         ...narrate("펑—! 파아앙—!! 마침내 D-DAY! 한빛 강변 밤하늘을 수놓는 거대한 불꽃이 터져 올랐다!"),
-        ...say("minjae", "야 시우야! 지금이 딱 고백 타이밍이야! 네 마음이 향하는 사람에게 달려가!!", "happy"),
-        choices([
-          {
-            text: "한유나에게 마음을 전한다",
-            then: [
-              ifCond(
-                stageAtLeast(FH_VAR.affYuna, 70),
-                [
+        // 고백 거절 또는 「다섯이 함께 불꽃놀이」 선택 시 다른 캐릭터의 트루 엔딩으로 납치되지 않도록 비연애 3종 엔딩을 명시 분기한다.
+        ...(() => {
+          const triggerNonRomanceEnding = (): Command =>
+            ifCond(
+              stageAtLeast(FH_VAR.festivalPrep, 60),
+              [{ kind: "triggerEnding", endingId: "fh_ending_friendship" } as Command],
+              [
+                ifCond(
+                  stageAtLeast(FH_VAR.bondScore, 40),
+                  [{ kind: "triggerEnding", endingId: "fh_ending_normal" } as Command],
+                  [{ kind: "triggerEnding", endingId: "fh_ending_solo" } as Command],
+                ),
+              ],
+            );
+          return [
+            ...say("minjae", "야 시우야! 지금이 딱 고백 타이밍이야! 네 마음이 향하는 사람에게 달려가!!", "happy"),
+            choices([
+              {
+                text: "한유나에게 마음을 전한다",
+                then: [
                   ifCond(
-                    stageAtLeast(FH_VAR.empathy, 2),
+                    stageAtLeast(FH_VAR.affYuna, 70),
                     [
-                      bgm(FH_AUDIO.endingTrue, 600),
-                      ...say("yuna", "시우야, 잠깐만! 여긴 사람이 너무 많아... 우리 둘이 노을 보던 옥상으로 같이 올라갈래?", "blush"),
-                      ...say("siwoo", "응, 손 잡아! 지금 옥상에서 보는 불꽃이 제일 예쁠 거야.", "happy"),
-                      setSw(FH_SW.yunaRooftopConfess, true),
-                      transfer(FH_MAP.rooftop, Math.max(2, spots.rooftopYuna.x - 1), spots.rooftopYuna.y, "right", "black"),
+                      ifCond(
+                        stageAtLeast(FH_VAR.empathy, 2),
+                        [
+                          bgm(FH_AUDIO.endingTrue, 600),
+                          ...say("yuna", "시우야, 잠깐만! 여긴 사람이 너무 많아... 우리 둘이 노을 보던 옥상으로 같이 올라갈래?", "blush"),
+                          ...say("siwoo", "응, 손 잡아! 지금 옥상에서 보는 불꽃이 제일 예쁠 거야.", "happy"),
+                          setSw(FH_SW.yunaRooftopConfess, true),
+                          transfer(FH_MAP.rooftop, Math.max(2, spots.rooftopYuna.x - 1), spots.rooftopYuna.y, "right", "black"),
+                        ],
+                        [
+                          ...say("yuna", "시우야, 고마워! 조금 더 서로를 배려하는 시간을 가져 보고 싶어.", "happy"),
+                          ...fadeOut(320),
+                          ...showGalleryCg(FH_CG_IDS.title),
+                          clearTint(360),
+                          triggerNonRomanceEnding(),
+                        ],
+                      ),
                     ],
                     [
-                      ...say("yuna", "시우야, 고마워! 조금 더 서로를 배려하는 시간을 가져 보고 싶어.", "happy"),
+                      ...say("yuna", "어, 시우야! 불꽃 진짜 예쁘지? 우리 더 친해지자!", "happy"),
                       ...fadeOut(320),
                       ...showGalleryCg(FH_CG_IDS.title),
                       clearTint(360),
-                      { kind: "triggerEnding" } as Command,
+                      triggerNonRomanceEnding(),
                     ],
                   ),
                 ],
-                [
-                  ...say("yuna", "어, 시우야! 불꽃 진짜 예쁘지? 우리 더 친해지자!", "happy"),
-                  ...fadeOut(320),
-                  ...showGalleryCg(FH_CG_IDS.title),
-                  clearTint(360),
-                  { kind: "triggerEnding" } as Command,
-                ],
-              ),
-            ],
-          },
-          {
-            text: "서도현 선배에게 마음을 전한다",
-            then: [
-              ifCond(
-                stageAtLeast(FH_VAR.affDohyun, 70),
-                [
+              },
+              {
+                text: "서도현 선배에게 마음을 전한다",
+                then: [
                   ifCond(
-                    stageAtLeast(FH_VAR.courage, 2),
+                    stageAtLeast(FH_VAR.affDohyun, 70),
                     [
-                      bgm(FH_AUDIO.endingTrue, 600),
-                      ...say("dohyun", "시우야, 앙코르 마지막 곡 시작하기 전에... 잠깐 무대 앞으로 와 줄래?", "blush"),
-                      ...fadeOut(360),
-                      ...showGalleryCg(FH_CG_IDS.dohyun),
-                      clearTint(420),
-                      ...say("dohyun", "네가 먼저 용기 내 줬네. 나도 좋아해, 시우야. 내 음악도, 내 내일도 네 옆에 둘게.", "blush"),
-                      { kind: "triggerEnding", endingId: "fh_ending_dohyun" } as Command,
+                      ifCond(
+                        stageAtLeast(FH_VAR.courage, 2),
+                        [
+                          bgm(FH_AUDIO.endingTrue, 600),
+                          ...say("dohyun", "시우야, 앙코르 마지막 곡 시작하기 전에... 잠깐 무대 앞으로 와 줄래?", "blush"),
+                          ...fadeOut(360),
+                          ...showGalleryCg(FH_CG_IDS.dohyun),
+                          clearTint(420),
+                          ...say("dohyun", "네가 먼저 용기 내 줬네. 나도 좋아해, 시우야. 내 음악도, 내 내일도 네 옆에 둘게.", "blush"),
+                          { kind: "triggerEnding", endingId: "fh_ending_dohyun" } as Command,
+                        ],
+                        [
+                          ...say("dohyun", "고마워, 시우야. 우리 조금 더 천천히 가까워지자.", "happy"),
+                          ...fadeOut(320),
+                          ...showGalleryCg(FH_CG_IDS.title),
+                          clearTint(360),
+                          triggerNonRomanceEnding(),
+                        ],
+                      ),
                     ],
                     [
-                      ...say("dohyun", "고마워, 시우야. 우리 조금 더 천천히 가까워지자.", "happy"),
+                      ...say("dohyun", "무대 어땠어? 끝까지 응원해 줘서 고마워, 시우야!", "happy"),
                       ...fadeOut(320),
                       ...showGalleryCg(FH_CG_IDS.title),
                       clearTint(360),
-                      { kind: "triggerEnding" } as Command,
+                      triggerNonRomanceEnding(),
                     ],
                   ),
                 ],
-                [
-                  ...say("dohyun", "무대 어땠어? 끝까지 응원해 줘서 고마워, 시우야!", "happy"),
-                  ...fadeOut(320),
-                  ...showGalleryCg(FH_CG_IDS.title),
-                  clearTint(360),
-                  { kind: "triggerEnding" } as Command,
-                ],
-              ),
-            ],
-          },
-          {
-            text: "채소라에게 마음을 전한다",
-            then: [
-              ifCond(
-                stageAtLeast(FH_VAR.affSora, 70),
-                [
+              },
+              {
+                text: "채소라에게 마음을 전한다",
+                then: [
                   ifCond(
-                    stageAtLeast(FH_VAR.sense, 2),
+                    stageAtLeast(FH_VAR.affSora, 70),
                     [
-                      bgm(FH_AUDIO.endingTrue, 600),
-                      ...say("sora", "...야, 여긴 너무 시끄러워. 저쪽 초롱불 벤치로 잠깐만 따라와.", "blush"),
-                      ...fadeOut(360),
-                      ...showGalleryCg(FH_CG_IDS.sora),
-                      clearTint(420),
-                      ...say("sora", "...바보야, 내가 먼저 말하려고 했는데. 좋아해, 시우야. 이제 내 옆에서 도망 못 가.", "blush"),
-                      { kind: "triggerEnding", endingId: "fh_ending_sora" } as Command,
+                      ifCond(
+                        stageAtLeast(FH_VAR.sense, 2),
+                        [
+                          bgm(FH_AUDIO.endingTrue, 600),
+                          ...say("sora", "...야, 여긴 너무 시끄러워. 저쪽 초롱불 벤치로 잠깐만 따라와.", "blush"),
+                          ...fadeOut(360),
+                          ...showGalleryCg(FH_CG_IDS.sora),
+                          clearTint(420),
+                          ...say("sora", "...바보야, 내가 먼저 말하려고 했는데. 좋아해, 시우야. 이제 내 옆에서 도망 못 가.", "blush"),
+                          { kind: "triggerEnding", endingId: "fh_ending_sora" } as Command,
+                        ],
+                        [
+                          ...say("sora", "...지금은 아직 쑥스럽거든. 그래도 오늘 밤 같이 있어 줘서 고마워.", "blush"),
+                          ...fadeOut(320),
+                          ...showGalleryCg(FH_CG_IDS.title),
+                          clearTint(360),
+                          triggerNonRomanceEnding(),
+                        ],
+                      ),
                     ],
                     [
-                      ...say("sora", "...지금은 아직 쑥스럽거든. 그래도 오늘 밤 같이 있어 줘서 고마워.", "blush"),
+                      ...say("sora", "불꽃 색깔 꽤 괜찮네. 나중에 스케치북 구경하러 와.", "happy"),
                       ...fadeOut(320),
                       ...showGalleryCg(FH_CG_IDS.title),
                       clearTint(360),
-                      { kind: "triggerEnding" } as Command,
+                      triggerNonRomanceEnding(),
                     ],
                   ),
                 ],
-                [
-                  ...say("sora", "불꽃 색깔 꽤 괜찮네. 나중에 스케치북 구경하러 와.", "happy"),
-                  ...fadeOut(320),
-                  ...showGalleryCg(FH_CG_IDS.title),
-                  clearTint(360),
-                  { kind: "triggerEnding" } as Command,
+              },
+              {
+                text: "다섯이 함께 불꽃놀이를 올려다본다",
+                then: [
+                  ...fadeOut(360),
+                  ...showGalleryCg(FH_CG_IDS.group),
+                  clearTint(420),
+                  ...say("siwoo", "일주일 동안 다 같이 뛰어서 만든 이 밤 — 절대 못 잊을 거야!", "happy"),
+                  triggerNonRomanceEnding(),
                 ],
-              ),
-            ],
-          },
-          {
-            text: "다섯이 함께 불꽃놀이를 올려다본다",
-            then: [
-              ...fadeOut(360),
-              ...showGalleryCg(FH_CG_IDS.group),
-              clearTint(420),
-              ...say("siwoo", "일주일 동안 다 같이 뛰어서 만든 이 밤 — 절대 못 잊을 거야!", "happy"),
-              { kind: "triggerEnding" } as Command,
-            ],
-          },
-        ]),
+              },
+            ]),
+          ];
+        })(),
       ],
     ),
   ];

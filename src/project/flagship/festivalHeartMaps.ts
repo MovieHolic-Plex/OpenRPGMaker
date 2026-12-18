@@ -441,10 +441,11 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
   );
 
   // 교정 광장 본관 동쪽 벽돌 통로 옆 옥상 비상계단 입구 ↔ 한빛고 옥상 계단실 문 왕복 연결
+  // 벽돌 광장을 가로질러 걸을 때 실수로 옥상으로 워프되지 않도록 조사(action) 진입으로 둔다.
   const plazaExisting = new Set<string>(plazaMap.events.map((e) => `${e.x},${e.y}`));
   const mainClassDoor = plazaMap.events.find((e) => e.id === "ev_mc_enter_fh_classroom") ?? plazaMap.events[0];
   const rooftopStairAnchor = mainClassDoor
-    ? { x: Math.min(plazaMap.width - 4, mainClassDoor.x + 7), y: mainClassDoor.y }
+    ? { x: Math.min(plazaMap.width - 4, mainClassDoor.x + 6), y: mainClassDoor.y }
     : { x: Math.min(plazaMap.width - 6, plazaStart.x + 6), y: Math.max(4, plazaStart.y - 3) };
   const plazaRooftopStair = nearestPassable(
     project,
@@ -453,24 +454,26 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
     { reachable: plazaReach, reserved: plazaExisting },
   );
   plazaExisting.add(`${plazaRooftopStair.x},${plazaRooftopStair.y}`);
-  const plazaFromRooftop = nearestPassable(
-    project,
-    plazaMap,
-    { x: plazaRooftopStair.x, y: plazaRooftopStair.y + 1 },
-    { reachable: plazaReach, reserved: plazaExisting },
-  );
   plazaMap.events.push(
-    makeTransferEvent("fh_tr_plaza_to_rooftop", "본관 옥상 비상계단", plazaRooftopStair, FH_MAP.rooftop, rooftopEntry, "down", "playerTouch", true),
+    makeTransferEvent("fh_tr_plaza_to_rooftop", "본관 옥상 비상계단", plazaRooftopStair, FH_MAP.rooftop, rooftopEntry, "down", "action", true),
   );
   rooftopMap.events.push(
-    makeTransferEvent("fh_tr_rooftop_to_plaza", "교정 광장으로 내려가기", rooftopExit, FH_MAP.campusPlaza, plazaFromRooftop, "down", "playerTouch", true),
+    makeTransferEvent("fh_tr_rooftop_to_plaza", "교정 광장으로 내려가기", rooftopExit, FH_MAP.campusPlaza, plazaRooftopStair, "down", "playerTouch", true),
   );
 
-  // 남쪽 정문 출구 좌표 (번화가로 연결)
+  // 남쪽 정문·횡단보도 전폭 출구 좌표 (번화가로 연결)
   const plazaGateCells = Array.isArray(plazaData.gate) ? (plazaData.gate as GridPoint[]) : [];
+  const plazaGateXs = plazaGateCells
+    .filter((g) => inside(plazaMap, g.x, g.y) && isPassable(project, plazaMap, g.x, g.y))
+    .map((g) => g.x)
+    .sort((a, b) => a - b);
+  const plazaCrosswalkY = plazaMap.height - 1;
+  const plazaSouthStrip: GridPoint[] = (plazaGateXs.length ? plazaGateXs : [11, 12, 13, 14])
+    .filter((x) => inside(plazaMap, x, plazaCrosswalkY) && isPassable(project, plazaMap, x, plazaCrosswalkY))
+    .map((x) => ({ x, y: plazaCrosswalkY }));
   const plazaSouthGate =
-    plazaGateCells.find((g) => inside(plazaMap, g.x, g.y) && isPassable(project, plazaMap, g.x, g.y)) ??
-    nearestPassable(project, plazaMap, { x: Math.floor(plazaMap.width / 2), y: plazaMap.height - 2 }, { reachable: plazaReach, margin: 0 });
+    plazaSouthStrip[Math.floor(plazaSouthStrip.length / 2)] ??
+    nearestPassable(project, plazaMap, { x: Math.floor(plazaMap.width / 2), y: plazaMap.height - 1 }, { reachable: plazaReach, margin: 0 });
 
   // ── D. 도시 실내 2맵 (실제 번화가 건물 간판과 100% 일치: 카페 '커피공방' · 우리마트) ────
   createBlankThemedMap(project, FH_MAP.cafe, "카페 '커피공방'", MODERN_CITY_ID, 18, 14, 17, "cc0-bgm-rtp-bks-001");
@@ -539,9 +542,10 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
         reserved: new Set([`${cafeDoorAccess.x},${cafeDoorAccess.y}`]),
       });
 
+  // 번화가 인도를 걸어 지나갈 때 상점으로 강제 흡입되지 않도록 문 앞 조사(action) 진입 + 퇴장 시 문 바로 앞 착지!
   project.maps[FH_MAP.downtown]!.events.push(
-    makeTransferEvent("fh_tr_dt_to_cafe", "카페 '커피공방' 들어가기", cafeDoorAccess, FH_MAP.cafe, cafeEntry, "up"),
-    makeTransferEvent("fh_tr_dt_to_konbini", "우리마트 들어가기", konbiniDoorAccess, FH_MAP.konbini, konbiniEntry, "up"),
+    makeTransferEvent("fh_tr_dt_to_cafe", "카페 '커피공방' 들어가기", cafeDoorAccess, FH_MAP.cafe, cafeEntry, "up", "action", true),
+    makeTransferEvent("fh_tr_dt_to_konbini", "우리마트 들어가기", konbiniDoorAccess, FH_MAP.konbini, konbiniEntry, "up", "action", true),
   );
   project.maps[FH_MAP.cafe]!.events.push(
     makeTransferEvent(
@@ -549,7 +553,7 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
       "번화가로 나가기",
       cafeExit,
       FH_MAP.downtown,
-      nearestPassable(project, downtownMap, { x: cafeDoorAccess.x, y: cafeDoorAccess.y + 1 }, { reachable: downtownReach }),
+      cafeDoorAccess,
       "down",
     ),
   );
@@ -559,7 +563,7 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
       "번화가로 나가기",
       konbiniExit,
       FH_MAP.downtown,
-      nearestPassable(project, downtownMap, { x: konbiniDoorAccess.x, y: konbiniDoorAccess.y + 1 }, { reachable: downtownReach }),
+      konbiniDoorAccess,
       "down",
     ),
   );
@@ -581,67 +585,133 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
   swapStructureKitTiles(project.tilesets[MODERN_CITY_ID]!, riverparkMap, "mc-prop-blossom-b", "mc-prop-ginkgo-a");
   const riverparkCenter = nearestPassable(project, riverparkMap, { x: 18, y: 14 });
   const riverparkReach = reachablePassableSet(project, riverparkMap, riverparkCenter);
-  const riverparkExit = nearestPassable(
-    project,
-    riverparkMap,
-    { x: 1, y: 14 },
-    { reachable: riverparkReach, margin: 0 },
-  );
+  const riverparkWestStrip: GridPoint[] = [];
+  for (let y = 11; y <= 16; y += 1) {
+    if (inside(riverparkMap, 0, y) && isPassable(project, riverparkMap, 0, y) && riverparkReach.has(y * riverparkMap.width)) {
+      riverparkWestStrip.push({ x: 0, y });
+    }
+  }
+  const riverparkExit =
+    riverparkWestStrip.find((p) => p.y === 14) ??
+    riverparkWestStrip[Math.floor(riverparkWestStrip.length / 2)] ??
+    nearestPassable(project, riverparkMap, { x: 0, y: 14 }, { reachable: riverparkReach, margin: 0 });
   const riverparkEntry = nearestPassable(
     project,
     riverparkMap,
-    { x: riverparkExit.x + 2, y: riverparkExit.y },
-    { reachable: riverparkReach, reserved: new Set([`${riverparkExit.x},${riverparkExit.y}`]) },
+    { x: 2, y: riverparkExit.y },
+    { reachable: riverparkReach, reserved: new Set(riverparkWestStrip.map((p) => `${p.x},${p.y}`)) },
   );
 
-  // ── G. 교정 광장 ↔ 번화가 ↔ 강변공원 왕복 연결 ───────────────────────────
+  // ── G. 교정 광장 ↔ 번화가 ↔ 강변공원 전폭 도로 경계 왕복 연결 ───────────
   const downtownReserved = new Set<string>([
     `${cafeDoorAccess.x},${cafeDoorAccess.y}`,
     `${konbiniDoorAccess.x},${konbiniDoorAccess.y}`,
   ]);
-  const downtownNorthExit = nearestPassable(
-    project,
-    downtownMap,
-    { x: downtownStart.x, y: 1 },
-    { reachable: downtownReach, reserved: downtownReserved, margin: 0 },
-  );
-  downtownReserved.add(`${downtownNorthExit.x},${downtownNorthExit.y}`);
+  const downtownNorthStrip: GridPoint[] = [];
+  for (let x = 19; x <= 31; x += 1) {
+    if (inside(downtownMap, x, 0) && isPassable(project, downtownMap, x, 0) && downtownReach.has(x)) {
+      downtownNorthStrip.push({ x, y: 0 });
+      downtownReserved.add(`${x},0`);
+    }
+  }
+  const downtownNorthExit =
+    downtownNorthStrip.find((p) => p.x === 20) ??
+    downtownNorthStrip[0] ??
+    nearestPassable(project, downtownMap, { x: downtownStart.x, y: 0 }, { reachable: downtownReach, reserved: downtownReserved, margin: 0 });
   const downtownFromCampus = nearestPassable(
     project,
     downtownMap,
-    { x: downtownNorthExit.x, y: Math.min(downtownMap.height - 2, downtownNorthExit.y + 2) },
+    { x: downtownNorthExit.x, y: 2 },
     { reachable: downtownReach, reserved: downtownReserved },
   );
   const plazaFromDowntown = nearestPassable(
     project,
     plazaMap,
-    { x: plazaSouthGate.x, y: Math.max(2, plazaSouthGate.y - 2) },
-    { reachable: plazaReach, reserved: new Set([`${plazaSouthGate.x},${plazaSouthGate.y}`]) },
+    { x: plazaSouthGate.x, y: 31 },
+    { reachable: plazaReach, reserved: new Set(plazaSouthStrip.map((p) => `${p.x},${p.y}`)) },
   );
 
-  const downtownRiverExit = nearestPassable(
-    project,
-    downtownMap,
-    { x: downtownMap.width - 2, y: downtownStart.y },
-    { reachable: downtownReach, reserved: downtownReserved, margin: 0 },
-  );
-  downtownReserved.add(`${downtownRiverExit.x},${downtownRiverExit.y}`);
+  const downtownEastX = downtownMap.width - 1;
+  const downtownEastStrip: GridPoint[] = [];
+  for (let y = 11; y <= 22; y += 1) {
+    if (inside(downtownMap, downtownEastX, y) && isPassable(project, downtownMap, downtownEastX, y) && downtownReach.has(y * downtownMap.width + downtownEastX)) {
+      downtownEastStrip.push({ x: downtownEastX, y });
+      downtownReserved.add(`${downtownEastX},${y}`);
+    }
+  }
+  const downtownRiverExit =
+    downtownEastStrip.find((p) => p.y === 21) ??
+    downtownEastStrip[downtownEastStrip.length - 1] ??
+    nearestPassable(project, downtownMap, { x: downtownEastX, y: downtownStart.y }, { reachable: downtownReach, reserved: downtownReserved, margin: 0 });
   const downtownFromRiver = nearestPassable(
     project,
     downtownMap,
-    { x: Math.max(2, downtownRiverExit.x - 2), y: downtownRiverExit.y },
+    { x: Math.max(2, downtownEastX - 2), y: downtownRiverExit.y },
     { reachable: downtownReach, reserved: downtownReserved },
   );
 
-  project.maps[FH_MAP.campusPlaza]!.events.push(
-    makeTransferEvent("fh_tr_plaza_to_dt", "한빛역 앞 번화가로", plazaSouthGate, FH_MAP.downtown, downtownFromCampus, "down", "playerTouch", true),
+  const pushTransferStrip = (
+    map: GameMap,
+    primaryId: string,
+    name: string,
+    strip: readonly GridPoint[],
+    primaryPt: GridPoint,
+    targetMapId: FestivalHeartMapId,
+    targetFor: (pt: GridPoint) => GridPoint,
+    direction: Dir,
+  ): void => {
+    const pts = strip.length ? strip : [primaryPt];
+    const primaryKey = `${primaryPt.x},${primaryPt.y}`;
+    const hasPrimary = pts.some((p) => `${p.x},${p.y}` === primaryKey);
+    const ordered = hasPrimary ? pts : [primaryPt, ...pts];
+    for (const pt of ordered) {
+      const isPrimary = `${pt.x},${pt.y}` === primaryKey;
+      const evId = isPrimary ? primaryId : `${primaryId}_${pt.x}_${pt.y}`;
+      map.events.push(
+        makeTransferEvent(evId, name, pt, targetMapId, targetFor(pt), direction, "playerTouch", isPrimary),
+      );
+    }
+  };
+
+  pushTransferStrip(
+    project.maps[FH_MAP.campusPlaza]!,
+    "fh_tr_plaza_to_dt",
+    "한빛역 앞 번화가로",
+    plazaSouthStrip,
+    plazaSouthGate,
+    FH_MAP.downtown,
+    () => downtownFromCampus,
+    "down",
   );
-  project.maps[FH_MAP.downtown]!.events.push(
-    makeTransferEvent("fh_tr_dt_to_plaza", "한빛고 교정으로", downtownNorthExit, FH_MAP.campusPlaza, plazaFromDowntown, "up", "playerTouch", true),
-    makeTransferEvent("fh_tr_dt_to_river", "한빛 강변 불꽃공원으로", downtownRiverExit, FH_MAP.riverpark, riverparkEntry, "right", "playerTouch", true),
+  pushTransferStrip(
+    project.maps[FH_MAP.downtown]!,
+    "fh_tr_dt_to_plaza",
+    "한빛고 교정으로",
+    downtownNorthStrip,
+    downtownNorthExit,
+    FH_MAP.campusPlaza,
+    () => plazaFromDowntown,
+    "up",
   );
-  project.maps[FH_MAP.riverpark]!.events.push(
-    makeTransferEvent("fh_tr_river_to_dt", "한빛역 앞 번화가로", riverparkExit, FH_MAP.downtown, downtownFromRiver, "left", "playerTouch", true),
+  pushTransferStrip(
+    project.maps[FH_MAP.downtown]!,
+    "fh_tr_dt_to_river",
+    "한빛 강변 불꽃공원으로",
+    downtownEastStrip,
+    downtownRiverExit,
+    FH_MAP.riverpark,
+    () => riverparkEntry,
+    "right",
+  );
+  pushTransferStrip(
+    project.maps[FH_MAP.riverpark]!,
+    "fh_tr_river_to_dt",
+    "한빛역 앞 번화가로",
+    riverparkWestStrip,
+    riverparkExit,
+    FH_MAP.downtown,
+    () => downtownFromRiver,
+    "left",
   );
 
   // ── H. 각 맵 NPC·상호작용 앵커 좌표 확정 (중복 없이 100% 통행 가능) ───────
