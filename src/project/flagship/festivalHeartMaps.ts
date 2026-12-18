@@ -56,8 +56,11 @@ export interface FestivalHeartMapSpots {
   readonly classroomDesk: GridPoint;
   readonly classroomMinjae: GridPoint;
   readonly classroomYunaEntry: GridPoint;
+  readonly mainHallStairsUp: GridPoint;
+  readonly mainHallStairsLanding: GridPoint;
 
   readonly clubroomEntry: GridPoint;
+  readonly clubroomMeetingEntry: GridPoint;
   readonly clubroomExit: GridPoint;
   readonly clubroomWhiteboard: GridPoint;
   readonly clubroomYuna: GridPoint;
@@ -342,14 +345,15 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
     delete project.maps[oldId];
   }
 
-  // ── A. 학교 실내 2맵 먼저 생성 (campus_plaza entrances 연결 대상) ──────────
-  createBlankThemedMap(project, FH_MAP.classroom, "2학년 3반 교실", MODERN_CAMPUS_ID, 20, 14, 1, "cc0-bgm-rtp-qui-001");
+  // ── A. 학교 본관·별관 다실 평면 생성 (현관·복도를 거쳐 교실·기획부실·실내 옥상 계단으로 연결) ──
+  // 본관: `school-class-wing` (30×17) — 남쪽 현관·복도(신발장·사물함·식수대·실내 계단) + 북서 2학년 3반 교실 + 북동 학생회실
+  createBlankThemedMap(project, FH_MAP.classroom, "한빛고 본관 (복도 · 2학년 3반)", MODERN_CAMPUS_ID, 30, 17, 1, "cc0-bgm-rtp-qui-001");
   const classroomData = execMapTool(project, "build_hand_interior_room", {
     mapId: FH_MAP.classroom,
-    name: "2학년 3반 교실",
+    name: "한빛고 본관 (복도 · 2학년 3반)",
     tileset: MODERN_CAMPUS_ID,
     replace: true,
-    layout: { rooms: [{ kind: "classroom" }], seed: 1 },
+    layout: { program: "school-class-wing", seed: 1 },
   });
   const classroomMap = project.maps[FH_MAP.classroom]!;
   classroomMap.bgm = { mode: "custom", resourceId: "cc0-bgm-rtp-qui-001" };
@@ -357,26 +361,17 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
   const classroomEntry = findInteriorEntryFromExit(project, classroomMap, classroomExit);
   const classroomReach = reachablePassableSet(project, classroomMap, classroomEntry);
 
-  createBlankThemedMap(project, FH_MAP.clubroom, "축제 기획부실", MODERN_CAMPUS_ID, 20, 14, 1, "cc0-bgm-rtp-qui-001");
+  // 별관: `school-cafeteria-club-wing` (32×15) — 남쪽 현관·복도 + 북서 축제 기획부실 + 화장실 + 급식실·매점
+  createBlankThemedMap(project, FH_MAP.clubroom, "한빛고 별관 (복도 · 축제 기획부실)", MODERN_CAMPUS_ID, 32, 15, 1, "cc0-bgm-rtp-qui-001");
   const clubroomData = execMapTool(project, "build_hand_interior_room", {
     mapId: FH_MAP.clubroom,
-    name: "축제 기획부실",
+    name: "한빛고 별관 (복도 · 축제 기획부실)",
     tileset: MODERN_CAMPUS_ID,
     replace: true,
-    layout: { rooms: [{ kind: "club" }], seed: 2 },
+    layout: { program: "school-cafeteria-club-wing", seed: 2 },
   });
   const clubroomMap = project.maps[FH_MAP.clubroom]!;
   clubroomMap.bgm = { mode: "custom", resourceId: "cc0-bgm-rtp-qui-001" };
-  // 부실 화이트보드(3715..3718)가 우측 책장(x=6..7)에 가려지지 않게 1칸 왼쪽(x=4..5)으로 깔끔히 옮기고 책장 모서리(3604)를 복원한다.
-  if (clubroomMap.width >= 9 && clubroomMap.upperTiles[1 * clubroomMap.width + 5] === 3715 && clubroomMap.upperTiles[1 * clubroomMap.width + 4] === -1) {
-    const cw = clubroomMap.width;
-    clubroomMap.upperTiles[1 * cw + 4] = 3715;
-    clubroomMap.upperTiles[1 * cw + 5] = 3716;
-    clubroomMap.upperTiles[1 * cw + 6] = -1;
-    clubroomMap.upperTiles[2 * cw + 4] = 3717;
-    clubroomMap.upperTiles[2 * cw + 5] = 3718;
-    clubroomMap.upperTiles[2 * cw + 6] = 3604;
-  }
   const clubroomExit = extractPrimaryExit(clubroomData, clubroomMap, project);
   const clubroomEntry = findInteriorEntryFromExit(project, clubroomMap, clubroomExit);
   const clubroomReach = reachablePassableSet(project, clubroomMap, clubroomEntry);
@@ -440,25 +435,36 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
     { reserved: new Set([`${rooftopExit.x},${rooftopExit.y}`]), reachable: rooftopReach },
   );
 
-  // 교정 광장 본관 동쪽 벽돌 통로 옆 옥상 비상계단 입구 ↔ 한빛고 옥상 계단실 문 왕복 연결
-  // 벽돌 광장을 가로질러 걸을 때 실수로 옥상으로 워프되지 않도록 조사(action) 진입으로 둔다.
-  const plazaExisting = new Set<string>(plazaMap.events.map((e) => `${e.x},${e.y}`));
+  // 본관 복도 동쪽 끝 실내 콘크리트 계단(`sc-stairs-up` @(27..28, 13)) ↔ 한빛고 옥상 계단실 문 왕복 연결!
+  // 야외 교정에서 옥상으로 곧장 워프하지 않고, 반드시 본관 현관·복도를 지나 실내 계단으로 오르내린다.
+  // 주의: compose_campus_grounds가 project.maps를 새 참조로 갱신하므로 반드시 project.maps[FH_MAP.classroom]에서 최신 맵을 꺼낸다.
+  const latestClassroomMap = project.maps[FH_MAP.classroom]!;
   const mainClassDoor = plazaMap.events.find((e) => e.id === "ev_mc_enter_fh_classroom") ?? plazaMap.events[0];
-  const rooftopStairAnchor = mainClassDoor
-    ? { x: Math.min(plazaMap.width - 4, mainClassDoor.x + 6), y: mainClassDoor.y }
-    : { x: Math.min(plazaMap.width - 6, plazaStart.x + 6), y: Math.max(4, plazaStart.y - 3) };
-  const plazaRooftopStair = nearestPassable(
+  const mainHallStairsUp = nearestPassable(
     project,
-    plazaMap,
-    rooftopStairAnchor,
-    { reachable: plazaReach, reserved: plazaExisting },
+    latestClassroomMap,
+    { x: latestClassroomMap.width - 2, y: latestClassroomMap.height - 4 },
+    { reachable: classroomReach },
   );
-  plazaExisting.add(`${plazaRooftopStair.x},${plazaRooftopStair.y}`);
-  plazaMap.events.push(
-    makeTransferEvent("fh_tr_plaza_to_rooftop", "본관 옥상 비상계단", plazaRooftopStair, FH_MAP.rooftop, rooftopEntry, "down", "action", true),
+  const mainHallStairsLeft: GridPoint = { x: mainHallStairsUp.x - 1, y: mainHallStairsUp.y };
+  // 옥상 계단실 문(북쪽)을 위로 눌러 진입할 때 도착 직후 관성으로 다시 옥상 계단(y=13)을 밟고 되튀지 않도록
+  // 계단에서 남쪽 2칸 떨어진 복도 중앙 통로(y=15)에 안전 착지시킨다.
+  const mainHallStairsLanding = nearestPassable(
+    project,
+    latestClassroomMap,
+    { x: mainHallStairsUp.x, y: mainHallStairsUp.y + 2 },
+    { reachable: classroomReach, reserved: new Set([`${mainHallStairsUp.x},${mainHallStairsUp.y}`, `${mainHallStairsLeft.x},${mainHallStairsLeft.y}`, `${mainHallStairsUp.x},${mainHallStairsUp.y + 1}`]) },
   );
+  latestClassroomMap.events.push(
+    makeTransferEvent("fh_tr_hall_to_rooftop", "옥상 계단 올라가기", mainHallStairsUp, FH_MAP.rooftop, rooftopEntry, "down", "playerTouch", true),
+  );
+  if (inside(latestClassroomMap, mainHallStairsLeft.x, mainHallStairsLeft.y) && isPassable(project, latestClassroomMap, mainHallStairsLeft.x, mainHallStairsLeft.y)) {
+    latestClassroomMap.events.push(
+      makeTransferEvent("fh_tr_hall_to_rooftop_l", "옥상 계단 올라가기", mainHallStairsLeft, FH_MAP.rooftop, rooftopEntry, "down", "playerTouch", false),
+    );
+  }
   rooftopMap.events.push(
-    makeTransferEvent("fh_tr_rooftop_to_plaza", "교정 광장으로 내려가기", rooftopExit, FH_MAP.campusPlaza, plazaRooftopStair, "down", "playerTouch", true),
+    makeTransferEvent("fh_tr_rooftop_to_hall", "본관 복도로 내려가기", rooftopExit, FH_MAP.classroom, mainHallStairsLanding, "down", "playerTouch", true),
   );
 
   // 남쪽 정문·횡단보도 전폭 출구 좌표 (번화가로 연결)
@@ -726,30 +732,34 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
     return pt;
   };
 
-  // 1) Classroom
+  // 1) 본관 (`school-class-wing` 30×17) — 북서쪽 2학년 3반 교실(x=1..13, y=3..9) 안에 교실 이벤트 배치!
   const clsUsed = new Set<string>([
     `${classroomExit.x},${classroomExit.y}`,
     `${classroomEntry.x},${classroomEntry.y}`,
+    `${mainHallStairsUp.x},${mainHallStairsUp.y}`,
+    `${mainHallStairsLeft.x},${mainHallStairsLeft.y}`,
+    `${mainHallStairsLanding.x},${mainHallStairsLanding.y}`,
   ]);
-  const classroomStart = pickUnique(classroomMap, classroomReach, clsUsed, { x: Math.floor(classroomMap.width / 2), y: Math.floor(classroomMap.height / 2) + 1 });
-  const classroomDesk = pickUnique(classroomMap, classroomReach, clsUsed, { x: Math.floor(classroomMap.width / 2) - 2, y: 4 });
-  const classroomMinjae = pickUnique(classroomMap, classroomReach, clsUsed, { x: classroomStart.x + 2, y: classroomStart.y });
-  const classroomYunaEntry = pickUnique(classroomMap, classroomReach, clsUsed, { x: classroomEntry.x, y: Math.max(2, classroomEntry.y - 1) });
+  const classroomStart = pickUnique(classroomMap, classroomReach, clsUsed, { x: 5, y: 8 });
+  const classroomDesk = pickUnique(classroomMap, classroomReach, clsUsed, { x: 5, y: 4 });
+  const classroomMinjae = pickUnique(classroomMap, classroomReach, clsUsed, { x: 8, y: 8 });
+  const classroomYunaEntry = pickUnique(classroomMap, classroomReach, clsUsed, { x: 7, y: 9 });
 
-  // 2) Clubroom
+  // 2) 별관 (`school-cafeteria-club-wing` 32×15) — 북서쪽 축제 기획부실(x=1..7, y=3..8) 안에 부실 이벤트 배치!
   const clbUsed = new Set<string>([
     `${clubroomExit.x},${clubroomExit.y}`,
     `${clubroomEntry.x},${clubroomEntry.y}`,
   ]);
-  const clubroomWhiteboard = pickUnique(clubroomMap, clubroomReach, clbUsed, { x: Math.floor(clubroomMap.width / 2), y: 4 });
-  const clubroomYuna = pickUnique(clubroomMap, clubroomReach, clbUsed, { x: Math.floor(clubroomMap.width / 2) - 2, y: 6 });
-  const clubroomDohyun = pickUnique(clubroomMap, clubroomReach, clbUsed, { x: Math.floor(clubroomMap.width / 2) + 3, y: 6 });
-  const clubroomSora = pickUnique(clubroomMap, clubroomReach, clbUsed, { x: Math.floor(clubroomMap.width / 2) + 2, y: 8 });
-  const clubroomMinjae = pickUnique(clubroomMap, clubroomReach, clbUsed, { x: Math.floor(clubroomMap.width / 2) - 3, y: 8 });
+  const clubroomMeetingEntry = pickUnique(clubroomMap, clubroomReach, clbUsed, { x: 4, y: 6 });
+  const clubroomWhiteboard = pickUnique(clubroomMap, clubroomReach, clbUsed, { x: 4, y: 4 });
+  const clubroomYuna = pickUnique(clubroomMap, clubroomReach, clbUsed, { x: 2, y: 4 });
+  const clubroomDohyun = pickUnique(clubroomMap, clubroomReach, clbUsed, { x: 6, y: 4 });
+  const clubroomSora = pickUnique(clubroomMap, clubroomReach, clbUsed, { x: 6, y: 6 });
+  const clubroomMinjae = pickUnique(clubroomMap, clubroomReach, clbUsed, { x: 2, y: 6 });
 
-  // 부실 changeTile 장식: 북쪽 벽면 코르크 포스터 보드(mc-cork-board: 3608..3611)
-  const posterX = Math.max(3, Math.min(clubroomMap.width - 5, Math.floor(clubroomMap.width / 2) - 1));
-  const posterY = 2;
+  // 부실 changeTile 장식: 북서쪽 기획부실 북쪽 벽면 코르크 포스터 보드(mc-cork-board: 3608..3611)
+  const posterX = 4;
+  const posterY = 1;
   const clubroomPosterChanges: TileChangeSpec[] = [
     { mapId: FH_MAP.clubroom, layer: "upper", x: posterX, y: posterY, tile: 3608 },
     { mapId: FH_MAP.clubroom, layer: "upper", x: posterX + 1, y: posterY, tile: 3609 },
@@ -836,7 +846,10 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
     classroomDesk,
     classroomMinjae,
     classroomYunaEntry,
+    mainHallStairsUp,
+    mainHallStairsLanding,
     clubroomEntry,
+    clubroomMeetingEntry,
     clubroomExit,
     clubroomWhiteboard,
     clubroomYuna,

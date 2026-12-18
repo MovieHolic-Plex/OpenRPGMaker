@@ -122,8 +122,8 @@ export const MODERN_PROGRAM_VARIATION: Readonly<Record<string, Readonly<Record<s
       hubs: ["corridor"],
       above: [["dorm-room", "corridor"], ["bath", "corridor"]],
       palettes: [
-        { "dorm-room": ["mc-floor-dorm", "mc-wall-dorm"], bath: ["mc-floor-tile", "mc-wall-tile"], corridor: ["mc-floor-corridor", "mc-wall-corridor"] },
-        { "dorm-room": ["mc-floor-parquet", "mc-wall-dorm"], bath: ["mc-floor-tile", "mc-wall-tile"], corridor: ["mc-floor-lino", "mc-wall-corridor"] },
+        { "dorm-room": ["mc-floor-dorm", "mc-wall-dorm"], bath: ["mc-floor-tile-wc", "mc-wall-tile"], corridor: ["mc-floor-corridor", "mc-wall-corridor"] },
+        { "dorm-room": ["mc-floor-parquet", "mc-wall-dorm"], bath: ["mc-floor-tile-wc", "mc-wall-tile"], corridor: ["mc-floor-lino", "mc-wall-corridor"] },
       ],
     },
     "school-special-wing": {
@@ -151,8 +151,8 @@ export const MODERN_PROGRAM_VARIATION: Readonly<Record<string, Readonly<Record<s
       above: [["cafeteria", "corridor"], ["toilet", "corridor"], ["club", "corridor"]],
       left: [["cafeteria", "toilet"], ["toilet", "club"]],
       palettes: [
-        { cafeteria: ["mc-floor-cafe", "mc-wall-cafe"], toilet: ["mc-floor-tile", "mc-wall-tile"], club: ["mc-floor-parquet", "mc-wall-class"], corridor: ["mc-floor-corridor", "mc-wall-corridor"] },
-        { cafeteria: ["mc-floor-lino", "mc-wall-cafe"], toilet: ["mc-floor-tile", "mc-wall-tile"], club: ["mc-floor-dorm", "mc-wall-dorm"], corridor: ["mc-floor-corridor", "mc-wall-corridor"] },
+        { cafeteria: ["mc-floor-cafe", "mc-wall-cafe"], toilet: ["mc-floor-tile-wc", "mc-wall-tile"], club: ["mc-floor-parquet", "mc-wall-class"], corridor: ["mc-floor-corridor", "mc-wall-corridor"] },
+        { cafeteria: ["mc-floor-lino", "mc-wall-cafe"], toilet: ["mc-floor-tile-wc", "mc-wall-tile"], club: ["mc-floor-dorm", "mc-wall-dorm"], corridor: ["mc-floor-corridor", "mc-wall-corridor"] },
       ],
     },
     "lecture-hall": {
@@ -181,6 +181,20 @@ export const MODERN_PROGRAM_VARIATION: Readonly<Record<string, Readonly<Record<s
       palettes: [
         { lecture: ["mc-floor-parquet", "mc-wall-class"], seminar: ["mc-floor-lino", "mc-wall-class"], corridor: ["mc-floor-corridor", "mc-wall-corridor"] },
         { lecture: ["mc-floor-lino", "mc-wall-class"], seminar: ["mc-floor-parquet", "mc-wall-dorm"], corridor: ["mc-floor-corridor", "mc-wall-corridor"] },
+      ],
+    },
+    "school-class-wing": {
+      rows: [
+        ["classroom", "council", "void:3"],
+        ["corridor"],
+      ],
+      entrance: "corridor",
+      hubs: ["corridor"],
+      above: [["classroom", "corridor"], ["council", "corridor"]],
+      left: [["classroom", "council"]],
+      palettes: [
+        { classroom: ["mc-floor-lino", "mc-wall-class"], council: ["mc-floor-parquet", "mc-wall-dorm"], corridor: ["mc-floor-corridor", "mc-wall-corridor"] },
+        { classroom: ["mc-floor-lino", "mc-wall-class"], council: ["mc-floor-lino", "mc-wall-class"], corridor: ["mc-floor-corridor", "mc-wall-corridor"] },
       ],
     },
   },
@@ -894,7 +908,7 @@ export const MODERN_PRESET_DATA: ModernPresetData = {
         map: "school-class-wing",
         building: "school",
         kind: "corridor",
-        w: 25,
+        w: 28,
         h: 5,
         floor: "mc-floor-corridor",
         wall: "mc-wall-corridor",
@@ -908,8 +922,9 @@ export const MODERN_PRESET_DATA: ModernPresetData = {
           { t: "o", id: "mc-hall-locker", x: 10, y: 2 },
           { t: "o", id: "mc-hall-locker", x: 15, y: 2 },
           { t: "o", id: "sc-washstand", x: 19, y: 2 },
-          { t: "o", id: "mc-umbrella-stand", x: 23, y: 2 },
+          { t: "o", id: "sc-stairs-up", x: 26, y: 2 },
           { t: "o", id: "mc-shoe-rack-low", x: 4, y: 3 },
+          { t: "o", id: "mc-umbrella-stand", x: 1, y: 3 },
         ],
       },
     ],

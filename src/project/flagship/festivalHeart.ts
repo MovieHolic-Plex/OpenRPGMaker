@@ -1140,7 +1140,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
     ...say("siwoo", "어, 안녕 유나야! 마침 어디부터 도우면 될지 궁금했는데.", "base"),
     ...say("yuna", "지금 별관 기획부실에 도현 선배랑 소라도 모여 있어! 민재 너도 같이 내려와, 첫 회의 시작하자!", "happy"),
     ...hideGalleryCg(),
-    transfer(FH_MAP.clubroom, spots.clubroomEntry.x, spots.clubroomEntry.y, "up", "black"),
+    transfer(FH_MAP.clubroom, spots.clubroomMeetingEntry.x, spots.clubroomMeetingEntry.y, "up", "black"),
   ];
 
   // (a0) 오프닝 전용 한유나 교실 난입 스프라이트 (문이 열릴 때 등장해 부실 이동 직전 퇴장!)
@@ -1296,8 +1296,8 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
     ],
   });
   clubroom.events.push(
-    makeIntroGuest("fh_intro_dohyun", "서도현(첫 모임)", "dohyun", 5, 4, "down"),
-    makeIntroGuest("fh_intro_minjae", "강민재(첫 모임)", "minjae", 2, 8, "right"),
+    makeIntroGuest("fh_intro_dohyun", "서도현(첫 모임)", "dohyun", spots.clubroomDohyun.x, spots.clubroomDohyun.y, "down"),
+    makeIntroGuest("fh_intro_minjae", "강민재(첫 모임)", "minjae", spots.clubroomMinjae.x, spots.clubroomMinjae.y, "right"),
   );
 
   // (a2) 부실 첫 모임 오토런 (전원 5인 집합 → 각자 담당 장소로 해산!)
@@ -1629,7 +1629,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
     propHotspotEvent("fh_ev_plaza_notice", "한빛고 축제 안내판", spots.plazaNotice, [
       textAtBottom(),
       ...cgBeat(FH_CG_IDS.plazaGinkgoWalk, [
-        ...narrate("【한빛고 축제 준비위원회 일정 안내】\n• 아침(08:00): 유나·소라(부실) / 도현(옥상) / 민재(교실)\n• 방과후(17:00): 유나(옥상) / 도현(커피공방) / 소라(강변공원) / 민재(교정)\n• 저녁(20:00): 유나(교정) / 도현(강변공원) / 소라(우리마트) / 민재(번화가)"),
+        ...narrate("【한빛고 건물 & 일정 안내】\n• 본관(중앙): 현관·복도 → 2학년 3반 교실 · 학생회실 · 동쪽 끝 실내 계단(옥상)\n• 별관(오른쪽): 복도 → 급식실 · 축제 기획부실\n• 아침(08:00): 유나·소라(부실) / 도현(옥상) / 민재(교실)\n• 방과후(17:00): 유나(옥상) / 도현(커피공방) / 소라(강변공원) / 민재(교정)\n• 저녁(20:00): 유나(교정) / 도현(강변공원) / 소라(우리마트) / 민재(번화가)"),
       ]),
     ]),
   );
