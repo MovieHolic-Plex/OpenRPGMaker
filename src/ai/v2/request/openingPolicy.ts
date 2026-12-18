@@ -28,7 +28,8 @@ export function openingGameCardLine(policy: OpeningAuthoringPolicy): string {
     + "(E) Interactive Page-Turn Storybook via make_opening_storybook (confirm-paced illustrated legend/folklore/diary pages), "
     + "(F) Match-Cut Hybrid (2–3 atmospheric compose_3d_opening or compose_opening shots with map-tour matchCut:true flowing directly into author_opening_stage); title is set_title_screen."
     + cgNote
-    + "  · Cinema Ending (NEVER leave a flagship/True Ending as a bare 1-image HTML card when the opening was cinematic!): read_assistant_skill{id:'ending-sequence-directing'} and call compose_ending{endingId, shots:[2–5 cuts: aftermath CG, memory montage / live map-tour, wordless breathing cut, editorial vertical/serif lyric typography], afterCreditsShots?:[1 stinger cut], musicResourceId, skipEpilogueCard?:true} after define_ending so the finale matches the opening's craft.";
+    + "  · Cinema Ending (NEVER leave a flagship/True Ending as a bare 1-image HTML card when the opening was cinematic!): read_assistant_skill{id:'ending-sequence-directing'} and call compose_ending{endingId, shots:[2–5 cuts: aftermath CG, memory montage / live map-tour, wordless breathing cut, editorial vertical/serif lyric typography], afterCreditsShots?:[1 stinger cut], musicResourceId, skipEpilogueCard?:true} after define_ending so the finale matches the opening's craft."
+    + "  · Romance / Dating-Sim CG Volume Standard (HARD RULE): any romance / visual-novel / dating-sim game MUST feature at least 50 unique bespoke 16:9 story CGs (`generate_art{target:'cg', referenceResourceId}` + `showPicture{recordInGallery:true}`) across daily life, per-heroine stage dates, gift reactions, conflicts/reconciliation, confessions, and distinct multi-ending / post-credits stinger cuts — NEVER recycle a handful of opening CGs across dates and endings.";
 }
 
 /** toolGroups 의 오프닝 전용 카드 — 이미지 생성 유무에 맞춘 다원화 실전 지시문. */
@@ -47,6 +48,7 @@ export function openingTierCard(policy: OpeningAuthoringPolicy): string {
     "  6) Match-Cut Hybrid & Retro Pixel-Grid — pair a concise 2–3 shot compose_3d_opening or compose_opening (ending on map-tour with matchCut:true) with author_opening_stage so cinema dissolves right into live actors on the start map; use create_opening_animatic_shot(384×216) + set_opening_pixel_grid when true 8/16-bit quantized console retro is desired.",
     "· Verify animatic/3D shots with preview_opening_animatic at 2–3 timestamps and check pacing with review_opening.",
     "· Cinema-grade Endings (match the opening's craft!): read_assistant_skill{id:'ending-sequence-directing'} and call compose_ending{endingId, shots:[aftermath CG + memory montage / map-tour + silent breathing cut + editorial title], afterCreditsShots?:[stinger], musicResourceId, skipEpilogueCard:true} after define_ending instead of leaving a bare 1-image HTML card.",
+    "· Romance / Dating-Sim CG Volume Standard (minimum 50+ unique CGs): for any romance/dating-sim/visual-novel game, author at least 50 unique 16:9 story CGs via generate_art{target:'cg', referenceResourceId} + showPicture{recordInGallery:true} across daily life, every heroine's stage dates, gift reactions, conflict/reconciliation, confessions, multi-endings, and stingers so the CG gallery is genuinely rich and never recycles opening stills.",
     imageRule,
   ].join("\n");
 }

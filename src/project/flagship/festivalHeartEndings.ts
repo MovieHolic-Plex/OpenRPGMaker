@@ -524,7 +524,7 @@ function buildYunaEnding(): { sequence: CinematicSequence; afterCredits: Cinemat
         }),
       ],
     }),
-    // 2. 함께 달려 준 다섯의 추억 몽타주
+    // 2. 함께 달려 준 다섯의 부실 밤샘 준비 몽타주 (전용 CG)
     makeShot("fh_ed_yuna_02", s2Dur, {
       width: W,
       height: H,
@@ -535,7 +535,7 @@ function buildYunaEnding(): { sequence: CinematicSequence; afterCredits: Cinemat
       transition: { kind: "fade", durationMs: 600 },
       camera: focusedCamera({ x: 0.44, y: 0.48, zoom: 1.14 }, { x: 0.56, y: 0.46, zoom: 1.04 }, s2Dur),
       layers: [
-        bgLayer(FH_CG_IDS.group),
+        bgLayer(FH_CG_IDS.clubLateSnacks),
         {
           id: "yuna_ed_s2_sparks",
           kind: "particles",
@@ -545,15 +545,15 @@ function buildYunaEnding(): { sequence: CinematicSequence; afterCredits: Cinemat
           y: 30,
           width: 960,
           height: 420,
-          opacity: 0.52,
+          opacity: 0.42,
           blend: "lighter",
-          particles: { preset: "sparks", count: 24, seed: 302, speed: 28, size: 2.0 },
+          particles: { preset: "dust", count: 22, seed: 302, speed: 20, size: 2.0 },
         },
         ...verticalEditorialLayers({
           idPrefix: "yuna_ed_s2",
           lines: ["서툰 일주일을", "함께 달려 준 밤"],
           anchorX: 0.92,
-          anchorY: 0.14,
+          anchorY: 0.21,
           align: "right",
           durationMs: s2Dur,
           appearAtMs: 340,
@@ -562,7 +562,7 @@ function buildYunaEnding(): { sequence: CinematicSequence; afterCredits: Cinemat
         }),
       ],
     }),
-    // 3. 무언(沈黙)의 호흡 컷 — 글자 없이 옥상 불꽃과 미소만 남기는 3초 정적
+    // 3. 무언(沈黙)의 호흡 컷 — 글자 없이 다음 가을 약속 투샷(전용 CG)만 남기는 3초 정적
     makeShot("fh_ed_yuna_03_breath", s3Dur, {
       width: W,
       height: H,
@@ -573,7 +573,7 @@ function buildYunaEnding(): { sequence: CinematicSequence; afterCredits: Cinemat
       transition: { kind: "fade", durationMs: 650 },
       camera: focusedCamera({ x: 0.52, y: 0.46, zoom: 1.09 }, { x: 0.50, y: 0.50, zoom: 1.01 }, s3Dur),
       layers: [
-        bgLayer(FH_CG_IDS.yuna),
+        bgLayer(FH_CG_IDS.yunaEndingPromise),
         {
           id: "yuna_ed_s3_glow",
           kind: "glow",
@@ -605,7 +605,7 @@ function buildYunaEnding(): { sequence: CinematicSequence; afterCredits: Cinemat
     // 4. `airy-serif` 금선·마름모 엔딩 타이틀 피날레
     makeEndingTitleShot({
       id: "fh_ed_yuna_04_title",
-      resourceId: FH_CG_IDS.title,
+      resourceId: FH_CG_IDS.ddayFireworksLaunch,
       badge: "TRUE ENDING 1/6  ·  YUNA",
       title: "노을빛 약속",
       subtitle: "딸기 샌드위치 두 개와 옥상 불꽃놀이, 그리고 두 사람의 가을",
@@ -616,13 +616,13 @@ function buildYunaEnding(): { sequence: CinematicSequence; afterCredits: Cinemat
 
   const afterCredits = makeStingerSequence({
     id: "fh_ed_yuna_stinger",
-    resourceId: FH_CG_IDS.yuna,
+    resourceId: FH_CG_IDS.yunaEndingPromise,
     lines: ["다음 가을에도,", "이 옥상에서 기다릴게"],
     anchorX: 0.08,
     anchorY: 0.16,
     align: "left",
-    from: { x: 0.56, y: 0.45, zoom: 1.15 },
-    to: { x: 0.52, y: 0.47, zoom: 1.04 },
+    from: { x: 0.54, y: 0.45, zoom: 1.15 },
+    to: { x: 0.50, y: 0.48, zoom: 1.03 },
     tag: "EPILOGUE  ·  한유나",
   });
 
@@ -695,12 +695,12 @@ function buildDohyunEnding(): { sequence: CinematicSequence; afterCredits: Cinem
       transition: { kind: "fade", durationMs: 600 },
       camera: focusedCamera({ x: 0.56, y: 0.46, zoom: 1.14 }, { x: 0.46, y: 0.50, zoom: 1.03 }, s2Dur),
       layers: [
-        bgLayer(FH_CG_IDS.title),
+        bgLayer(FH_CG_IDS.dohyunD4Studio),
         ...verticalEditorialLayers({
           idPrefix: "dohyun_ed_s2",
           lines: ["유자차 향기처럼", "길게 번지는 밤"],
           anchorX: 0.92,
-          anchorY: 0.16,
+          anchorY: 0.21,
           align: "right",
           durationMs: s2Dur,
           appearAtMs: 340,
@@ -719,7 +719,7 @@ function buildDohyunEnding(): { sequence: CinematicSequence; afterCredits: Cinem
       transition: { kind: "fade", durationMs: 650 },
       camera: focusedCamera({ x: 0.50, y: 0.44, zoom: 1.10 }, { x: 0.50, y: 0.50, zoom: 1.01 }, s3Dur),
       layers: [
-        bgLayer(FH_CG_IDS.dohyun),
+        bgLayer(FH_CG_IDS.dohyunEndingWalk),
         {
           id: "dohyun_ed_s3_sparks",
           kind: "particles",
@@ -737,7 +737,7 @@ function buildDohyunEnding(): { sequence: CinematicSequence; afterCredits: Cinem
     }),
     makeEndingTitleShot({
       id: "fh_ed_dohyun_04_title",
-      resourceId: FH_CG_IDS.title,
+      resourceId: FH_CG_IDS.ddayFireworksLaunch,
       badge: "TRUE ENDING 2/6  ·  DOHYUN",
       title: "끝나지 않을 앙코르",
       subtitle: "멈출 뻔했던 기타 선율이 강변 불꽃과 함께 다시 울려 퍼졌다",
@@ -749,7 +749,7 @@ function buildDohyunEnding(): { sequence: CinematicSequence; afterCredits: Cinem
 
   const afterCredits = makeStingerSequence({
     id: "fh_ed_dohyun_stinger",
-    resourceId: FH_CG_IDS.dohyun,
+    resourceId: FH_CG_IDS.dohyunEndingWalk,
     lines: ["다음 곡의 첫 소절은,", "네 이름에서 시작할게"],
     anchorX: 0.08,
     anchorY: 0.16,
@@ -816,7 +816,7 @@ function buildSoraEnding(): { sequence: CinematicSequence; afterCredits: Cinemat
       transition: { kind: "fade", durationMs: 600 },
       camera: focusedCamera({ x: 0.46, y: 0.48, zoom: 1.13 }, { x: 0.54, y: 0.47, zoom: 1.03 }, s2Dur),
       layers: [
-        bgLayer(FH_CG_IDS.group),
+        bgLayer(FH_CG_IDS.soraDdayBooth),
         ...verticalEditorialLayers({
           idPrefix: "sora_ed_s2",
           lines: ["저녁 마트 불빛에서", "강변의 불꽃까지"],
@@ -840,7 +840,7 @@ function buildSoraEnding(): { sequence: CinematicSequence; afterCredits: Cinemat
       transition: { kind: "fade", durationMs: 650 },
       camera: focusedCamera({ x: 0.48, y: 0.47, zoom: 1.09 }, { x: 0.50, y: 0.50, zoom: 1.01 }, s3Dur),
       layers: [
-        bgLayer(FH_CG_IDS.sora),
+        bgLayer(FH_CG_IDS.soraEndingPage),
         {
           id: "sora_ed_s3_sparks",
           kind: "particles",
@@ -858,7 +858,7 @@ function buildSoraEnding(): { sequence: CinematicSequence; afterCredits: Cinemat
     }),
     makeEndingTitleShot({
       id: "fh_ed_sora_04_title",
-      resourceId: FH_CG_IDS.title,
+      resourceId: FH_CG_IDS.ddayBoothsOpen,
       badge: "TRUE ENDING 3/6  ·  SORA",
       title: "스케치북의 첫 페이지",
       subtitle: "저녁 마트 불빛 아래서 시작된 인연이 불꽃빛 수채화로 번졌다",
@@ -869,10 +869,10 @@ function buildSoraEnding(): { sequence: CinematicSequence; afterCredits: Cinemat
 
   const afterCredits = makeStingerSequence({
     id: "fh_ed_sora_stinger",
-    resourceId: FH_CG_IDS.sora,
+    resourceId: FH_CG_IDS.soraEndingPage,
     lines: ["다음 페이지엔,", "우리 둘을 그려 둘게"],
     anchorX: 0.92,
-    anchorY: 0.16,
+    anchorY: 0.21,
     align: "right",
     from: { x: 0.44, y: 0.45, zoom: 1.15 },
     to: { x: 0.49, y: 0.48, zoom: 1.04 },
@@ -896,7 +896,7 @@ function buildFriendshipEnding(): { sequence: CinematicSequence; afterCredits: C
       transition: { kind: "fade", durationMs: 650 },
       camera: focusedCamera({ x: 0.46, y: 0.48, zoom: 1.18 }, { x: 0.52, y: 0.48, zoom: 1.03 }, s1Dur),
       layers: [
-        bgLayer(FH_CG_IDS.group),
+        bgLayer(FH_CG_IDS.endingFriendsJump),
         {
           id: "group_ed_sparks",
           kind: "particles",
@@ -934,7 +934,7 @@ function buildFriendshipEnding(): { sequence: CinematicSequence; afterCredits: C
       transition: { kind: "fade", durationMs: 600 },
       camera: focusedCamera({ x: 0.50, y: 0.45, zoom: 1.10 }, { x: 0.50, y: 0.50, zoom: 1.01 }, s2Dur),
       layers: [
-        bgLayer(FH_CG_IDS.group),
+        bgLayer(FH_CG_IDS.clubLateSnacks),
         {
           id: "group_ed_s2_sparks",
           kind: "particles",
@@ -952,7 +952,7 @@ function buildFriendshipEnding(): { sequence: CinematicSequence; afterCredits: C
     }),
     makeEndingTitleShot({
       id: "fh_ed_group_03_title",
-      resourceId: FH_CG_IDS.title,
+      resourceId: FH_CG_IDS.ddayFireworksLaunch,
       badge: "GROUP ENDING 4/6  ·  FRIENDSHIP",
       title: "우리 모두의 불꽃",
       subtitle: "함께 땀 흘린 일주일이 평생 잊지 못할 추억으로 남았다",
@@ -963,10 +963,10 @@ function buildFriendshipEnding(): { sequence: CinematicSequence; afterCredits: C
 
   const afterCredits = makeStingerSequence({
     id: "fh_ed_group_stinger",
-    resourceId: FH_CG_IDS.group,
+    resourceId: FH_CG_IDS.endingFriendsAfter,
     lines: ["내년 가을에도,", "다섯이서 다시 모이자"],
     anchorX: 0.92,
-    anchorY: 0.15,
+    anchorY: 0.21,
     align: "right",
     from: { x: 0.50, y: 0.46, zoom: 1.12 },
     to: { x: 0.50, y: 0.50, zoom: 1.02 },
@@ -978,6 +978,8 @@ function buildFriendshipEnding(): { sequence: CinematicSequence; afterCredits: C
 
 function buildQuietEnding(opts: {
   readonly idPrefix: string;
+  readonly mainResourceId: string;
+  readonly breathResourceId: string;
   readonly badge: string;
   readonly title: string;
   readonly subtitle: string;
@@ -998,7 +1000,7 @@ function buildQuietEnding(opts: {
       transition: { kind: "fade", durationMs: 650 },
       camera: focusedCamera({ x: 0.46, y: 0.44, zoom: 1.16 }, { x: 0.54, y: 0.49, zoom: 1.04 }, s1Dur),
       layers: [
-        bgLayer(FH_CG_IDS.title),
+        bgLayer(opts.mainResourceId),
         {
           id: `${opts.idPrefix}_sparks`,
           kind: "particles",
@@ -1034,11 +1036,11 @@ function buildQuietEnding(opts: {
       vignette: { strength: 0.18, color: "#050712" },
       transition: { kind: "fade", durationMs: 600 },
       camera: focusedCamera({ x: 0.52, y: 0.48, zoom: 1.08 }, { x: 0.50, y: 0.50, zoom: 1.01 }, s2Dur),
-      layers: [bgLayer(FH_CG_IDS.title)],
+      layers: [bgLayer(opts.breathResourceId)],
     }),
     makeEndingTitleShot({
       id: `${opts.idPrefix}_03_title`,
-      resourceId: FH_CG_IDS.title,
+      resourceId: opts.mainResourceId,
       badge: opts.badge,
       title: opts.title,
       subtitle: opts.subtitle,
@@ -1050,7 +1052,7 @@ function buildQuietEnding(opts: {
   const afterCredits = opts.stingerLines
     ? makeStingerSequence({
       id: `${opts.idPrefix}_stinger`,
-      resourceId: FH_CG_IDS.title,
+      resourceId: opts.breathResourceId,
       lines: opts.stingerLines,
       anchorX: 0.91,
       anchorY: 0.17,
@@ -1073,6 +1075,8 @@ export function attachFestivalHeartEndingCinematics(endings: readonly EndingDef[
     fh_ending_friendship: buildFriendshipEnding,
     fh_ending_normal: () => buildQuietEnding({
       idPrefix: "fh_ed_normal",
+      mainResourceId: FH_CG_IDS.endingNormalWalk,
+      breathResourceId: FH_CG_IDS.plazaGinkgoWalk,
       badge: "NORMAL ENDING 5/6",
       title: "달콤한 시작",
       subtitle: "고백의 타이밍은 조금 아껴 두었다. 대신 더 가까워진 내일이 기다린다",
@@ -1082,6 +1086,8 @@ export function attachFestivalHeartEndingCinematics(endings: readonly EndingDef[
     }),
     fh_ending_solo: () => buildQuietEnding({
       idPrefix: "fh_ed_solo",
+      mainResourceId: FH_CG_IDS.endingSoloRiver,
+      breathResourceId: FH_CG_IDS.ddayFireworksLaunch,
       badge: "SOLO ENDING 6/6",
       title: "전학생의 첫 축제",
       subtitle: "낯설던 학교와 거리가 어느새 익숙한 풍경이 되었다",

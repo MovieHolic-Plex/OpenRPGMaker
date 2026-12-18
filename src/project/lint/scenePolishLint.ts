@@ -1762,7 +1762,7 @@ const PICTURE_FADE_MIN_OPACITY = 200;
  * 갤러리에 기록되는 CG 만 센다 — 엔딩 카드나 타이틀 그림은 세지 않는다. 하한 5장은 린트가 경고하는 선이고 목표는 8장 이상이다.
  * 아직 초안인 프로젝트(엔딩이 없고 이벤트가 열 개 미만)에는 알리지 않는다.
  */
-const ROMANCE_MIN_CG_SCENES = 5;
+const ROMANCE_MIN_CG_SCENES = 50;
 const ROMANCE_CG_LINT_MIN_EVENTS = 10;
 function checkRomanceFewCgScenes(project: Project, issues: LintIssue[]): void {
   if (!usesRelationshipMenu(project)) return;
@@ -1772,7 +1772,7 @@ function checkRomanceFewCgScenes(project: Project, issues: LintIssue[]): void {
   if (cg >= ROMANCE_MIN_CG_SCENES) return;
   issues.push({
     severity: "warning", code: "romance-few-cg-scenes",
-    message: `연애 게임인데 갤러리에 기록되는 CG 장면이 ${cg}장뿐이다(린트 하한 ${ROMANCE_MIN_CG_SCENES}장, 목표 8장 이상). 첫 만남·함께하는 순간·고백·엔딩마다 한 장씩 화면 가득 그림(showPicture, recordInGallery:true, 페이드 인 뒤 대사)을 넣는다 — 인물 일관성은 기존 고해상 초상화를 참고 이미지로 쓴다. skill game-scene-polish 58번.`,
+    message: `연애 시뮬레이션 게임인데 갤러리에 기록되는 고유 CG 장면이 ${cg}장뿐이다(최소 기준 ${ROMANCE_MIN_CG_SCENES}장 이상). 오프닝·일상·공략 인물별 단계별 데이트·선물·갈등/화해·고백·멀티엔딩·쿠키 컷마다 고유 16:9 그림(showPicture, recordInGallery:true, 페이드 인 뒤 대사)을 50장 이상 배치한다 — 인물 일관성은 기존 고해상 초상화·선행 CG를 참고 이미지로 고정한다. skill game-scene-polish 58번.`,
   });
 }
 

@@ -3,7 +3,7 @@
  *
  * 삭제된 구 `first-love` 데모를 대체하는 신규 플래그십 현대 청춘 연애 시뮬레이션 RPG.
  *  - 해상도 1280×720 (16:9 HD), cameraZoom 3 (26.7×15타일 시야), `cinematic-bust-veil`, 자연스럽고 재치 있는 현대 한국어 대사
- *  - 신규 제작 35종 도트 에셋(주연 5인 걷기 칩 + 5표정 64×64 흉상 + 5종 320×180 CG)
+ *  - 신규 제작 82종 전용 에셋(주연 5인 걷기 칩 + 5표정 384×384 흉상 + 52종 960×540 이벤트·엔딩 CG)
  *  - 현행 정식 번들 2종(`modern_campus` 4맵 + `modern_city` 4맵 = 8맵)
  *  - 7일(D-7 → D-DAY) × 하루 3슬롯 루프 + `timeSystem` + `socialLoop` + `npcSchedule`
  *  - 3대 네이티브 미니게임(라떼아트 `actionGauge` · 옥상 기타 `actionGauge` · 포스터 검수 `Timed Choice`) + 교실 `inspectHotspot`
@@ -188,6 +188,42 @@ function narrate(body: string): Command[] {
       body,
       context: "narration",
     } as Command,
+  ];
+}
+
+const FH_CG_PIC_ID = "fh_climax_cg" as const;
+
+/** RM2K3 픽처 규약(scale=100, opacity=255)으로 16:9 전체화면 CG를 띄우고 추억 앨범에 기록한다.
+ *  playSceneInterpreter가 전체화면 CG 위 중복 흉상을 자동 숨겨 정통 비주얼노벨처럼 연출한다. */
+function showGalleryCg(resourceId: string, durationMs = 380): Command[] {
+  return [
+    clearBust(),
+    {
+      kind: "showPicture",
+      pictureId: FH_CG_PIC_ID,
+      resourceId,
+      x: 0,
+      y: 0,
+      scale: 100,
+      opacity: 255,
+      durationMs,
+      waitForPicture: true,
+      recordInGallery: true,
+    } as Command,
+    wait(180),
+  ];
+}
+
+function hideGalleryCg(): Command[] {
+  return [{ kind: "erasePicture", pictureId: FH_CG_PIC_ID } as Command];
+}
+
+/** 미드게임 이벤트 CG 컷씬 래퍼: CG 페이드인 → 대사/내레이션 → 깔끔히 지우고 맵 복귀. */
+function cgBeat(resourceId: string, body: Command[], keepAfter = false): Command[] {
+  return [
+    ...showGalleryCg(resourceId),
+    ...body,
+    ...(keepAfter ? [] : hideGalleryCg()),
   ];
 }
 
@@ -646,7 +682,7 @@ function configureSystemAndTitle(project: Project): void {
       presentation: {
         tone: "warm",
         musicResourceId: FH_AUDIO.endingGroup,
-        backgroundResourceId: FH_CG_IDS.group,
+        backgroundResourceId: FH_CG_IDS.endingFriendsJump,
         badge: "GROUP ENDING · FRIENDSHIP",
         kicker: "D-DAY · 한빛고 축제 기획부 전원 집합",
         finalTitle: "우리 모두의 불꽃",
@@ -674,7 +710,7 @@ function configureSystemAndTitle(project: Project): void {
       presentation: {
         tone: "warm",
         musicResourceId: FH_AUDIO.endingGroup,
-        backgroundResourceId: FH_CG_IDS.title,
+        backgroundResourceId: FH_CG_IDS.endingNormalWalk,
         badge: "NORMAL ENDING",
         kicker: "D-DAY · 불꽃이 진 뒤의 산책길",
         finalTitle: "달콤한 시작",
@@ -701,7 +737,7 @@ function configureSystemAndTitle(project: Project): void {
       presentation: {
         tone: "warm",
         musicResourceId: FH_AUDIO.riverpark,
-        backgroundResourceId: FH_CG_IDS.title,
+        backgroundResourceId: FH_CG_IDS.endingSoloRiver,
         badge: "SOLO ENDING",
         kicker: "D-DAY · 전학생의 가을 밤",
         finalTitle: "전학생의 첫 축제",
@@ -777,6 +813,13 @@ function buildGiftCommand(target: "yuna" | "dohyun" | "sora"): Command {
         ? FH_SW.giftedDohyunToday
         : FH_SW.giftedSoraToday;
 
+  const lovedCgId =
+    target === "yuna"
+      ? FH_CG_IDS.yunaGiftSandwich
+      : target === "dohyun"
+        ? FH_CG_IDS.dohyunGiftYuja
+        : FH_CG_IDS.soraGiftOnigiri;
+
   return ifCond(
     swOn(giftedSw),
     [...say(target, resp.alreadyGifted!, "happy")],
@@ -797,7 +840,9 @@ function buildGiftCommand(target: "yuna" | "dohyun" | "sora"): Command {
             itemId: lovedId,
             branch: [
               setSw(giftedSw, true),
-              ...say(target, resp.loved!, "blush"),
+              ...cgBeat(lovedCgId, [
+                ...say(target, resp.loved!, "blush"),
+              ]),
               ...addAffection(target, 12),
             ],
           },
@@ -844,6 +889,13 @@ function buildJealousyRecoveryBranch(target: "yuna" | "dohyun" | "sora"): Comman
         ? "하하, 유자차까지 들고 그렇게 진심으로 사과하면 내가 더 미안해지잖아. 알았어, 풀렸어."
         : "...참치마요 들고 그렇게 쩔쩔매면 어떻게 계속 화를 내. 흥, 이번 한 번만 봐줄게.";
 
+  const apologyCgId =
+    target === "yuna"
+      ? FH_CG_IDS.yunaApologyGinkgo
+      : target === "dohyun"
+        ? FH_CG_IDS.dohyunApologyWalk
+        : FH_CG_IDS.soraApologyLantern;
+
   return [
     ifCond(swOn(FH_SW.jealousActive), [
       ifCond(stageIs(FH_VAR.jealousTarget, targetNum), [
@@ -857,8 +909,10 @@ function buildJealousyRecoveryBranch(target: "yuna" | "dohyun" | "sora"): Comman
                 condition: { kind: "item", itemId: lovedItem, present: true },
                 then: [
                   { kind: "changeItem", itemId: lovedItem, op: "-=", amount: 1 } as Command,
-                  ...say("siwoo", "그날 정말 미안했어. 계속 네 생각만 났어. 이거... 꼭 전해주고 싶었어.", "blush"),
-                  ...say(target, forgiveLine, "blush"),
+                  ...cgBeat(apologyCgId, [
+                    ...say("siwoo", "그날 정말 미안했어. 계속 네 생각만 났어. 이거... 꼭 전해주고 싶었어.", "blush"),
+                    ...say(target, forgiveLine, "blush"),
+                  ]),
                   setSw(FH_SW.jealousActive, false),
                   setSw(FH_SW.jealousResolved, true),
                   setVar(FH_VAR.jealousTarget, "=", 0),
@@ -869,8 +923,10 @@ function buildJealousyRecoveryBranch(target: "yuna" | "dohyun" | "sora"): Comman
                   ...say(target, "후, 이제 기분 완전히 풀렸어! 원래 하려던 축제 준비 마저 같이 할까?", "happy"),
                 ],
                 else: [
-                  ...say("siwoo", "그날 정말 미안해! 마음이 무거워서 하루 종일 신경 쓰였어.", "sad"),
-                  ...say(target, `${lovedName}이라도 사 오면 모를까... 그래도 사과하러 와 줘서 조금은 풀렸어.`, "base"),
+                  ...cgBeat(apologyCgId, [
+                    ...say("siwoo", "그날 정말 미안해! 마음이 무거워서 하루 종일 신경 쓰였어.", "sad"),
+                    ...say(target, `${lovedName}이라도 사 오면 모를까... 그래도 사과하러 와 줘서 조금은 풀렸어.`, "base"),
+                  ]),
                   setSw(FH_SW.jealousActive, false),
                   setSw(FH_SW.jealousResolved, true),
                   setVar(FH_VAR.jealousTarget, "=", 0),
@@ -904,6 +960,7 @@ function buildD4DoubleBookingCheck(spots: FestivalHeartMapSpots): Command[] {
           playSe(FH_AUDIO.seShock),
           shake(260),
           // D-4 중간 점검일: 축제 준비 마감 직전, 친해진 동료들의 긴급 도움 요청이 같은 시각에 겹친다.
+          ...showGalleryCg(FH_CG_IDS.d4PhoneCrisis),
           ifCond(
             stageAtLeast(FH_VAR.jealousCount, 3),
             [
@@ -922,6 +979,7 @@ function buildD4DoubleBookingCheck(spots: FestivalHeartMapSpots): Command[] {
           ifCond(stageAtLeast(FH_VAR.affSora, 20), [
             ...narrate("【메신저 · 채소라】\n\"...야, 포스터 인쇄 넘기기 전에 강변 저녁 빛이랑 색감 최종 대조해야 해. 강변 벤치로 잠깐만 와 줄래?\""),
           ]),
+          ...hideGalleryCg(),
           choices([
             {
               text: "한유나가 기다리는 옥상으로 달려간다",
@@ -1055,6 +1113,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
       durationMs: 2400,
       wait: false,
     } as Command,
+    ...showGalleryCg(FH_CG_IDS.openClassMorning),
     ...say("minjae", "야, 9월에 전학 와서 겨우 학교 적응했더니 바로 축제 준비위원 뽑힌 거 실화냐? 일단 반 대표 명찰 이름부터 확인해 봐!", "happy"),
     choices([
       {
@@ -1072,6 +1131,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
     playSe(FH_AUDIO.seShock),
     shake(220),
     setSw(FH_SW.yunaEnteredClass, true),
+    ...showGalleryCg(FH_CG_IDS.openYunaBinder),
     ...narrate("드르륵—! 교실 문이 열리며 축제 준비위원장 한유나가 서류 바인더를 안고 들어왔다."),
     ...say("yuna", "시우야! 2학년 3반 대표 맡아 줘서 진짜 고마워. 자, 이거 학생 부스 발주표랑 일정 정리해 둔 준비 바인더야!", "happy"),
     { kind: "changeItem", itemId: FH_ITEM.festivalBudget, op: "+=", amount: 1 } as Command,
@@ -1079,6 +1139,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
     toastMsg("『축제 준비 바인더』 획득!", "한빛시 불꽃축제 학생 부스 준비 시작", "item"),
     ...say("siwoo", "어, 안녕 유나야! 마침 어디부터 도우면 될지 궁금했는데.", "base"),
     ...say("yuna", "지금 별관 기획부실에 도현 선배랑 소라도 모여 있어! 민재 너도 같이 내려와, 첫 회의 시작하자!", "happy"),
+    ...hideGalleryCg(),
     transfer(FH_MAP.clubroom, spots.clubroomEntry.x, spots.clubroomEntry.y, "up", "black"),
   ];
 
@@ -1139,8 +1200,16 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
               [
                 ifCond(
                   stageIs(FH_VAR.slot, 1),
-                  [...say("minjae", "노을 졌다! 지금 옥상에 유나, 카페에 도현 선배, 강변공원에 소라가 있을 타이밍이야!", "happy")],
-                  [...say("minjae", "밤 번화가 느낌 좋지? 지금 교정에 유나, 강변에 도현 선배, 편의점에 소라가 있어!", "happy")],
+                  [
+                    ...cgBeat(FH_CG_IDS.minjaePlazaCheer, [
+                      ...say("minjae", "노을 졌다! 지금 옥상에 유나, 카페에 도현 선배, 강변공원에 소라가 있을 타이밍이야!", "happy"),
+                    ]),
+                  ],
+                  [
+                    ...cgBeat(FH_CG_IDS.minjaeDowntownSoda, [
+                      ...say("minjae", "밤 번화가 느낌 좋지? 자판기 탄산 하나 마시면서 숨 돌려! 지금 교정에 유나, 강변에 도현 선배, 마트에 소라가 있어!", "happy"),
+                    ]),
+                  ],
                 ),
               ],
             ),
@@ -1156,7 +1225,9 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
               {
                 text: "용돈이랑 간식은 어디서 챙겨?",
                 then: [
-                  ...say("minjae", "번화가 카페 '커피공방'에서 도현 선배 사촌 형이 축제 음료 부스 시음 연습이랑 마감 보조 일손을 구한대! 거기 돕고 받은 용돈으로 바로 옆 '우리마트'에서 간식 사면 딱이지.", "happy"),
+                  ...cgBeat(FH_CG_IDS.downtownDusk, [
+                    ...say("minjae", "해 질 녘 한빛역 앞 번화가로 나가면 카페 '커피공방'이랑 '우리마트'가 바로 나란히 있어! 카페 실습 돕고 받은 용돈으로 마트 간식 사면 딱이지.", "happy"),
+                  ]),
                 ],
               },
               {
@@ -1196,7 +1267,9 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
               { label: "포스터 시안 봉투", x: 80, y: 38, clueText: "소라가 밤새 그린 수채화 불꽃 포스터 초안이 고이 들어 있다." },
             ],
           } as Command,
-          ...say("siwoo", "깔끔하게 정리 끝! 어, 구석에 반장이 남긴 간식 쿠폰도 있네?", "happy"),
+          ...cgBeat(FH_CG_IDS.classLostMemo, [
+            ...say("siwoo", "깔끔하게 정리 끝! 어, 구석에 반장이 남긴 손글씨 메모랑 간식 쿠폰도 있네?", "happy"),
+          ]),
           ...addStat("empathy", 1),
           ...addPrep(10),
           { kind: "changeItem", itemId: FH_ITEM.strawberrySando, op: "+=", amount: 1 } as Command,
@@ -1240,11 +1313,13 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
       durationMs: 2200,
       wait: false,
     } as Command,
+    ...showGalleryCg(FH_CG_IDS.clubWelcome),
     ...say("yuna", "다들 모였네! 이번 2학년 3반 준비위원 한시우야. 9월에 전학 왔는데도 눈치 빨라서 엄청 든든할 거야!", "happy"),
     ...say("dohyun", "어, 시우 반가워. 밴드부 3학년 서도현이야. 강변 불꽃축제 학생 무대 음향 맡고 있어. 난 먼저 옥상 올라가서 기타 튜닝 좀 하고 있을게.", "happy"),
     ...say("sora", "...채소라야. 미술부 포스터 담당. 아침엔 부실에서 작업하고, 저녁엔 이모네 마트 일손 도우러 가니까 급한 건 낮에 말해 줘.", "base"),
     ...say("minjae", "오, 든든하다! 시우야, 저 앞 화이트보드에 포스터 시안이랑 일정표 붙여 놨대. 난 반 애들 신청서 더 걷어 올게!", "happy"),
     ...say("yuna", "좋아, 다들 자기 파트 챙기자! 일주일 뒤 금요일 밤, 한빛시 강변 불꽃축제 학생 부스 꼭 멋지게 해내자!", "blush"),
+    ...hideGalleryCg(),
     ...fadeOut(220),
     setSw(FH_SW.clubIntroDone, true),
     clearTint(240),
@@ -1308,11 +1383,13 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
             ifCond(
               stageAtLeast(FH_VAR.quizScore, 3),
               [
-                ifCond(
-                  stageIs(FH_VAR.slot, 0),
-                  [...say("yuna", "3문제 전부 퍼펙트!! 시우 너 진짜 교정의 신이야! 바로 인쇄소 넘기고 벽에 붙이자!", "blush")],
-                  [...narrate("3/3 퍼펙트 교정 완료! 유나에게 인증샷을 보내자 3초 만에 하트 이모티콘 폭탄이 날아왔다!")],
-                ),
+                ...cgBeat(FH_CG_IDS.clubPosterWork, [
+                  ifCond(
+                    stageIs(FH_VAR.slot, 0),
+                    [...say("yuna", "3문제 전부 퍼펙트!! 시우 너 진짜 교정의 신이야! 바로 인쇄소 넘기고 벽에 붙이자!", "blush")],
+                    [...narrate("3/3 퍼펙트 교정 완료! 유나에게 인증샷을 보내자 3초 만에 하트 이모티콘 폭탄이 날아왔다!")],
+                  ),
+                ]),
                 ...addStat("empathy", 2),
                 ...addAffection("yuna", 11),
                 ...addPrep(15),
@@ -1327,11 +1404,13 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                 ifCond(
                   stageAtLeast(FH_VAR.quizScore, 2),
                   [
-                    ifCond(
-                      stageIs(FH_VAR.slot, 0),
-                      [...say("yuna", "3문제 중 2개 정답! 아슬아슬하게 마감 세이프야, 고마워 시우야!", "happy")],
-                      [...narrate("2/3 양호! 빠진 한 곳만 메모해 두고 완성본 포스터를 벽에 붙였다.")],
-                    ),
+                    ...cgBeat(FH_CG_IDS.clubPosterWork, [
+                      ifCond(
+                        stageIs(FH_VAR.slot, 0),
+                        [...say("yuna", "3문제 중 2개 정답! 아슬아슬하게 마감 세이프야, 고마워 시우야!", "happy")],
+                        [...narrate("2/3 양호! 빠진 한 곳만 메모해 두고 완성본 포스터를 벽에 붙였다.")],
+                      ),
+                    ]),
                     ...addStat("empathy", 1),
                     ...addAffection("yuna", 7),
                     ...addPrep(10),
@@ -1367,7 +1446,9 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
             ifCond(
               stageAtLeast(FH_VAR.day, 5),
               [
-                ...narrate("남은 이틀 동안 부스 설치와 리허설을 모두 마치고, 마침내 10월의 마지막 금요일 밤 — 한빛 강변 불꽃공원으로 향한다!"),
+                ...cgBeat(FH_CG_IDS.clubLateSnacks, [
+                  ...narrate("남은 이틀 동안 부실에서 야식을 나눠 먹으며 부스 설치와 리허설을 모두 마쳤다.\n마침내 10월의 마지막 금요일 밤 — 한빛 강변 불꽃공원으로 향한다!"),
+                ]),
                 ...fadeOut(280),
                 ...syncClockToDdayNight(),
                 transfer(FH_MAP.riverpark, spots.riverparkEntry.x, spots.riverparkEntry.y, "right", "black"),
@@ -1415,15 +1496,19 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                 swOff(FH_SW.yunaEvent1),
                 [
                   setSw(FH_SW.yunaEvent1, true),
-                  ...say("yuna", "사실... 작년 학생 부스 맡았을 때 내가 혼자 다 끌어안다가 조명 발주를 놓쳤거든. 애들한테 너무 미안했어.", "sad"),
-                  ...say("siwoo", "올해는 혼자가 아니잖아. 목요일 중간 점검 때도 빠진 거 있으면 내가 같이 뛰어다닐게.", "base"),
-                  ...say("yuna", "...너 진짜 반칙이야. 그렇게 담백하게 말해 주면 눈물 나려고 하잖아.", "blush"),
+                  ...cgBeat(FH_CG_IDS.yunaTiredAlone, [
+                    ...say("yuna", "사실... 작년 학생 부스 맡았을 때 내가 혼자 다 끌어안다가 조명 발주를 놓쳤거든. 애들한테 너무 미안했어.", "sad"),
+                    ...say("siwoo", "올해는 혼자가 아니잖아. 목요일 중간 점검 때도 빠진 거 있으면 내가 같이 뛰어다닐게.", "base"),
+                    ...say("yuna", "...너 진짜 반칙이야. 그렇게 담백하게 말해 주면 눈물 나려고 하잖아.", "blush"),
+                  ]),
                   ...addAffection("yuna", 11),
                   ...addStat("empathy", 1),
                   ...addPrep(12),
                 ],
                 [
-                  ...say("yuna", "시우랑 같이 정리하니까 10분 만에 끝났네! 너 진짜 기획부 에이스야!", "happy"),
+                  ...cgBeat(FH_CG_IDS.yunaClubSchedule, [
+                    ...say("yuna", "시우랑 같이 정리하니까 10분 만에 끝났네! 너 진짜 기획부 에이스야!", "happy"),
+                  ]),
                   ...addAffection("yuna", 8),
                   ...addPrep(8),
                 ],
@@ -1448,13 +1533,17 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                     swOff(FH_SW.yunaEvent2),
                     [
                       setSw(FH_SW.yunaEvent2, true),
-                      ...say("yuna", "있잖아... 불꽃 터질 때 제일 먼저 네 얼굴 보고 싶을 것 같아. ...방금 건 못 들은 걸로 해!", "blush"),
+                      ...cgBeat(FH_CG_IDS.yunaRooftopSunset, [
+                        ...say("yuna", "있잖아... 불꽃 터질 때 제일 먼저 네 얼굴 보고 싶을 것 같아. ...방금 건 못 들은 걸로 해!", "blush"),
+                      ]),
                       ...addAffection("yuna", 12),
                       ...addStat("empathy", 1),
                       ...addPrep(8),
                     ],
                     [
-                      ...say("yuna", "노을 색깔 진짜 예쁘다... 시우랑 여기 서 있으면 준비하느라 지친 게 싹 풀려.", "blush"),
+                      ...cgBeat(FH_CG_IDS.yunaRooftopSunset, [
+                        ...say("yuna", "노을 색깔 진짜 예쁘다... 시우랑 여기 서 있으면 준비하느라 지친 게 싹 풀려.", "blush"),
+                      ]),
                       ...addAffection("yuna", 8),
                       ...addStat("empathy", 1),
                     ],
@@ -1479,16 +1568,20 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                         stageAtLeast(FH_VAR.affYuna, 38),
                         [
                           setSw(FH_SW.yunaEvent3, true),
-                          ...say("yuna", "잠깐만, 시우야... 가로등 아래서 말하려니까 좀 떨리는데.", "blush"),
-                          ...say("yuna", "축제 끝나고 나서도... 지금처럼 둘이서 하교해도 돼? 부장 권한이 아니라, 그냥 한유나로서 부탁하는 거야.", "blush"),
-                          ...say("siwoo", "당연하지. 축제가 끝나도, 그다음 주에도 같이 걷자.", "happy"),
-                          ...say("yuna", "...약속했다? D-DAY 불꽃 아래서, 제대로 답 들을 거야!", "blush"),
+                          ...cgBeat(FH_CG_IDS.yunaStage3Smile, [
+                            ...say("yuna", "잠깐만, 시우야... 가로등 아래서 말하려니까 좀 떨리는데.", "blush"),
+                            ...say("yuna", "축제 끝나고 나서도... 지금처럼 둘이서 하교해도 돼? 부장 권한이 아니라, 그냥 한유나로서 부탁하는 거야.", "blush"),
+                            ...say("siwoo", "당연하지. 축제가 끝나도, 그다음 주에도 같이 걷자.", "happy"),
+                            ...say("yuna", "...약속했다? D-DAY 불꽃 아래서, 제대로 답 들을 거야!", "blush"),
+                          ]),
                           ...addAffection("yuna", 12),
                           ...addStat("empathy", 1),
                           ...addPrep(8),
                         ],
                         [
-                          ...say("yuna", "늦은 시간까지 같이 챙겨 줘서 진짜 고마워, 시우야. 내일 아침에도 부실에서 보자!", "blush"),
+                          ...cgBeat(FH_CG_IDS.yunaPlazaLamps, [
+                            ...say("yuna", "늦은 시간까지 같이 챙겨 줘서 진짜 고마워, 시우야. 내일 아침에도 부실에서 보자!", "blush"),
+                          ]),
                           ...addAffection("yuna", 8),
                           ...addStat("empathy", 1),
                           ...addPrep(6),
@@ -1496,7 +1589,9 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                       ),
                     ],
                     [
-                      ...say("yuna", "늦은 시간까지 같이 챙겨 줘서 진짜 고마워, 시우야. 내일 아침에도 부실에서 보자!", "blush"),
+                      ...cgBeat(FH_CG_IDS.yunaPlazaLamps, [
+                        ...say("yuna", "늦은 시간까지 같이 챙겨 줘서 진짜 고마워, 시우야. 내일 아침에도 부실에서 보자!", "blush"),
+                      ]),
                       ...addAffection("yuna", 8),
                       ...addStat("empathy", 1),
                       ...addPrep(6),
@@ -1533,7 +1628,9 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
   plaza.events.push(
     propHotspotEvent("fh_ev_plaza_notice", "한빛고 축제 안내판", spots.plazaNotice, [
       textAtBottom(),
-      ...narrate("【한빛고 축제 준비위원회 일정 안내】\n• 아침(08:00): 유나·소라(부실) / 도현(옥상) / 민재(교실)\n• 방과후(17:00): 유나(옥상) / 도현(커피공방) / 소라(강변공원) / 민재(교정)\n• 저녁(20:00): 유나(교정) / 도현(강변공원) / 소라(우리마트) / 민재(번화가)"),
+      ...cgBeat(FH_CG_IDS.plazaGinkgoWalk, [
+        ...narrate("【한빛고 축제 준비위원회 일정 안내】\n• 아침(08:00): 유나·소라(부실) / 도현(옥상) / 민재(교실)\n• 방과후(17:00): 유나(옥상) / 도현(커피공방) / 소라(강변공원) / 민재(교정)\n• 저녁(20:00): 유나(교정) / 도현(강변공원) / 소라(우리마트) / 민재(번화가)"),
+      ]),
     ]),
   );
 
@@ -1566,7 +1663,9 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
             ifCond(
               stageIs(FH_VAR.slot, 0),
           [
-            ...say("dohyun", "어, 시우 올라왔네. 마침 피날레 곡 브릿지 부분 박자 맞춰 줄 사람이 필요했는데.", "happy"),
+            ...cgBeat(FH_CG_IDS.dohyunRooftopMorning, [
+              ...say("dohyun", "어, 시우 올라왔네. 마침 피날레 곡 브릿지 부분 박자 맞춰 줄 사람이 필요했는데.", "happy"),
+            ]),
             choices([
               {
                 text: "기타 3마디 리듬 맞춰 보기",
@@ -1608,12 +1707,14 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                     stageAtLeast(FH_VAR.comboScore, 3),
                     [
                       flash("white", 220),
-                      ...say("dohyun", "3마디 풀 콤보 S랭크!! 소름 돋았어. 사실 이번 축제 끝나면 부모님 말씀대로 음악 접으려 했거든...", "blush"),
-                      ifCond(swOff(FH_SW.dohyunEvent1), [
-                        setSw(FH_SW.dohyunEvent1, true),
-                        ...say("siwoo", "선배 기타 소리는 꼭 계속 들려야 해요. 접지 마요, 제가 첫 번째 팬 할게요.", "base"),
-                        ...say("dohyun", "...후배한테 이렇게 크게 한 방 맞을 줄 몰랐네. 고마워, 시우야. 진심으로.", "blush"),
-                      ], []),
+                      ...cgBeat(FH_CG_IDS.dohyunGuitarLesson, [
+                        ...say("dohyun", "3마디 풀 콤보 S랭크!! 소름 돋았어. 사실 이번 축제 끝나면 부모님 말씀대로 음악 접으려 했거든...", "blush"),
+                        ifCond(swOff(FH_SW.dohyunEvent1), [
+                          setSw(FH_SW.dohyunEvent1, true),
+                          ...say("siwoo", "선배 기타 소리는 꼭 계속 들려야 해요. 접지 마요, 제가 첫 번째 팬 할게요.", "base"),
+                          ...say("dohyun", "...후배한테 이렇게 크게 한 방 맞을 줄 몰랐네. 고마워, 시우야. 진심으로.", "blush"),
+                        ], []),
+                      ]),
                       ...addAffection("dohyun", 13),
                       ...addStat("courage", 2),
                       ...addPrep(12),
@@ -1622,12 +1723,14 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                       ifCond(
                         stageAtLeast(FH_VAR.comboScore, 2),
                         [
-                          ...say("dohyun", "3마디 중 2개 적중! 템포 빨라졌는데 꽤 잘 따라왔네. 사실 이번 축제가 내 마지막 무대일지도 몰라서 신경이 좀 쓰였어.", "happy"),
-                          ifCond(swOff(FH_SW.dohyunEvent1), [
-                            setSw(FH_SW.dohyunEvent1, true),
-                            ...say("siwoo", "선배 기타 소리는 꼭 계속 들려야 해요. 제가 첫 번째 팬 할게요.", "base"),
-                            ...say("dohyun", "...그 말, 의외로 큰 힘이 되네. 고마워 시우야.", "blush"),
-                          ], []),
+                          ...cgBeat(FH_CG_IDS.dohyunGuitarLesson, [
+                            ...say("dohyun", "3마디 중 2개 적중! 템포 빨라졌는데 꽤 잘 따라왔네. 사실 이번 축제가 내 마지막 무대일지도 몰라서 신경이 좀 쓰였어.", "happy"),
+                            ifCond(swOff(FH_SW.dohyunEvent1), [
+                              setSw(FH_SW.dohyunEvent1, true),
+                              ...say("siwoo", "선배 기타 소리는 꼭 계속 들려야 해요. 제가 첫 번째 팬 할게요.", "base"),
+                              ...say("dohyun", "...그 말, 의외로 큰 힘이 되네. 고마워 시우야.", "blush"),
+                            ], []),
+                          ]),
                           ...addAffection("dohyun", 9),
                           ...addStat("courage", 1),
                           ...addPrep(8),
@@ -1661,14 +1764,18 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                         swOff(FH_SW.dohyunEvent2),
                         [
                           setSw(FH_SW.dohyunEvent2, true),
-                          ...say("siwoo", "'일주일 뒤 터질 불꽃보다 네 눈빛이 더 선명해'... 좀 오글거리나요?", "blush"),
-                          ...say("dohyun", "...아니, 딱 좋아. 지금 그 한 줄 후렴에 넣어서 목요일 중간 점검 때 데모 들려줄게.", "blush"),
+                          ...cgBeat(FH_CG_IDS.dohyunCafeCorner, [
+                            ...say("siwoo", "'일주일 뒤 터질 불꽃보다 네 눈빛이 더 선명해'... 좀 오글거리나요?", "blush"),
+                            ...say("dohyun", "...아니, 딱 좋아. 지금 그 한 줄 후렴에 넣어서 목요일 중간 점검 때 데모 들려줄게.", "blush"),
+                          ]),
                           ...addAffection("dohyun", 11),
                           ...addStat("courage", 1),
                           ...addPrep(8),
                         ],
                         [
-                          ...say("dohyun", "네가 써 준 구절 덕분에 2절까지 한 번에 풀렸어. 고마워, 시우야.", "blush"),
+                          ...cgBeat(FH_CG_IDS.dohyunCafeCorner, [
+                            ...say("dohyun", "네가 써 준 구절 덕분에 2절까지 한 번에 풀렸어. 고마워, 시우야.", "blush"),
+                          ]),
                           ...addAffection("dohyun", 8),
                           ...addStat("courage", 1),
                         ],
@@ -1693,15 +1800,19 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                             stageAtLeast(FH_VAR.affDohyun, 38),
                             [
                               setSw(FH_SW.dohyunEvent3, true),
-                              ...say("dohyun", "시우야, 방금 네가 써 준 가사로 데모 녹음 끝냈어. 제일 먼저 들려주고 싶어서.", "blush"),
-                              ...say("siwoo", "선배 목소리랑 기타가 강물 소리랑 섞이니까... 진짜 영화 같아요.", "happy"),
-                              ...say("dohyun", "부모님한테도 말씀드렸어. 음악 계속 하겠다고. ...네가 내 편 해 줘서 용기가 났어. D-DAY 밤, 무대 끝나고 꼭 기다려 줘.", "blush"),
+                              ...cgBeat(FH_CG_IDS.dohyunRiverSoundcheck, [
+                                ...say("dohyun", "시우야, 방금 네가 써 준 가사로 데모 녹음 끝냈어. 제일 먼저 들려주고 싶어서.", "blush"),
+                                ...say("siwoo", "선배 목소리랑 기타가 강물 소리랑 섞이니까... 진짜 영화 같아요.", "happy"),
+                                ...say("dohyun", "부모님한테도 말씀드렸어. 음악 계속 하겠다고. ...네가 내 편 해 줘서 용기가 났어. D-DAY 밤, 무대 끝나고 꼭 기다려 줘.", "blush"),
+                              ]),
                               ...addAffection("dohyun", 12),
                               ...addStat("courage", 2),
                               ...addPrep(8),
                             ],
                             [
-                              ...say("dohyun", "객석에서 네가 고개 끄덕여 주니까 긴장이 싹 사라지네. 본 공연 때도 거기 서 있어 줘.", "blush"),
+                              ...cgBeat(FH_CG_IDS.dohyunRiverSoundcheck, [
+                                ...say("dohyun", "객석에서 네가 고개 끄덕여 주니까 긴장이 싹 사라지네. 본 공연 때도 거기 서 있어 줘.", "blush"),
+                              ]),
                               ...addAffection("dohyun", 8),
                               ...addStat("courage", 1),
                               ...addPrep(6),
@@ -1709,7 +1820,9 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                           ),
                         ],
                         [
-                          ...say("dohyun", "객석에서 네가 고개 끄덕여 주니까 긴장이 싹 사라지네. 본 공연 때도 거기 서 있어 줘.", "blush"),
+                          ...cgBeat(FH_CG_IDS.dohyunRiverSoundcheck, [
+                            ...say("dohyun", "객석에서 네가 고개 끄덕여 주니까 긴장이 싹 사라지네. 본 공연 때도 거기 서 있어 줘.", "blush"),
+                          ]),
                           ...addAffection("dohyun", 8),
                           ...addStat("courage", 1),
                           ...addPrep(6),
@@ -1784,7 +1897,9 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
               stageAtLeast(FH_VAR.comboScore, 2),
               [
                 flash("white", 220),
-                ...narrate("우유 거품이 곱게 올라가 깔끔한 라떼 한 잔이 완성됐다! 사장님 형이 '축제 부스 에이스네'라며 수고비 6,000원을 쥐여 줬다."),
+                ...cgBeat(FH_CG_IDS.dohyunCafeBarista, [
+                  ...narrate("우유 거품이 곱게 올라가 깔끔한 라떼 한 잔이 완성됐다! 사장님 형이 '축제 부스 에이스네'라며 수고비 6,000원을 쥐여 줬다."),
+                ]),
                 { kind: "changeGold", op: "+=", amount: 6000 } as Command,
                 setVar(FH_VAR.money, "+=", 6000),
                 toastMsg("보조 수고비 6,000원 획득!", "음료 부스 실습 퍼펙트!", "gold"),
@@ -1795,7 +1910,9 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                 ifCond(
                   stageAtLeast(FH_VAR.comboScore, 1),
                   [
-                    ...narrate("거품이 살짝 두꺼웠지만 맛은 깔끔하다! 설거지까지 마치고 수고비 4,000원을 받았다."),
+                    ...cgBeat(FH_CG_IDS.dohyunCafeBarista, [
+                      ...narrate("거품이 살짝 두꺼웠지만 맛은 깔끔하다! 설거지까지 마치고 수고비 4,000원을 받았다."),
+                    ]),
                     { kind: "changeGold", op: "+=", amount: 4000 } as Command,
                     setVar(FH_VAR.money, "+=", 4000),
                     toastMsg("보조 수고비 4,000원 획득!", "마감 정리까지 무사히 완료!", "gold"),
@@ -1887,7 +2004,9 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
               {
                 text: "포스터 배색 함께 고르기",
                 then: [
-                  ...say("sora", "오... 남색이랑 주황색 섞는 감각, 의외로 괜찮네. 너 미술부 들어올 생각 없어?", "blush"),
+                  ...cgBeat(FH_CG_IDS.soraClubDoodle, [
+                    ...say("sora", "오... 남색이랑 주황색 섞는 감각, 의외로 괜찮네. 너 미술부 들어올 생각 없어?", "blush"),
+                  ]),
                   ...addAffection("sora", 8),
                   ...addStat("sense", 1),
                   ...addPrep(8),
@@ -1911,7 +2030,9 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                         swOff(FH_SW.soraEvent2),
                         [
                           setSw(FH_SW.soraEvent2, true),
-                          ...say("sora", "움직이지 마... 3분만 그대로 웃어 줘. ...됐다. 제일 잘 그린 그림 나왔네.", "blush"),
+                          ...cgBeat(FH_CG_IDS.soraRiverSketch, [
+                            ...say("sora", "움직이지 마... 3분만 그대로 웃어 줘. ...됐다. 제일 잘 그린 그림 나왔네.", "blush"),
+                          ]),
                           ...addAffection("sora", 12),
                           ...addStat("sense", 2),
                           ...addPrep(8),
@@ -1924,22 +2045,28 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                                 stageAtLeast(FH_VAR.affSora, 38),
                                 [
                                   setSw(FH_SW.soraEvent3, true),
-                                  ...say("sora", "...시우야, 잠깐 스케치북 좀 봐. 맨 뒷장, 아직 비워 뒀어.", "blush"),
-                                  ...say("siwoo", "여긴 뭘 그리려고 남겨 둔 거야?", "base"),
-                                  ...say("sora", "D-DAY 밤, 불꽃 밑에서 나랑 나란히 서 있는 사람. ...바보야, 누구겠어. 그날 밤 꼭 옆에 있어.", "blush"),
+                                  ...cgBeat(FH_CG_IDS.soraStage3NightBridge, [
+                                    ...say("sora", "...시우야, 잠깐 스케치북 좀 봐. 맨 뒷장, 아직 비워 뒀어.", "blush"),
+                                    ...say("siwoo", "여긴 뭘 그리려고 남겨 둔 거야?", "base"),
+                                    ...say("sora", "D-DAY 밤, 불꽃 밑에서 나랑 나란히 서 있는 사람. ...바보야, 누구겠어. 그날 밤 꼭 옆에 있어.", "blush"),
+                                  ]),
                                   ...addAffection("sora", 12),
                                   ...addStat("sense", 2),
                                   ...addPrep(8),
                                 ],
                                 [
-                                  ...say("sora", "스케치북에 벌써 네 얼굴이 세 장째야. ...쳐다보지 마, 연습용이니까.", "blush"),
+                                  ...cgBeat(FH_CG_IDS.soraSketchbookPeek, [
+                                    ...say("sora", "스케치북에 벌써 네 얼굴이 세 장째야. ...쳐다보지 마, 연습용이니까.", "blush"),
+                                  ]),
                                   ...addAffection("sora", 8),
                                   ...addStat("sense", 1),
                                 ],
                               ),
                             ],
                             [
-                              ...say("sora", "스케치북에 벌써 네 얼굴이 세 장째야. ...쳐다보지 마, 연습용이니까.", "blush"),
+                              ...cgBeat(FH_CG_IDS.soraSketchbookPeek, [
+                                ...say("sora", "스케치북에 벌써 네 얼굴이 세 장째야. ...쳐다보지 마, 연습용이니까.", "blush"),
+                              ]),
                               ...addAffection("sora", 8),
                               ...addStat("sense", 1),
                             ],
@@ -1963,15 +2090,19 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                         swOff(FH_SW.soraEvent1),
                         [
                           setSw(FH_SW.soraEvent1, true),
-                          ...say("sora", "요즘 입시 실기 성적이 안 올라서 붓 잡기가 좀 무서웠어. 근데 이번 축제 포스터는 이상하게 손이 가더라.", "sad"),
-                          ...say("siwoo", "네 그림 진짜 따뜻해. 목요일 인쇄 넘기기 전에도 색감 같이 봐 줄게.", "base"),
-                          ...say("sora", "...뭐야, 갑자기 그런 말 하지 마. 귀 빨개지잖아. 자, 정리 끝났으면 같이 컵라면이나 먹어.", "blush"),
+                          ...cgBeat(FH_CG_IDS.soraMartShelf, [
+                            ...say("sora", "요즘 입시 실기 성적이 안 올라서 붓 잡기가 좀 무서웠어. 근데 이번 축제 포스터는 이상하게 손이 가더라.", "sad"),
+                            ...say("siwoo", "네 그림 진짜 따뜻해. 목요일 인쇄 넘기기 전에도 색감 같이 봐 줄게.", "base"),
+                            ...say("sora", "...뭐야, 갑자기 그런 말 하지 마. 귀 빨개지잖아. 자, 정리 끝났으면 같이 컵라면이나 먹어.", "blush"),
+                          ]),
                           ...addAffection("sora", 11),
                           ...addStat("sense", 2),
                           ...addPrep(12),
                         ],
                         [
-                          ...say("sora", "네가 도와줘서 물류 정리 금방 끝났다. ...고마워. 내일 강변에서 스케치 모델 한 번만 더 서 줄래?", "blush"),
+                          ...cgBeat(FH_CG_IDS.soraMartShelf, [
+                            ...say("sora", "네가 도와줘서 물류 정리 금방 끝났다. ...고마워. 내일 강변에서 스케치 모델 한 번만 더 서 줄래?", "blush"),
+                          ]),
                           ...addAffection("sora", 8),
                           ...addPrep(8),
                         ],
@@ -2021,25 +2152,6 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
   // 채소라(노을)·서도현(밤)은 정규 스케줄로 강변공원에 자동 이동 — 정적 클론 제거!
 
   // (c) D-DAY 불꽃축제 본무대 클라이맥스 & 6종 멀티 엔딩 트리거!
-  // RM2K3 픽처 규약: scale=100(%), opacity=255(완전 불투명). runtimeDom이 16:9 전체화면으로 부드럽게 맞춤 +
-  // playSceneInterpreter가 전체화면 CG 위 중복 흉상을 자동 숨겨 정통 비주얼노벨처럼 연출한다.
-  const showGalleryCg = (resourceId: string): Command[] => [
-    clearBust(),
-    {
-      kind: "showPicture",
-      pictureId: "fh_climax_cg",
-      resourceId,
-      x: 0,
-      y: 0,
-      scale: 100,
-      opacity: 255,
-      durationMs: 520,
-      waitForPicture: true,
-      recordInGallery: true,
-    } as Command,
-    wait(360),
-  ];
-
   const finaleCommands: Command[] = [
     textAtBottom(),
     ifCond(
@@ -2055,6 +2167,9 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                 setSw(FH_SW.riverStallsUp, true),
                 ...applyTileChanges(spots.riverparkFestivalChanges),
                 flash("white", 240),
+                ...cgBeat(FH_CG_IDS.ddayBoothsOpen, [
+                  ...narrate("강변 야시장 노점과 공원 초롱불이 일제히 환하게 켜졌다!"),
+                ]),
                 toastMsg("강변 노점과 공원 등불이 환하게 켜졌다!", undefined, "unlock"),
               ]),
               ...advanceOneSlot(spots),
@@ -2070,7 +2185,9 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                   ...syncClockToDdayNight(),
                   clearTint(320),
                   wait(300),
-                  ...narrate("시간이 흘러 마침내 D-DAY 밤 — 강변 하늘에 첫 불꽃이 치솟는다! 다섯 명이 모두 무대 앞에 모였다! 다시 무대에 말을 걸어 결말을 맞자!"),
+                  ...cgBeat(FH_CG_IDS.ddayBoothsOpen, [
+                    ...narrate("시간이 흘러 마침내 D-DAY 밤 — 강변 부스가 환히 열리고 첫 불꽃이 치솟는다! 다섯 명이 모두 무대 앞에 모였다! 다시 무대에 말을 걸어 결말을 맞자!"),
+                  ]),
                 ],
                 [
                   ...narrate("아직 축제가 며칠 더 남았다! 4일차 이벤트까지 지나고 5일차(D-2)부터 축제 당일로 넘어갈 수 있다."),
@@ -2086,18 +2203,29 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
         bgm(FH_AUDIO.endingGroup, 800),
         playSe(FH_AUDIO.seFirework),
         flash("white", 320),
-        ...narrate("펑—! 파아앙—!! 마침내 D-DAY! 한빛 강변 밤하늘을 수놓는 거대한 불꽃이 터져 올랐다!"),
+        ...cgBeat(FH_CG_IDS.ddayFireworksLaunch, [
+          ...narrate("펑—! 파아앙—!! 마침내 D-DAY! 한빛 강변 밤하늘을 수놓는 거대한 불꽃이 터져 올랐다!"),
+        ]),
         // 고백 거절 또는 「다섯이 함께 불꽃놀이」 선택 시 다른 캐릭터의 트루 엔딩으로 납치되지 않도록 비연애 3종 엔딩을 명시 분기한다.
         ...(() => {
           const triggerNonRomanceEnding = (): Command =>
             ifCond(
               stageAtLeast(FH_VAR.festivalPrep, 60),
-              [{ kind: "triggerEnding", endingId: "fh_ending_friendship" } as Command],
+              [
+                ...showGalleryCg(FH_CG_IDS.endingFriendsJump),
+                { kind: "triggerEnding", endingId: "fh_ending_friendship" } as Command,
+              ],
               [
                 ifCond(
                   stageAtLeast(FH_VAR.bondScore, 40),
-                  [{ kind: "triggerEnding", endingId: "fh_ending_normal" } as Command],
-                  [{ kind: "triggerEnding", endingId: "fh_ending_solo" } as Command],
+                  [
+                    ...showGalleryCg(FH_CG_IDS.endingNormalWalk),
+                    { kind: "triggerEnding", endingId: "fh_ending_normal" } as Command,
+                  ],
+                  [
+                    ...showGalleryCg(FH_CG_IDS.endingSoloRiver),
+                    { kind: "triggerEnding", endingId: "fh_ending_solo" } as Command,
+                  ],
                 ),
               ],
             );
@@ -2114,8 +2242,10 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                         stageAtLeast(FH_VAR.empathy, 2),
                         [
                           bgm(FH_AUDIO.endingTrue, 600),
-                          ...say("yuna", "시우야, 잠깐만! 여긴 사람이 너무 많아... 우리 둘이 노을 보던 옥상으로 같이 올라갈래?", "blush"),
-                          ...say("siwoo", "응, 손 잡아! 지금 옥상에서 보는 불꽃이 제일 예쁠 거야.", "happy"),
+                          ...cgBeat(FH_CG_IDS.yunaDdayHandhold, [
+                            ...say("yuna", "시우야, 잠깐만! 여긴 사람이 너무 많아... 우리 둘이 노을 보던 옥상으로 같이 올라갈래?", "blush"),
+                            ...say("siwoo", "응, 손 잡아! 지금 옥상에서 보는 불꽃이 제일 예쁠 거야.", "happy"),
+                          ]),
                           setSw(FH_SW.yunaRooftopConfess, true),
                           transfer(FH_MAP.rooftop, Math.max(2, spots.rooftopYuna.x - 1), spots.rooftopYuna.y, "right", "black"),
                         ],
@@ -2148,11 +2278,15 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                         stageAtLeast(FH_VAR.courage, 2),
                         [
                           bgm(FH_AUDIO.endingTrue, 600),
-                          ...say("dohyun", "시우야, 앙코르 마지막 곡 시작하기 전에... 잠깐 무대 앞으로 와 줄래?", "blush"),
+                          ...cgBeat(FH_CG_IDS.dohyunDdayBackstage, [
+                            ...say("dohyun", "시우야, 앙코르 마지막 곡 시작하기 전에... 잠깐 무대 앞으로 와 줄래?", "blush"),
+                          ]),
                           ...fadeOut(360),
                           ...showGalleryCg(FH_CG_IDS.dohyun),
                           clearTint(420),
                           ...say("dohyun", "네가 먼저 용기 내 줬네. 나도 좋아해, 시우야. 내 음악도, 내 내일도 네 옆에 둘게.", "blush"),
+                          ...showGalleryCg(FH_CG_IDS.dohyunEndingWalk),
+                          ...say("siwoo", "선배, 오늘 밤 조금 더 같이 걸어요.", "happy"),
                           { kind: "triggerEnding", endingId: "fh_ending_dohyun" } as Command,
                         ],
                         [
@@ -2184,11 +2318,15 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                         stageAtLeast(FH_VAR.sense, 2),
                         [
                           bgm(FH_AUDIO.endingTrue, 600),
-                          ...say("sora", "...야, 여긴 너무 시끄러워. 저쪽 초롱불 벤치로 잠깐만 따라와.", "blush"),
+                          ...cgBeat(FH_CG_IDS.soraDdayBooth, [
+                            ...say("sora", "...야, 여긴 너무 시끄러워. 저쪽 초롱불 벤치로 잠깐만 따라와.", "blush"),
+                          ]),
                           ...fadeOut(360),
                           ...showGalleryCg(FH_CG_IDS.sora),
                           clearTint(420),
                           ...say("sora", "...바보야, 내가 먼저 말하려고 했는데. 좋아해, 시우야. 이제 내 옆에서 도망 못 가.", "blush"),
+                          ...showGalleryCg(FH_CG_IDS.soraEndingPage),
+                          ...say("siwoo", "응, 네 스케치북 다음 장에도 계속 옆에 있을게.", "happy"),
                           { kind: "triggerEnding", endingId: "fh_ending_sora" } as Command,
                         ],
                         [
@@ -2217,6 +2355,8 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                   ...showGalleryCg(FH_CG_IDS.group),
                   clearTint(420),
                   ...say("siwoo", "일주일 동안 다 같이 뛰어서 만든 이 밤 — 절대 못 잊을 거야!", "happy"),
+                  ...showGalleryCg(FH_CG_IDS.endingFriendsAfter),
+                  ...say("minjae", "자, 뒤풀이 탄산 한 잔씩 들고! 내년 가을에도 다섯이서 또 모이는 거다!", "happy"),
                   triggerNonRomanceEnding(),
                 ],
               },
@@ -2248,7 +2388,9 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
     makeSwitchAutorun("fh_ev_d4_date_yuna", "D-4 옥상 노을 약속", FH_SW.d4DateYuna, [
       textAtBottom(),
       setSw(FH_SW.d4DateYuna, false),
-      ...say("yuna", "진짜 나한테 와 준 거야? ...다행이다, 사실 노을 보면서 엄청 기다렸거든.", "blush"),
+      ...cgBeat(FH_CG_IDS.yunaD4RainWait, [
+        ...say("yuna", "진짜 나한테 와 준 거야? ...다행이다, 사실 노을 보면서 엄청 기다렸거든.", "blush"),
+      ]),
       ...addAffection("yuna", 14),
       ifCond(
         stageAtLeast(FH_VAR.affSora, 20),
@@ -2277,7 +2419,9 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
     makeSwitchAutorun("fh_ev_d4_date_dohyun", "D-4 카페 음악 약속", FH_SW.d4DateDohyun, [
       textAtBottom(),
       setSw(FH_SW.d4DateDohyun, false),
-      ...say("dohyun", "와 줘서 고마워, 시우야. 여기 앉아, 네가 들어줘야 이 곡이 완성되거든.", "blush"),
+      ...cgBeat(FH_CG_IDS.dohyunD4Studio, [
+        ...say("dohyun", "와 줘서 고마워, 시우야. 여기 앉아, 네가 들어줘야 이 곡이 완성되거든.", "blush"),
+      ]),
       ...addAffection("dohyun", 14),
       ifCond(
         stageAtLeast(FH_VAR.affYuna, 20),
@@ -2306,7 +2450,9 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
     makeSwitchAutorun("fh_ev_d4_date_sora", "D-4 강변 스케치 약속", FH_SW.d4DateSora, [
       textAtBottom(),
       setSw(FH_SW.d4DateSora, false),
-      ...say("sora", "...진짜 온 거야? 뭐, 왔으니까 벤치 옆에 앉아. 오늘 강변 노을 색깔 딱 예쁘네.", "blush"),
+      ...cgBeat(FH_CG_IDS.soraD4SunsetBench, [
+        ...say("sora", "...진짜 온 거야? 뭐, 왔으니까 벤치 옆에 앉아. 오늘 강변 노을 색깔 딱 예쁘네.", "blush"),
+      ]),
       ...addAffection("sora", 14),
       ifCond(
         stageAtLeast(FH_VAR.affDohyun, 20),
@@ -2353,6 +2499,8 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
       ...showGalleryCg(FH_CG_IDS.yuna),
       setSw(FH_SW.yunaRooftopConfess, false),
       ...say("yuna", "시우야...! 나 사실 일주일 내내 이 말만 기다렸어. 좋아해, 한시우!", "blush"),
+      ...showGalleryCg(FH_CG_IDS.yunaEndingPromise),
+      ...say("siwoo", "나도 좋아해, 유나야. 다음 가을에도 같이 걷자.", "happy"),
       { kind: "triggerEnding", endingId: "fh_ending_yuna" } as Command,
     ]),
   );

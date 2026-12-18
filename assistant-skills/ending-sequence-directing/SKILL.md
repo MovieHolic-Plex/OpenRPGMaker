@@ -51,6 +51,8 @@ description: Cinema-grade multi-cut ending, epilogue montage, editorial anime ED
    - 마지막 클라이맥스 이벤트 끝에 `{ kind: "triggerEnding", endingId }`를 배치한다.
 4. **멀티 엔딩 차별화**
    - 트루 엔딩·노멀 엔딩·우정 엔딩·배드 엔딩이 같은 배경·같은 컷을 재탕하지 않게 각 결말의 인물 CG·회상 맵(`map-tour`)·`editorialText`·`afterCreditsShots`를 고유하게 연출한다.
+5. **연애 시뮬레이션 CG 최소 50장 기준**
+   - 연애/미연시 게임에서는 오프닝·일상·공략 인물별 단계별 데이트·선물·갈등/화해·고백·멀티엔딩·포스트 크레딧 쿠키 컷 전체를 통틀어 **고유 CG 50장 이상**을 제작·배치하고 갤러리(`recordInGallery: true`)에 해금되게 설계한다(오프닝 몇 장을 본편·엔딩에서 돌려 쓰지 않는다).
 
 ---
 

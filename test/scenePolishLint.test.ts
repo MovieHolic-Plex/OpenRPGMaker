@@ -309,15 +309,15 @@ describe("scenePolishLint", () => {
       return lintScenePolish(project).filter((i) => i.code === "romance-few-cg-scenes").map((i) => i.code);
     }
 
-    it("연애 게임에 갤러리 CG 가 2장이면 경고한다", () => {
-      expect(codesFor({ mode: "lock", cg: 2 })).toEqual(["romance-few-cg-scenes"]);
+    it("연애 게임에 갤러리 CG 가 12장이면 경고한다", () => {
+      expect(codesFor({ mode: "lock", cg: 12 })).toEqual(["romance-few-cg-scenes"]);
     });
-    it("경계: 4장은 경고하고 5장은 조용하다", () => {
-      expect(codesFor({ mode: "lock", cg: 4 })).toEqual(["romance-few-cg-scenes"]);
-      expect(codesFor({ mode: "lock", cg: 5 })).toEqual([]);
+    it("경계: 49장은 경고하고 50장은 조용하다", () => {
+      expect(codesFor({ mode: "lock", cg: 49 })).toEqual(["romance-few-cg-scenes"]);
+      expect(codesFor({ mode: "lock", cg: 50 })).toEqual([]);
     });
-    it("같은 그림을 다섯 번 띄워도 한 장으로 센다", () => {
-      expect(codesFor({ mode: "lock", cg: 5, sameResource: true })).toEqual(["romance-few-cg-scenes"]);
+    it("같은 그림을 오십 번 띄워도 한 장으로 센다", () => {
+      expect(codesFor({ mode: "lock", cg: 50, sameResource: true })).toEqual(["romance-few-cg-scenes"]);
     });
     it("인터뷰 주 장르가 연애인 경로도 경고한다", () => {
       expect(codesFor({ mode: "interview", cg: 1 })).toEqual(["romance-few-cg-scenes"]);
