@@ -390,12 +390,12 @@
   color: var(--look-text);
 }
 .battle-scene[data-battle-motion="retro"][data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-layout="sideview"][data-battle-window-family="modern"] .battle-message-window {
-  left: 14%;
-  right: 14%;
+  left: 6%;
+  right: 6%;
 }
 .battle-scene[data-battle-motion="retro"][data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-layout="sideview"][data-battle-window-family="modern"] .battle-message-line {
-  font-size: 19px;
-  letter-spacing: 0.06em;
+  font-size: 17px;
+  letter-spacing: 0.03em;
 }
 .battle-scene[data-battle-motion="retro"][data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-layout="sideview"][data-battle-window-family="modern"] .battle-target-brackets::before {
   content: "◆";

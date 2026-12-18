@@ -14,6 +14,7 @@ setBundledJsonReader(async (url, onBytes) => {
 });
 import { PRODUCT_BRAND } from "@/brand";
 import { deserialize, deserializeParsed } from "@/project/io";
+import { withLazyBundledTilesets } from "@/project/bundledTilesetDiff";
 import { preloadBundledTilesetDefinitions } from "@/project/defaults/defaultAssets";
 import {
   bundledJsonKeysForProject,
@@ -292,16 +293,29 @@ async function deserializeWithBundledTilesets(text: string, onDefinitions?: Bund
   }
   const tilesets = parsed && typeof parsed === "object" ? (parsed as { tilesets?: unknown }).tilesets : undefined;
   const maps = parsed && typeof parsed === "object" ? (parsed as { maps?: unknown }).maps : undefined;
-  const { keys: extraKeys, lookKeys } = bundledJsonKeysForProject({
-    maps: maps && typeof maps === "object" ? (maps as Record<string, { tilesetId?: string; relief?: unknown }>) : undefined,
-    tilesets: tilesets && typeof tilesets === "object" ? (tilesets as Record<string, { image?: { type?: unknown; id?: unknown }; look?: unknown; tileGrafts?: readonly { sourceChipset?: unknown }[] }>) : undefined,
-  });
+  const mapRecord = maps && typeof maps === "object" ? (maps as Record<string, { tilesetId?: string; relief?: unknown }>) : undefined;
+  const tilesetRecord = tilesets && typeof tilesets === "object"
+    ? (tilesets as Record<string, { image?: { type?: unknown; id?: unknown }; look?: unknown; tileGrafts?: readonly { sourceChipset?: unknown }[] }>)
+    : undefined;
+  const usedTilesetIds = new Set<string>();
+  if (mapRecord) {
+    for (const map of Object.values(mapRecord)) {
+      if (typeof map?.tilesetId === "string" && map.tilesetId) usedTilesetIds.add(map.tilesetId);
+    }
+  }
+  const eagerIds = usedTilesetIds.size > 0
+    ? usedTilesetIds
+    : new Set(tilesetRecord ? Object.keys(tilesetRecord) : []);
+  const { keys: extraKeys, lookKeys } = bundledJsonKeysForProject(
+    { maps: mapRecord, tilesets: tilesetRecord },
+    { mapsOnly: usedTilesetIds.size > 0 },
+  );
   await Promise.all([
-    tilesets && typeof tilesets === "object" ? preloadBundledTilesetDefinitions(Object.keys(tilesets), onDefinitions) : null,
+    eagerIds.size > 0 ? preloadBundledTilesetDefinitions(eagerIds, onDefinitions) : null,
     extraKeys.length > 0 ? preloadBundledJson(extraKeys) : null,
     lookKeys.length > 0 ? preloadBundledLookJson(lookKeys) : null,
   ]);
-  return deserializeParsed(parsed);
+  return withLazyBundledTilesets(eagerIds, () => deserializeParsed(parsed));
 }
 
 type BundledProjectLoad =
