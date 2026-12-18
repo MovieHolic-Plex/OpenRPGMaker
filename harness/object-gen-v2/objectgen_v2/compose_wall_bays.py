@@ -119,6 +119,18 @@ def compose_wall_bay(
         raise ValueError(f"Wall '{wall_slug}' not found in world '{world_slug}'")
     has_mid = (REPO_ROOT / cliff_spec["dir"] / "face_mid_m0.png").is_file()
     bh = height_tiles if height_tiles is not None else (3 if has_mid else 2)
+    has_plain_for_height = any(
+        bay.get("parentWall") == wall_slug
+        and bay.get("bayKind") == "plain"
+        and int(bay.get("height", 3)) == bh
+        and (REPO_ROOT / bay["dir"]).is_dir()
+        for bay in cfg.get("wallBays", [])
+    )
+    if bh < 2 or (bh >= 3 and not has_mid and not has_plain_for_height):
+        raise ValueError(
+            f"Wall '{wall_slug}' in '{world_slug}' does not support height h={bh} "
+            f"(no middle strip or matching H={bh} plain bay)"
+        )
     if oh > bh:
         raise ValueError(f"Overlay '{overlay_slug}' (h={oh}) exceeds wall '{wall_slug}' height (h={bh})")
 

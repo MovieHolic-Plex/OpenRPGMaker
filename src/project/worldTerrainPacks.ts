@@ -174,14 +174,22 @@ export interface WorldWallBaySetDef {
 }
 
 export type WallOverlayKind =
-  | "door"
-  | "window"
-  | "decor"
-  | "unit"
-  | "damage"
+  | "art"
   | "climb"
+  | "damage"
+  | "decor"
+  | "door"
+  | "elemental"
+  | "gimmick"
+  | "hearth"
   | "light"
-  | "gimmick";
+  | "nature"
+  | "pipe"
+  | "shelf"
+  | "sign"
+  | "tech"
+  | "unit"
+  | "window";
 
 export interface WorldWallOverlaySetDef {
   readonly world: ExpandedTerrainWorldSlug;
@@ -750,7 +758,9 @@ export const composeWallLayerPair = (
   const lowerWall = resolveWorldCliffSet(wallQuery, opts?.world);
   const upperOverlay = resolveWorldWallOverlaySet(overlayQuery);
   if (!lowerWall || !upperOverlay) return null;
-  const wallHeight: 2 | 3 = upperOverlay.height === 3 && lowerWall.extensibleHeight ? 3 : 2;
+  const maxWallHeight: 2 | 3 = lowerWall.extensibleHeight ? 3 : 2;
+  if (upperOverlay.height > maxWallHeight) return null;
+  const wallHeight: 2 | 3 = upperOverlay.height === 3 ? 3 : 2;
   const lowerFacadeKitId = preferredWorldCliffFacadeKitId(
     lowerWall,
     opts?.spanTiles ?? Math.max(upperOverlay.width, 3),
@@ -787,6 +797,7 @@ export const buildVariedWallRun = (
 ): readonly VariedWallRunSlot[] => {
   const wall = resolveWorldCliffSet(wallQuery, opts?.world);
   if (!wall || spanTiles <= 0) return [];
+  if (opts?.heightTiles === 3 && !wall.extensibleHeight) return [];
   const height: 2 | 3 = opts?.heightTiles ?? (wall.extensibleHeight ? 3 : 2);
   const nativeBays = wallBaysForWall(wall.slug).filter((b) => b.height === height);
   const doorBays = nativeBays.filter((b) => b.bayKind === "door");

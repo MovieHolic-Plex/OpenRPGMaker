@@ -563,5 +563,14 @@ describe("object-gen-v5 all-19-world + RPG 128-pack Astra v3 terrain expansion",
       resolveWorldRoadAutotile("오솔길", undefined, new Set(["bd:at-road-road-forest-trail"]))?.slug,
     ).toBe("road-forest-trail");
     expect(resolveWorldWallOverlaySet("나무사다리")?.climbable).toBe(true);
+
+    // PR #6015 review fixes: WallOverlayKind completeness + incompatible wall/overlay height rejection
+    expect(wallOverlaysByKind("art").length).toBeGreaterThan(0);
+    expect(wallOverlaysByKind("hearth").length).toBeGreaterThan(0);
+    expect(wallOverlaysByKind("shelf").length).toBeGreaterThan(0);
+    expect(wallOverlaysByKind("tech").length).toBeGreaterThan(0);
+    expect(composeWallLayerPair("harbor-seawall", "ov-door-oak-arch")).toBeNull();
+    expect(composeWallLayerPair("harbor-seawall", "ov-art-clock-round")?.wallHeight).toBe(2);
+    expect(buildVariedWallRun("harbor-seawall", 8, { heightTiles: 3, includeOverlays: true })).toEqual([]);
   });
 });

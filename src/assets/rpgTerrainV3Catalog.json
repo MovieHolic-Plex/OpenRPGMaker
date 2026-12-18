@@ -4896,15 +4896,15 @@
       "height": 3,
       "parentWall": "meadow-limestone",
       "bayKind": "feature",
-      "ko": "초원 절벽 수직 등반 덩굴",
-      "en": "Meadow Cliff Climbable Vine Ladder",
+      "ko": "장식용 초원 절벽 덩굴",
+      "en": "Decorative Meadow Cliff Vine",
       "aliases": [
         "bay-meadow-climb-vine",
-        "초원 절벽 수직 등반 덩굴",
-        "Meadow Cliff Climbable Vine Ladder",
-        "등반덩굴",
+        "장식용 초원 절벽 덩굴",
+        "Decorative Meadow Cliff Vine",
+        "장식덩굴",
         "절벽덩굴",
-        "climb-vine"
+        "cliff-vine"
       ]
     },
     {
@@ -6170,14 +6170,14 @@
       "height": 2,
       "parentWall": "jade-mountain-cliff",
       "bayKind": "feature",
-      "ko": "등반용 비취 절벽 덩굴",
-      "en": "Climbable Jade Cliff Vine",
+      "ko": "장식용 비취 절벽 덩굴",
+      "en": "Decorative Jade Cliff Vine",
       "aliases": [
         "bay-mu-climb-vine",
-        "등반용 비취 절벽 덩굴",
-        "Climbable Jade Cliff Vine",
+        "장식용 비취 절벽 덩굴",
+        "Decorative Jade Cliff Vine",
         "무림덩굴",
-        "절벽등반줄"
+        "절벽덩굴"
       ]
     },
     {
@@ -7089,14 +7089,14 @@
       "height": 2,
       "parentWall": "glacier-ice-cliff",
       "bayKind": "feature",
-      "ko": "빙벽 등반 목재 사다리",
-      "en": "Ice-Cliff Climbing Ladder",
+      "ko": "장식용 빙벽 목재 사다리",
+      "en": "Decorative Ice-Cliff Ladder",
       "aliases": [
         "bay-sn-rope-ladder",
-        "빙벽 등반 목재 사다리",
-        "Ice-Cliff Climbing Ladder",
-        "설원사다리",
-        "빙벽사다리"
+        "장식용 빙벽 목재 사다리",
+        "Decorative Ice-Cliff Ladder",
+        "설원장식사다리",
+        "빙벽장식"
       ]
     },
     {
@@ -7449,14 +7449,14 @@
       "height": 2,
       "parentWall": "cloud-marble-cliff",
       "bayKind": "feature",
-      "ko": "천공 황동 등반 사다리",
-      "en": "Celestial Brass Climbing Ladder",
+      "ko": "장식용 천공 황동 사다리",
+      "en": "Decorative Celestial Brass Ladder",
       "aliases": [
         "bay-si-brass-ladder",
-        "천공 황동 등반 사다리",
-        "Celestial Brass Climbing Ladder",
-        "천공사다리",
-        "황동사다리"
+        "장식용 천공 황동 사다리",
+        "Decorative Celestial Brass Ladder",
+        "천공장식사다리",
+        "황동장식"
       ]
     },
     {
@@ -7629,14 +7629,14 @@
       "height": 2,
       "parentWall": "coral-sea-cliff",
       "bayKind": "feature",
-      "ko": "선박 등반 밧줄 화물 그물",
-      "en": "Ship Climbing Rope Net",
+      "ko": "장식용 선박 밧줄 그물",
+      "en": "Decorative Ship Rope Net",
       "aliases": [
         "bay-pi-rope-net",
-        "선박 등반 밧줄 화물 그물",
-        "Ship Climbing Rope Net",
+        "장식용 선박 밧줄 그물",
+        "Decorative Ship Rope Net",
         "밧줄그물",
-        "해적등반망"
+        "선박그물"
       ]
     },
     {
@@ -8170,14 +8170,14 @@
       "height": 2,
       "parentWall": "meadow-earth-bank",
       "bayKind": "feature",
-      "ko": "언덕 등반 소박한 나무 사다리",
-      "en": "Rustic Wooden Bank Ladder",
+      "ko": "장식용 언덕 나무 사다리",
+      "en": "Decorative Rustic Bank Ladder",
       "aliases": [
         "bay-fm-wood-ladder",
-        "언덕 등반 소박한 나무 사다리",
-        "Rustic Wooden Bank Ladder",
-        "농장사다리",
-        "나무사다리"
+        "장식용 언덕 나무 사다리",
+        "Decorative Rustic Bank Ladder",
+        "농장장식사다리",
+        "나무장식"
       ]
     },
     {
@@ -8350,14 +8350,14 @@
       "height": 2,
       "parentWall": "volcanic-basalt-cliff",
       "bayKind": "feature",
-      "ko": "정글 등반 거대 덩굴 줄기",
-      "en": "Climbable Prehistoric Jungle Vine",
+      "ko": "장식용 정글 거대 덩굴 줄기",
+      "en": "Decorative Prehistoric Jungle Vine",
       "aliases": [
         "bay-ph-jungle-vine",
-        "정글 등반 거대 덩굴 줄기",
-        "Climbable Prehistoric Jungle Vine",
+        "장식용 정글 거대 덩굴 줄기",
+        "Decorative Prehistoric Jungle Vine",
         "원시덩굴",
-        "정글등반줄"
+        "정글덩굴"
       ]
     },
     {

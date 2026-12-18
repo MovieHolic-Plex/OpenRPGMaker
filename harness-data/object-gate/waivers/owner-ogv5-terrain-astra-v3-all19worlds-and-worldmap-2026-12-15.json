@@ -12,7 +12,7 @@
     "worldmapV2Brushes": 29,
     "totalTerrainPacks": 337,
     "totalPngFiles": 8597,
-    "uniqueSha256": 18154,
+    "uniqueSha256": 18421,
     "multiGenreBridges": 18,
     "worldmapV2Landmarks": 24,
     "worldmapV2Bridges": 6,
@@ -30,7 +30,7 @@
     "totalWallOverlays": 120,
     "manifestPacks": 628,
     "alphaEdgeFloorPacks60": 60,
-    "groundDecalAtlasSprites": 36
+    "groundDecalAtlasSprites": 300
   },
   "hashes": [
     "0000ea4cb4b287787b28ff104056d9ac3569154adb2abaab373af31f0321c8da",

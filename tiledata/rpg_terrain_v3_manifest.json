@@ -4157,14 +4157,14 @@
       "bayKind": "feature",
       "slug": "bay-meadow-climb-vine",
       "dir": "tiledata/beodeul-city/terrain_packs_v3/wall_bays/bay-meadow-climb-vine",
-      "name": "초원 절벽 수직 등반 덩굴",
-      "en": "Meadow Cliff Climbable Vine Ladder",
+      "name": "장식용 초원 절벽 덩굴",
+      "en": "Decorative Meadow Cliff Vine",
       "palette": "harness/object-gen-v2/palettes/fable-city.json",
       "passable": false,
       "tags": [
-        "등반덩굴",
+        "장식덩굴",
         "절벽덩굴",
-        "climb-vine"
+        "cliff-vine"
       ],
       "prompt": "1x3 modular H=3 wall bay (feature) seamlessly matching meadow-limestone"
     },
@@ -7967,13 +7967,13 @@
       "bayKind": "feature",
       "slug": "bay-mu-climb-vine",
       "dir": "tiledata/murim-wuxia/terrain_packs_v3/wall_bays/bay-mu-climb-vine",
-      "name": "등반용 비취 절벽 덩굴",
-      "en": "Climbable Jade Cliff Vine",
+      "name": "장식용 비취 절벽 덩굴",
+      "en": "Decorative Jade Cliff Vine",
       "palette": "harness/object-gen-v2/palettes/murim-wuxia.json",
       "passable": false,
       "tags": [
         "무림덩굴",
-        "절벽등반줄"
+        "절벽덩굴"
       ],
       "prompt": "1x2 modular H=2 native wall bay (feature) seamlessly matching jade-mountain-cliff"
     },
@@ -8988,13 +8988,13 @@
       "bayKind": "feature",
       "slug": "bay-sn-rope-ladder",
       "dir": "tiledata/snow-north/terrain_packs_v3/wall_bays/bay-sn-rope-ladder",
-      "name": "빙벽 등반 목재 사다리",
-      "en": "Ice-Cliff Climbing Ladder",
+      "name": "장식용 빙벽 목재 사다리",
+      "en": "Decorative Ice-Cliff Ladder",
       "palette": "harness/object-gen-v2/palettes/snow-north.json",
       "passable": false,
       "tags": [
-        "설원사다리",
-        "빙벽사다리"
+        "설원장식사다리",
+        "빙벽장식"
       ],
       "prompt": "1x2 modular H=2 native wall bay (feature) seamlessly matching glacier-ice-cliff"
     },
@@ -9388,13 +9388,13 @@
       "bayKind": "feature",
       "slug": "bay-si-brass-ladder",
       "dir": "tiledata/sky-island/terrain_packs_v3/wall_bays/bay-si-brass-ladder",
-      "name": "천공 황동 등반 사다리",
-      "en": "Celestial Brass Climbing Ladder",
+      "name": "장식용 천공 황동 사다리",
+      "en": "Decorative Celestial Brass Ladder",
       "palette": "harness/object-gen-v2/palettes/sky-island.json",
       "passable": false,
       "tags": [
-        "천공사다리",
-        "황동사다리"
+        "천공장식사다리",
+        "황동장식"
       ],
       "prompt": "1x2 modular H=2 native wall bay (feature) seamlessly matching cloud-marble-cliff"
     },
@@ -9588,13 +9588,13 @@
       "bayKind": "feature",
       "slug": "bay-pi-rope-net",
       "dir": "tiledata/pirate-isles/terrain_packs_v3/wall_bays/bay-pi-rope-net",
-      "name": "선박 등반 밧줄 화물 그물",
-      "en": "Ship Climbing Rope Net",
+      "name": "장식용 선박 밧줄 그물",
+      "en": "Decorative Ship Rope Net",
       "palette": "harness/object-gen-v2/palettes/pirate-isles.json",
       "passable": false,
       "tags": [
         "밧줄그물",
-        "해적등반망"
+        "선박그물"
       ],
       "prompt": "1x2 modular H=2 native wall bay (feature) seamlessly matching coral-sea-cliff"
     },
@@ -10189,13 +10189,13 @@
       "bayKind": "feature",
       "slug": "bay-fm-wood-ladder",
       "dir": "tiledata/farm-valley/terrain_packs_v3/wall_bays/bay-fm-wood-ladder",
-      "name": "언덕 등반 소박한 나무 사다리",
-      "en": "Rustic Wooden Bank Ladder",
+      "name": "장식용 언덕 나무 사다리",
+      "en": "Decorative Rustic Bank Ladder",
       "palette": "harness/object-gen-v2/palettes/farm-valley.json",
       "passable": false,
       "tags": [
-        "농장사다리",
-        "나무사다리"
+        "농장장식사다리",
+        "나무장식"
       ],
       "prompt": "1x2 modular H=2 native wall bay (feature) seamlessly matching meadow-earth-bank"
     },
@@ -10389,13 +10389,13 @@
       "bayKind": "feature",
       "slug": "bay-ph-jungle-vine",
       "dir": "tiledata/prehistoric/terrain_packs_v3/wall_bays/bay-ph-jungle-vine",
-      "name": "정글 등반 거대 덩굴 줄기",
-      "en": "Climbable Prehistoric Jungle Vine",
+      "name": "장식용 정글 거대 덩굴 줄기",
+      "en": "Decorative Prehistoric Jungle Vine",
       "palette": "harness/object-gen-v2/palettes/prehistoric.json",
       "passable": false,
       "tags": [
         "원시덩굴",
-        "정글등반줄"
+        "정글덩굴"
       ],
       "prompt": "1x2 modular H=2 native wall bay (feature) seamlessly matching volcanic-basalt-cliff"
     },
