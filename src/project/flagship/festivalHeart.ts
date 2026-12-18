@@ -1078,7 +1078,7 @@ function propHotspotEvent(id: string, name: string, at: GridPoint, commands: Com
         conditions: [],
         graphic: {},
         trigger: ACTION_TRIGGER,
-        priority: "below",
+        priority: "same",
         movement: FIXED_MOVEMENT,
         ...(glow ? { nearSparkle: { radius: 3, preset: "sparkle" as const } } : {}),
         commands,

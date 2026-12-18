@@ -380,4 +380,39 @@ describe("transferPairDoorCell", () => {
       expect((result.data as { gateA: unknown }).gateA).toEqual({ x: 5, y: 6 });
     });
   });
+
+  describe("scene-action-on-empty-air", () => {
+    it("그림 없는 기물 조사 이벤트가 빈 바닥(허공)에 놓이면 잡고, 실제 위층 기물 칸 위에 두면 조용하다", () => {
+      const { project, out, door } = setup();
+      const emptyAction = {
+        id: "ev_gacha_air",
+        name: "캡슐 뽑기",
+        x: 8,
+        y: 8,
+        trigger: { kind: "action" },
+        pages: [{
+          id: "p1",
+          name: "캡슐 뽑기",
+          conditions: [],
+          graphic: {},
+          trigger: { kind: "action" },
+          priority: "below",
+          movement: { type: "fixed", speed: 3, frequency: 3 },
+          commands: [{ kind: "text", body: "500원 캡슐 뽑기!" }],
+        }],
+      } as unknown as GameEvent;
+      out.events.push(emptyAction);
+      const airCodes = () => lintScenePolish(project).filter((i) => i.code === "scene-action-on-empty-air");
+      expect(airCodes().map((i) => i.eventId)).toEqual(["ev_gacha_air"]);
+      // 실제 위층 기물 타일(door)이 찍힌 (5,5) 위로 옮기면 경고가 사라진다.
+      emptyAction.x = 5;
+      emptyAction.y = 5;
+      expect(airCodes()).toEqual([]);
+      // 또는 자체 스프라이트를 달면 허공 조사가 아니다.
+      emptyAction.x = 8;
+      emptyAction.y = 8;
+      emptyAction.pages[0]!.graphic = { sprite: { type: "bundled", id: "Actor1" } } as EventPage["graphic"];
+      expect(airCodes()).toEqual([]);
+    });
+  });
 });

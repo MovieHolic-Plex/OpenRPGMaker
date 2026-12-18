@@ -24,7 +24,7 @@ import type {
 } from "@/project/types";
 import { choices, flash, ifCond, playSe, setSw, setVar, shake, stageAtLeast, stageIs, swOff, swOn, textAtBottom } from "./cmdKit";
 import { FH_ITEM } from "./festivalHeartLore";
-import { FH_MAP, nearestPassable, reachablePassableSet, type GridPoint } from "./festivalHeartMaps";
+import { FH_MAP, nearestBlockedObject, nearestPassable, reachablePassableSet, type GridPoint } from "./festivalHeartMaps";
 
 export const FH_EXP_VAR = {
   discoveries: "var_discoveries",
@@ -125,18 +125,23 @@ function recordDiscovery(hooks: ExplorationHooks, swId: string, label: string): 
   ];
 }
 
-function placeHotspot(
+/**
+ * 실제 보이는 막힌 기물 타일(`upperTiles >= 0`, `!isPassable`) 위에 직접 조사 이벤트를 올린다.
+ * 빈 바닥(허공)에 이벤트를 놓지 않으므로, 플레이어는 항상 실제 가구·기계·분수대·안내판의 정면 한 칸 앞에서
+ * 그 물건을 똑바로 바라보며 조사하게 된다(`findEventOnFacedObject` 다중 타일 기물 확장도 자동 연동).
+ */
+function placePropOnObject(
   project: Project,
   map: GameMap,
   reach: ReadonlySet<number>,
   used: Set<string>,
   id: string,
   name: string,
-  hint: GridPoint,
+  objectHint: GridPoint,
   commands: Command[],
   sparkle = true,
 ): void {
-  const at = nearestPassable(project, map, hint, { reachable: reach, reserved: used });
+  const at = nearestBlockedObject(project, map, reach, objectHint, { reserved: used });
   used.add(`${at.x},${at.y}`);
   const ev: GameEvent = {
     id,
@@ -152,7 +157,7 @@ function placeHotspot(
         conditions: [],
         graphic: {},
         trigger: ACTION_TRIGGER,
-        priority: "below",
+        priority: "same",
         movement: FIXED_MOVEMENT,
         ...(sparkle ? { nearSparkle: { radius: 4, preset: "sparkle" as const } } : {}),
         commands,
@@ -267,8 +272,8 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
   {
     const { map, reach, used } = buildMapContext(project, FH_MAP.classroom, { x: 14, y: 15 });
 
-    // 단서 1/8: 본관 복도 신발장
-    placeHotspot(project, map, reach, used, "fh_exp_shoe_locker", "본관 신발장", { x: 6, y: 14 }, [
+    // 단서 1/8: 본관 복도 신발장 (`mc-ogv2-in-sc-shoe-locker` @(8,13))
+    placePropOnObject(project, map, reach, used, "fh_exp_shoe_locker", "본관 신발장", { x: 8, y: 13 }, [
       textAtBottom(),
       ifCond(
         swOff(FH_EXP_SW.disc1Locker),
@@ -289,8 +294,8 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ),
     ]);
 
-    // 본관 복도 식수대
-    placeHotspot(project, map, reach, used, "fh_exp_water_fountain", "복도 식수대", { x: 2, y: 13 }, [
+    // 본관 복도 식수대 (`mc-c-campus-in-fountain` @(1,13))
+    placePropOnObject(project, map, reach, used, "fh_exp_water_fountain", "복도 식수대", { x: 1, y: 13 }, [
       textAtBottom(),
       playSe(hooks.audio.seChime),
       ...hooks.narrate("시원한 물을 한 모금 마시니 축제 준비로 뻐근하던 머리가 상쾌하게 맑아졌다!"),
@@ -325,8 +330,8 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ],
     });
 
-    // 학생회실 트로피 진열장 (작년 축제 앨범)
-    placeHotspot(project, map, reach, used, "fh_exp_council_trophy", "학생회실 트로피 진열장", { x: 16, y: 4 }, [
+    // 학생회실 트로피 진열장 (`mc-c-campus-trophy-shelf` @(16,3))
+    placePropOnObject(project, map, reach, used, "fh_exp_council_trophy", "학생회실 트로피 진열장", { x: 16, y: 3 }, [
       textAtBottom(),
       ifCond(
         swOff(FH_EXP_SW.councilTrophy),
@@ -341,8 +346,8 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ),
     ]);
 
-    // 학생회실 복사기 (전단지 인쇄)
-    placeHotspot(project, map, reach, used, "fh_exp_council_copier", "학생회실 복사기", { x: 24, y: 4 }, [
+    // 학생회실 복사기 (`mc-ogv2-in-sc-copy-machine` @(24,3))
+    placePropOnObject(project, map, reach, used, "fh_exp_council_copier", "학생회실 복사기", { x: 24, y: 3 }, [
       textAtBottom(),
       ifCond(
         swOff(FH_EXP_SW.councilCopier),
@@ -408,8 +413,8 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ],
     });
 
-    // 별관 복도 트로피 진열장 (도현 선배 밴드부 우승 트로피)
-    placeHotspot(project, map, reach, used, "fh_exp_annex_trophy", "밴드부 우승 트로피", { x: 29, y: 13 }, [
+    // 별관 복도 트로피 진열장 (`mc-c-campus-trophy-shelf` @(29,12))
+    placePropOnObject(project, map, reach, used, "fh_exp_annex_trophy", "밴드부 우승 트로피", { x: 29, y: 12 }, [
       textAtBottom(),
       ifCond(
         swOff(FH_EXP_SW.annexTrophy),
@@ -423,8 +428,8 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ),
     ]);
 
-    // 기획부실 소파 (소라의 미완성 크로키)
-    placeHotspot(project, map, reach, used, "fh_exp_club_sofa", "부실 소파 위 스케치 노트", { x: 1, y: 4 }, [
+    // 기획부실 소파 (`mc-c-campus-lounge-sofa` @(1,3))
+    placePropOnObject(project, map, reach, used, "fh_exp_club_sofa", "부실 소파 위 스케치 노트", { x: 1, y: 3 }, [
       textAtBottom(),
       ifCond(
         swOff(FH_EXP_SW.clubSofaCroquis),
@@ -442,8 +447,8 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
   {
     const { map, reach, used } = buildMapContext(project, FH_MAP.campusPlaza, { x: 13, y: 26 });
 
-    // 단서 3/8: 교정 교훈석 밑 네잎클로버 & 동전
-    placeHotspot(project, map, reach, used, "fh_exp_school_stone", "한빛고 교훈석", { x: 8, y: 29 }, [
+    // 단서 3/8: 교정 교훈석 (`mc-c-campus-school-stone` @(8,28))
+    placePropOnObject(project, map, reach, used, "fh_exp_school_stone", "한빛고 교훈석", { x: 8, y: 28 }, [
       textAtBottom(),
       ifCond(
         swOff(FH_EXP_SW.disc3Clover),
@@ -590,8 +595,8 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ],
     });
 
-    // 실내체육관 정문 조사
-    placeHotspot(project, map, reach, used, "fh_exp_gym_door", "실내체육관", { x: 36, y: 15 }, [
+    // 실내체육관 정문 (`mc-bld-gym-green` 정면 @(36,13))
+    placePropOnObject(project, map, reach, used, "fh_exp_gym_door", "실내체육관", { x: 36, y: 13 }, [
       textAtBottom(),
       ifCond(
         stageIs(hooks.vars.slot, 0),
@@ -605,8 +610,8 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
   {
     const { map, reach, used } = buildMapContext(project, FH_MAP.rooftop, { x: 14, y: 12 });
 
-    // 단서 4/8: 옥상 물탱크 뒤 도현의 낡은 기타 피크 & 악보 메모
-    placeHotspot(project, map, reach, used, "fh_exp_rooftop_tank", "옥상 물탱크 뒤편", { x: 5, y: 7 }, [
+    // 단서 4/8: 옥상 물탱크 (`mc-roof-water-tank` @(5,6))
+    placePropOnObject(project, map, reach, used, "fh_exp_rooftop_tank", "옥상 물탱크 뒤편", { x: 5, y: 6 }, [
       textAtBottom(),
       ifCond(
         swOff(FH_EXP_SW.disc4Pick),
@@ -622,8 +627,8 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ),
     ]);
 
-    // 낡은 낙서 벤치
-    placeHotspot(project, map, reach, used, "fh_exp_rooftop_bench", "낙서 가득한 옥상 벤치", { x: 5, y: 12 }, [
+    // 낡은 낙서 벤치 (`mc-roof-bench-weathered` @(5,11))
+    placePropOnObject(project, map, reach, used, "fh_exp_rooftop_bench", "낙서 가득한 옥상 벤치", { x: 5, y: 11 }, [
       textAtBottom(),
       ...hooks.narrate("벤치 나무판에 졸업생들이 새겨 둔 낙서가 가득하다.\n『2019 가을 축제 여기서 고백 성공!!』『불꽃 터질 때 손 잡으면 평생 간대』"),
     ], false);
@@ -633,8 +638,8 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
   {
     const { map, reach, used } = buildMapContext(project, FH_MAP.downtown, { x: 20, y: 18 });
 
-    // 단서 5/8 + 반복 소원 빌기: 번화가 공원 분수대
-    placeHotspot(project, map, reach, used, "fh_exp_dt_fountain", "번화가 소원의 분수", { x: 9, y: 30 }, [
+    // 단서 5/8 + 반복 소원 빌기: 번화가 공원 분수대 (`mc-ogv2-prop-fountain-a` @(9,29))
+    placePropOnObject(project, map, reach, used, "fh_exp_dt_fountain", "번화가 소원의 분수", { x: 9, y: 29 }, [
       textAtBottom(),
       ifCond(
         swOff(FH_EXP_SW.disc5Fountain),
@@ -705,8 +710,8 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ),
     ]);
 
-    // 행운의 500원 캡슐 뽑기 머신 (버스정류장 옆) + 뽑기 소년 민수 (`ModernCity5[0]`)
-    placeHotspot(project, map, reach, used, "fh_exp_dt_gacha", "행운의 500원 캡슐 뽑기", { x: 11, y: 23 }, [
+    // 행운의 500원 캡슐 뽑기 머신 (`mo2k-c13-gacha-row-4` @(17..19, 20..22) 중앙 본체 `(18,22)`) + 뽑기 소년 민수 (`ModernCity5[0]`)
+    placePropOnObject(project, map, reach, used, "fh_exp_dt_gacha", "행운의 500원 캡슐 뽑기", { x: 18, y: 22 }, [
       textAtBottom(),
       ...hooks.narrate("【번화가 명물 · 행운의 500원 캡슐 뽑기!】\n500원을 넣으면 마트 인기 간식이나 불꽃 스파클러 교환 캡슐이 랜덤으로 나온다! (시간 소모 없음)"),
       choices([
@@ -773,10 +778,10 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
     placeAmbientNpc(project, map, reach, used, {
       id: "fh_amb_gacha_kid",
       name: "뽑기 소년 민수",
-      hint: { x: 12, y: 23 },
+      hint: { x: 16, y: 23 },
       textureKey: "tex_oprn_charset_modern_city5",
       characterIndex: 0,
-      facing: "left",
+      facing: "right",
       commands: [
         textAtBottom(),
         ...ambientSay(hooks, "뽑기 소년 민수", "우와 형! 저 500원 뽑기 기계 혜자야!! 세 번째엔 꼭 황금 캡슐에서 딸기 샌드위치 나오고, 네 번째엔 불꽃 스파클러가 나온다니까?!"),
@@ -895,8 +900,8 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ],
     });
 
-    // 단서 6/8: 카페 창가 손님 방명록
-    placeHotspot(project, map, reach, used, "fh_exp_cafe_guestbook", "창가 테이블 손님 방명록", { x: 2, y: 8 }, [
+    // 단서 6/8: 카페 창가 손님 방명록 (`mc-ogv2-in-mci-cafe-table` @(2,8))
+    placePropOnObject(project, map, reach, used, "fh_exp_cafe_guestbook", "창가 테이블 손님 방명록", { x: 2, y: 8 }, [
       textAtBottom(),
       ifCond(
         swOff(FH_EXP_SW.disc6Guestbook),
@@ -916,8 +921,8 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
   {
     const { map, reach, used } = buildMapContext(project, FH_MAP.konbini, { x: 8, y: 11 });
 
-    // 단서 7/8: 우리마트 잡지·만화 코너 (축제 특집호 & 최애 선물 완벽 가이드)
-    placeHotspot(project, map, reach, used, "fh_exp_mart_magazine", "우리마트 잡지 코너", { x: 7, y: 4 }, [
+    // 단서 7/8: 우리마트 잡지·만화 코너 (`mc-c-magazine` @(7,3))
+    placePropOnObject(project, map, reach, used, "fh_exp_mart_magazine", "우리마트 잡지 코너", { x: 7, y: 3 }, [
       textAtBottom(),
       ifCond(
         swOff(FH_EXP_SW.disc7Magazine),
@@ -932,8 +937,8 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ),
     ]);
 
-    // 음료 쇼케이스 1+1 행사 쿠폰
-    placeHotspot(project, map, reach, used, "fh_exp_mart_cooler", "음료 냉장 쇼케이스", { x: 3, y: 4 }, [
+    // 음료 쇼케이스 1+1 행사 쿠폰 (`mc-in-mci-cooler` @(3,3))
+    placePropOnObject(project, map, reach, used, "fh_exp_mart_cooler", "음료 냉장 쇼케이스", { x: 3, y: 3 }, [
       textAtBottom(),
       ifCond(
         swOff(FH_EXP_SW.martCoolerCoupon),
@@ -946,14 +951,14 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ),
     ], false);
 
-    // 우리마트 알바 선배 수진 (`ModernCity4[1]`)
+    // 우리마트 알바 선배 수진 (`ModernCity4[1]`) — 계산대(`(12..14, 9..10)`) 바로 뒤 `(13,8)`에서 손님을 맞는다.
     placeAmbientNpc(project, map, reach, used, {
       id: "fh_amb_mart_clerk",
       name: "마트 알바 수진",
-      hint: { x: 11, y: 9 },
+      hint: { x: 13, y: 8 },
       textureKey: "tex_oprn_charset_modern_city4",
       characterIndex: 1,
-      facing: "left",
+      facing: "down",
       commands: [
         textAtBottom(),
         ...ambientSay(hooks, "마트 알바 수진", "소라 친구지? 소라가 말은 무뚝뚝해도 저녁마다 이모 일손 도와주면서 한 번도 투정 안 부려. 참치마요 하나 사다 주면 속으로 엄청 좋아할걸?"),
@@ -965,8 +970,8 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
   {
     const { map, reach, used } = buildMapContext(project, FH_MAP.riverpark, { x: 18, y: 14 });
 
-    // 단서 8/8: 강변 분수대 행운의 스파클러 묶음
-    placeHotspot(project, map, reach, used, "fh_exp_river_fountain", "강변 공원 분수대", { x: 17, y: 21 }, [
+    // 단서 8/8: 강변 분수대 행운의 스파클러 묶음 (`mc-ogv2-prop-fountain-a` @(17,20))
+    placePropOnObject(project, map, reach, used, "fh_exp_river_fountain", "강변 공원 분수대", { x: 17, y: 20 }, [
       textAtBottom(),
       ifCond(
         swOff(FH_EXP_SW.disc8RiverFountain),
@@ -1002,8 +1007,8 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ],
     });
 
-    // 강변 불꽃 명당 안내판
-    placeHotspot(project, map, reach, used, "fh_exp_river_board", "강변 불꽃 명당 안내판", { x: 24, y: 22 }, [
+    // 강변 불꽃 명당 안내판 (`mc-ogv2-prop-board-b-c` @(24,22))
+    placePropOnObject(project, map, reach, used, "fh_exp_river_board", "강변 불꽃 명당 안내판", { x: 24, y: 22 }, [
       textAtBottom(),
       ...hooks.narrate("【한빛시 가을 불꽃축제 관람 안내】\n• 발사 시각: 10월 마지막 금요일(D-DAY) 20:00 정각\n• 추천 명당: 강변 본무대 중앙 산책로 · 한빛고 옥상 난간 · 초롱불 벤치"),
     ], false);

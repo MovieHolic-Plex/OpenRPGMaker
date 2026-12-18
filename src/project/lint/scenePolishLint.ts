@@ -38,6 +38,7 @@
 //  - scene-river-diagonal-seam              물(강·호수) 타일이 직교 연결 없이 대각선으로만 맞닿아 계단 이음새가 생긴다
 //  - scene-ending-duplicate-epilogue        맵 이벤트가 이미 showPicture+대사로 에필로그를 연출하고 triggerEnding 을 부르는데 endings[].epilogue 도 비어 있지 않아 이중 재생된다
 //  - scene-event-name-dev-note              조사(action) 이벤트의 event.name 에 개발 메모(—·TODO·긴 id)가 남아 하단 «Z 조사 · …» 안내가 잘리거나 그대로 노출된다
+//  - scene-action-on-empty-air              그림 없는 기물 조사(action) 이벤트가 아무 위층 기물도 없는 빈 통행 바닥(허공) 위에 놓여 있다 — 실물 기물 키트를 스탬프하고 막힌 기물 타일 위에 배치
 //  - scene-portrait-mode-mixed              흉상(bust)·전신(full) 게임에 48×48 네모 얼굴(face)이 섞였거나, 필드에서 흉상이 있는 화자가 전투 이벤트(battleEventPages)에서 무초상으로 말한다
 
 import { nestedCommandLists } from "../authoredCommandIndex";
@@ -1982,6 +1983,60 @@ function checkInteractiveEventDevName(project: Project, issues: LintIssue[]): vo
 }
 
 /**
+ * 그림(sprite/appearance/tileId/interactive prop)이 없는 기물 조사(action) 이벤트가
+ * 아무 위층 기물도 없는 빈 통행 바닥(허공) 위에 놓이면 플레이어가 허공에 말을 걸거나
+ * 뽑기 기계·게시판 없이 맨땅을 조사하는 어색한 장면이 된다(festival-heart R12 사용자 지적).
+ */
+function checkActionOnEmptyAir(project: Project, issues: LintIssue[]): void {
+  for (const map of Object.values(project.maps)) {
+    for (const host of map.events ?? []) {
+      const pages = pagesOf(host);
+      if (pages.length === 0) continue;
+      // 어느 페이지라도 자체 스프라이트/외형/타일/상호작용 기물 그림이 있으면 허공 조사 대상이 아니다.
+      const hasOwnVisual = pages.some((pg) => {
+        if (visibleGraphic(pg)) return true;
+        const g = pg.graphic as { tileId?: number } | undefined;
+        if (typeof g?.tileId === "number" && g.tileId >= 0) return true;
+        const inter = pg.interaction as { propId?: string; kind?: string } | undefined;
+        if (inter?.propId || inter?.kind === "prop") return true;
+        return false;
+      });
+      if (hasOwnVisual) continue;
+
+      let hasTalkOrShopAction = false;
+      let hasTransfer = false;
+      for (const pg of pages) {
+        const trigger = pg.trigger?.kind ?? host.trigger?.kind ?? "action";
+        if (trigger !== "action") continue;
+        for (const cmd of walk(pg.commands)) {
+          if (cmd.kind === "transfer") hasTransfer = true;
+          if (cmd.kind === "text" || cmd.kind === "choices" || (cmd.kind === "m2Command" && cmd.commandId === "m2-092-shop-processing")) {
+            hasTalkOrShopAction = true;
+          }
+        }
+      }
+      if (!hasTalkOrShopAction || hasTransfer) continue;
+      if (host.x < 0 || host.y < 0 || host.x >= map.width || host.y >= map.height) continue;
+      const idx = host.y * map.width + host.x;
+      const upper = map.upperTiles[idx] ?? -1;
+      const upperOv = map.upperOverlayTiles?.[idx] ?? -1;
+      const lowerOv = map.lowerOverlayTiles?.[idx] ?? -1;
+      if (upper >= 0 || upperOv >= 0 || lowerOv >= 0) continue;
+      if (!isPassable(project, map, host.x, host.y)) continue;
+      issues.push({
+        severity: "warning",
+        code: "scene-action-on-empty-air",
+        mapId: map.id,
+        eventId: host.id,
+        x: host.x,
+        y: host.y,
+        message: `조사 이벤트 ${host.id}("${host.name || host.id}")가 (${host.x},${host.y})의 아무 기물도 없는 빈 바닥(허공) 위에 놓여 있다 — 플레이어가 허공을 향해 말을 거는 어색한 장면이 된다. 해당 기물 키트를 스탬프한 뒤 실제 막힌 기물 타일(upperTiles >= 0, !isPassable) 위에 직접 배치한다.`,
+      });
+    }
+  }
+}
+
+/**
  * 엔딩 카드(presentation.backgroundResourceId)는 엔딩마다 달라야 한다. 두 엔딩이 같은 그림이면 결말이 달라도 같은 장면으로 끝나 보이고
  * (첫사랑 VQA r23·r25: B·C 카드가 같은 서하 그림), 엔딩 여럿인 게임이 타이틀 그림을 카드로 다시 쓰면 그 그림 속 인물이 게임 속
  * 인물과 다르게 생긴 채 결말을 대신한다(VQA r25: 엔딩 A 카드의 남자는 지후와 머리색·옷이 다르다).
@@ -2197,6 +2252,7 @@ export function lintScenePolish(project: Project): LintIssue[] {
   guard(checkEndingDuplicateEpilogue);
   guard(checkEndingCardsDistinct);
   guard(checkInteractiveEventDevName);
+  guard(checkActionOnEmptyAir);
   guard(checkBossFootprintScale);
   guard(checkPuzzleSingleState);
   guard((p, out) => checkSceneStaging(p, out)); // 인물 연출: 화자 부재·먼 대화·서로 안 봄(sceneStagingLint.ts)

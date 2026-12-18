@@ -191,6 +191,91 @@ export function nearestPassable(
   throw new Error(`[festival-heart:maps] 통행 가능 칸을 찾지 못했습니다: ${map.id}`);
 }
 
+/**
+ * 실제 보이는 막힌 기물(위층 타일 `upperTiles >= 0` & `!isPassable`) 칸 중
+ * 인접 상하좌우에 `reachable` 서 있을 칸이 있는 가장 가까운 칸을 찾는다.
+ * 허공(빈 바닥)에 기물 조사 이벤트가 떨어지는 사고를 원천 차단한다.
+ */
+export function nearestBlockedObject(
+  project: Project,
+  map: GameMap,
+  reach: ReadonlySet<number>,
+  target: GridPoint,
+  options: {
+    readonly reserved?: ReadonlySet<string>;
+    readonly maxRadius?: number;
+  } = {},
+): GridPoint {
+  const maxR = options.maxRadius ?? 5;
+  const hasReachableFront = (x: number, y: number): number => {
+    // 남쪽 앞칸(플레이어가 위를 보고 기물 정면을 마주봄)을 최우선, 다음 서·동·북
+    const dirs: readonly [number, number, number][] = [
+      [0, 1, 3],
+      [-1, 0, 2],
+      [1, 0, 2],
+      [0, -1, 1],
+    ];
+    let bestScore = 0;
+    for (const [dx, dy, score] of dirs) {
+      const nx = x + dx;
+      const ny = y + dy;
+      if (!inside(map, nx, ny)) continue;
+      if (reach.has(ny * map.width + nx) && score > bestScore) bestScore = score;
+    }
+    return bestScore;
+  };
+  const isRealBlockedProp = (x: number, y: number): boolean => {
+    if (!inside(map, x, y)) return false;
+    if (options.reserved?.has(`${x},${y}`)) return false;
+    const idx = y * map.width + x;
+    if ((map.upperTiles[idx] ?? -1) < 0) return false;
+    if (isPassable(project, map, x, y)) return false;
+    return hasReachableFront(x, y) > 0;
+  };
+  const cx = Math.max(0, Math.min(map.width - 1, Math.round(target.x)));
+  const cy = Math.max(0, Math.min(map.height - 1, Math.round(target.y)));
+  if (isRealBlockedProp(cx, cy)) return { x: cx, y: cy };
+  for (let r = 1; r <= maxR; r += 1) {
+    let best: { x: number; y: number; dist: number; front: number } | undefined;
+    for (let dy = -r; dy <= r; dy += 1) {
+      for (let dx = -r; dx <= r; dx += 1) {
+        if (Math.abs(dx) !== r && Math.abs(dy) !== r) continue;
+        const x = cx + dx;
+        const y = cy + dy;
+        if (!isRealBlockedProp(x, y)) continue;
+        const dist = dx * dx + dy * dy;
+        const front = hasReachableFront(x, y);
+        if (!best || dist < best.dist || (dist === best.dist && front > best.front)) {
+          best = { x, y, dist, front };
+        }
+      }
+    }
+    if (best !== undefined) return { x: best.x, y: best.y };
+  }
+  throw new Error(
+    `[festival-heart:maps] 허공 방지 실패: ${map.id} (${target.x},${target.y}) 반경 ${maxR} 안에 도달 가능한 실제 막힌 기물 타일이 없습니다.`,
+  );
+}
+
+/** 타일셋의 구조 키트(`structureKits`)를 맵 위층(`upperTiles`)에 정확히 스탬프한다. */
+function stampStructureKit(ts: TilesetDef, map: GameMap, kitId: string, x0: number, y0: number): void {
+  const kit = ts.structureKits?.find((k) => k.id === kitId);
+  if (!kit) {
+    throw new Error(`[festival-heart:maps] 구조 키트를 찾을 수 없습니다: ${ts.id}/${kitId}`);
+  }
+  for (let dy = 0; dy < kit.height; dy += 1) {
+    const row = kit.rows[dy];
+    for (let dx = 0; dx < kit.width; dx += 1) {
+      const tile = row?.upperTiles?.[dx] ?? row?.tiles?.[dx];
+      const tx = x0 + dx;
+      const ty = y0 + dy;
+      if (typeof tile === "number" && tile >= 0 && inside(map, tx, ty)) {
+        map.upperTiles[ty * map.width + tx] = tile;
+      }
+    }
+  }
+}
+
 const FIXED_MOVEMENT: EventPageMovement = { type: "fixed", speed: 3, frequency: 3 };
 
 function makeTransferEvent(
@@ -393,6 +478,8 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
   plazaMap.bgm = { mode: "custom", resourceId: "cc0-bgm-rtp-qui-001" };
   // 10월 가을 불꽃축제 시즌이므로 교정의 봄 벚꽃(mc-tree-cherry)을 황금빛 은행나무(mc-tree-ginkgo)로 통일한다.
   swapStructureKitTiles(project.tilesets[MODERN_CAMPUS_ID]!, plazaMap, "mc-tree-cherry", "mc-tree-ginkgo");
+  // 교정 메인 산책로 동쪽 가장자리(경비실 북쪽·스탠드 남쪽)에 실제 나무 학교 게시판(`mc-c-campus-notice-board` 2×2)을 세운다.
+  stampStructureKit(project.tilesets[MODERN_CAMPUS_ID]!, plazaMap, "mc-c-campus-notice-board", 16, 23);
   const plazaRawStart = (plazaData.start as GridPoint | undefined) ?? { x: 24, y: 20 };
   const plazaStart = nearestPassable(project, plazaMap, plazaRawStart);
   const plazaReach = reachablePassableSet(project, plazaMap, plazaStart);
@@ -524,6 +611,17 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
   });
   const downtownMap = project.maps[FH_MAP.downtown]!;
   downtownMap.bgm = { mode: "custom", resourceId: "cc0-bgm-rtp-twn-001" };
+  // 번화가 남쪽 보도(버스정류장·은행나무 동쪽, 횡단보도 앞)에 실제 4열 캡슐 뽑기 기계(`mo2k-c13-gacha-row-4` 3×3)를 설치하고,
+  // 1) 기계 뒤 노란 점자블록(`y=21`)을 깔끔한 보도 포석(타일 7)으로 정돈하되,
+  // 2) 100% 불투명한 중앙 유리 본체 칸 `(18,21)` 바닥에 보도색 막힘 타일(457)을 깔아 뒤쪽에서 유리 속으로 파고들어 조사하지 못하게 막고,
+  // 3) 정면 앞 4칸(`x=16..19, y=23`)을 보도 포석(타일 7)으로 깔아 항상 정면 `(18,23)`에서 기계를 똑바로 마주 보고 뽑기를 돌리게 한다.
+  stampStructureKit(project.tilesets[MODERN_CITY_ID]!, downtownMap, "mo2k-c13-gacha-row-4", 17, 20);
+  downtownMap.lowerTiles[21 * downtownMap.width + 17] = 7;
+  downtownMap.lowerTiles[21 * downtownMap.width + 18] = 457;
+  downtownMap.lowerTiles[21 * downtownMap.width + 19] = 7;
+  for (let px = 16; px <= 19; px += 1) {
+    downtownMap.lowerTiles[23 * downtownMap.width + px] = 7;
+  }
   const downtownRawStart = (downtownData.start as GridPoint | undefined) ?? { x: 24, y: 18 };
   const downtownStart = nearestPassable(project, downtownMap, downtownRawStart);
   const downtownReach = reachablePassableSet(project, downtownMap, downtownStart);
@@ -589,6 +687,11 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
   // 10월 가을 강변공원 시즌 정합: 봄 벚꽃(mc-prop-blossom-a/b)을 황금빛 은행나무(mc-prop-ginkgo-a)로 통일한다.
   swapStructureKitTiles(project.tilesets[MODERN_CITY_ID]!, riverparkMap, "mc-prop-blossom-a", "mc-prop-ginkgo-a");
   swapStructureKitTiles(project.tilesets[MODERN_CITY_ID]!, riverparkMap, "mc-prop-blossom-b", "mc-prop-ginkgo-a");
+  // 강변 중앙 산책로 북쪽 잔디(x=16..19, y=10..11)의 가운데 가로등 하나를 정리하고,
+  // 기타·마이크·앰프·축제 가랜드가 달린 실제 야외 축제 본무대(`mo2k-c20-festival-stage-s` 4×2)를 설치한다.
+  riverparkMap.upperTiles[10 * riverparkMap.width + 18] = -1;
+  riverparkMap.upperTiles[11 * riverparkMap.width + 18] = -1;
+  stampStructureKit(project.tilesets[MODERN_CITY_ID]!, riverparkMap, "mo2k-c20-festival-stage-s", 16, 10);
   const riverparkCenter = nearestPassable(project, riverparkMap, { x: 18, y: 14 });
   const riverparkReach = reachablePassableSet(project, riverparkMap, riverparkCenter);
   const riverparkWestStrip: GridPoint[] = [];
@@ -720,7 +823,7 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
     "left",
   );
 
-  // ── H. 각 맵 NPC·상호작용 앵커 좌표 확정 (중복 없이 100% 통행 가능) ───────
+  // ── H. 각 맵 NPC·상호작용 앵커 좌표 확정 (중복 없이 100% 통행 가능 · 기물 핫스팟은 실제 막힌 기물 칸 위에!) ──
   const pickUnique = (
     map: GameMap,
     reach: ReadonlySet<number>,
@@ -728,6 +831,16 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
     hint: GridPoint,
   ): GridPoint => {
     const pt = nearestPassable(project, map, hint, { reachable: reach, reserved: used });
+    used.add(`${pt.x},${pt.y}`);
+    return pt;
+  };
+  const pickBlockedProp = (
+    map: GameMap,
+    reach: ReadonlySet<number>,
+    used: Set<string>,
+    hint: GridPoint,
+  ): GridPoint => {
+    const pt = nearestBlockedObject(project, map, reach, hint, { reserved: used });
     used.add(`${pt.x},${pt.y}`);
     return pt;
   };
@@ -741,7 +854,8 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
     `${mainHallStairsLanding.x},${mainHallStairsLanding.y}`,
   ]);
   const classroomStart = pickUnique(classroomMap, classroomReach, clsUsed, { x: 5, y: 8 });
-  const classroomDesk = pickUnique(classroomMap, classroomReach, clsUsed, { x: 5, y: 4 });
+  // 실제 교탁(`mc-ogv2-in-sc-teacher-desk` @(6,3)) 타일 위에 직접 배치!
+  const classroomDesk = pickBlockedProp(classroomMap, classroomReach, clsUsed, { x: 6, y: 3 });
   const classroomMinjae = pickUnique(classroomMap, classroomReach, clsUsed, { x: 8, y: 8 });
   const classroomYunaEntry = pickUnique(classroomMap, classroomReach, clsUsed, { x: 7, y: 9 });
 
@@ -751,14 +865,15 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
     `${clubroomEntry.x},${clubroomEntry.y}`,
   ]);
   const clubroomMeetingEntry = pickUnique(clubroomMap, clubroomReach, clbUsed, { x: 4, y: 6 });
-  const clubroomWhiteboard = pickUnique(clubroomMap, clubroomReach, clbUsed, { x: 4, y: 4 });
+  // 실제 화이트보드(`mc-ogv2-in-sc-whiteboard` @(5..6, 1..2)) 아래 막힌 타일 `(5,2)` 위에 직접 배치!
+  const clubroomWhiteboard = pickBlockedProp(clubroomMap, clubroomReach, clbUsed, { x: 5, y: 2 });
   const clubroomYuna = pickUnique(clubroomMap, clubroomReach, clbUsed, { x: 2, y: 4 });
   const clubroomDohyun = pickUnique(clubroomMap, clubroomReach, clbUsed, { x: 6, y: 4 });
   const clubroomSora = pickUnique(clubroomMap, clubroomReach, clbUsed, { x: 6, y: 6 });
   const clubroomMinjae = pickUnique(clubroomMap, clubroomReach, clbUsed, { x: 2, y: 6 });
 
-  // 부실 changeTile 장식: 북서쪽 기획부실 북쪽 벽면 코르크 포스터 보드(mc-cork-board: 3608..3611)
-  const posterX = 4;
+  // 부실 changeTile 장식: 북서쪽 기획부실 북쪽 벽면 코르크 포스터 보드(`mc-ogv2-in-mc-cork-board` @(2..3, 1..2))
+  const posterX = 2;
   const posterY = 1;
   const clubroomPosterChanges: TileChangeSpec[] = [
     { mapId: FH_MAP.clubroom, layer: "upper", x: posterX, y: posterY, tile: 3608 },
@@ -774,7 +889,8 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
   const plazaCenterAnchor = mainClassDoor
     ? { x: Math.max(12, mainClassDoor.x - 4), y: mainClassDoor.y + 1 }
     : { x: plazaStart.x + 2, y: Math.max(15, plazaStart.y - 12) };
-  const plazaNotice = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaStart.x, y: Math.max(18, plazaStart.y - 7) });
+  // 스탬프한 실제 나무 학교 게시판(`mc-c-campus-notice-board` @(16..17, 23..24)) 아래 막힌 타일 `(16,24)` 위에 직접 배치!
+  const plazaNotice = pickBlockedProp(plazaMap, plazaReach, plzUsed, { x: 16, y: 24 });
   const plazaYuna = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaCenterAnchor.x, y: plazaCenterAnchor.y });
   const plazaDohyun = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaCenterAnchor.x + 5, y: plazaCenterAnchor.y + 1 });
   const plazaSora = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaCenterAnchor.x - 4, y: plazaCenterAnchor.y + 1 });
@@ -786,7 +902,8 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
     `${rooftopEntry.x},${rooftopEntry.y}`,
   ]);
   const rooftopGuitarSpot = pickUnique(rooftopMap, rooftopReach, roofUsed, { x: 8, y: 10 });
-  const rooftopFenceSpot = pickUnique(rooftopMap, rooftopReach, roofUsed, { x: 18, y: 8 });
+  // 실제 옥상 남쪽 철조망 난간(`mc-roof-fence-s` y=16) 타일 `(18,16)` 위에 직접 배치해 노을 아래 시가지를 내려다보며 조사!
+  const rooftopFenceSpot = pickBlockedProp(rooftopMap, rooftopReach, roofUsed, { x: 18, y: 16 });
   const rooftopDohyun = pickUnique(rooftopMap, rooftopReach, roofUsed, { x: 10, y: 10 });
   const rooftopYuna = pickUnique(rooftopMap, rooftopReach, roofUsed, { x: 17, y: 10 });
 
@@ -802,7 +919,8 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
     `${cafeExit.x},${cafeExit.y}`,
     `${cafeEntry.x},${cafeEntry.y}`,
   ]);
-  const cafeCounter = pickUnique(cafeMap, cafeReach, cafeUsed, { x: Math.floor(cafeMap.width / 2), y: 5 });
+  // 실제 카페 쇼케이스·카운터(`mc-c-pastry-case` @(5..6, 5)) 타일 `(5,5)` 위에 직접 배치!
+  const cafeCounter = pickBlockedProp(cafeMap, cafeReach, cafeUsed, { x: 5, y: 5 });
   const cafeYuna = pickUnique(cafeMap, cafeReach, cafeUsed, { x: Math.floor(cafeMap.width / 2) - 3, y: 7 });
   const cafeDohyun = pickUnique(cafeMap, cafeReach, cafeUsed, { x: Math.floor(cafeMap.width / 2) + 3, y: 7 });
 
@@ -811,15 +929,17 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
     `${konbiniExit.x},${konbiniExit.y}`,
     `${konbiniEntry.x},${konbiniEntry.y}`,
   ]);
-  const konbiniCounter = pickUnique(konbiniMap, konbiniReach, konUsed, { x: Math.floor(konbiniMap.width / 2) - 2, y: 6 });
+  // 실제 계산대 카운터(`mc-in-mci-counter-register` @(12..14, 9..10)) 앞쪽 막힌 타일 `(13,10)` 위에 직접 배치!
+  const konbiniCounter = pickBlockedProp(konbiniMap, konbiniReach, konUsed, { x: 13, y: 10 });
   const konbiniSora = pickUnique(konbiniMap, konbiniReach, konUsed, { x: Math.floor(konbiniMap.width / 2) + 2, y: 6 });
 
-  // 8) Riverpark (본무대/불꽃 관람 포인트를 중앙 산책로에 깔끔히 분리하고 주연 4인을 반원으로 정렬)
+  // 8) Riverpark (스탬프한 실제 축제 야외 본무대 `(16..19, 10..11)` 정면에 주연 4인을 반원으로 정렬)
   const rivUsed = new Set<string>([
     `${riverparkExit.x},${riverparkExit.y}`,
     `${riverparkEntry.x},${riverparkEntry.y}`,
   ]);
-  const riverparkStage = pickUnique(riverparkMap, riverparkReach, rivUsed, { x: 18, y: 12 });
+  // 실제 축제 본무대(`mo2k-c20-festival-stage-s` @(16..19, 10..11)) 중앙 계단 `(17,11)` 위에 직접 배치!
+  const riverparkStage = pickBlockedProp(riverparkMap, riverparkReach, rivUsed, { x: 17, y: 11 });
   const riverparkYuna = pickUnique(riverparkMap, riverparkReach, rivUsed, { x: 15, y: 14 });
   const riverparkDohyun = pickUnique(riverparkMap, riverparkReach, rivUsed, { x: 21, y: 14 });
   const riverparkSora = pickUnique(riverparkMap, riverparkReach, rivUsed, { x: 16, y: 16 });

@@ -1635,6 +1635,26 @@
     "scene-transfer-pair",
     "scene-event-name-dev-note"
    ]
+  },
+  {
+   "id": "modern-prop-hotspots-on-real-objects",
+   "label": "허공 조사 금지 — 실물 기물 스탬프 후 막힌 기물 타일 위 직접 배치",
+   "port": 19594,
+   "lessons": [
+    "prop-hotspot-on-blocked-tile",
+    "stamp-real-gacha-and-notice-board",
+    "scene-action-on-empty-air-zero"
+   ],
+   "prompt": "현대 번화가 광장 맵을 만들고, 보도 옆에 실제 4열 캡슐 뽑기 기계(mo2k-c13-gacha-row-4)와 안내 게시판, 분수대를 배치해 줘. 각 기물 조사(action) 이벤트는 빈 바닥이나 잔디 위 허공에 놓지 말고 반드시 실제 막힌 기물 타일(upperTiles >= 0, !isPassable) 위에 priority 'same' 으로 올려, 플레이어가 기물 정면 한 칸 앞에서 실물을 마주 보고 뽑기·안내판·분수대 소원 빌기를 상호작용하게 만들어 줘.",
+   "requirements": [
+    "Every graphic-less action prop hotspot sits on a blocked visible upper prop tile (upperTiles >= 0, !isPassable) with a reachable adjacent standing tile",
+    "Zero scene-action-on-empty-air warnings in lintScenePolish",
+    "Interactive gacha machine, notice board, and fountain props are visibly stamped on the map before attaching events"
+   ],
+   "lint0": [
+    "scene-action-on-empty-air",
+    "scene-event-name-dev-note"
+   ]
   }
  ]
 }
