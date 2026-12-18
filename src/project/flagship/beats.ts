@@ -71,6 +71,10 @@ export const FESTIVAL_HEART_STYLE_LOCK: FlagshipStyleLock = {
   allowedCharsetPrefixes: [
     "oprn-charset-festival-heart",
     "fh_walk_",
+    "oprn-charset-modern-city",
+    "tex_oprn_charset_modern_city",
+    "easyrpg-charset-animal",
+    "tex_easyrpg_charset_animal",
   ],
   allowedPortraitPrefixes: [
     "fh_bust_",

@@ -66,6 +66,7 @@ import {
   wait,
 } from "./cmdKit";
 import { applyFestivalHeartLore, FH_CHAR_KEY, FH_ITEM } from "./festivalHeartLore";
+import { FH_EXP_SW, installFestivalHeartExploration, registerExplorationState } from "./festivalHeartExploration";
 import { buildFestivalHeartMaps, FH_MAP, type FestivalHeartMapSpots, type GridPoint, type TileChangeSpec } from "./festivalHeartMaps";
 import type { FlagshipDemoBuildResult } from "./types";
 
@@ -349,6 +350,7 @@ function advanceOneSlot(spots: FestivalHeartMapSpots): Command[] {
             setSw(FH_SW.giftedYunaToday, false),
             setSw(FH_SW.giftedDohyunToday, false),
             setSw(FH_SW.giftedSoraToday, false),
+            setSw(FH_EXP_SW.fountainWishToday, false),
             { kind: "sleepUntilMorning" } as Command,
             { kind: "setTime", hour: 8, minute: 0 } as Command,
             clearTint(320),
@@ -492,6 +494,7 @@ function setupDatabaseAndState(project: Project): void {
     [FH_VAR.jealousCount, "호감 20 이상 인원 수"],
   ];
   project.variables = variableEntries.map(([id, name]) => ({ id, name }));
+  registerExplorationState(project);
 }
 
 // ── 시스템 · 타이틀 · 5컷 오프닝 · 6종 엔딩 ─────────────────────────────────
@@ -2525,6 +2528,30 @@ export function createFestivalHeartFlagshipDemo(): FlagshipDemoBuildResult {
 
   // 5. 전 맵 이벤트(오프닝·스케줄 NPC·3대 미니게임·선물 숍·D-4 질투·changeTile·D-DAY 엔딩)
   installAllEvents(project, spots);
+
+  // 5b. 전 맵 탐색·수집·생활 콘텐츠(8맵 추억 단서 수집 루프·승부차기·500원 뽑기·소원의 분수·조연 NPC 8인·고양이/강아지)
+  installFestivalHeartExploration(project, {
+    vars: {
+      slot: FH_VAR.slot,
+      money: FH_VAR.money,
+      affYuna: FH_VAR.affYuna,
+      affDohyun: FH_VAR.affDohyun,
+      affSora: FH_VAR.affSora,
+      festivalPrep: FH_VAR.festivalPrep,
+    },
+    audio: {
+      seChime: FH_AUDIO.seChime,
+      seItem: FH_AUDIO.seItem,
+      seHeart: FH_AUDIO.seHeart,
+      seShock: FH_AUDIO.seShock,
+    },
+    clearBust,
+    narrate,
+    toastMsg,
+    addAffection,
+    addStat,
+    addPrep,
+  });
 
   // 6. 「이야기」 탭(세계 개요·설정집 18건·인물 프로필 5인)
   applyFestivalHeartLore(project);
