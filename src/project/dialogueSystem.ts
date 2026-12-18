@@ -80,8 +80,8 @@ export function resolvePortraitHeadRatio(archetypeOrDescription?: string): Portr
   return DEFAULT_PORTRAIT_HEAD_RATIO;
 }
 
-/** 양쪽 흉상 베일 무대 기본 비율 — 반신/흉상이 화면 높이의 ~86%를 채우고 아래 4%를 하단 베일 속으로 자연스럽게 묻는다. */
-export const CINEMATIC_BUST_PORTRAIT_DEFAULTS = { height: 86, drop: 4 } as const;
+/** 양쪽 흉상 베일 무대 기본 비율 — 흉상이 화면 높이의 ~54%로 좌우에 단정히 서서 중앙 맵·캐릭터를 가리지 않는다. */
+export const CINEMATIC_BUST_PORTRAIT_DEFAULTS = { height: 54, drop: 2 } as const;
 /** 양쪽 전신 스탠딩 무대 기본 비율 — 미디엄 풀샷(머리~골반·허벅지 상단)이 화면 높이의 ~92%를 꽉 채우도록 세운다(98% × (1 - 0.06) ≈ 92.1%). */
 export const ROMANCE_FULL_PORTRAIT_DEFAULTS = { height: 98, drop: 6 } as const;
 export type DialogueSystemPresetId = "default" | "romance" | typeof DUAL_FULLBODY_VEIL_PRESET_ID | typeof CINEMATIC_BUST_VEIL_PRESET_ID;

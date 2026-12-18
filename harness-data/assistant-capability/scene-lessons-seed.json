@@ -1613,6 +1613,28 @@
     "scene-event-name-dev-note",
     "scene-transfer-pair"
    ]
+  },
+  {
+   "id": "romance-single-canonical-schedule-and-dday-gather",
+   "label": "연애 시뮬 단일 정규 스케줄 NPC·가을 달력·D-DAY 전원 집합",
+   "port": 19593,
+   "lessons": [
+    "npc-schedule-no-clone",
+    "time-system-start-season",
+    "dday-schedule-gather",
+    "transfer-live-map-ref"
+   ],
+   "prompt": "가을 불꽃축제를 준비하는 학교 부실·교정 광장·강변공원 3개 맵을 서로 왕복 문으로 연결해 줘. 시간 체계는 가을(startSeason: 'fall') 7일 주기로 켜고, 히로인 NPC는 정적 복제본을 만들지 말고 단일 이벤트에 시간표(schedule)만 달아 아침엔 부실, 노을엔 교정, 7일차(dayRange: [7, 7])엔 강변공원으로 자동 이동하게 만들어 줘. 시간 슬롯 전환 시에는 검은 페이드 커튼 뒤에서 시간을 바꿔 NPC가 눈앞에서 뿅 사라지지 않게 해 줘.",
+   "requirements": [
+    "Each romance NPC exists as exactly one canonical event with schedule entries and zero static duplicate clones across maps",
+    "system.timeSystem.startSeason is 'fall' and schedule includes a dayRange [7, 7] gathering entry at the finale map",
+    "All three maps have verified bidirectional transfer doors attached to live map objects",
+    "Time slot advancement uses fadeOut before setTime so scheduled NPCs relocate behind the fade curtain"
+   ],
+   "lint0": [
+    "scene-transfer-pair",
+    "scene-event-name-dev-note"
+   ]
   }
  ]
 }

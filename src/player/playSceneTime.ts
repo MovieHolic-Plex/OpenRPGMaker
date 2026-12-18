@@ -22,6 +22,8 @@ import { dialogueHost } from "@/player/playSceneDom";
 import { attachCursorMenu } from "@/player/runtimeCursorMenu";
 import { fadeCamera, TRANSFER_FADE_DURATION_MS } from "@/player/playSceneMapCommands";
 import { PLAY_RESOLUTION } from "@/player/playResolution";
+import { FADE_OUT_TINT } from "@/player/interpreter/screenEffectPlan";
+import { updateNpcSchedules } from "@/player/npcSchedules";
 import type { PlaySession } from "@/project/session";
 
 export type DayTransitionFailureView = {
@@ -394,6 +396,7 @@ export async function applyAdvanceTimeStep(
       throw new Error(`Day transition failed: ${advanced.reason}`);
     }
     scene.clearRuntimeOverlay("day-transition-error");
+    if (scene.session.m2Runtime?.screen?.tint === FADE_OUT_TINT) updateNpcSchedules(scene, false, true);
     scene.syncRuntimeState();
   } catch (error) {
     if (isCurrentSession()) {
@@ -416,6 +419,7 @@ export function applySetTimeStep(scene: PlaySceneContext, step: Extract<StepResu
     throw new Error(`Clock change failed: ${changed.reason}`);
   }
   scene.clearRuntimeOverlay("day-transition-error");
+  if (scene.session.m2Runtime?.screen?.tint === FADE_OUT_TINT) updateNpcSchedules(scene, false, true);
   scene.syncRuntimeState();
 }
 

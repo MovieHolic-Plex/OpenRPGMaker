@@ -61,6 +61,8 @@ export type EndingPresentation = {
   textSide?: "center" | "left" | "right";
   /** 엔딩 CG 위 떨어지는 꽃잎. 비우면 petals. none = 비·밤처럼 꽃잎이 맞지 않는 그림(첫사랑 엔딩 C: 폭우 속 분홍 꽃잎, r4). */
   particles?: "petals" | "none";
+  /** 에필로그 대사를 이미 본 뒤에도 엔딩 카드 제목 아래에 띄울 1~2줄 여운 요약 문구. */
+  summary?: string;
 };
 
 export type GameOverOutcome = "menu" | "recover" | "title";

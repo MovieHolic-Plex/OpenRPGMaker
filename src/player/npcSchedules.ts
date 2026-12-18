@@ -66,7 +66,7 @@ export function tickNpcSchedules(
   updateNpcSchedules(scene, paused);
 }
 
-export function updateNpcSchedules(scene: NpcScheduleSceneContext, paused = false): void {
+export function updateNpcSchedules(scene: NpcScheduleSceneContext, paused = false, instant = false): void {
   const project = store.getCurrent();
   const system = resolveTimeSystem(project);
   if (!system) return;
@@ -92,7 +92,7 @@ export function updateNpcSchedules(scene: NpcScheduleSceneContext, paused = fals
       scheduledIds.add(event.id);
       const target = npcScheduleTargetForEvent(map.id, event, scene.session.gameTime, weather);
       if (!target) continue;
-      changed = applyNpcScheduleTarget(scene, project, { mapId: map.id, map, event }, target) || changed;
+      changed = applyNpcScheduleTarget(scene, project, { mapId: map.id, map, event }, target, instant) || changed;
     }
   }
 
@@ -121,7 +121,8 @@ function applyNpcScheduleTarget(
   scene: NpcScheduleSceneContext,
   project: Project,
   source: EventWithSource,
-  target: NpcScheduleTarget
+  target: NpcScheduleTarget,
+  instant = false,
 ): boolean {
   // 목표가 지금 있는 맵이면 **씬 맵**을 본다. scene.map 은 structuredClone 사본이고
   // changeTile 은 그 사본에만 반영되므로(applyMapOverrides), project.maps 로 목적지 통행을
@@ -135,7 +136,7 @@ function applyNpcScheduleTarget(
   setActivity(scene, eventId, target.activity);
 
   const current = currentEventLocation(scene, source);
-  if (current.mapId !== scene.map.id) {
+  if (instant || current.mapId !== scene.map.id) {
     return teleportNpc(scene, eventId, normalizedTarget, target.key);
   }
 

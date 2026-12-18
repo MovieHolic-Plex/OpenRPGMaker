@@ -198,6 +198,7 @@ function makeTransferEvent(
   to: GridPoint,
   direction: Dir,
   triggerKind: "playerTouch" | "action" = "playerTouch",
+  sparkle = false,
 ): GameEvent {
   const trigger: Trigger = { kind: triggerKind };
   const cmds: Command[] = [
@@ -220,6 +221,7 @@ function makeTransferEvent(
         trigger,
         priority: "below",
         movement: FIXED_MOVEMENT,
+        ...(sparkle ? { nearSparkle: { radius: 4, preset: "sparkle" as const } } : {}),
         commands: cmds,
       },
     ],
@@ -369,6 +371,20 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
   );
   rooftopMap.lowerTiles = [...rooftopComposed.lower];
   rooftopMap.upperTiles = [...rooftopComposed.upper];
+  // 맑은 가을 불꽃축제 주간 옥상에서 빗물 웅덩이(mc-roof-puddle-drain) 타일을 정리해 콘크리트 바닥을 깔끔하게 유지한다.
+  const puddleKit = campusTs.structureKits?.find((k) => k.id === "mc-roof-puddle-drain");
+  if (puddleKit) {
+    const puddleTiles = new Set<number>();
+    for (const row of puddleKit.rows) {
+      for (const t of row.tiles ?? []) if (typeof t === "number" && t >= 0) puddleTiles.add(t);
+      for (const t of row.upperTiles ?? []) if (typeof t === "number" && t >= 0) puddleTiles.add(t);
+    }
+    const cleanRoofFloor = campusPaletteFromTileset(campusTs).tile("roof-floor");
+    for (let i = 0; i < rooftopMap.upperTiles.length; i += 1) {
+      if (puddleTiles.has(rooftopMap.upperTiles[i]!)) rooftopMap.upperTiles[i] = -1;
+      if (cleanRoofFloor >= 0 && puddleTiles.has(rooftopMap.lowerTiles[i]!)) rooftopMap.lowerTiles[i] = cleanRoofFloor;
+    }
+  }
   const rooftopStart = nearestPassable(project, rooftopMap, rooftopComposed.start);
   const rooftopReach = reachablePassableSet(project, rooftopMap, rooftopStart);
 
@@ -400,10 +416,10 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
     { reachable: plazaReach, reserved: plazaExisting },
   );
   plazaMap.events.push(
-    makeTransferEvent("fh_tr_plaza_to_rooftop", "한빛고 옥상으로 오르기", plazaRooftopStair, FH_MAP.rooftop, rooftopEntry, "down"),
+    makeTransferEvent("fh_tr_plaza_to_rooftop", "한빛고 옥상으로 오르기", plazaRooftopStair, FH_MAP.rooftop, rooftopEntry, "down", "playerTouch", true),
   );
   rooftopMap.events.push(
-    makeTransferEvent("fh_tr_rooftop_to_plaza", "교정 광장으로 내려가기", rooftopExit, FH_MAP.campusPlaza, plazaFromRooftop, "down"),
+    makeTransferEvent("fh_tr_rooftop_to_plaza", "교정 광장으로 내려가기", rooftopExit, FH_MAP.campusPlaza, plazaFromRooftop, "down", "playerTouch", true),
   );
 
   // 남쪽 정문 출구 좌표 (번화가로 연결)
@@ -477,11 +493,11 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
         reserved: new Set([`${cafeDoorAccess.x},${cafeDoorAccess.y}`]),
       });
 
-  downtownMap.events.push(
+  project.maps[FH_MAP.downtown]!.events.push(
     makeTransferEvent("fh_tr_dt_to_cafe", "카페 '블루아워' 들어가기", cafeDoorAccess, FH_MAP.cafe, cafeEntry, "up"),
     makeTransferEvent("fh_tr_dt_to_konbini", "24시 편의점 들어가기", konbiniDoorAccess, FH_MAP.konbini, konbiniEntry, "up"),
   );
-  cafeMap.events.push(
+  project.maps[FH_MAP.cafe]!.events.push(
     makeTransferEvent(
       "fh_tr_cafe_to_dt",
       "번화가로 나가기",
@@ -491,7 +507,7 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
       "down",
     ),
   );
-  konbiniMap.events.push(
+  project.maps[FH_MAP.konbini]!.events.push(
     makeTransferEvent(
       "fh_tr_konbini_to_dt",
       "번화가로 나가기",
@@ -568,15 +584,15 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
     { reachable: downtownReach, reserved: downtownReserved },
   );
 
-  plazaMap.events.push(
-    makeTransferEvent("fh_tr_plaza_to_dt", "한빛역 앞 번화가로", plazaSouthGate, FH_MAP.downtown, downtownFromCampus, "down"),
+  project.maps[FH_MAP.campusPlaza]!.events.push(
+    makeTransferEvent("fh_tr_plaza_to_dt", "한빛역 앞 번화가로", plazaSouthGate, FH_MAP.downtown, downtownFromCampus, "down", "playerTouch", true),
   );
-  downtownMap.events.push(
-    makeTransferEvent("fh_tr_dt_to_plaza", "한빛고 교정으로", downtownNorthExit, FH_MAP.campusPlaza, plazaFromDowntown, "up"),
-    makeTransferEvent("fh_tr_dt_to_river", "한빛 강변 불꽃공원으로", downtownRiverExit, FH_MAP.riverpark, riverparkEntry, "right"),
+  project.maps[FH_MAP.downtown]!.events.push(
+    makeTransferEvent("fh_tr_dt_to_plaza", "한빛고 교정으로", downtownNorthExit, FH_MAP.campusPlaza, plazaFromDowntown, "up", "playerTouch", true),
+    makeTransferEvent("fh_tr_dt_to_river", "한빛 강변 불꽃공원으로", downtownRiverExit, FH_MAP.riverpark, riverparkEntry, "right", "playerTouch", true),
   );
-  riverparkMap.events.push(
-    makeTransferEvent("fh_tr_river_to_dt", "한빛역 앞 번화가로", riverparkExit, FH_MAP.downtown, downtownFromRiver, "left"),
+  project.maps[FH_MAP.riverpark]!.events.push(
+    makeTransferEvent("fh_tr_river_to_dt", "한빛역 앞 번화가로", riverparkExit, FH_MAP.downtown, downtownFromRiver, "left", "playerTouch", true),
   );
 
   // ── H. 각 맵 NPC·상호작용 앵커 좌표 확정 (중복 없이 100% 통행 가능) ───────
@@ -628,9 +644,9 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
   plzUsed.add(`${plazaSouthGate.x},${plazaSouthGate.y}`);
   const plazaNotice = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaStart.x - 3, y: plazaStart.y - 2 });
   const plazaYuna = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaStart.x + 2, y: plazaStart.y - 2 });
-  const plazaDohyun = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaStart.x + 6, y: plazaStart.y + 1 });
-  const plazaSora = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaStart.x - 6, y: plazaStart.y + 2 });
-  const plazaMinjae = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaStart.x - 2, y: plazaStart.y + 3 });
+  const plazaDohyun = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaStart.x + 6, y: plazaStart.y - 4 });
+  const plazaSora = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaStart.x - 6, y: plazaStart.y - 4 });
+  const plazaMinjae = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaStart.x - 3, y: plazaStart.y - 5 });
 
   // 4) Rooftop
   const roofUsed = new Set<string>([
@@ -666,16 +682,16 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
   const konbiniCounter = pickUnique(konbiniMap, konbiniReach, konUsed, { x: Math.floor(konbiniMap.width / 2) - 2, y: 6 });
   const konbiniSora = pickUnique(konbiniMap, konbiniReach, konUsed, { x: Math.floor(konbiniMap.width / 2) + 2, y: 6 });
 
-  // 8) Riverpark
+  // 8) Riverpark (본무대/불꽃 관람 포인트를 중앙 산책로에 깔끔히 분리하고 주연 4인을 반원으로 정렬)
   const rivUsed = new Set<string>([
     `${riverparkExit.x},${riverparkExit.y}`,
     `${riverparkEntry.x},${riverparkEntry.y}`,
   ]);
-  const riverparkStage = pickUnique(riverparkMap, riverparkReach, rivUsed, { x: 18, y: 13 });
+  const riverparkStage = pickUnique(riverparkMap, riverparkReach, rivUsed, { x: 18, y: 12 });
   const riverparkYuna = pickUnique(riverparkMap, riverparkReach, rivUsed, { x: 15, y: 14 });
   const riverparkDohyun = pickUnique(riverparkMap, riverparkReach, rivUsed, { x: 21, y: 14 });
-  const riverparkSora = pickUnique(riverparkMap, riverparkReach, rivUsed, { x: 18, y: 16 });
-  const riverparkMinjae = pickUnique(riverparkMap, riverparkReach, rivUsed, { x: 12, y: 15 });
+  const riverparkSora = pickUnique(riverparkMap, riverparkReach, rivUsed, { x: 16, y: 16 });
+  const riverparkMinjae = pickUnique(riverparkMap, riverparkReach, rivUsed, { x: 20, y: 16 });
 
   // 강변공원 changeTile 장식: 축제 야시장 노점(mc-prop-stall-a) + 공원 등불(mc-prop-park-lamp-a)
   const cityTs = project.tilesets[MODERN_CITY_ID]!;

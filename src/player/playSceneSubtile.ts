@@ -266,9 +266,9 @@ export function tickPlayerSubtileMovement(
     scene.dashing = false;
     st.freeWalking = false;
   } else if (!cutsceneInputLocked && (normInput.vx !== 0 || normInput.vy !== 0)) {
-    // 문 앞 칸에서 문 방향으로 밀면 문 진입 연출로 인계
+    // 문 앞 칸에서 문 방향으로 밀면 문 진입 연출로 인계 (벽에 붙어 y가 밀린 상태에서도 anchor 타일 소유 범위 내면 즉시 진입!)
     if (input.dir && (input.x === 0 || input.y === 0)) {
-      if (Math.hypot(st.x - st.anchorX, st.y - st.anchorY) < 0.45 && tryEnterDoor(scene, input.dir)) {
+      if (Math.abs(st.x - st.anchorX) < 0.52 && Math.abs(st.y - st.anchorY) < 0.52 && tryEnterDoor(scene, input.dir)) {
         st.x = st.anchorX;
         st.y = st.anchorY;
         st.freeWalking = false;

@@ -439,6 +439,35 @@ describe("databaseActions", () => {
           restore();
         }
       });
+
+      it("ignores VN standing-portrait [data-dialogue-stage] overlays and choices so small rooms never bob up and down", () => {
+        const restore = installFakeDom();
+        try {
+          const host = document.createElement("div");
+          const overlay = document.createElement("div");
+          overlay.className = "dialogue-overlay";
+          overlay.dataset.dialogueStage = "cinematic-bust-veil";
+          const box = document.createElement("div");
+          box.className = "dialogue-box";
+          box.getBoundingClientRect = () => ({ top: 150, left: 0, width: 480, height: 120, right: 480, bottom: 270, x: 0, y: 150, toJSON: () => ({}) });
+          const choices = document.createElement("div");
+          choices.dataset.testid = "runtime-choices";
+          choices.getBoundingClientRect = () => ({ top: 110, left: 120, width: 240, height: 60, right: 360, bottom: 170, x: 120, y: 110, toJSON: () => ({}) });
+          overlay.appendChild(box);
+          overlay.appendChild(choices);
+          host.appendChild(overlay);
+          const canvas = document.createElement("canvas") as unknown as HTMLCanvasElement;
+          canvas.getBoundingClientRect = () => ({ top: 0, left: 0, width: 480, height: 270, right: 480, bottom: 270, x: 0, y: 0, toJSON: () => ({}) });
+          const calls: number[] = [];
+          const player = {};
+          const camera = { worldView: { height: 270 }, followOffset: { y: 0 }, _follow: player, setFollowOffset: (_x?: number, y?: number) => { calls.push(y ?? 0); } };
+          const scene = { cameras: { main: camera }, player, game: { canvas } };
+          expect(syncDialogueCameraLift(scene, host, true, false)).toBe(false);
+          expect(calls).toEqual([]);
+        } finally {
+          restore();
+        }
+      });
     });
   });
   describe("equipmentCatalogRuntimeAxes", () => {

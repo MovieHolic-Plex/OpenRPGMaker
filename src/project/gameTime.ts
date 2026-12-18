@@ -31,6 +31,8 @@ export interface TimeSystemConfig {
   readonly dayEndHour?: number;
   /** Days in each season before rolling to the next. Default 28. Clamped 1..99. */
   readonly daysPerSeason?: number;
+  /** Starting season when a new game begins. Default "spring". */
+  readonly startSeason?: Season;
   /** 1년 1일의 요일(0=일 … 6=토). 요일 조건이 읽는다. 기본 1(월). */
   readonly startWeekday?: number;
   readonly forceSleep?: boolean;
@@ -45,6 +47,7 @@ export interface ResolvedTimeSystemConfig {
   readonly dayStartHour: number;
   readonly dayEndHour: number;
   readonly daysPerSeason: number;
+  readonly startSeason: Season;
   readonly forceSleep: boolean;
   readonly onDayEnd?: string;
 }
@@ -84,6 +87,7 @@ export function resolveTimeSystem(projectOrConfig: Project | TimeSystemConfig | 
       MIN_DAYS_PER_SEASON,
       MAX_DAYS_PER_SEASON
     ),
+    startSeason: isSeason(config.startSeason) ? config.startSeason : "spring",
     forceSleep: config.forceSleep === true,
     ...(cleanId(config.onDayEnd) ? { onDayEnd: cleanId(config.onDayEnd) } : {}),
   };
@@ -107,7 +111,7 @@ export function calendarDayKey(time: GameTime | undefined): string {
 export function initialGameTime(system: ResolvedTimeSystemConfig | TimeSystemConfig | undefined): GameTime | undefined {
   const resolved = resolveTimeSystem(system);
   if (!resolved) return undefined;
-  return { minute: 0, hour: resolved.dayStartHour, day: 1, season: "spring", year: 1 };
+  return { minute: 0, hour: resolved.dayStartHour, day: 1, season: resolved.startSeason, year: 1 };
 }
 
 export function normalizeGameTime(value: unknown, system?: ResolvedTimeSystemConfig | TimeSystemConfig): GameTime | undefined {

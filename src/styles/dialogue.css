@@ -658,9 +658,9 @@
   transform-origin: 50% 100%;
 }
 
-/* 시네마틱 흉상 · 베일(cinematic-bust-veil): 양쪽 안쪽 균형 배치, 비화자 강한 디밍, 화자 전경 강조, 하단 깊은 블랙 베일. */
+/* 시네마틱 흉상 · 베일(cinematic-bust-veil): 양쪽 외곽 균형 배치(중앙 맵 개방), 비화자 디밍, 화자 강조, 하단 블랙 베일. */
 .dialogue-overlay[data-dialogue-stage="cinematic-bust-veil"].position-bottom {
-  --runtime-dialogue-panel-height: 27%;
+  --runtime-dialogue-panel-height: 23%;
   padding-bottom: 0;
   padding-inline: 0;
 }
@@ -670,7 +670,7 @@
   background-size: contain;
   height: var(--runtime-dialogue-full-height);
   image-rendering: auto;
-  left: 4%;
+  left: 2%;
   opacity: 1;
   right: auto;
   transition: filter 220ms ease, opacity 220ms ease, scale 220ms ease;
@@ -681,7 +681,7 @@
 .dialogue-overlay[data-dialogue-stage="cinematic-bust-veil"] .dialogue-face.dialogue-face-behind.dialogue-face-side-right {
   --face-flip: -1;
   left: auto;
-  right: 4%;
+  right: 2%;
   transform: scaleX(var(--face-flip));
 }
 

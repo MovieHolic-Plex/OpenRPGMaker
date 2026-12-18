@@ -19,6 +19,7 @@ import { resolveAuthoredVnLook, resolveVnLook, vnLookAttributes, vnLookShowsPort
 import { decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
 import { resolveAssetResourceUrl } from "@/assets/generatedAssetResourceResolver";
 import { reviewedFaceIdForCharset } from "@/assets/reviewedCharsetFaces";
+import { isEmeraldMonsterStyle } from "@/project/emeraldMonsterStyle";
 import { applyPixelBalloonAvatar, applyPixelBust, pixelBustSettled, preloadPixelBust } from "@/player/bustPixelate";
 import { warmImageUrl } from "@/assets/imageWarmQueue";
 import { dialogueFaceForEmotion, findSharedPortrait, sharedExpressionSetIdOf, sharedPortraitId, sharedPortraitNativeGaze, sharedPortraitRendering } from "@/assets/sharedPortraitAssets";
@@ -2754,11 +2755,12 @@ function unsettledLinePortraits(request: DialogueTextRequest, look: DialogueLook
     if (variant && variant !== request.face.resourceId) faces.push({ ...request.face, resourceId: variant });
   }
   if (request.listenerFace?.resourceId) faces.push(request.listenerFace);
+  const usePixelBust = isEmeraldMonsterStyle(project);
   const pending: PendingLinePortrait[] = [];
   for (const face of faces) {
     const url = safeResourceImageUrl(resolveAssetResourceUrl(face.resourceId, { project: store.getCurrent() }));
     if (!url || pending.some((entry) => entry.url === url)) continue;
-    const kind = dialoguePortraitMode(face) === "face" ? "face" : "bust";
+    const kind = usePixelBust && dialoguePortraitMode(face) !== "face" ? "bust" : "face";
     if (kind === "bust" ? pixelBustSettled(url) : settledFaceUrls.has(url)) continue;
     pending.push({ url, kind });
   }
@@ -2837,9 +2839,11 @@ function renderFace(face: FaceGraphic): HTMLElement {
             : sharedPortraitRendering(face.resourceId, currentProject.system.portraitStyle),
       },
     });
-    // 그림(또는 에메랄드 화면의 도트 변환본)이 준비될 때까지 숨긴다 — 빈 틀이 먼저 보였다(2026-10-21 아스트라 첫 10분 녹화).
-    bust.style.visibility = "hidden";
-    applyPixelBust(bust, url, () => { bust.style.visibility = ""; });
+    // 에메랄드 도트 변환 흉상만 변환이 끝날 때까지 숨긴다. 스무스 흉상은 이미 프리로드 완료되어 첫 프레임부터 즉시 노출한다.
+    if (isEmeraldMonsterStyle(currentProject)) {
+      bust.style.visibility = "hidden";
+      applyPixelBust(bust, url, () => { bust.style.visibility = ""; });
+    }
     return bust;
   }
   // 얼굴은 낱장 파일(48×48) 한 장이다 — 상자 크기만 정하고 이미지를 통째로 그린다.
