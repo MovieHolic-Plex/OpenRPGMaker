@@ -6,6 +6,44 @@
 
 <!-- releases -->
 
+## 0.657.0 — 2026-12-18
+
+### 주요 변경
+
+- **terrain** — Track C promote 244 edge-verified autotile pools across 21 worlds to aperiodic interiorMode=hash (`acdbaa9`)
+- **terrain** — Track B organic free-pixel groundPatches (12 seamless 64x64 surfaces, curved paths & clearings) (`5024353`)
+- **terrain** — Track A macro groundTintZones layer (10 presets, 8 biomes, cached CanvasTexture) (`339d473`)
+- **decals** — expand free-pixel ground decals to 300 across 8 biomes (2-profile locked palettes) (`fa4bbe7`)
+- **terrain** — B-Option hybrid free-pixel groundDecals layer + 36-decal atlas + aperiodic interior hash (`48987d5`)
+
+### 기능
+
+- **terrain** — Track C promote 244 edge-verified autotile pools across 21 worlds to aperiodic interiorMode=hash (`acdbaa9`)
+- **terrain** — Track B organic free-pixel groundPatches (12 seamless 64x64 surfaces, curved paths & clearings) (`5024353`)
+- **terrain** — Track A macro groundTintZones layer (10 presets, 8 biomes, cached CanvasTexture) (`339d473`)
+- **decals** — expand free-pixel ground decals to 300 across 8 biomes (2-profile locked palettes) (`fa4bbe7`)
+- **terrain** — B-Option hybrid free-pixel groundDecals layer + 36-decal atlas + aperiodic interior hash (`48987d5`)
+- **terrain** — lowerOverlay alpha-edge 47-blob engine + 60 transparent floor packs (Option A) (`491464d`)
+- **terrain** — 3-track combinatorial wall architecture (120 transparent overlays + 170 H=2 world bays + auto-composer, 4,112+ wall designs) (`c477043`)
+
+### 수정
+
+- **terrain** — allow lowerOverlay autotile layer, rebake tileset digests/views, and resolve PR #6015 review findings (`d6aaa04`)
+- **terrain** — calibrate figure-ground contrast across 25 walkable alpha-edge floor packs (`b66d136`)
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **ground-decals** — add Sunlit-29 daylight palette and re-author 16 outdoor decals (`2b8d9fc`)
+- **ground-decals** — unify all remaining 28 ground decals under Base-28+Focal-8 palette (`33b41f6`)
+- **ground-decals** — lock Base-28+Focal-6 palettes and re-author 8 dungeon decals (`725cfad`)
+- **terrain** — re-author 8 dungeon decals in vibrant fable-city palette (fix drab gothic-manor tones) (`762da92`)
+- **terrain** — re-author all 36 ground decals with gpt-6.3-astra medium + object-gen-v2 & pixel-dot-authoring skills (`a6b04eb`)
+
+</details>
+
 ## 0.656.0 — 2026-12-17
 
 ### 주요 변경
