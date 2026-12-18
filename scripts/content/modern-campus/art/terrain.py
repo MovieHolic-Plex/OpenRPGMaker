@@ -157,7 +157,7 @@ def asphalt(x, y, s=31):
 T('asphalt', '아스팔트 차도', ['차도', '주차장'], '교내 진입로·주차장.')(wrap(asphalt))
 T('asphalt-dash', '차도 흰 점선(가로)', ['차도', '차선'], '두 차선 사이 가로줄 — 동서로 잇는다.')(wrap(lambda x, y: ('shiro', 3 if y == 7 else 2) if y in (7, 8) and x % 16 < 9 else asphalt(x, y)))
 T('asphalt-yellow', '중앙선 황색 실선 두 줄(가로)', ['차도', '중앙선'], '차도 가운데 가로줄.')(wrap(lambda x, y: ('kii', 3) if y % 16 in (5, 9) else ('kii', 2) if y % 16 in (6, 10) else asphalt(x, y)))
-T('crosswalk', '횡단보도', ['차도', '횡단보도'], '세로로 건너는 흰 띠 — 차도를 가로질러 한 줄.')(wrap(lambda x, y: (('shiro', 4 if y % 16 else 3) if x % 8 < 5 else asphalt(x, y)) if x % 8 < 5 and rnd(x, y, 3) > 0.04 else asphalt(x, y)))
+T('crosswalk', '횡단보도', ['차도', '횡단보도'], '동서 차도를 남북으로 건너는 가로 흰 띠 — 차 진행 방향과 나란하다.')(wrap(lambda x, y: (('shiro', 4 if y % 8 == 0 else 3) if y % 8 < 5 else asphalt(x, y)) if y % 8 < 5 and rnd(x, y, 3) > 0.04 else asphalt(x, y)))
 T('parking-line', '주차 칸 선(세로)', ['주차장'], '주차장 칸 사이 — 칸 왼쪽에 흰 세로선.')(wrap(lambda x, y: ('shiro', 3) if x % 16 in (1, 2) and y % 16 > 1 else asphalt(x, y)))
 
 

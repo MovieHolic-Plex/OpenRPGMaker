@@ -301,6 +301,34 @@ function collectKitChangeTiles(
   return out;
 }
 
+/** 동일 규격 구조 키트의 타일 ID를 1:1 치환한다(예: 봄 벚꽃 → 10월 가을 은행나무, 밤 고정 창문 → 주간 창문). */
+function swapStructureKitTiles(ts: TilesetDef, map: GameMap, fromKitId: string, toKitId: string): void {
+  const fromKit = ts.structureKits?.find((k) => k.id === fromKitId);
+  const toKit = ts.structureKits?.find((k) => k.id === toKitId);
+  if (!fromKit || !toKit || fromKit.width !== toKit.width || fromKit.height !== toKit.height) return;
+  const tileMap = new Map<number, number>();
+  for (let dy = 0; dy < fromKit.height; dy += 1) {
+    const fr = fromKit.rows[dy];
+    const tr = toKit.rows[dy];
+    for (let dx = 0; dx < fromKit.width; dx += 1) {
+      const fu = fr?.upperTiles?.[dx];
+      const tu = tr?.upperTiles?.[dx];
+      if (typeof fu === "number" && fu >= 0 && typeof tu === "number" && tu >= 0) tileMap.set(fu, tu);
+      const fl = fr?.tiles?.[dx];
+      const tl = tr?.tiles?.[dx];
+      if (typeof fl === "number" && fl >= 0 && typeof tl === "number" && tl >= 0) tileMap.set(fl, tl);
+    }
+  }
+  if (tileMap.size === 0) return;
+  for (const layer of [map.lowerTiles, map.lowerOverlayTiles, map.upperTiles, map.upperOverlayTiles]) {
+    if (!layer) continue;
+    for (let i = 0; i < layer.length; i += 1) {
+      const repl = tileMap.get(layer[i]!);
+      if (repl !== undefined) layer[i] = repl;
+    }
+  }
+}
+
 /**
  * 8개 현대 캠퍼스/도시 맵을 생성·연결하고 모든 앵커 좌표를 `isPassable` 검증해 반환한다.
  */
@@ -339,6 +367,16 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
   });
   const clubroomMap = project.maps[FH_MAP.clubroom]!;
   clubroomMap.bgm = { mode: "custom", resourceId: "cc0-bgm-rtp-qui-001" };
+  // 부실 화이트보드(3715..3718)가 우측 책장(x=6..7)에 가려지지 않게 1칸 왼쪽(x=4..5)으로 깔끔히 옮기고 책장 모서리(3604)를 복원한다.
+  if (clubroomMap.width >= 9 && clubroomMap.upperTiles[1 * clubroomMap.width + 5] === 3715 && clubroomMap.upperTiles[1 * clubroomMap.width + 4] === -1) {
+    const cw = clubroomMap.width;
+    clubroomMap.upperTiles[1 * cw + 4] = 3715;
+    clubroomMap.upperTiles[1 * cw + 5] = 3716;
+    clubroomMap.upperTiles[1 * cw + 6] = -1;
+    clubroomMap.upperTiles[2 * cw + 4] = 3717;
+    clubroomMap.upperTiles[2 * cw + 5] = 3718;
+    clubroomMap.upperTiles[2 * cw + 6] = 3604;
+  }
   const clubroomExit = extractPrimaryExit(clubroomData, clubroomMap, project);
   const clubroomEntry = findInteriorEntryFromExit(project, clubroomMap, clubroomExit);
   const clubroomReach = reachablePassableSet(project, clubroomMap, clubroomEntry);
@@ -358,6 +396,8 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
   });
   const plazaMap = project.maps[FH_MAP.campusPlaza]!;
   plazaMap.bgm = { mode: "custom", resourceId: "cc0-bgm-rtp-qui-001" };
+  // 10월 가을 불꽃축제 시즌이므로 교정의 봄 벚꽃(mc-tree-cherry)을 황금빛 은행나무(mc-tree-ginkgo)로 통일한다.
+  swapStructureKitTiles(project.tilesets[MODERN_CAMPUS_ID]!, plazaMap, "mc-tree-cherry", "mc-tree-ginkgo");
   const plazaRawStart = (plazaData.start as GridPoint | undefined) ?? { x: 24, y: 20 };
   const plazaStart = nearestPassable(project, plazaMap, plazaRawStart);
   const plazaReach = reachablePassableSet(project, plazaMap, plazaStart);
@@ -400,12 +440,16 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
     { reserved: new Set([`${rooftopExit.x},${rooftopExit.y}`]), reachable: rooftopReach },
   );
 
-  // 교정 광장 본관 동쪽 옥상 비상계단 입구 ↔ 한빛고 옥상 계단실 문 왕복 연결
+  // 교정 광장 본관 동쪽 벽돌 통로 옆 옥상 비상계단 입구 ↔ 한빛고 옥상 계단실 문 왕복 연결
   const plazaExisting = new Set<string>(plazaMap.events.map((e) => `${e.x},${e.y}`));
+  const mainClassDoor = plazaMap.events.find((e) => e.id === "ev_mc_enter_fh_classroom") ?? plazaMap.events[0];
+  const rooftopStairAnchor = mainClassDoor
+    ? { x: Math.min(plazaMap.width - 4, mainClassDoor.x + 7), y: mainClassDoor.y }
+    : { x: Math.min(plazaMap.width - 6, plazaStart.x + 6), y: Math.max(4, plazaStart.y - 3) };
   const plazaRooftopStair = nearestPassable(
     project,
     plazaMap,
-    { x: plazaStart.x + 8, y: Math.max(4, plazaStart.y - 6) },
+    rooftopStairAnchor,
     { reachable: plazaReach, reserved: plazaExisting },
   );
   plazaExisting.add(`${plazaRooftopStair.x},${plazaRooftopStair.y}`);
@@ -416,7 +460,7 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
     { reachable: plazaReach, reserved: plazaExisting },
   );
   plazaMap.events.push(
-    makeTransferEvent("fh_tr_plaza_to_rooftop", "한빛고 옥상으로 오르기", plazaRooftopStair, FH_MAP.rooftop, rooftopEntry, "down", "playerTouch", true),
+    makeTransferEvent("fh_tr_plaza_to_rooftop", "본관 옥상 비상계단", plazaRooftopStair, FH_MAP.rooftop, rooftopEntry, "down", "playerTouch", true),
   );
   rooftopMap.events.push(
     makeTransferEvent("fh_tr_rooftop_to_plaza", "교정 광장으로 내려가기", rooftopExit, FH_MAP.campusPlaza, plazaFromRooftop, "down", "playerTouch", true),
@@ -428,25 +472,27 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
     plazaGateCells.find((g) => inside(plazaMap, g.x, g.y) && isPassable(project, plazaMap, g.x, g.y)) ??
     nearestPassable(project, plazaMap, { x: Math.floor(plazaMap.width / 2), y: plazaMap.height - 2 }, { reachable: plazaReach, margin: 0 });
 
-  // ── D. 도시 실내 2맵 (카페 '블루아워' · 24시 편의점 '별빛마트') ────────────
-  createBlankThemedMap(project, FH_MAP.cafe, "카페 '블루아워'", MODERN_CITY_ID, 18, 14, 17, "cc0-bgm-rtp-bks-001");
+  // ── D. 도시 실내 2맵 (실제 번화가 건물 간판과 100% 일치: 카페 '커피공방' · 우리마트) ────
+  createBlankThemedMap(project, FH_MAP.cafe, "카페 '커피공방'", MODERN_CITY_ID, 18, 14, 17, "cc0-bgm-rtp-bks-001");
   const cafeData = execMapTool(project, "build_hand_interior_room", {
     mapId: FH_MAP.cafe,
-    name: "카페 '블루아워'",
+    name: "카페 '커피공방'",
     tileset: MODERN_CITY_ID,
     replace: true,
     layout: { program: "cafe", seed: 5 },
   });
   const cafeMap = project.maps[FH_MAP.cafe]!;
   cafeMap.bgm = { mode: "custom", resourceId: "cc0-bgm-rtp-bks-001" };
+  // 아침 08:00에도 야경이 고정되던 밤 창문(mc-in-mci-window-city)을 주간 공원 창문(mc-in-ogv2-mci-window-day-park)으로 교체해 시간대 조명이 자연스럽게 먹도록 한다.
+  swapStructureKitTiles(project.tilesets[MODERN_CITY_ID]!, cafeMap, "mc-in-mci-window-city", "mc-in-ogv2-mci-window-day-park");
   const cafeExit = extractPrimaryExit(cafeData, cafeMap, project);
   const cafeEntry = findInteriorEntryFromExit(project, cafeMap, cafeExit);
   const cafeReach = reachablePassableSet(project, cafeMap, cafeEntry);
 
-  createBlankThemedMap(project, FH_MAP.konbini, "24시 편의점 '별빛마트'", MODERN_CITY_ID, 18, 14, 17, "cc0-bgm-rtp-twn-001");
+  createBlankThemedMap(project, FH_MAP.konbini, "우리마트", MODERN_CITY_ID, 18, 14, 17, "cc0-bgm-rtp-twn-001");
   const konbiniData = execMapTool(project, "build_hand_interior_room", {
     mapId: FH_MAP.konbini,
-    name: "24시 편의점 '별빛마트'",
+    name: "우리마트",
     tileset: MODERN_CITY_ID,
     replace: true,
     layout: { program: "konbini", seed: 6 },
@@ -494,8 +540,8 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
       });
 
   project.maps[FH_MAP.downtown]!.events.push(
-    makeTransferEvent("fh_tr_dt_to_cafe", "카페 '블루아워' 들어가기", cafeDoorAccess, FH_MAP.cafe, cafeEntry, "up"),
-    makeTransferEvent("fh_tr_dt_to_konbini", "24시 편의점 들어가기", konbiniDoorAccess, FH_MAP.konbini, konbiniEntry, "up"),
+    makeTransferEvent("fh_tr_dt_to_cafe", "카페 '커피공방' 들어가기", cafeDoorAccess, FH_MAP.cafe, cafeEntry, "up"),
+    makeTransferEvent("fh_tr_dt_to_konbini", "우리마트 들어가기", konbiniDoorAccess, FH_MAP.konbini, konbiniEntry, "up"),
   );
   project.maps[FH_MAP.cafe]!.events.push(
     makeTransferEvent(
@@ -530,6 +576,9 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
     "cc0-bgm-rtp-prk-001",
   );
   paintRiversidePromenade(project, riverparkMap, { seed: 7 });
+  // 10월 가을 강변공원 시즌 정합: 봄 벚꽃(mc-prop-blossom-a/b)을 황금빛 은행나무(mc-prop-ginkgo-a)로 통일한다.
+  swapStructureKitTiles(project.tilesets[MODERN_CITY_ID]!, riverparkMap, "mc-prop-blossom-a", "mc-prop-ginkgo-a");
+  swapStructureKitTiles(project.tilesets[MODERN_CITY_ID]!, riverparkMap, "mc-prop-blossom-b", "mc-prop-ginkgo-a");
   const riverparkCenter = nearestPassable(project, riverparkMap, { x: 18, y: 14 });
   const riverparkReach = reachablePassableSet(project, riverparkMap, riverparkCenter);
   const riverparkExit = nearestPassable(
@@ -642,11 +691,14 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
   const plzUsed = new Set<string>(plazaMap.events.map((e) => `${e.x},${e.y}`));
   plzUsed.add(`${plazaStart.x},${plazaStart.y}`);
   plzUsed.add(`${plazaSouthGate.x},${plazaSouthGate.y}`);
-  const plazaNotice = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaStart.x - 3, y: plazaStart.y - 2 });
-  const plazaYuna = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaStart.x + 2, y: plazaStart.y - 2 });
-  const plazaDohyun = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaStart.x + 6, y: plazaStart.y - 4 });
-  const plazaSora = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaStart.x - 6, y: plazaStart.y - 4 });
-  const plazaMinjae = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaStart.x - 3, y: plazaStart.y - 5 });
+  const plazaCenterAnchor = mainClassDoor
+    ? { x: Math.max(12, mainClassDoor.x - 4), y: mainClassDoor.y + 1 }
+    : { x: plazaStart.x + 2, y: Math.max(15, plazaStart.y - 12) };
+  const plazaNotice = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaStart.x, y: Math.max(18, plazaStart.y - 7) });
+  const plazaYuna = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaCenterAnchor.x, y: plazaCenterAnchor.y });
+  const plazaDohyun = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaCenterAnchor.x + 5, y: plazaCenterAnchor.y + 1 });
+  const plazaSora = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaCenterAnchor.x - 4, y: plazaCenterAnchor.y + 1 });
+  const plazaMinjae = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaStart.x + 1, y: Math.max(18, plazaStart.y - 9) });
 
   // 4) Rooftop
   const roofUsed = new Set<string>([

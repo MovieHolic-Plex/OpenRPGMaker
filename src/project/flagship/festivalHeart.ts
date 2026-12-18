@@ -291,7 +291,7 @@ function advanceOneSlot(spots: FestivalHeartMapSpots): Command[] {
         { kind: "setTime", hour: 17, minute: 0 } as Command,
         clearTint(300),
         wait(280),
-        toastMsg("방과후 · 노을 (17:00)", "유나(옥상)·도현(카페)·소라(강변)로 이동했다. (남은 행동 2칸)"),
+        toastMsg("방과후 · 노을 (17:00)", "유나(옥상)·도현(커피공방)·소라(강변공원)에 있다."),
         ...buildD4DoubleBookingCheck(spots),
       ],
       [
@@ -302,7 +302,7 @@ function advanceOneSlot(spots: FestivalHeartMapSpots): Command[] {
             { kind: "setTime", hour: 20, minute: 0 } as Command,
             clearTint(300),
             wait(280),
-            toastMsg("가을 밤 (20:00)", "유나(교정)·도현(강변)·소라(편의점)에 있다. (남은 행동 1칸)"),
+            toastMsg("가을 저녁 (20:00)", "유나(교정)·도현(강변공원)·소라(우리마트)에 있다."),
           ],
           [
             // slot >= 3 → 하루 마감 → 다음 날 아침 08:00 (일일 선물 제한 리셋)
@@ -388,15 +388,15 @@ function setupDatabaseAndState(project: Project): void {
   delete project.system.initialTroopId;
   project.session = { ...project.session, partyActorIds: [hero.id] };
 
-  // 선물 & 키 아이템
+  // 선물 & 키 아이템 (우리마트·커피공방에서 실제로 살 수 있는 현실적인 간식·소품)
   project.database.items = [
-    makeGiftItem(FH_ITEM.strawberrySando, "딸기 산도", 3500, "생크림과 제철 딸기가 꽉 찬 한정판 샌드위치. 한유나가 눈이 반짝일 최애 간식!"),
-    makeGiftItem(FH_ITEM.tunaOnigiri, "참치마요 삼각김밥", 2000, "따끈하고 든든한 편의점 스테디셀러. 채소라의 작업 중 소울푸드!"),
-    makeGiftItem(FH_ITEM.guitarPick, "빈티지 기타 피크", 3000, "손에 착 감기는 톨텍스 피크. 서도현 선배가 무대 전 꼭 챙기는 애정템!"),
-    makeGiftItem(FH_ITEM.americano, "아이스 아메리카노", 2500, "카페 '블루아워' 원두로 내린 깔끔한 커피. 도현과 유나 모두 좋아한다."),
-    makeGiftItem(FH_ITEM.sparkler, "스파클러 불꽃세트", 4000, "손에 들고 터뜨리는 미니 불꽃놀이. 누구에게 건네도 축제 기분이 확 살아난다!"),
+    makeGiftItem(FH_ITEM.strawberrySando, "딸기 생크림 샌드위치", 3500, "생크림과 제철 딸기가 꽉 찬 마트 베이커리 한정 간식. 한유나가 당 떨어질 때 제일 좋아한다."),
+    makeGiftItem(FH_ITEM.tunaOnigiri, "참치마요 삼각김밥", 1800, "따끈하고 든든한 스테디셀러. 채소라가 미술부 작업과 마트 일손 돕기 사이에 자주 챙겨 먹는다."),
+    makeGiftItem(FH_ITEM.guitarPick, "따뜻한 유자꿀차", 2200, "쌀쌀한 10월 저녁, 보컬·기타 연습으로 칼칼한 목을 달래 주는 서도현 선배의 단골 음료."),
+    makeGiftItem(FH_ITEM.americano, "아이스 아메리카노", 2500, "카페 '커피공방'에서 갓 내린 깔끔한 아메리카노. 도현 선배와 유나 모두 좋아한다."),
+    makeGiftItem(FH_ITEM.sparkler, "손불꽃 스파클러", 3000, "불꽃축제 시즌에 맞춰 마트 계산대 앞에서 파는 미니 불꽃놀이 세트."),
     {
-      ...makeGiftItem(FH_ITEM.festivalBudget, "축제 예산 봉투 (5만 원)", 0, "한유나가 다짜고짜 떠안긴 축제 기획부 예산 봉투. '절대 잃어버리지 마!'라고 적혀 있다."),
+      ...makeGiftItem(FH_ITEM.festivalBudget, "축제 준비 바인더", 0, "한빛시 강변 불꽃축제 학생 부스 발주표와 동선 체크리스트가 꼼꼼히 정리된 파일."),
       consumable: false,
       occasion: "never",
     },
@@ -418,7 +418,7 @@ function setupDatabaseAndState(project: Project): void {
     [FH_SW.dohyunEvent1, "서도현 기타 합주 이벤트 완료"],
     [FH_SW.dohyunEvent2, "서도현 카페 음악 고민 이벤트 완료"],
     [FH_SW.dohyunEvent3, "서도현 고백 전야 이벤트 완료"],
-    [FH_SW.soraEvent1, "채소라 편의점 야간 알바 이벤트 완료"],
+    [FH_SW.soraEvent1, "채소라 우리마트 저녁 일손 이벤트 완료"],
     [FH_SW.soraEvent2, "채소라 강변 스케치 이벤트 완료"],
     [FH_SW.soraEvent3, "채소라 고백 전야 이벤트 완료"],
     [FH_SW.giftedYunaToday, "오늘 한유나 선물 완료"],
@@ -545,9 +545,9 @@ function configureSystemAndTitle(project: Project): void {
         { kind: "variable", variableId: FH_VAR.empathy, op: ">=", value: 2 },
       ],
       epilogue: [
-        { kind: "say", speaker: "한유나", text: "바보야... 작년엔 혼자 다 떠안다가 망쳤는데, 올해는 네가 옆에 있어서 웃으면서 끝냈잖아." },
-        { kind: "say", speaker: "한시우", text: "내년 축제도, 그다음 가을도 — 제일 먼저 내 손 잡아 줄래?" },
-        { kind: "say", speaker: "한유나", text: "...응! 기획부장 권한으로, 앞으로 네 옆자리는 영구 예약이야!" },
+        { kind: "say", speaker: "한유나", text: "바보야... 작년엔 혼자 다 끌어안다가 망쳤는데, 올해는 네가 옆에 있어서 처음으로 웃으면서 끝냈어." },
+        { kind: "say", speaker: "한시우", text: "축제가 끝나고 평범한 하굣길이 돌아와도... 계속 지금처럼 같이 걸어도 될까?" },
+        { kind: "say", speaker: "한유나", text: "...응. 나도, 이번 가을이 끝나지 않았으면 좋겠다고 계속 생각했어." },
       ],
       presentation: {
         tone: "warm",
@@ -556,15 +556,15 @@ function configureSystemAndTitle(project: Project): void {
         badge: "TRUE ENDING · YUNA",
         kicker: "D-DAY · 한빛고 옥상, 불꽃 아래에서",
         finalTitle: "노을빛 약속",
-        summary: "함께 뛰어준 7일이 작년의 후회를 가장 빛나는 기억으로 바꿨다.\n딸기 산도 두 개와 옥상 불꽃놀이, 그리고 두 사람의 첫날.",
+        summary: "함께 뛰어준 일주일이 작년의 후회를 가장 빛나는 기억으로 바꿨다.\n딸기 샌드위치 두 개와 옥상 불꽃놀이, 그리고 두 사람의 가을.",
         portraits: "none",
         textSide: "left",
         credits: [
           "D-7: 축제의 밤에 고백할게!",
           "TRUE ENDING 1/6 — 한유나 · 노을빛 약속",
           "",
-          "함께 뛰어준 7일이 작년의 후회를 가장 빛나는 기억으로 바꿨다.",
-          "딸기 산도 두 개와 불꽃놀이, 그리고 두 사람의 첫날.",
+          "함께 뛰어준 일주일이 작년의 후회를 가장 빛나는 기억으로 바꿨다.",
+          "딸기 샌드위치 두 개와 불꽃놀이, 그리고 두 사람의 가을.",
         ].join("\n"),
       },
     },
@@ -577,9 +577,9 @@ function configureSystemAndTitle(project: Project): void {
         { kind: "variable", variableId: FH_VAR.courage, op: ">=", value: 2 },
       ],
       epilogue: [
-        { kind: "say", speaker: "서도현", text: "기타 접으려던 거, 네가 옥상에서 박자 맞춰 준 날 이미 취소했어." },
-        { kind: "say", speaker: "한시우", text: "선배 첫 단독 공연 맨 앞줄, 제가 꼭 예매할게요." },
-        { kind: "say", speaker: "서도현", text: "예매는 무슨. 초대석 1번은 원래부터 네 거였는데. 오늘 밤 같이 걸을까?" },
+        { kind: "say", speaker: "서도현", text: "졸업하면 기타 접으려던 거, 네가 옥상에서 박자 맞춰 준 날 이미 마음 바꿨어." },
+        { kind: "say", speaker: "한시우", text: "선배 다음 공연도 맨 앞줄에서 꼭 들을게요." },
+        { kind: "say", speaker: "서도현", text: "고마워. 무대 정리 끝나면 따뜻한 유자차 한 잔 사 줄게. 오늘 밤 좀 더 걷자." },
       ],
       presentation: {
         tone: "warm",
@@ -588,7 +588,7 @@ function configureSystemAndTitle(project: Project): void {
         badge: "TRUE ENDING · DOHYUN",
         kicker: "D-DAY · 강변 앙코르 무대 위에서",
         finalTitle: "끝나지 않을 앙코르",
-        summary: "멈출 뻔했던 기타 선율이 강변 불꽃과 함께 다시 울려 퍼졌다.\n빈티지 피크 하나에 담긴 두 사람의 다음 계절.",
+        summary: "멈출 뻔했던 기타 선율이 강변 불꽃과 함께 다시 울려 퍼졌다.\n따뜻한 유자꿀차처럼 번져 가는 두 사람의 다음 계절.",
         portraits: "none",
         textSide: "left",
         credits: [
@@ -596,7 +596,7 @@ function configureSystemAndTitle(project: Project): void {
           "TRUE ENDING 2/6 — 서도현 · 끝나지 않을 앙코르",
           "",
           "멈출 뻔했던 기타 선율이 강변 불꽃과 함께 다시 울려 퍼졌다.",
-          "빈티지 피크 하나에 담긴 두 사람의 다음 계절.",
+          "따뜻한 유자꿀차처럼 번져 가는 두 사람의 다음 계절.",
         ].join("\n"),
       },
     },
@@ -609,9 +609,9 @@ function configureSystemAndTitle(project: Project): void {
         { kind: "variable", variableId: FH_VAR.sense, op: ">=", value: 2 },
       ],
       epilogue: [
-        { kind: "say", speaker: "채소라", text: "...야, 그만 쳐다봐. 스케치북에 제일 많이 그린 게 너라는 거 들켰잖아." },
+        { kind: "say", speaker: "채소라", text: "...야, 그만 쳐다봐. 스케치북에 제일 많이 그린 게 너라는 거 다 들켰잖아." },
         { kind: "say", speaker: "한시우", text: "그럼 다음 페이지엔 불꽃 보는 우리 둘 같이 그려 줄래?" },
-        { kind: "say", speaker: "채소라", text: "흥, 참치마요 사 오면 생각해 볼게. ...고마워, 다시 그리고 싶어졌어." },
+        { kind: "say", speaker: "채소라", text: "흥, 참치마요 사 오면 생각해 볼게. ...고마워, 다시 그림 그리는 게 재밌어졌어." },
       ],
       presentation: {
         tone: "warm",
@@ -620,14 +620,14 @@ function configureSystemAndTitle(project: Project): void {
         badge: "TRUE ENDING · SORA",
         kicker: "D-DAY · 초롱불 강변 벤치에서",
         finalTitle: "스케치북의 첫 페이지",
-        summary: "야간 편의점 형광등 아래서 시작된 인연이 불꽃빛 수채화로 번졌다.\n닫혀 있던 스케치북의 새 페이지가 지금 막 열렸다.",
+        summary: "저녁 마트 불빛 아래서 시작된 인연이 불꽃빛 수채화로 번졌다.\n닫혀 있던 스케치북의 새 페이지가 지금 막 열렸다.",
         portraits: "none",
         textSide: "right",
         credits: [
           "D-7: 축제의 밤에 고백할게!",
           "TRUE ENDING 3/6 — 채소라 · 스케치북의 첫 페이지",
           "",
-          "야간 편의점 형광등 아래서 시작된 인연이 불꽃빛 수채화로 번졌다.",
+          "저녁 마트 불빛 아래서 시작된 인연이 불꽃빛 수채화로 번졌다.",
           "닫혀 있던 스케치북의 새 페이지가 지금 막 열렸다.",
         ].join("\n"),
       },
@@ -741,25 +741,25 @@ const GIFT_PREFS: Readonly<Record<"yuna" | "dohyun" | "sora", GiftPrefs>> = {
 
 const GIFT_RESPONSES: Readonly<Record<"yuna" | "dohyun" | "sora", GiftResponses>> = {
   yuna: {
-    loved: "헐, 이거 딸기 산도잖아?! 오늘 당 떨어졌는데 어떻게 알았어... 진짜 센스 최고!",
+    loved: "헐, 이거 우리마트 딸기 샌드위치잖아?! 오늘 당 떨어졌는데 어떻게 알았어... 진짜 고마워!",
     liked: "와, 고마워 시우야! 준비하느라 지쳤는데 힘이 확 난다!",
     neutral: "어, 나 주는 거야? 챙겨 줘서 고마워!",
-    alreadyGifted: "오늘 벌써 선물 받았잖아~ 마음만으로도 충분해!",
-    noItems: "편의점 '별빛마트'에서 간식이나 소품을 사 오면 선물할 수 있어!",
+    alreadyGifted: "오늘 벌써 간식 받았잖아~ 마음만으로도 충분해!",
+    noItems: "번화가 '우리마트'에서 간식을 사 오면 건네 줄 수 있다.",
   },
   dohyun: {
-    loved: "오... 이 빈티지 피크, 내가 딱 찾던 두께잖아. 시우 너, 내 취향 제대로 꿰뚫었네?",
-    liked: "고마워, 시우야. 마침 목 말랐는데 센스 있네.",
+    loved: "오... 따뜻한 유자꿀차잖아. 마침 연습하느라 목이 좀 칼칼했는데, 시우 너 센스 진짜 좋다.",
+    liked: "고마워, 시우야. 마침 목 말랐는데 잘 마실게.",
     neutral: "오, 나한테? 고맙게 받을게.",
-    alreadyGifted: "오늘은 이미 받았어. 네 마음은 잘 받아 뒀으니까 걱정 마.",
-    noItems: "번화가 편의점에서 기타 피크나 커피를 사 올 수 있을 거야.",
+    alreadyGifted: "오늘은 아까 챙겨 줬잖아. 고마워, 시우야.",
+    noItems: "번화가 '우리마트'에서 따뜻한 음료나 커피를 사 올 수 있다.",
   },
   sora: {
-    loved: "...잠깐, 참치마요? 내가 제일 좋아하는 건 줄 어떻게 알고... 뭐, 잘 먹을게. 고마워.",
+    loved: "...잠깐, 참치마요? 작업하다 배고플 때 딱 먹는 건데 어떻게 알았어. ...잘 먹을게, 고마워.",
     liked: "어... 의외로 센스 있네. 잘 쓸게.",
     neutral: "굳이 나한테까지... 뭐, 받긴 받을게.",
-    alreadyGifted: "하루에 두 번씩 주면 부담스럽거든? 내일 와.",
-    noItems: "편의점 매대에 맛있는 거 많던데. 특히 삼각김밥.",
+    alreadyGifted: "하루에 두 번씩 챙겨 주면 부담스럽거든? 내일 와.",
+    noItems: "우리마트 매대에 간식 많던데. 특히 참치마요 삼각김밥.",
   },
 };
 
@@ -826,20 +826,20 @@ function buildGiftCommand(target: "yuna" | "dohyun" | "sora"): Command {
 function buildJealousyRecoveryBranch(target: "yuna" | "dohyun" | "sora"): Command[] {
   const targetNum = target === "yuna" ? 1 : target === "dohyun" ? 2 : 3;
   const lovedItem = target === "yuna" ? FH_ITEM.strawberrySando : target === "dohyun" ? FH_ITEM.guitarPick : FH_ITEM.tunaOnigiri;
-  const lovedName = target === "yuna" ? "딸기 산도" : target === "dohyun" ? "빈티지 기타 피크" : "참치마요 삼각김밥";
+  const lovedName = target === "yuna" ? "딸기 생크림 샌드위치" : target === "dohyun" ? "따뜻한 유자꿀차" : "참치마요 삼각김밥";
 
   const coldLine =
     target === "yuna"
-      ? "...어, 시우야. D-4 저녁엔 바빴던 거지? 괜찮아, 나 혼자서도 다 정리했어..."
+      ? "...어, 시우야. 어제 중간 점검 때 바빴던 거지? 괜찮아, 나 혼자서도 다 정리했어..."
       : target === "dohyun"
-        ? "아, 시우. 그날 6시에 못 온 거 신경 쓰지 마. 그냥 조금... 아쉬웠을 뿐이야."
-        : "...뭐야, 이제 와서. 그날 약속 까먹고 다른 사람한테 갔잖아. 됐어, 말 걸지 마.";
+        ? "아, 시우. 어제 카페에 못 온 거 신경 쓰지 마. 그냥 조금... 아쉬웠을 뿐이야."
+        : "...뭐야, 이제 와서. 어제 강변에서 색감 같이 봐 달랬는데 다른 데 갔잖아. 됐어, 말 걸지 마.";
 
   const forgiveLine =
     target === "yuna"
-      ? "...진짜? 내가 제일 신경 쓰였다고? 바보, 진작 그렇게 말하지... 좋아, 용서해 줄게!"
+      ? "...진짜? 미안해서 일부러 이거까지 사 온 거야? 바보, 그렇게 말하면 화를 못 내잖아... 좋아, 풀렸어!"
       : target === "dohyun"
-        ? "하하, 그렇게까지 진심으로 사과하면 내가 더 미안해지잖아. 알았어, 풀렸어."
+        ? "하하, 유자차까지 들고 그렇게 진심으로 사과하면 내가 더 미안해지잖아. 알았어, 풀렸어."
         : "...참치마요 들고 그렇게 쩔쩔매면 어떻게 계속 화를 내. 흥, 이번 한 번만 봐줄게.";
 
   return [
@@ -901,36 +901,35 @@ function buildD4DoubleBookingCheck(spots: FestivalHeartMapSpots): Command[] {
           setSw(FH_SW.d4JealousyDone, true),
           playSe(FH_AUDIO.seShock),
           shake(260),
-          // 빈 방에 유령 흉상이 갑자기 뜨지 않도록 도착 알림은 전부 스마트폰 메신저 형식으로 표시한다.
+          // D-4 중간 점검일: 축제 준비 마감 직전, 친해진 동료들의 긴급 도움 요청이 같은 시각에 겹친다.
           ifCond(
             stageAtLeast(FH_VAR.jealousCount, 3),
             [
-              ...narrate("【스마트폰 알림 ×3 · D-4 17:00】\n단톡방과 개인 메시지가 동시에 울렸다!\n강민재: \"야 한시우!! 대형 사고다! 세 사람한테 저녁 6시 약속이 한꺼번에 겹쳤어! 트리플 부킹이라고!!\""),
+              ...narrate("【스마트폰 알림 ×3 · D-4 중간 점검일 17:00】\n방과후가 되자마자 단톡방과 개인 메시지가 동시에 울렸다!\n강민재: \"야 한시우! 중간 점검 날이라 다들 비상 걸렸어. 세 사람한테 한꺼번에 호출 왔는데 어떡하냐?!\""),
             ],
             [
-              ...narrate("【스마트폰 알림 ×2 · D-4 17:00】\n화면 위로 메시지가 동시에 두 통 날아들었다!\n강민재: \"야 한시우!! 큰일 났다! 두 사람한테 저녁 6시 약속이 겹쳤어! 더블부킹이라고!!\""),
+              ...narrate("【스마트폰 알림 ×2 · D-4 중간 점검일 17:00】\n방과후가 되자마자 메시지가 동시에 두 통 날아들었다!\n강민재: \"야 한시우! 중간 점검 날이라 다들 급하게 찾는다. 둘 다 지금 당장 와 달래!\""),
             ],
           ),
           ifCond(stageAtLeast(FH_VAR.affYuna, 20), [
-            ...narrate("【메신저 · 한유나】\n\"시우야! 오늘 6시에 옥상에서 타임테이블 같이 보기로 했잖아— 잠깐, 다른 약속도 있어?\""),
+            ...narrate("【메신저 · 한유나】\n\"시우야! 조명 업체에서 동선 급하게 바꿔야 한대. 옥상에서 강변 위치 보면서 같이 확인 좀 해 줄 수 있어?\""),
           ]),
           ifCond(stageAtLeast(FH_VAR.affDohyun, 20), [
-            ...narrate("【메신저 · 서도현】\n\"어, 시우. 6시에 카페 '블루아워'에서 기타 편곡 들려주기로 한 거 기억하지?\""),
+            ...narrate("【메신저 · 서도현】\n\"시우야, 앙코르 편곡 녹음본 방금 뽑았는데 제일 먼저 네 의견 듣고 싶어. 지금 커피공방으로 잠깐 올 수 있어?\""),
           ]),
           ifCond(stageAtLeast(FH_VAR.affSora, 20), [
-            ...narrate("【메신저 · 채소라】\n\"...나도 6시에 강변공원 벤치에서 스케치 모델 해 주기로 했는데. 설마 겹친 거야?\""),
+            ...narrate("【메신저 · 채소라】\n\"...야, 포스터 인쇄 넘기기 전에 강변 저녁 빛이랑 색감 최종 대조해야 해. 강변 벤치로 잠깐만 와 줄래?\""),
           ]),
           choices([
             {
               text: "한유나가 기다리는 옥상으로 달려간다",
               then: [
-                // transfer는 이전 맵 이벤트 인터프리터를 종료하므로, 도착 맵 오토런 스위치로 후속 씬을 매끄럽게 인계한다!
                 setSw(FH_SW.d4DateYuna, true),
                 transfer(FH_MAP.rooftop, Math.max(2, spots.rooftopYuna.x - 1), spots.rooftopYuna.y, "right", "black"),
               ],
             },
             {
-              text: "서도현 선배가 기다리는 카페 '블루아워'로 달려간다",
+              text: "서도현 선배가 기다리는 카페 '커피공방'으로 달려간다",
               then: [
                 setSw(FH_SW.d4DateDohyun, true),
                 transfer(FH_MAP.cafe, spots.cafeEntry.x, spots.cafeEntry.y, "up", "black"),
@@ -1037,47 +1036,47 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
   const riverpark = project.maps[FH_MAP.riverpark]!;
 
   // ── 1. 2학년 3반 교실 (`fh_classroom`) ───────────────────────────────────
-  // (a) 첫 60초 후킹 오프닝 오토런: 이름 확인(선택) → 유나 5만원 예산 봉투 난입 → 부실로 이동
+  // (a) 현실적인 고교 도입 오토런: 9월 전학 후 한 달 반 · 반 대표 준비위원 선발 → 유나 바인더 전달 → 부실 회의 이동
   const openingCmds: Command[] = [
     textAtBottom(),
     setSw(FH_SW.openingDone, true),
     setVar(FH_VAR.day, "=", 1),
     setVar(FH_VAR.slot, "=", 0),
-    setVar(FH_VAR.money, "=", 5000),
-    { kind: "changeGold", op: "=", amount: 5000 } as Command,
+    setVar(FH_VAR.money, "=", 8000),
+    { kind: "changeGold", op: "=", amount: 8000 } as Command,
     {
       kind: "locationBanner",
       title: "2학년 3반 교실",
-      eyebrow: "D-7 · 아침",
-      subtitle: "한빛고 가을 불꽃축제 일주일 전",
+      eyebrow: "10월 · D-7 아침",
+      subtitle: "한빛시 가을 불꽃축제 학생 부스 준비 첫날",
       theme: "cinematic",
       durationMs: 2400,
       wait: false,
     } as Command,
-    ...say("minjae", "오, 전학생! 멍 때리지 마, 오늘부터 축제 준비 주간인 거 알지? 일단 이름표부터 확인하자!", "happy"),
+    ...say("minjae", "야, 9월에 전학 와서 겨우 학교 적응했더니 바로 축제 준비위원 뽑힌 거 실화냐? 일단 반 대표 명찰 이름부터 확인해 봐!", "happy"),
     choices([
       {
         text: "그대로 '한시우'로 시작하기",
-        then: [...say("siwoo", "한시우 맞잖아. 근데 축제 준비 주간이면 수업은 빼 주는 거야?", "base")],
+        then: [...say("siwoo", "한시우 맞지. 근데 우리 학교가 한빛시 강변 불꽃축제 학생 부스까지 맡는 줄은 몰랐어.", "base")],
       },
       {
         text: "내 이름을 직접 입력할래!",
         then: [
           { kind: "enterHeroName", actorId: DEFAULT_ACTOR_ID, maxLength: 6, showInitialName: true, presentation: "window" } as Command,
-          ...say("minjae", "오케이, 완벽해! 이제 진짜 한빛고 2학년 3반 멤버네!", "happy"),
+          ...say("minjae", "오케이, 명찰 인쇄 완료! 이제 빼도 박도 못하는 2학년 3반 준비위원이네!", "happy"),
         ],
       },
     ]),
     playSe(FH_AUDIO.seShock),
     shake(220),
     setSw(FH_SW.yunaEnteredClass, true),
-    ...narrate("드르륵—! 교실 앞문이 시원하게 열리며 한유나가 숨을 헐떡이며 뛰어 들어왔다!"),
-    ...say("yuna", "한시우!! 찾았다! 너 오늘부터 축제 기획부 임시 회계야! 자, 이거 예산 5만 원 봉투!", "surprised"),
+    ...narrate("드르륵—! 교실 문이 열리며 축제 준비위원장 한유나가 서류 바인더를 안고 들어왔다."),
+    ...say("yuna", "시우야! 2학년 3반 대표 맡아 줘서 진짜 고마워. 자, 이거 학생 부스 발주표랑 일정 정리해 둔 준비 바인더야!", "happy"),
     { kind: "changeItem", itemId: FH_ITEM.festivalBudget, op: "+=", amount: 1 } as Command,
     playSe(FH_AUDIO.seItem),
-    toastMsg("『축제 예산 봉투 (5만 원)』 획득!", "한유나에게 반강제로 임명됐다", "item"),
-    ...say("siwoo", "잠깐만요, 부장님?! 저 전학생이라 아직 부실 위치도 모르는데—", "surprised"),
-    ...say("yuna", "괜찮아, 지금 바로 데려가 줄게! 도현 선배랑 소라도 기다리고 있거든. 민재야, 너도 따라와!", "happy"),
+    toastMsg("『축제 준비 바인더』 획득!", "한빛시 불꽃축제 학생 부스 준비 시작", "item"),
+    ...say("siwoo", "어, 안녕 유나야! 마침 어디부터 도우면 될지 궁금했는데.", "base"),
+    ...say("yuna", "지금 별관 기획부실에 도현 선배랑 소라도 모여 있어! 민재 너도 같이 내려와, 첫 회의 시작하자!", "happy"),
     transfer(FH_MAP.clubroom, spots.clubroomEntry.x, spots.clubroomEntry.y, "up", "black"),
   ];
 
@@ -1145,28 +1144,28 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
             ),
             choices([
               {
-                text: "세 사람 공략 팁 알려 줘",
+                text: "다들 요즘 어디서 지내?",
                 then: [
-                  ...say("minjae", "한유나는 '배려'와 딸기 산도! 아침 부실 · 노을 옥상 · 밤 교정 광장에 있어.", "base"),
-                  ...say("minjae", "서도현 선배는 '용기'와 빈티지 기타 피크! 아침 옥상 기타 합주 · 노을 카페 · 밤 강변 무대!", "base"),
-                  ...say("minjae", "채소라는 '센스'와 참치마요 삼각김밥! 아침 부실 · 노을 강변 스케치 · 밤 편의점 알바!", "happy"),
+                  ...say("minjae", "유나는 아침마다 부실에 틀어박혀서 발주표 정리하더라. 방과후엔 바람 쐴 겸 옥상 가고, 저녁엔 교정 부스 자리 체크해. 우리마트 딸기 샌드위치 사 가면 엄청 좋아할걸?", "base"),
+                  ...say("minjae", "도현 선배는 아침엔 옥상에서 기타 튜닝하고, 방과후엔 사촌 형이 하는 '커피공방'에 죽치고 앉아 있어. 저녁엔 강변 무대 음향 체크! 쌀쌀하니까 따뜻한 유자꿀차 챙겨 가면 딱이야.", "base"),
+                  ...say("minjae", "소라는 아침엔 부실에서 포스터 그리고, 노을 질 땐 강변공원 벤치에서 스케치해. 저녁엔 이모네 '우리마트' 일손 돕고 있으니까 참치마요 삼각김밥 하나 슬쩍 건네 봐!", "happy"),
                 ],
               },
               {
-                text: "알바랑 선물은 어디서 챙겨?",
+                text: "용돈이랑 간식은 어디서 챙겨?",
                 then: [
-                  ...say("minjae", "번화가 카페 '블루아워'에서 라떼아트 알바 뛰면 일당이랑 센스 스탯이 같이 올라! 번 돈으로 옆 편의점 '별빛마트'에서 최애 선물을 사면 딱이야.", "happy"),
+                  ...say("minjae", "번화가 카페 '커피공방'에서 도현 선배 사촌 형이 축제 음료 부스 시음 연습이랑 마감 보조 일손을 구한대! 거기 돕고 받은 용돈으로 바로 옆 '우리마트'에서 간식 사면 딱이지.", "happy"),
                 ],
               },
               {
-                text: "D-4 더블부킹 조심하라고?",
+                text: "중간 점검 날 조심할 거 있어?",
                 then: [
-                  ...say("minjae", "어어, 4일차에 두 명 이상 호감도가 20 넘으면 저녁 약속이 겹칠 수 있어. 그때 삐진 사람한테 최애 선물 들고 사과하면 오히려 관계가 깊어진대!", "blush"),
+                  ...say("minjae", "목요일(D-4)이 축제 중간 점검일이라 다들 예민해질 타이밍이야. 혹시 부르는 데가 겹쳐서 못 챙긴 애 있으면, 다음 날 좋아하는 간식 들고 진심으로 사과해 줘!", "blush"),
                 ],
               },
               {
                 text: "고마워, 바로 움직일게!",
-                then: [...say("minjae", "파이팅! 불꽃놀이 밤엔 꼭 옆자리 쟁취해라!", "happy")],
+                then: [...say("minjae", "파이팅! 불꽃놀이 밤엔 후회 없게 제대로 말해 봐!", "happy")],
               },
             ]),
           ],
@@ -1200,7 +1199,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
           ...addPrep(10),
           { kind: "changeItem", itemId: FH_ITEM.strawberrySando, op: "+=", amount: 1 } as Command,
           playSe(FH_AUDIO.seItem),
-          toastMsg("『딸기 산도』 획득!", "유나가 좋아할 간식을 얻었다", "item"),
+          toastMsg("『딸기 생크림 샌드위치』 획득!", "반장이 남겨 둔 간식 쿠폰으로 챙겼다", "item"),
         ],
         [...narrate("깔끔하게 정리된 교탁이다. 반 친구들의 기대가 담긴 축제 신청서가 가지런하다.")],
       ),
@@ -1239,11 +1238,11 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
       durationMs: 2200,
       wait: false,
     } as Command,
-    ...say("yuna", "짜잔! 여기가 일주일 동안 우리 아지트야! 다들 인사해, 2학년 3반 한시우!", "happy"),
-    ...say("dohyun", "안녕, 3학년 서도현이야. 밴드부 무대 음향 맡고 있어. 난 먼저 옥상 올라가서 기타 튜닝하고 있을게!", "happy"),
-    ...say("sora", "...채소라. 미술부 포스터 담당이야. 아침엔 여기 부실에 있고, 노을 질 땐 강변, 밤엔 편의점 알바야.", "base"),
-    ...say("minjae", "와, 라인업 미쳤다! 시우야, 저 앞 화이트보드에서 포스터 검수랑 시간 이동을 챙길 수 있어! 난 교실 먼저 가 있을게!", "happy"),
-    ...say("yuna", "좋아! 다들 자기 파트로 흩어지자! 시우야, D-DAY 밤엔 강변 불꽃공원에서 최고의 밤을 만드는 거야!", "blush"),
+    ...say("yuna", "다들 모였네! 이번 2학년 3반 준비위원 한시우야. 9월에 전학 왔는데도 눈치 빨라서 엄청 든든할 거야!", "happy"),
+    ...say("dohyun", "어, 시우 반가워. 밴드부 3학년 서도현이야. 강변 불꽃축제 학생 무대 음향 맡고 있어. 난 먼저 옥상 올라가서 기타 튜닝 좀 하고 있을게.", "happy"),
+    ...say("sora", "...채소라야. 미술부 포스터 담당. 아침엔 부실에서 작업하고, 저녁엔 이모네 마트 일손 도우러 가니까 급한 건 낮에 말해 줘.", "base"),
+    ...say("minjae", "오, 든든하다! 시우야, 저 앞 화이트보드에 포스터 시안이랑 일정표 붙여 놨대. 난 반 애들 신청서 더 걷어 올게!", "happy"),
+    ...say("yuna", "좋아, 다들 자기 파트 챙기자! 일주일 뒤 금요일 밤, 한빛시 강변 불꽃축제 학생 부스 꼭 멋지게 해내자!", "blush"),
     ...fadeOut(220),
     setSw(FH_SW.clubIntroDone, true),
     clearTint(240),
@@ -1271,13 +1270,13 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
       ...narrate("【한빛고 불꽃축제 D-Day 현황판】\n오늘의 기획부 업무를 선택하거나 시간대를 넘길 수 있다."),
       choices([
         {
-          text: "포스터 3연속 교정 챌린지! (Timed Choice ×3 · 배려↑ · 유나 호감↑)",
+          text: "포스터 최종 오타 교정하기",
           then: [
             setVar(FH_VAR.quizScore, "=", 0),
             ifCond(
               stageIs(FH_VAR.slot, 0),
-              [...say("yuna", "좋아! 인쇄 넘기기 전 최종 3연속 교정 들어간다! 시간 안에 오타랑 함정을 딱 잡아 줘!", "happy"), clearBust()],
-              [...narrate("화이트보드에 유나가 빨간 펜으로 붙여 둔 '최종 포스터 3연속 교정 체크리스트'가 있다. 인쇄 마감 전 틀린 곳을 잡아내자!")],
+              [...say("yuna", "좋아! 인쇄소 넘기기 전에 최종 3가지 항목만 빠르게 검수하자! 마감 직전이라 시간 안에 정확히 잡아 줘!", "happy"), clearBust()],
+              [...narrate("화이트보드에 유나가 빨간 펜으로 붙여 둔 '포스터 최종 교정 체크리스트'가 있다. 인쇄 마감 전 틀린 곳을 잡아내자!")],
             ),
             // Q1: 일시·장소
             m2("Timed Choice", {
@@ -1290,15 +1289,15 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
             // Q2: 오타 검수
             m2("Timed Choice", {
               prompt: "[2/3] 하단 공연 안내문 중 오타와 오류가 없는 문구는?",
-              options: "밴드부 피날래 무대 · 전교생 무료 입장\n밴드부 피날레 무대 · 전교생 무료 입장\n밴드부 피날레 무대 · 전교생 유료(5만원)",
+              options: "밴드부 피날래 무대 · 학생 부스 무료 입장\n밴드부 피날레 무대 · 학생 부스 무료 입장\n밴드부 피날레 무대 · 입장료 5만 원",
               timeLimitMs: 5500,
               resultVariableId: FH_VAR.quizResult,
             }),
             ifCond(stageIs(FH_VAR.quizResult, 2), [playSe(FH_AUDIO.seChime), setVar(FH_VAR.quizScore, "+=", 1)], [playSe(FH_AUDIO.seShock)]),
-            // Q3: 예산 검산
+            // Q3: 현실적인 학생회 부스 지원금 검산 (50만 원)
             m2("Timed Choice", {
-              prompt: "[3/3] 예산 5만 원 중 조명(2만)·인쇄(1.5만)·스파클러(1만) 지출 후 잔액은?",
-              options: "15,000원\n0원\n5,000원",
+              prompt: "[3/3] 학생회 부스 지원금 50만 원 중 조명 대여(20만)·인쇄(15만)·자재(10만) 지출 후 잔액은?",
+              options: "15만 원\n0원\n5만 원",
               timeLimitMs: 6000,
               resultVariableId: FH_VAR.quizResult,
             }),
@@ -1361,19 +1360,19 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
           then: [...advanceOneSlot(spots)],
         },
         {
-          text: "D-DAY 불꽃축제 당일로 이동하기 (D-2·5일차부터 개방)",
+          text: "남은 준비를 마치고 축제 당일 밤으로 넘어가기",
           then: [
             ifCond(
               stageAtLeast(FH_VAR.day, 5),
               [
-                ...narrate("남은 축제 준비를 모두 마치고, 마침내 대망의 D-DAY 밤 강변 불꽃공원으로 향한다!"),
+                ...narrate("남은 이틀 동안 부스 설치와 리허설을 모두 마치고, 마침내 10월의 마지막 금요일 밤 — 한빛 강변 불꽃공원으로 향한다!"),
                 ...fadeOut(280),
                 ...syncClockToDdayNight(),
                 transfer(FH_MAP.riverpark, spots.riverparkEntry.x, spots.riverparkEntry.y, "right", "black"),
                 clearTint(280),
               ],
               [
-                ...narrate("아직 축제가 며칠 더 남았다! 최소 5일차(D-2)까지 학교와 번화가를 돌아다니며 추억과 준비도를 쌓자."),
+                ...narrate("아직 목요일 중간 점검도 끝나지 않았다! 조금 더 학교와 번화가를 돌아다니며 축제 준비를 챙기자."),
               ],
             ),
           ],
@@ -1408,14 +1407,14 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
         ...say("yuna", "어, 시우야! 마침 잘 왔어. 아침부터 타임테이블 때문에 머리가 터질 것 같았거든~", "happy"),
         choices([
           {
-            text: "같이 예산표 정리하며 속마음 듣기 (유나 호감↑ · 준비도↑)",
+            text: "같이 발주표 정리하며 이야기 듣기",
             then: [
               ifCond(
                 swOff(FH_SW.yunaEvent1),
                 [
                   setSw(FH_SW.yunaEvent1, true),
-                  ...say("yuna", "사실... 작년 축제 때 내가 혼자 다 끌어안다가 조명 발주를 놓쳤거든. 애들한테 너무 미안했어.", "sad"),
-                  ...say("siwoo", "올해는 혼자가 아니잖아. 빠진 거 있으면 내가 같이 뛰어다닐게.", "base"),
+                  ...say("yuna", "사실... 작년 학생 부스 맡았을 때 내가 혼자 다 끌어안다가 조명 발주를 놓쳤거든. 애들한테 너무 미안했어.", "sad"),
+                  ...say("siwoo", "올해는 혼자가 아니잖아. 목요일 중간 점검 때도 빠진 거 있으면 내가 같이 뛰어다닐게.", "base"),
                   ...say("yuna", "...너 진짜 반칙이야. 그렇게 담백하게 말해 주면 눈물 나려고 하잖아.", "blush"),
                   ...addAffection("yuna", 11),
                   ...addStat("empathy", 1),
@@ -1441,7 +1440,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
             ...say("yuna", "시우야! 여기 옥상 난간에 서면 강변 불꽃공원 무대가 저 멀리까지 다 보여!", "happy"),
             choices([
               {
-                text: "유나와 나란히 서서 노을 바라보기 (유나 호감↑ · 배려↑)",
+                text: "유나와 나란히 서서 노을 바라보기",
                 then: [
                   ifCond(
                     swOff(FH_SW.yunaEvent2),
@@ -1469,7 +1468,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
             ...say("yuna", "밤바람 진짜 시원하지 않아? 가로등 켜진 교정 보니까 진짜 축제 코앞인 게 실감 나!", "happy"),
             choices([
               {
-                text: "교정 부스 동선 같이 점검하기 (유나 호감↑ · 준비도↑)",
+                text: "교정 부스 동선 같이 점검하기",
                 then: [
                   ifCond(
                     swOff(FH_SW.yunaEvent3),
@@ -1532,7 +1531,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
   plaza.events.push(
     propHotspotEvent("fh_ev_plaza_notice", "한빛고 축제 안내판", spots.plazaNotice, [
       textAtBottom(),
-      ...narrate("【한빛고 캠퍼스 & 시간대별 활동 안내】\n• 아침(08:00): 유나·소라(부실) / 도현(옥상) / 민재(교실)\n• 방과후(17:00): 유나(옥상) / 도현(카페) / 소라(강변) / 민재(교정)\n• 밤(20:00): 유나(교정) / 도현(강변) / 소라(편의점) / 민재(번화가)"),
+      ...narrate("【한빛고 축제 준비위원회 일정 안내】\n• 아침(08:00): 유나·소라(부실) / 도현(옥상) / 민재(교실)\n• 방과후(17:00): 유나(옥상) / 도현(커피공방) / 소라(강변공원) / 민재(교정)\n• 저녁(20:00): 유나(교정) / 도현(강변공원) / 소라(우리마트) / 민재(번화가)"),
     ]),
   );
 
@@ -1568,7 +1567,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
             ...say("dohyun", "어, 시우 올라왔네. 마침 피날레 곡 브릿지 부분 박자 맞춰 줄 사람이 필요했는데.", "happy"),
             choices([
               {
-                text: "기타 3마디 리듬 콤보 도전! (미니게임 ×3 · 용기↑ · 도현 호감↑)",
+                text: "기타 3마디 리듬 맞춰 보기",
                 then: [
                   setVar(FH_VAR.comboScore, "=", 0),
                   ...say("dohyun", "인트로·브릿지·피날레 3마디 연속으로 간다! 갈수록 템포가 빨라지니까 집중해. 하나, 둘, 셋—!", "happy"),
@@ -1644,24 +1643,24 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                 ],
               },
               { text: "선물 건네기", then: [buildGiftCommand("dohyun")] },
-              { text: "바람 쐬고 내려갈게요!", then: [...say("dohyun", "응, 방과후엔 카페 '블루아워'에서 가사 쓸 거니까 시간 되면 들러.", "happy")] },
+              { text: "바람 쐬고 내려갈게요!", then: [...say("dohyun", "응, 방과후엔 사촌 형이 하는 '커피공방'에서 가사 쓸 거니까 시간 되면 들러.", "happy")] },
             ]),
           ],
           [
             ifCond(
               stageIs(FH_VAR.slot, 1),
               [
-                ...say("dohyun", "어, 시우. 여기 아메리카노 향 좋지? 가사 막힐 때마다 이 구석 자리에 앉아 있거든.", "base"),
+                ...say("dohyun", "어, 시우. 여기 커피공방 원두 향 좋지? 사촌 형 가게라 가사 막힐 때마다 이 구석 자리에 앉아 있거든.", "base"),
                 choices([
                   {
-                    text: "새 곡 가사 같이 떠올려 보기 (도현 호감↑ · 용기↑)",
+                    text: "새 곡 가사 같이 떠올려 보기",
                     then: [
                       ifCond(
                         swOff(FH_SW.dohyunEvent2),
                         [
                           setSw(FH_SW.dohyunEvent2, true),
-                          ...say("siwoo", "'일주일 뒤 터질 불꽃보다 네 눈빛이 더 눈부셔'... 좀 오글거리나요?", "blush"),
-                          ...say("dohyun", "...아니, 딱 좋아. 지금 그 한 줄, 내 노래 후렴에 넣어도 돼?", "blush"),
+                          ...say("siwoo", "'일주일 뒤 터질 불꽃보다 네 눈빛이 더 선명해'... 좀 오글거리나요?", "blush"),
+                          ...say("dohyun", "...아니, 딱 좋아. 지금 그 한 줄 후렴에 넣어서 목요일 중간 점검 때 데모 들려줄게.", "blush"),
                           ...addAffection("dohyun", 11),
                           ...addStat("courage", 1),
                           ...addPrep(8),
@@ -1683,7 +1682,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                 ...say("dohyun", "강바람 맞으며 앰프 울려 보니까 진짜 공연장 같네. 시우야, 밸런스 좀 들어 줄래?", "happy"),
                 choices([
                   {
-                    text: "밤 무대 사운드 체크 돕기 (도현 호감↑ · 용기↑ · 준비도↑)",
+                    text: "강변 무대 사운드 체크 돕기",
                     then: [
                       ifCond(
                         swOff(FH_SW.dohyunEvent3),
@@ -1749,21 +1748,21 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
   // ── 5. 한빛역 앞 번화가 (`fh_downtown`) ───────────────────────────────────
   // 강민재는 밤(20:00) 스케줄로 번화가에 자동 이동 — 정적 클론 제거!
 
-  // ── 6. 카페 '블루아워' (`fh_cafe`) ────────────────────────────────────────
-  // (a) 2단계 바리스타 알바 (스팀 온도 + 하트 라떼아트 `actionGauge` ×2 · 성공/실패 차등 보상!)
+  // ── 6. 카페 '커피공방' (`fh_cafe`) ────────────────────────────────────────
+  // (a) 축제 음료 부스 시음 연습 & 마감 보조 (도현 사촌 형 가게 · 팁 문화 대신 현실적인 단기 보조 일당!)
   cafe.events.push(
-    propHotspotEvent("fh_ev_cafe_counter", "에스프레소 바 · 바리스타 알바", spots.cafeCounter, [
+    propHotspotEvent("fh_ev_cafe_counter", "커피공방 카운터 · 음료 부스 실습", spots.cafeCounter, [
       textAtBottom(),
-      ...narrate("【카페 '블루아워' 바리스타 단기 알바】\n1단계 우유 스팀 + 2단계 하트 붓기! 2연속 성공 시 팁 포함 2,500원, 실패 시 거품 정리비 차감!"),
+      ...narrate("【카페 '커피공방' · 축제 음료 부스 실습 & 일손 돕기】\n도현 선배 사촌 형이 축제 음료 부스용 스팀·추출 연습을 봐주며 일손을 챙겨 준다."),
       choices([
         {
-          text: "2단계 바리스타 알바 시작하기! (미니게임 ×2 · 최대 2,500원 · 센스↑)",
+          text: "음료 부스 실습 & 마감 정리 돕기",
           then: [
             clearBust(),
             setVar(FH_VAR.comboScore, "=", 0),
             {
               kind: "actionGauge",
-              label: "[1/2] 우유 스팀 65℃ 맞추기!",
+              label: "[1/2] 우유 스팀 온도 맞추기!",
               durationMs: 1900,
               style: "gather",
               allowCancel: false,
@@ -1772,7 +1771,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
             ifCond(swOn(FH_SW.latteSuccess), [playSe(FH_AUDIO.seChime), setVar(FH_VAR.comboScore, "+=", 1)], [playSe(FH_AUDIO.seShock)]),
             {
               kind: "actionGauge",
-              label: "[2/2] 하트 라떼아트 붓기!!",
+              label: "[2/2] 깔끔하게 라떼 붓기!",
               durationMs: 1450,
               style: "cast",
               allowCancel: false,
@@ -1783,10 +1782,10 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
               stageAtLeast(FH_VAR.comboScore, 2),
               [
                 flash("white", 220),
-                ...narrate("벨벳 우유 거품 위로 완벽한 대칭 하트가 떠올랐다! 손님들이 감탄하며 사진 찍고 팁까지 챙겨 줬다!"),
-                { kind: "changeGold", op: "+=", amount: 2500 } as Command,
-                setVar(FH_VAR.money, "+=", 2500),
-                toastMsg("팁 포함 2,500원 획득!", "2/2 바리스타 마스터 달성!", "gold"),
+                ...narrate("우유 거품이 곱게 올라가 깔끔한 라떼 한 잔이 완성됐다! 사장님 형이 '축제 부스 에이스네'라며 수고비 6,000원을 쥐여 줬다."),
+                { kind: "changeGold", op: "+=", amount: 6000 } as Command,
+                setVar(FH_VAR.money, "+=", 6000),
+                toastMsg("보조 수고비 6,000원 획득!", "음료 부스 실습 퍼펙트!", "gold"),
                 ...addStat("sense", 2),
                 ...addPrep(10),
               ],
@@ -1794,19 +1793,19 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                 ifCond(
                   stageAtLeast(FH_VAR.comboScore, 1),
                   [
-                    ...narrate("하트가 살짝 구름 모양이 됐지만 부드러운 맛 덕분에 손님이 웃으며 받았다!"),
-                    { kind: "changeGold", op: "+=", amount: 1500 } as Command,
-                    setVar(FH_VAR.money, "+=", 1500),
-                    toastMsg("알바비 1,500원 획득!", "1/2 양호 · 다음엔 완벽한 하트에 도전!", "gold"),
+                    ...narrate("거품이 살짝 두꺼웠지만 맛은 깔끔하다! 설거지까지 마치고 수고비 4,000원을 받았다."),
+                    { kind: "changeGold", op: "+=", amount: 4000 } as Command,
+                    setVar(FH_VAR.money, "+=", 4000),
+                    toastMsg("보조 수고비 4,000원 획득!", "마감 정리까지 무사히 완료!", "gold"),
                     ...addStat("sense", 1),
                     ...addPrep(5),
                   ],
                   [
                     shake(220),
-                    ...narrate("푸쉬이이익—! 스팀 노즐이 폭주해 앞치마가 우유 거품 범벅이 됐다... 정리 시간 때문에 일당이 깎였다!"),
-                    { kind: "changeGold", op: "+=", amount: 700 } as Command,
-                    setVar(FH_VAR.money, "+=", 700),
-                    toastMsg("일당 700원 (정리비 차감)", "0/2 스팀 실수... 다음엔 타이밍을 노려 보자!", "warning"),
+                    ...narrate("푸쉬이이익—! 스팀 노즐 조절을 놓쳐 우유가 넘쳐 버렸다... 카운터 행주질까지 끝내고 간식비 2,000원만 받아 나왔다."),
+                    { kind: "changeGold", op: "+=", amount: 2000 } as Command,
+                    setVar(FH_VAR.money, "+=", 2000),
+                    toastMsg("간식비 2,000원 획득", "스팀 조절 실수... 다음엔 타이밍을 맞추자!", "warning"),
                   ],
                 ),
               ],
@@ -1815,11 +1814,11 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
           ],
         },
         {
-          text: "아이스 아메리카노 한 잔 사기 (2,500원)",
+          text: "아이스 아메리카노 포장하기 (2,500원)",
           then: [
             {
               kind: "shop",
-              title: "카페 '블루아워' 테이크아웃",
+              title: "카페 '커피공방' 테이크아웃",
               itemIds: [FH_ITEM.americano, FH_ITEM.strawberrySando],
               allowSell: false,
               shopUiPreset: "story",
@@ -1831,17 +1830,15 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
     ]),
   );
 
-  // 서도현은 방과후 노을(17:00) 스케줄로 카페에 자동 이동 — 정적 클론 제거!
-
-  // ── 7. 24시 편의점 '별빛마트' (`fh_konbini`) ──────────────────────────────
-  // (a) 선물 숍 계산대
+  // ── 7. 우리마트 (`fh_konbini`) ────────────────────────────────────────────
+  // (a) 동네 마트 계산대 & 간식 코너
   konbini.events.push(
-    propHotspotEvent("fh_ev_konbini_shop", "24시 선물 진열대 & 계산대", spots.konbiniCounter, [
+    propHotspotEvent("fh_ev_konbini_shop", "우리마트 계산대 & 간식 매대", spots.konbiniCounter, [
       textAtBottom(),
-      ...narrate("【24시 별빛마트 · 축제 선물 코너】\n딸기 산도(유나) · 참치마요 삼각김밥(소라) · 빈티지 기타 피크(도현) · 아메리카노 · 스파클러!"),
+      ...narrate("【우리마트 · 동네 간식 & 축제 소품 코너】\n딸기 생크림 샌드위치 · 참치마요 삼각김밥 · 따뜻한 유자꿀차 · 아이스 아메리카노 · 손불꽃 스파클러!"),
       {
         kind: "shop",
-        title: "24시 별빛마트 · 선물 숍",
+        title: "우리마트",
         itemIds: [
           FH_ITEM.strawberrySando,
           FH_ITEM.tunaOnigiri,
@@ -1861,7 +1858,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
     { when: { timePhase: "morning" }, at: { mapId: FH_MAP.clubroom, x: spots.clubroomSora.x, y: spots.clubroomSora.y }, facing: "left", activity: "포스터 스케치" },
     { when: { timePhase: "day" }, at: { mapId: FH_MAP.clubroom, x: spots.clubroomSora.x, y: spots.clubroomSora.y }, facing: "left", activity: "포스터 채색" },
     { when: { timePhase: "evening" }, at: { mapId: FH_MAP.riverpark, x: spots.riverparkSora.x, y: spots.riverparkSora.y }, facing: "up", activity: "강변 노을 스케치" },
-    { when: { timePhase: "night" }, at: { mapId: FH_MAP.konbini, x: spots.konbiniSora.x, y: spots.konbiniSora.y }, facing: "down", activity: "편의점 야간 알바" },
+    { when: { timePhase: "night" }, at: { mapId: FH_MAP.konbini, x: spots.konbiniSora.x, y: spots.konbiniSora.y }, facing: "down", activity: "우리마트 저녁 일손 돕기" },
   ];
 
   konbini.events.push(
@@ -1886,7 +1883,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
             ...say("sora", "...한시우. 포스터 배경색 고르는 중이니까 팔꿈치 건드리지 마.", "base"),
             choices([
               {
-                text: "포스터 배색 함께 고르기 (소라 호감↑ · 센스↑ · 준비도↑)",
+                text: "포스터 배색 함께 고르기",
                 then: [
                   ...say("sora", "오... 남색이랑 주황색 섞는 감각, 의외로 괜찮네. 너 미술부 들어올 생각 없어?", "blush"),
                   ...addAffection("sora", 8),
@@ -1906,7 +1903,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                 ...say("sora", "강물에 노을 비치는 거 봐. 이 색깔을 물감으로 꼭 담아 보고 싶었어.", "happy"),
                 choices([
                   {
-                    text: "스케치 모델 서 주기 (소라 호감↑ · 센스↑)",
+                    text: "스케치 모델 서 주기",
                     then: [
                       ifCond(
                         swOff(FH_SW.soraEvent2),
@@ -1955,17 +1952,17 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                 ]),
               ],
               [
-                ...say("sora", "어서 오세요— 아, 한시우냐. 손님인 줄 알고 괜히 힘줬네.", "base"),
+                ...say("sora", "어서 오세요— 아, 한시우냐. 이모 잠깐 자리 비운 사이 카운터 봐주는 중인데 괜히 힘줬네.", "base"),
                 choices([
                   {
-                    text: "매대 정리 거들면서 슬럼프 이야기 듣기 (소라 호감↑ · 센스↑)",
+                    text: "매대 정리 거들면서 슬럼프 이야기 듣기",
                     then: [
                       ifCond(
                         swOff(FH_SW.soraEvent1),
                         [
                           setSw(FH_SW.soraEvent1, true),
-                          ...say("sora", "요즘 입시 실기 성적이 안 올라서 붓 잡기가 좀 무서웠어. 근데 축제 포스터는 이상하게 손이 가더라.", "sad"),
-                          ...say("siwoo", "네 그림 진짜 따뜻해. 보는 사람이 다 축제 가고 싶어질 걸?", "base"),
+                          ...say("sora", "요즘 입시 실기 성적이 안 올라서 붓 잡기가 좀 무서웠어. 근데 이번 축제 포스터는 이상하게 손이 가더라.", "sad"),
+                          ...say("siwoo", "네 그림 진짜 따뜻해. 목요일 인쇄 넘기기 전에도 색감 같이 봐 줄게.", "base"),
                           ...say("sora", "...뭐야, 갑자기 그런 말 하지 마. 귀 빨개지잖아. 자, 정리 끝났으면 같이 컵라면이나 먹어.", "blush"),
                           ...addAffection("sora", 11),
                           ...addStat("sense", 2),
@@ -2091,7 +2088,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
         ...say("minjae", "야 시우야! 지금이 딱 고백 타이밍이야! 네 마음이 향하는 사람에게 달려가!!", "happy"),
         choices([
           {
-            text: "한유나에게 마음을 전한다 (유나 호감 70+ & 배려 2+)",
+            text: "한유나에게 마음을 전한다",
             then: [
               ifCond(
                 stageAtLeast(FH_VAR.affYuna, 70),
@@ -2125,7 +2122,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
             ],
           },
           {
-            text: "서도현 선배에게 마음을 전한다 (도현 호감 70+ & 용기 2+)",
+            text: "서도현 선배에게 마음을 전한다",
             then: [
               ifCond(
                 stageAtLeast(FH_VAR.affDohyun, 70),
@@ -2161,7 +2158,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
             ],
           },
           {
-            text: "채소라에게 마음을 전한다 (소라 호감 70+ & 센스 2+)",
+            text: "채소라에게 마음을 전한다",
             then: [
               ifCond(
                 stageAtLeast(FH_VAR.affSora, 70),
@@ -2197,7 +2194,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
             ],
           },
           {
-            text: "모두 함께 불꽃을 올려다본다 (축제 준비도 60+ 우정 엔딩 / 자동 판정)",
+            text: "다섯이 함께 불꽃놀이를 올려다본다",
             then: [
               ...fadeOut(360),
               ...showGalleryCg(FH_CG_IDS.group),
@@ -2250,7 +2247,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
           ...addAffection("dohyun", -8),
           setSw(FH_SW.jealousActive, true),
           setVar(FH_VAR.jealousTarget, "=", 2),
-          ...narrate("【메신저 · 강민재】\n\"도현 선배 살짝 서운해 보이더라! 내일 빈티지 기타 피크 챙겨서 꼭 사과하러 가라!\""),
+          ...narrate("【메신저 · 강민재】\n\"도현 선배 살짝 서운해 보이더라! 내일 따뜻한 유자꿀차 챙겨서 꼭 사과하러 가라!\""),
         ],
       ),
     ]),
@@ -2271,7 +2268,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
           ...addAffection("yuna", -8),
           setSw(FH_SW.jealousActive, true),
           setVar(FH_VAR.jealousTarget, "=", 1),
-          ...narrate("【메신저 · 강민재】\n\"야! 유나 엄청 서운해하는 눈치야! 내일 딸기 산도 들고 당장 부실 가서 풀어 줘라!\""),
+          ...narrate("【메신저 · 강민재】\n\"야! 유나 엄청 서운해하는 눈치야! 내일 딸기 샌드위치 들고 당장 부실 가서 풀어 줘라!\""),
         ],
         [
           playSe(FH_AUDIO.seShock),
@@ -2300,7 +2297,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
           ...addAffection("dohyun", -8),
           setSw(FH_SW.jealousActive, true),
           setVar(FH_VAR.jealousTarget, "=", 2),
-          ...narrate("【메신저 · 강민재】\n\"도현 선배 살짝 서운해 보이더라! 내일 빈티지 기타 피크 챙겨서 옥상 가 봐!\""),
+          ...narrate("【메신저 · 강민재】\n\"도현 선배 살짝 서운해 보이더라! 내일 따뜻한 유자꿀차 챙겨서 옥상 가 봐!\""),
         ],
         [
           playSe(FH_AUDIO.seShock),
@@ -2308,7 +2305,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
           ...addAffection("yuna", -8),
           setSw(FH_SW.jealousActive, true),
           setVar(FH_VAR.jealousTarget, "=", 1),
-          ...narrate("【메신저 · 강민재】\n\"유나 엄청 서운해하는 눈치야! 내일 딸기 산도 들고 당장 부실 가서 풀어 줘라!\""),
+          ...narrate("【메신저 · 강민재】\n\"유나 엄청 서운해하는 눈치야! 내일 딸기 샌드위치 들고 당장 부실 가서 풀어 줘라!\""),
         ],
       ),
     ]),
