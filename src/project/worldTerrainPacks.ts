@@ -65,6 +65,8 @@ export interface WorldWaterAutotileDef {
   readonly tileGroupId: string;
   readonly outerGroupId: string;
   readonly passable: boolean;
+  readonly alphaEdge?: boolean;
+  readonly terrainPriority?: number;
   readonly ko: string;
   readonly en: string;
   readonly aliases: readonly string[];
@@ -77,6 +79,8 @@ export interface WorldRoadAutotileDef {
   readonly tileGroupId: string;
   readonly outerGroupId: string;
   readonly passable: boolean;
+  readonly alphaEdge?: boolean;
+  readonly terrainPriority?: number;
   readonly ko: string;
   readonly en: string;
   readonly aliases: readonly string[];
@@ -89,6 +93,8 @@ export interface WorldBiomeAutotileDef {
   readonly tileGroupId: string;
   readonly outerGroupId: string;
   readonly passable: boolean;
+  readonly alphaEdge?: boolean;
+  readonly terrainPriority?: number;
   readonly ko: string;
   readonly en: string;
   readonly aliases: readonly string[];
@@ -157,7 +163,7 @@ export interface WorldWallBaySetDef {
   readonly world: ExpandedTerrainWorldSlug;
   readonly slug: string;
   readonly width: 1 | 2 | 3 | 4;
-  readonly height: 3;
+  readonly height: 2 | 3;
   readonly parentWall: string;
   readonly bayKind: WallBayKind;
   readonly tileGroupId: string;
@@ -165,6 +171,71 @@ export interface WorldWallBaySetDef {
   readonly ko: string;
   readonly en: string;
   readonly aliases: readonly string[];
+}
+
+export type WallOverlayKind =
+  | "art"
+  | "climb"
+  | "damage"
+  | "decor"
+  | "door"
+  | "elemental"
+  | "gimmick"
+  | "hearth"
+  | "light"
+  | "nature"
+  | "pipe"
+  | "shelf"
+  | "sign"
+  | "tech"
+  | "unit"
+  | "window";
+
+export interface WorldWallOverlaySetDef {
+  readonly world: ExpandedTerrainWorldSlug;
+  readonly slug: string;
+  readonly width: 1 | 2 | 3;
+  readonly height: 2 | 3;
+  readonly overlayKind: WallOverlayKind;
+  readonly climbable: boolean;
+  readonly tileGroupId: string;
+  readonly overlayKitId: string;
+  readonly ko: string;
+  readonly en: string;
+  readonly aliases: readonly string[];
+}
+
+export interface CombinatorialWallPair {
+  readonly lowerWall: WorldCliffSetDef;
+  readonly upperOverlay: WorldWallOverlaySetDef;
+  readonly wallHeight: 2 | 3;
+  readonly lowerFacadeKitId: string;
+  readonly upperOverlayKitId: string;
+  readonly overlayWidth: 1 | 2 | 3;
+  readonly overlayHeight: 2 | 3;
+  readonly climbable: boolean;
+}
+
+export interface VariedWallRunSlot {
+  readonly xOffset: number;
+  readonly width: number;
+  readonly kind: "plain" | "native-bay" | "overlay";
+  readonly kitId: string;
+  readonly layer: "lower" | "upper";
+  readonly slug: string;
+  readonly ko: string;
+}
+
+export interface CombinatorialWallStats {
+  readonly wallCount: number;
+  readonly h3WallCount: number;
+  readonly h2WallCount: number;
+  readonly nativeWallBayCount: number;
+  readonly nativeH3BayCount: number;
+  readonly nativeH2BayCount: number;
+  readonly transparentOverlayCount: number;
+  readonly liveCombinatorialPairs: number;
+  readonly effectiveTotalWallDesigns: number;
 }
 
 function cliffDef(
@@ -230,6 +301,8 @@ function waterDef(
   en: string,
   aliases: readonly string[],
   passable = false,
+  alphaEdge = false,
+  terrainPriority?: number,
 ): WorldWaterAutotileDef {
   return {
     world,
@@ -238,6 +311,8 @@ function waterDef(
     tileGroupId: `${pfx}:at-water-${slug}`,
     outerGroupId: `${pfx}:at-water-outer-${slug}`,
     passable,
+    ...(alphaEdge ? { alphaEdge: true } : {}),
+    ...(terrainPriority !== undefined ? { terrainPriority } : {}),
     ko,
     en,
     aliases,
@@ -252,6 +327,8 @@ function roadDef(
   en: string,
   aliases: readonly string[],
   passable = true,
+  alphaEdge = false,
+  terrainPriority?: number,
 ): WorldRoadAutotileDef {
   return {
     world,
@@ -260,6 +337,8 @@ function roadDef(
     tileGroupId: `${pfx}:at-road-${slug}`,
     outerGroupId: `${pfx}:at-road-outer-${slug}`,
     passable,
+    ...(alphaEdge ? { alphaEdge: true } : {}),
+    ...(terrainPriority !== undefined ? { terrainPriority } : {}),
     ko,
     en,
     aliases,
@@ -274,6 +353,8 @@ function biomeDef(
   en: string,
   aliases: readonly string[],
   passable = true,
+  alphaEdge = false,
+  terrainPriority?: number,
 ): WorldBiomeAutotileDef {
   return {
     world,
@@ -282,6 +363,8 @@ function biomeDef(
     tileGroupId: `${pfx}:at-biome-${slug}`,
     outerGroupId: `${pfx}:at-biome-outer-${slug}`,
     passable,
+    ...(alphaEdge ? { alphaEdge: true } : {}),
+    ...(terrainPriority !== undefined ? { terrainPriority } : {}),
     ko,
     en,
     aliases,
@@ -388,7 +471,10 @@ export const WORLD_WATER_AUTOTILES: readonly WorldWaterAutotileDef[] = [
   waterDef("occult-zombie", "oz", "blood-mist-stream", "오컬트 핏빛 안개 하천", "Occult Crimson-Mist Drainage Stream", ["blood-mist-stream", "occult-stream", "핏빛하천", "안개수로"]),
   waterDef("hunter-gate", "hg", "mana-rift-pool", "게이트 던전 마력 균열 수계", "Dungeon Mana Rift Spring Pool", ["mana-rift-pool", "mana-pool", "마력수조", "마력연못", "균열샘"]),
   waterDef("modern-campus", "mcmp", "campus-koi-pond", "캠퍼스 식물원 연못 수계", "Campus Botanical Reflection Pond", ["campus-koi-pond", "campus-pond", "캠퍼스연못", "식물원연못"]),
-  ...rpgTerrainCatalog.waters.map((w) => waterDef(w.world as ExpandedTerrainWorldSlug, w.pfx, w.slug, w.ko, w.en, w.aliases)),
+  ...rpgTerrainCatalog.waters.map((w) => {
+    const ext = w as { alphaEdge?: boolean; terrainPriority?: number };
+    return waterDef(w.world as ExpandedTerrainWorldSlug, w.pfx, w.slug, w.ko, w.en, w.aliases, false, Boolean(ext.alphaEdge), ext.terrainPriority);
+  }),
 ];
 
 export const WORLD_ROAD_AUTOTILES: readonly WorldRoadAutotileDef[] = [
@@ -409,7 +495,10 @@ export const WORLD_ROAD_AUTOTILES: readonly WorldRoadAutotileDef[] = [
   roadDef("occult-zombie", "oz", "damp-alley-asphalt", "습기 찬 밤골목 아스팔트", "Damp Night-Alley Asphalt Road", ["damp-alley-asphalt", "밤골목도로", "젖은아스팔트", "폐골목길"]),
   roadDef("hunter-gate", "hg", "obsidian-rune-path", "흑요석 룬 던전 통로", "Obsidian Rune-Inlaid Dungeon Path", ["obsidian-rune-path", "룬통로", "흑요석도로", "던전길"]),
   roadDef("modern-campus", "mcmp", "campus-brick-walk", "대학 교정 적벽돌 보도블록", "University Campus Red-Brick Walkway", ["campus-brick-walk", "교정보도블록", "캠퍼스산책로", "적벽돌길"]),
-  ...rpgTerrainCatalog.roads.map((r) => roadDef(r.world as ExpandedTerrainWorldSlug, r.pfx, r.slug, r.ko, r.en, r.aliases)),
+  ...rpgTerrainCatalog.roads.map((r) => {
+    const ext = r as { alphaEdge?: boolean; terrainPriority?: number };
+    return roadDef(r.world as ExpandedTerrainWorldSlug, r.pfx, r.slug, r.ko, r.en, r.aliases, true, Boolean(ext.alphaEdge), ext.terrainPriority);
+  }),
 ];
 
 export const WORLD_BIOME_AUTOTILES: readonly WorldBiomeAutotileDef[] = [
@@ -430,7 +519,10 @@ export const WORLD_BIOME_AUTOTILES: readonly WorldBiomeAutotileDef[] = [
   biomeDef("occult-zombie", "oz", "worn-linoleum-floor", "낡은 폐건물 리놀륨 바닥", "Worn Abandoned Hospital Linoleum Floor", ["worn-linoleum-floor", "리놀륨바닥", "폐병원바닥", "폐건물실내"]),
   biomeDef("hunter-gate", "hg", "crystal-cavern-floor", "수정 동굴 마석 암반 바닥", "Mana-Crystal Cavern Stone Floor", ["crystal-cavern-floor", "수정동굴바닥", "마석암반", "던전바닥"]),
   biomeDef("modern-campus", "mcmp", "lecture-wood-floor", "강의동 원목 마루 바닥", "University Lecture-Hall Wood Floor", ["lecture-wood-floor", "강의실바닥", "교실마루", "원목복도"]),
-  ...rpgTerrainCatalog.biomes.map((b) => biomeDef(b.world as ExpandedTerrainWorldSlug, b.pfx, b.slug, b.ko, b.en, b.aliases)),
+  ...rpgTerrainCatalog.biomes.map((b) => {
+    const ext = b as { alphaEdge?: boolean; terrainPriority?: number };
+    return biomeDef(b.world as ExpandedTerrainWorldSlug, b.pfx, b.slug, b.ko, b.en, b.aliases, true, Boolean(ext.alphaEdge), ext.terrainPriority);
+  }),
 ];
 
 export const WORLD_BRIDGE_SETS: readonly WorldBridgeSetDef[] = [
@@ -493,7 +585,7 @@ export const WORLD_WALL_BAY_SETS: readonly WorldWallBaySetDef[] = rpgTerrainCata
   world: b.world as ExpandedTerrainWorldSlug,
   slug: b.slug,
   width: (b.width === 4 ? 4 : b.width === 3 ? 3 : b.width === 2 ? 2 : 1) as 1 | 2 | 3 | 4,
-  height: 3 as const,
+  height: (b.height === 2 ? 2 : 3) as 2 | 3,
   parentWall: b.parentWall,
   bayKind: b.bayKind as WallBayKind,
   tileGroupId: `${b.pfx}:wall-bay-${b.slug}`,
@@ -503,11 +595,35 @@ export const WORLD_WALL_BAY_SETS: readonly WorldWallBaySetDef[] = rpgTerrainCata
   aliases: b.aliases,
 }));
 
+export const WORLD_WALL_OVERLAY_SETS: readonly WorldWallOverlaySetDef[] = (
+  rpgTerrainCatalog.wallOverlays ?? []
+).map((o) => ({
+  world: o.world as ExpandedTerrainWorldSlug,
+  slug: o.slug,
+  width: (o.width === 3 ? 3 : o.width === 2 ? 2 : 1) as 1 | 2 | 3,
+  height: (o.height === 3 ? 3 : 2) as 2 | 3,
+  overlayKind: o.overlayKind as WallOverlayKind,
+  climbable: Boolean(o.climbable),
+  tileGroupId: `${o.pfx}:wall-overlay-${o.slug}`,
+  overlayKitId: `${o.pfx}-wall-overlay-${o.slug}`,
+  ko: o.ko,
+  en: o.en,
+  aliases: o.aliases,
+}));
+
 function resolveWorldItem<
-  T extends { readonly world: ExpandedTerrainWorldSlug; readonly slug: string; readonly aliases: readonly string[]; readonly ko: string; readonly en: string },
->(items: readonly T[], query: string | undefined, world?: ExpandedTerrainWorldSlug): T | null {
+  T extends { readonly world: ExpandedTerrainWorldSlug; readonly slug: string; readonly aliases: readonly string[]; readonly ko: string; readonly en: string; readonly tileGroupId?: string },
+>(
+  items: readonly T[],
+  query: string | undefined,
+  world?: ExpandedTerrainWorldSlug,
+  allowedTileGroupIds?: ReadonlySet<string>,
+): T | null {
   if (!query) return null;
-  const pool = world ? items.filter((i) => i.world === world) : items;
+  let pool = world ? items.filter((i) => i.world === world) : items;
+  if (allowedTileGroupIds) {
+    pool = pool.filter((i) => i.tileGroupId !== undefined && allowedTileGroupIds.has(i.tileGroupId));
+  }
   const rawLower = query.trim().toLowerCase();
   const norm = rawLower.replace(/[\s_]+/g, "-");
   if (!norm) return null;
@@ -558,22 +674,26 @@ export const preferredWorldCliffFacadeKitId = (
 export const resolveWorldFenceAutotile = (
   query: string | undefined,
   world?: ExpandedTerrainWorldSlug,
-): WorldFenceAutotileDef | null => resolveWorldItem(WORLD_FENCE_AUTOTILES, query, world);
+  allowedTileGroupIds?: ReadonlySet<string>,
+): WorldFenceAutotileDef | null => resolveWorldItem(WORLD_FENCE_AUTOTILES, query, world, allowedTileGroupIds);
 
 export const resolveWorldWaterAutotile = (
   query: string | undefined,
   world?: ExpandedTerrainWorldSlug,
-): WorldWaterAutotileDef | null => resolveWorldItem(WORLD_WATER_AUTOTILES, query, world);
+  allowedTileGroupIds?: ReadonlySet<string>,
+): WorldWaterAutotileDef | null => resolveWorldItem(WORLD_WATER_AUTOTILES, query, world, allowedTileGroupIds);
 
 export const resolveWorldRoadAutotile = (
   query: string | undefined,
   world?: ExpandedTerrainWorldSlug,
-): WorldRoadAutotileDef | null => resolveWorldItem(WORLD_ROAD_AUTOTILES, query, world);
+  allowedTileGroupIds?: ReadonlySet<string>,
+): WorldRoadAutotileDef | null => resolveWorldItem(WORLD_ROAD_AUTOTILES, query, world, allowedTileGroupIds);
 
 export const resolveWorldBiomeAutotile = (
   query: string | undefined,
   world?: ExpandedTerrainWorldSlug,
-): WorldBiomeAutotileDef | null => resolveWorldItem(WORLD_BIOME_AUTOTILES, query, world);
+  allowedTileGroupIds?: ReadonlySet<string>,
+): WorldBiomeAutotileDef | null => resolveWorldItem(WORLD_BIOME_AUTOTILES, query, world, allowedTileGroupIds);
 
 export const resolveWorldBridgeSet = (
   query: string | undefined,
@@ -583,7 +703,8 @@ export const resolveWorldBridgeSet = (
 export const resolveWorldTrackAutotile = (
   query: string | undefined,
   world?: ExpandedTerrainWorldSlug,
-): WorldTrackAutotileDef | null => resolveWorldItem(WORLD_TRACK_AUTOTILES, query, world);
+  allowedTileGroupIds?: ReadonlySet<string>,
+): WorldTrackAutotileDef | null => resolveWorldItem(WORLD_TRACK_AUTOTILES, query, world, allowedTileGroupIds);
 
 export const resolveWorldWaterfallSet = (
   query: string | undefined,
@@ -612,3 +733,231 @@ export const resolveWorldWallBaySet = (
 
 export const wallBaysForWall = (parentWallSlug: string): readonly WorldWallBaySetDef[] =>
   WORLD_WALL_BAY_SETS.filter((b) => b.parentWall === parentWallSlug);
+
+export const resolveWorldWallOverlaySet = (
+  query: string | undefined,
+  world?: ExpandedTerrainWorldSlug,
+): WorldWallOverlaySetDef | null => resolveWorldItem(WORLD_WALL_OVERLAY_SETS, query, world);
+
+export const wallOverlaysByKind = (
+  kind?: WallOverlayKind,
+): readonly WorldWallOverlaySetDef[] =>
+  kind ? WORLD_WALL_OVERLAY_SETS.filter((o) => o.overlayKind === kind) : WORLD_WALL_OVERLAY_SETS;
+
+/**
+ * Resolve a combinatorial 2-layer wall pair:
+ * - `lower` layer: any world's H=2 or H=3 wall/cliff facade
+ * - `upper` layer: any of the 120 transparent binary-alpha wall overlays (doors, windows, decor, ladders, units)
+ * Automatically picks an H=3 facade when an H=3 overlay is placed on an extensible wall.
+ */
+export const composeWallLayerPair = (
+  wallQuery: string,
+  overlayQuery: string,
+  opts?: { readonly world?: ExpandedTerrainWorldSlug; readonly spanTiles?: number },
+): CombinatorialWallPair | null => {
+  const lowerWall = resolveWorldCliffSet(wallQuery, opts?.world);
+  const upperOverlay = resolveWorldWallOverlaySet(overlayQuery);
+  if (!lowerWall || !upperOverlay) return null;
+  const maxWallHeight: 2 | 3 = lowerWall.extensibleHeight ? 3 : 2;
+  if (upperOverlay.height > maxWallHeight) return null;
+  const wallHeight: 2 | 3 = upperOverlay.height === 3 ? 3 : 2;
+  const lowerFacadeKitId = preferredWorldCliffFacadeKitId(
+    lowerWall,
+    opts?.spanTiles ?? Math.max(upperOverlay.width, 3),
+    wallHeight,
+  );
+  return {
+    lowerWall,
+    upperOverlay,
+    wallHeight,
+    lowerFacadeKitId,
+    upperOverlayKitId: upperOverlay.overlayKitId,
+    overlayWidth: upperOverlay.width,
+    overlayHeight: upperOverlay.height,
+    climbable: upperOverlay.climbable,
+  };
+};
+
+/**
+ * Plan a varied horizontal wall run that alternates calm plain wall stretches (60-70%)
+ * with native H=2/H=3 drop-in feature bays and/or transparent upper-layer overlays so
+ * long walls never look like monotonous repeated stamps.
+ */
+export const buildVariedWallRun = (
+  wallQuery: string,
+  spanTiles: number,
+  opts?: {
+    readonly world?: ExpandedTerrainWorldSlug;
+    readonly heightTiles?: 2 | 3;
+    readonly includeDoor?: boolean;
+    readonly includeOverlays?: boolean;
+    readonly overlayKinds?: readonly WallOverlayKind[];
+    readonly seed?: number;
+  },
+): readonly VariedWallRunSlot[] => {
+  const wall = resolveWorldCliffSet(wallQuery, opts?.world);
+  if (!wall || spanTiles <= 0) return [];
+  if (opts?.heightTiles === 3 && !wall.extensibleHeight) return [];
+  const height: 2 | 3 = opts?.heightTiles ?? (wall.extensibleHeight ? 3 : 2);
+  const nativeBays = wallBaysForWall(wall.slug).filter((b) => b.height === height);
+  const doorBays = nativeBays.filter((b) => b.bayKind === "door");
+  const accentBays = nativeBays.filter((b) => b.bayKind !== "plain" && b.bayKind !== "door");
+  const candidateOverlays = (
+    opts?.overlayKinds?.length
+      ? WORLD_WALL_OVERLAY_SETS.filter((o) => opts.overlayKinds!.includes(o.overlayKind))
+      : WORLD_WALL_OVERLAY_SETS
+  ).filter((o) => o.height <= height);
+
+  const slots: VariedWallRunSlot[] = [];
+  const seed = Math.abs(Math.floor(opts?.seed ?? 7));
+  const plainKitId = preferredWorldCliffFacadeKitId(wall, Math.min(spanTiles, 5), height);
+
+  // Place a centered spacious entrance door if requested and span allows
+  let doorStart = -1;
+  let doorWidth = 0;
+  if (opts?.includeDoor && spanTiles >= 6) {
+    const pickedDoor = doorBays[seed % Math.max(doorBays.length, 1)];
+    if (pickedDoor && pickedDoor.width <= spanTiles - 2) {
+      doorWidth = pickedDoor.width;
+      doorStart = Math.floor((spanTiles - doorWidth) / 2);
+      slots.push({
+        xOffset: doorStart,
+        width: doorWidth,
+        kind: "native-bay",
+        kitId: pickedDoor.bayKitId,
+        layer: "lower",
+        slug: pickedDoor.slug,
+        ko: pickedDoor.ko,
+      });
+    }
+  }
+
+  // Walk left-to-right leaving breathing room (>= 2 plain tiles between accents)
+  let x = 0;
+  let accentIdx = seed;
+  while (x < spanTiles) {
+    if (doorStart >= 0 && x >= doorStart && x < doorStart + doorWidth) {
+      x = doorStart + doorWidth;
+      continue;
+    }
+    const nextBlocked = doorStart >= 0 && x < doorStart ? doorStart : spanTiles;
+    const avail = nextBlocked - x;
+    const shouldPlaceAccent =
+      x > 0 &&
+      avail >= 3 &&
+      (accentBays.length > 0 || (opts?.includeOverlays && candidateOverlays.length > 0));
+
+    if (shouldPlaceAccent) {
+      const useOverlay =
+        Boolean(opts?.includeOverlays) &&
+        candidateOverlays.length > 0 &&
+        (accentBays.length === 0 || accentIdx % 2 === 1);
+      if (useOverlay) {
+        const ov = candidateOverlays[accentIdx % candidateOverlays.length]!;
+        if (ov.width <= avail - 1) {
+          slots.push({
+            xOffset: x,
+            width: ov.width,
+            kind: "plain",
+            kitId: plainKitId,
+            layer: "lower",
+            slug: wall.slug,
+            ko: wall.ko,
+          });
+          slots.push({
+            xOffset: x,
+            width: ov.width,
+            kind: "overlay",
+            kitId: ov.overlayKitId,
+            layer: "upper",
+            slug: ov.slug,
+            ko: ov.ko,
+          });
+          x += ov.width;
+          accentIdx += 1;
+          // Insert calm plain spacer after accent
+          const spacer = Math.min(2, nextBlocked - x);
+          if (spacer > 0) {
+            slots.push({
+              xOffset: x,
+              width: spacer,
+              kind: "plain",
+              kitId: plainKitId,
+              layer: "lower",
+              slug: wall.slug,
+              ko: wall.ko,
+            });
+            x += spacer;
+          }
+          continue;
+        }
+      } else if (accentBays.length > 0) {
+        const bay = accentBays[accentIdx % accentBays.length]!;
+        if (bay.width <= avail - 1) {
+          slots.push({
+            xOffset: x,
+            width: bay.width,
+            kind: "native-bay",
+            kitId: bay.bayKitId,
+            layer: "lower",
+            slug: bay.slug,
+            ko: bay.ko,
+          });
+          x += bay.width;
+          accentIdx += 1;
+          const spacer = Math.min(2, nextBlocked - x);
+          if (spacer > 0) {
+            slots.push({
+              xOffset: x,
+              width: spacer,
+              kind: "plain",
+              kitId: plainKitId,
+              layer: "lower",
+              slug: wall.slug,
+              ko: wall.ko,
+            });
+            x += spacer;
+          }
+          continue;
+        }
+      }
+    }
+
+    const plainSpan = Math.min(2, avail);
+    slots.push({
+      xOffset: x,
+      width: plainSpan,
+      kind: "plain",
+      kitId: plainKitId,
+      layer: "lower",
+      slug: wall.slug,
+      ko: wall.ko,
+    });
+    x += plainSpan;
+  }
+
+  return slots.sort((a, b) => a.xOffset - b.xOffset || (a.layer === "lower" ? -1 : 1));
+};
+
+export const getCombinatorialWallStats = (): CombinatorialWallStats => {
+  const h3WallCount = WORLD_CLIFF_SETS.filter((w) => w.extensibleHeight).length;
+  const h2WallCount = WORLD_CLIFF_SETS.length - h3WallCount;
+  const nativeH3BayCount = WORLD_WALL_BAY_SETS.filter((b) => b.height === 3).length;
+  const nativeH2BayCount = WORLD_WALL_BAY_SETS.filter((b) => b.height === 2).length;
+  const transparentOverlayCount = WORLD_WALL_OVERLAY_SETS.length;
+  const h2CompatibleOverlays = WORLD_WALL_OVERLAY_SETS.filter((o) => o.height === 2).length;
+  // Every H=3 wall accepts all 120 overlays; every H=2 wall accepts all H=2 overlays (or all 120 when composed at H=2/cropped)
+  const liveCombinatorialPairs =
+    h3WallCount * transparentOverlayCount + h2WallCount * h2CompatibleOverlays;
+  return {
+    wallCount: WORLD_CLIFF_SETS.length,
+    h3WallCount,
+    h2WallCount,
+    nativeWallBayCount: WORLD_WALL_BAY_SETS.length,
+    nativeH3BayCount,
+    nativeH2BayCount,
+    transparentOverlayCount,
+    liveCombinatorialPairs,
+    effectiveTotalWallDesigns: WORLD_WALL_BAY_SETS.length + liveCombinatorialPairs,
+  };
+};

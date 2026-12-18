@@ -424,7 +424,10 @@ export function validateTileset(id: string, value: unknown): void {
         }
       }
       if (record.layer !== undefined) {
-        assert(record.layer === "lower" || record.layer === "upper", `tileset ${id}: autotileGroups[${index}] layer invalid`);
+        assert(
+          record.layer === "lower" || record.layer === "lowerOverlay" || record.layer === "upper",
+          `tileset ${id}: autotileGroups[${index}] layer invalid`,
+        );
       }
       if (record.outsideConnects !== undefined) {
         assert(typeof record.outsideConnects === "boolean", `tileset ${id}: autotileGroups[${index}] outsideConnects invalid`);
@@ -477,6 +480,9 @@ export function validateTileset(id: string, value: unknown): void {
             requireNumber(`tileset ${id}.autotileGroups[${index}].interiorVariants[${depth}][]`, tileId);
           }
         }
+      }
+      if (record.interiorMode !== undefined && record.interiorMode !== "grid" && record.interiorMode !== "hash") {
+        throw new Error(`tileset ${id}.autotileGroups[${index}].interiorMode must be "grid" or "hash"`);
       }
     }
   }

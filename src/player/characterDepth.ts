@@ -32,6 +32,21 @@ export const MAP_BACKGROUND_LAYER_DEPTH = -100_000;
 /** 하층 지형 컨테이너 depth — 캐릭터(same=200k+) 아래. */
 export const MAP_LOWER_LAYER_DEPTH = 0;
 /**
+ * Track B 유기적 자유-픽셀 지면 길·패치 컨테이너 depth.
+ * 하층 바닥(0) 바로 위 · 매크로 명암(25k) · 바닥 데칼(50k) · 캐릭터(100k+) 아래에 위치한다.
+ */
+export const MAP_GROUND_PATCH_LAYER_DEPTH = 15_000;
+/**
+ * Track A 매크로 지면 명암·색조 존 컨테이너 depth.
+ * 하층 바닥(0) 바로 위 · 바닥 데칼(50k) 및 캐릭터(100k~200k) 아래에 위치한다.
+ */
+export const MAP_GROUND_TINT_LAYER_DEPTH = 25_000;
+/**
+ * 하이브리드(B안) 자유 픽셀 바닥 데칼 컨테이너 depth.
+ * 하층 바닥(1~2층, depth 0) 바로 위 · below/same 캐릭터(100k~200k) 및 상층(250k) 아래에 위치한다.
+ */
+export const MAP_GROUND_DECAL_LAYER_DEPTH = 50_000;
+/**
  * 상층 ★(수관·통행 가능 오버레이) 컨테이너 depth — same 캐릭터 위, above 이벤트 아래.
  * RM2K3 ★: 수관이 플레이어 위에 그려져 숲 겹침/뒤로 지나감 효과가 난다.
  *

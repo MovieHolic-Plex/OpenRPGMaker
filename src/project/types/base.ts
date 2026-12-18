@@ -756,6 +756,11 @@ export interface AutotileGroup {
   // [0] 2칸 안에 이어지지 않은 칸이 있는 속, [1] 그보다 깊은 속. 칠하는 도구가 칸 위치 해시로 고른다
   // (autotileEngine.shadeAutotileInterior). 굽이숲 수관의 잎 채움(forestGrove.ts)이 쓴다.
   interiorVariants?: number[][];
+  /**
+   * 속 칸(mask=255) 변주 선택 모드. 생략/"grid" = 기존 4×4 주기 격자,
+   * "hash" = StarCraft형 비주기 결정적 좌표 해시(cellHash(x,y))로 격자 반복감을 제거한다.
+   */
+  interiorMode?: "grid" | "hash";
   // 위치 위상 변형(2026-10-20 jp 숲 r3): 칸 그림이 이웃 마스크뿐 아니라 (x mod w, y mod h) 에도 달린다.
   // 여러 칸에 걸친 수관처럼 세계 좌표로 이어지는 그림을 오토타일로 칠하기 위한 것이다. maps[(y%h)*w + x%w] 는 8방 마스크(정규화된 47 키 또는 256 키) → 칸.
   // 키가 없으면 variantMap 으로 내려간다. 좌표를 모르는 호출(autotileVariantForMask 의 x,y 생략)도 variantMap 을 쓴다.
@@ -763,9 +768,14 @@ export interface AutotileGroup {
   // 나무 composer(2026-10-20 jp 숲 r4): 이 그룹은 1층 「숲 바닥」 표시이고, 칠하거나 지운 칸 둘레를
   // src/project/defaults/treeComposer.ts 가 나무 그림 조각으로 2~4층에 다시 짠다(칸마다 깊이 순 — 이웃 수관이 겹친다).
   composer?: TreeComposerDef;
-  // 이웃을 세고 모양을 바꾸는 레이어. 생략 = lower. "upper" 는 바닥 위에 겹치는 투명 오토타일
-  // (RPG Maker MV A2 오른쪽 절반의 울타리·주차선·균열처럼)이다 — 아래층 지면을 지우지 않는다.
-  layer?: "lower" | "upper";
+  // 이웃을 세고 모양을 바꾸는 레이어. 생략 = lower(1층).
+  // "lowerOverlay" 는 1층 바닥 위에 겹치는 투명 알파 엣지 47-blob 지형(2층 lowerOverlayTiles — 어떤 1층 바닥 위에도 이음새 없이 연결).
+  // "upper" 는 3층 오브젝트/울타리/주차선/균열 투명 오토타일이다 — 아래층 지면을 지우지 않는다.
+  layer?: "lower" | "lowerOverlay" | "upper";
+  /** 외곽(outer)이 alpha=0 투명인 47-blob 오토타일 여부(O(N) 다중 지형 조합용). */
+  alphaEdge?: boolean;
+  /** 다중 지형 경계 우선순위(낮을수록 베이스, 높을수록 위에 겹침). */
+  terrainPriority?: number;
   // 맵 가장자리 바깥을 이어진 이웃으로 본다. 둘 다 같은 뜻이다. edgeConnects 는 MZ 팩, outsideConnects 는 MV 팩 프리셋.
   edgeConnects?: boolean;
   outsideConnects?: boolean;
