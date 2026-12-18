@@ -1093,7 +1093,7 @@ export function validateEndingContinueTo(value: unknown, label = "ending.continu
 
 export function validateEndingPresentation(value: unknown, label = "ending.presentation"): void {
   const settings = requireRecord(label, value);
-  requireOnlyFields(label, settings, ["tone", "backgroundResourceId", "musicResourceId", "credits", "kicker", "badge", "finalTitle", "portraits", "textSide", "particles"]);
+  requireOnlyFields(label, settings, ["tone", "backgroundResourceId", "musicResourceId", "credits", "kicker", "badge", "finalTitle", "portraits", "textSide", "particles", "summary"]);
   if (settings.portraits !== undefined) assert(settings.portraits === "auto" || settings.portraits === "none", `${label}.portraits is invalid.`);
   if (settings.textSide !== undefined) assert(settings.textSide === "center" || settings.textSide === "left" || settings.textSide === "right", `${label}.textSide is invalid.`);
   if (settings.particles !== undefined) assert(settings.particles === "petals" || settings.particles === "none", `${label}.particles is invalid.`);
@@ -1101,6 +1101,10 @@ export function validateEndingPresentation(value: unknown, label = "ending.prese
     if (settings[key] === undefined) continue;
     requireString(`${label}.${key}`, settings[key]);
     assert((settings[key] as string).length <= 40, `${label}.${key} is too long.`);
+  }
+  if (settings.summary !== undefined) {
+    requireString(`${label}.summary`, settings.summary);
+    assert((settings.summary as string).length <= 240, `${label}.summary is too long.`);
   }
   if (settings.musicResourceId !== undefined) requireNonBlankString(`${label}.musicResourceId`, settings.musicResourceId);
   if (settings.tone !== undefined) assert(settings.tone === "warm" || settings.tone === "dark", `${label}.tone is invalid.`);

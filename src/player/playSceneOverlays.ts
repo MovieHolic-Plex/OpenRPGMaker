@@ -548,8 +548,8 @@ export function showEndingScreen(scene: PlaySceneContext, title: string, message
       heading.append(document.createTextNode(part));
     });
     epilogue.append(heading);
-    // 에필로그 글을 방금 대사창으로 다 보였으면 카드는 배지·제목만 — 같은 글을 요약으로 한 번 더 실으면 두 번 읽힌다(첫사랑 r5 엔딩 A).
-    const body = message || (epiloguePlayed ? "" : cg?.epilogue);
+    // 에필로그 글을 방금 대사창으로 다 보였으면 전용 summary 만 싣고, 없으면 배지·제목만 — 같은 대사를 두 번 반복하지 않는다(첫사랑 r5 엔딩 A).
+    const body = message || presentation?.summary?.trim() || (epiloguePlayed ? "" : cg?.epilogue);
     if (body) epilogue.append(textNode("div", "ending-message", body));
     terminal.root.append(epilogue);
     if (cg) {

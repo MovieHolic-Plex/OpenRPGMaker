@@ -371,6 +371,20 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
   );
   rooftopMap.lowerTiles = [...rooftopComposed.lower];
   rooftopMap.upperTiles = [...rooftopComposed.upper];
+  // 맑은 가을 불꽃축제 주간 옥상에서 빗물 웅덩이(mc-roof-puddle-drain) 타일을 정리해 콘크리트 바닥을 깔끔하게 유지한다.
+  const puddleKit = campusTs.structureKits?.find((k) => k.id === "mc-roof-puddle-drain");
+  if (puddleKit) {
+    const puddleTiles = new Set<number>();
+    for (const row of puddleKit.rows) {
+      for (const t of row.tiles ?? []) if (typeof t === "number" && t >= 0) puddleTiles.add(t);
+      for (const t of row.upperTiles ?? []) if (typeof t === "number" && t >= 0) puddleTiles.add(t);
+    }
+    const cleanRoofFloor = campusPaletteFromTileset(campusTs).tile("roof-floor");
+    for (let i = 0; i < rooftopMap.upperTiles.length; i += 1) {
+      if (puddleTiles.has(rooftopMap.upperTiles[i]!)) rooftopMap.upperTiles[i] = -1;
+      if (cleanRoofFloor >= 0 && puddleTiles.has(rooftopMap.lowerTiles[i]!)) rooftopMap.lowerTiles[i] = cleanRoofFloor;
+    }
+  }
   const rooftopStart = nearestPassable(project, rooftopMap, rooftopComposed.start);
   const rooftopReach = reachablePassableSet(project, rooftopMap, rooftopStart);
 
@@ -668,16 +682,16 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
   const konbiniCounter = pickUnique(konbiniMap, konbiniReach, konUsed, { x: Math.floor(konbiniMap.width / 2) - 2, y: 6 });
   const konbiniSora = pickUnique(konbiniMap, konbiniReach, konUsed, { x: Math.floor(konbiniMap.width / 2) + 2, y: 6 });
 
-  // 8) Riverpark
+  // 8) Riverpark (본무대/불꽃 관람 포인트를 중앙 산책로에 깔끔히 분리하고 주연 4인을 반원으로 정렬)
   const rivUsed = new Set<string>([
     `${riverparkExit.x},${riverparkExit.y}`,
     `${riverparkEntry.x},${riverparkEntry.y}`,
   ]);
-  const riverparkStage = pickUnique(riverparkMap, riverparkReach, rivUsed, { x: 18, y: 13 });
+  const riverparkStage = pickUnique(riverparkMap, riverparkReach, rivUsed, { x: 18, y: 12 });
   const riverparkYuna = pickUnique(riverparkMap, riverparkReach, rivUsed, { x: 15, y: 14 });
   const riverparkDohyun = pickUnique(riverparkMap, riverparkReach, rivUsed, { x: 21, y: 14 });
-  const riverparkSora = pickUnique(riverparkMap, riverparkReach, rivUsed, { x: 18, y: 16 });
-  const riverparkMinjae = pickUnique(riverparkMap, riverparkReach, rivUsed, { x: 12, y: 15 });
+  const riverparkSora = pickUnique(riverparkMap, riverparkReach, rivUsed, { x: 16, y: 16 });
+  const riverparkMinjae = pickUnique(riverparkMap, riverparkReach, rivUsed, { x: 20, y: 16 });
 
   // 강변공원 changeTile 장식: 축제 야시장 노점(mc-prop-stall-a) + 공원 등불(mc-prop-park-lamp-a)
   const cityTs = project.tilesets[MODERN_CITY_ID]!;

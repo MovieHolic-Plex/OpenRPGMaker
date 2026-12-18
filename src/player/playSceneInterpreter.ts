@@ -42,6 +42,7 @@ import {
   showPictureState,
 } from "@/project/session";
 import { playMonsterSfx } from "@/player/monsterSfx";
+import { actorPictureActorId } from "@/player/pictures/pictureResources";
 import { playDoorOpenBeforeTransfer } from "@/player/playSceneFieldFx";
 import { walkIntoDoorway } from "@/player/playSceneDoorEntry";
 import { store } from "@/project/store";
@@ -591,25 +592,36 @@ async function consumeBlockingStep(
       // 말하는 인물이 듣는 인물 쪽으로 돈다(둘 다 맵에 있고 가까울 때, text.autoFace=false 면 안 돈다).
       applyDialogueFacing(scene, step, currentEventId);
       // 흉상 좌우·듣는 흉상을 맵 위 자리로(text.bustSide = "stage").
-      const staged = stageBusts(scene, step);
-      const shown = dialogue.showText({
-        speaker,
-        look: resolveDialogueLook(
-          !project.system.dialogueStyle && project.maps && project.tilesets
-            ? { ...project, system: { ...project.system, dialogueStyle: effectiveDialogueStyleId(project) } }
-            : project,
-          {
+      // 단, 전체화면 이벤트 CG(showPicture at 0,0, opacity≥200, scale≥95)가 깔려 있을 때는 CG 위 흉상 이중 겹침을 자동 숨긴다.
+      const hasFullscreenCg = Object.values(scene.session.pictures ?? {}).some(
+        (pic) =>
+          (pic.x ?? 0) === 0 &&
+          (pic.y ?? 0) === 0 &&
+          (pic.opacity ?? 255) >= 200 &&
+          (pic.scale ?? 100) >= 95 &&
+          !actorPictureActorId(pic.resourceId),
+      );
+      const staged = hasFullscreenCg ? null : stageBusts(scene, step);
+      const baseLook = resolveDialogueLook(
+        !project.system.dialogueStyle && project.maps && project.tilesets
+          ? { ...project, system: { ...project.system, dialogueStyle: effectiveDialogueStyleId(project) } }
+          : project,
+        {
           speaker,
           characterId: event?.characterId,
           style: step.style,
           context: step.context,
           container: step.container,
           emotion: step.emotion,
-        }),
+        },
+      );
+      const shown = dialogue.showText({
+        speaker,
+        look: hasFullscreenCg ? { ...baseLook, hideFace: true } : baseLook,
         ...dialogueSceneHooks(scene, { speaker, speakerActor: step.speakerActor, currentEventId }),
         body: step.body,
-        face: staged ? staged.face : step.face,
-        ...(staged ? { stageListener: true, ...(staged.listenerFace ? { listenerFace: staged.listenerFace } : {}) } : step.listenerFace ? { listenerFace: step.listenerFace } : {}),
+        face: hasFullscreenCg ? undefined : (staged ? staged.face : step.face),
+        ...(hasFullscreenCg ? {} : staged ? { stageListener: true, ...(staged.listenerFace ? { listenerFace: staged.listenerFace } : {}) } : step.listenerFace ? { listenerFace: step.listenerFace } : {}),
         settings: textWindowSettings(scene.session.messageWindowSettings ?? DEFAULT_MESSAGE_WINDOW_SETTINGS, step.position),
         textContext,
         playerTileY: scene.tileY,

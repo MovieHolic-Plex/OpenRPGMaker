@@ -667,14 +667,29 @@ export class RuntimeDomOverlay {
         const natW = img.naturalWidth || 0;
         const natH = img.naturalHeight || 0;
         if (hostW <= 0 || hostH <= 0 || natW <= 0 || natH <= 0) return;
-        // 고해상도 생성 CG(예: 1672×941)가 480×270 무대에 3.5배 확대되어 잘리는 현상을 막는다.
-        if (natW > hostW * 1.15 || natH > hostH * 1.15) {
+        const currentSys = store.getCurrent()?.system;
+        const smoothArt = currentSys?.portraitStyle === "smooth" || currentSys?.dialogueStyle === "cinematic-bust-veil";
+        img.style.imageRendering = smoothArt ? "auto" : "";
+        const isFullscreenCg =
+          (picture.x ?? 0) === 0 &&
+          (picture.y ?? 0) === 0 &&
+          (picture.scale ?? 100) === 100 &&
+          natW >= 480 &&
+          Math.abs(natW / natH - hostW / hostH) < 0.12;
+        if (isFullscreenCg) {
+          img.style.width = `${hostW}px`;
+          img.style.height = `${hostH}px`;
+          img.style.objectFit = "cover";
+        } else if (natW > hostW * 1.15 || natH > hostH * 1.15) {
+          // 고해상도 생성 CG(예: 1672×941)가 480×270 무대에 3.5배 확대되어 잘리는 현상을 막는다.
           const ratio = Math.min(hostW / natW, hostH / natH);
           img.style.width = `${Math.max(1, Math.round(natW * ratio))}px`;
           img.style.height = `${Math.max(1, Math.round(natH * ratio))}px`;
+          img.style.objectFit = "";
         } else {
           img.style.width = "";
           img.style.height = "";
+          img.style.objectFit = "";
         }
       };
       slot.img.onload = fitOversizedPicture;
