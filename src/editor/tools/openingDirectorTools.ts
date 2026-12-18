@@ -2874,6 +2874,60 @@ const SHOT_SCHEMA: JsonSchema = {
   },
 };
 
+export const DIRECTOR_SHOT_SCHEMA: JsonSchema = SHOT_SCHEMA;
+
+export interface CompiledDirectorSequence {
+  readonly scenes: CinematicScene[];
+  readonly stage: DirectorStageConfig;
+  readonly pixelGrid?: { readonly width: number; readonly height: number };
+  readonly bpm: number;
+  readonly totalDurationMs: number;
+}
+
+/**
+ * Shared compiler for `compose_opening` and `compose_ending` — compiles 1..10 high-level director shots
+ * (all 60 motion templates, editorial/lyric negative-space typography, live map-tour, living-still, or custom layers)
+ * at any playResolution or pixelGrid.
+ */
+export function compileDirectorShots(
+  draft: Project,
+  rawShots: readonly DirectorShotInput[],
+  args: Record<string, unknown>,
+  options?: { readonly defaultLetterbox?: number },
+): CompiledDirectorSequence {
+  if (!Array.isArray(rawShots) || rawShots.length === 0) {
+    throw new ToolError("shots 배열에 최소 1개 이상의 샷을 넣으세요.", { code: "invalid-args" });
+  }
+  const stageSize = resolveOpeningStageSize(draft, { width: args.width, height: args.height });
+  const rawGrid = args.pixelGrid as { width?: unknown; height?: unknown } | undefined;
+  const pixelGrid = rawGrid && typeof rawGrid.width === "number" && typeof rawGrid.height === "number"
+    ? {
+      width: Math.max(16, Math.min(stageSize.width, Math.round(rawGrid.width))),
+      height: Math.max(16, Math.min(stageSize.height, Math.round(rawGrid.height))),
+    }
+    : undefined;
+  const upscale: "smooth" | "nearest" = args.upscale === "nearest" || args.upscale === "smooth"
+    ? args.upscale
+    : (pixelGrid ? "nearest" : "smooth");
+  const stage: DirectorStageConfig = { width: stageSize.width, height: stageSize.height, ...(pixelGrid ? { pixelGrid } : {}), upscale };
+
+  const bpm = typeof args.bpm === "number" && Number.isFinite(args.bpm) ? Math.max(50, Math.min(180, Math.round(args.bpm))) : 80;
+  const beatMs = Math.round(60_000 / bpm);
+  const letterbox = typeof args.letterbox === "number" && Number.isFinite(args.letterbox)
+    ? Math.max(0, Math.min(0.2, args.letterbox))
+    : (options?.defaultLetterbox ?? DEFAULT_LETTERBOX);
+  const vignette = typeof args.vignette === "number" && Number.isFinite(args.vignette)
+    ? Math.max(0, Math.min(1, args.vignette))
+    : undefined;
+  const grain = typeof args.grain === "number" && Number.isFinite(args.grain)
+    ? Math.max(0, Math.min(0.35, args.grain))
+    : undefined;
+
+  const scenes: CinematicScene[] = rawShots.map((shot, idx) => buildDirectorShot(draft, shot, idx, beatMs, letterbox, stage, vignette, grain));
+  const totalDurationMs = scenes.reduce((sum, s) => sum + s.durationMs, 0);
+  return { scenes, stage, ...(pixelGrid ? { pixelGrid } : {}), bpm, totalDurationMs };
+}
+
 const composeOpening: ToolDefinition = {
   name: "compose_opening",
   description:

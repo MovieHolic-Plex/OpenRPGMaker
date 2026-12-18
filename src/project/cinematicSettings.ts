@@ -63,6 +63,15 @@ export type EndingPresentation = {
   particles?: "petals" | "none";
   /** 에필로그 대사를 이미 본 뒤에도 엔딩 카드 제목 아래에 띄울 1~2줄 여운 요약 문구. */
   summary?: string;
+  /**
+   * 오프닝과 동일한 멀티컷 시네마틱 엔딩 시퀀스(에디토리얼 타이포 · 켄번즈 카메라 · 60종 2D 모션 · 3D 엔진 · 라이브 맵 투어).
+   * 설정하면 엔딩 진입 시 정지 카드 대신 이 멀티컷 영상이 먼저 재생된 뒤 크레딧·마무리 카드로 자연스럽게 이어진다.
+   */
+  sequence?: CinematicSequence;
+  /** 크레딧 롤이 끝난 뒤 마지막 「끝」 화면 직전에 재생되는 1~2컷 쿠키(포스트 크레딧) 시퀀스. */
+  afterCredits?: CinematicSequence;
+  /** sequence 가 이미 엔딩 타이틀·에필로그 컷을 충분히 보여 줄 때 중복 HTML 에필로그 카드를 건너뛰고 곧장 크레딧 롤로 잇는다. */
+  skipEpilogueCard?: boolean;
 };
 
 export type GameOverOutcome = "menu" | "recover" | "title";

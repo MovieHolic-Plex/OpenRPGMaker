@@ -510,15 +510,40 @@ export function showEndingScreen(scene: PlaySceneContext, title: string, message
   const run = async (): Promise<void> => {
     if (!await terminal.wait(terminal.reducedMotion ? 0 : 900)) return;
     terminal.phase("silence");
-    if (!await terminal.wait(600)) return;
-    const cg = isEmeraldMonsterStyle(store.getCurrent()) ? undefined : buildEndingCg(terminal, store.getCurrent(), presentation, endingId);
+    if (!await terminal.wait(450)) return;
+    const project = store.getCurrent();
+    const activeMusicId = presentation?.musicResourceId ?? presentation?.sequence?.musicResourceId;
+    playTerminalMusic(terminal, project, activeMusicId, "ending-music");
+
+    // 멀티컷 시네마틱 엔딩 시퀀스(EndingPresentation.sequence) — 오프닝과 동일한 애니메틱·3D·에디토리얼 타이포 엔진으로 재생.
+    const introSeq = presentation?.sequence;
+    const hasEndingSequence = Boolean(introSeq?.enabled && introSeq.scenes.length);
+    if (hasEndingSequence && introSeq) {
+      terminal.root.dataset.endingSequence = "playing";
+      const seqForPlayback = introSeq.musicResourceId && introSeq.musicResourceId === activeMusicId
+        ? { ...introSeq, musicResourceId: undefined }
+        : introSeq;
+      const seqResult = await playCinematicSequence({
+        host: terminal.root,
+        project,
+        sequence: seqForPlayback,
+        signal: terminal.signal,
+        musicVolume: () => getPlayerPreferences().bgm,
+        softCutTails: true,
+      }).done;
+      delete terminal.root.dataset.endingSequence;
+      if (seqResult === "aborted" || terminal.signal.aborted) return;
+      terminal.phase("silence");
+      if (!await terminal.wait(terminal.reducedMotion ? 0 : 280)) return;
+    }
+
+    const cg = isEmeraldMonsterStyle(project) ? undefined : buildEndingCg(terminal, project, presentation, endingId);
     if (cg) {
       terminal.root.dataset.endingCg = cg.mode;
       // 장면 엔딩의 글 판을 한쪽 기둥으로(그림의 인물을 반대편 삼분선에 비운다). 초상 엔딩은 이미 글이 오른쪽이다.
       if (cg.mode === "scene" && (presentation?.textSide === "left" || presentation?.textSide === "right")) terminal.root.dataset.textSide = presentation.textSide;
       terminal.root.prepend(cg.layer);
     } else addBackground(terminal, presentation?.backgroundResourceId);
-    playTerminalMusic(terminal, store.getCurrent(), presentation?.musicResourceId, "ending-music");
     const hall = emeraldHallOfFame(scene);
     if (hall) {
       terminal.root.append(hall);
@@ -533,6 +558,10 @@ export function showEndingScreen(scene: PlaySceneContext, title: string, message
       if (!advanced) return;
       hall.remove(); hallHint.remove();
       if (!await terminal.wait(400)) return;
+    }
+    if (hasEndingSequence && presentation?.skipEpilogueCard) {
+      void credits();
+      return;
     }
     const epilogue = textNode("div", "ending-epilogue", "");
     if (cg) {
@@ -643,7 +672,36 @@ export function showEndingScreen(scene: PlaySceneContext, title: string, message
     const hint = textNode("div", "game-over-hint", endingText(terminal.reducedMotion ? "ending.creditsRead" : continueTo ? "ending.creditsSkipNext" : "ending.creditsSkip"));
     terminal.root.append(hint);
     let finished = false;
-    const finishOnce = (): void => { if (finished || terminal.signal.aborted) return; finished = true; terminal.keys(); finish(); };
+    const playAfterCreditsThenFinish = async (): Promise<void> => {
+      const stinger = presentation?.afterCredits;
+      if (stinger?.enabled && stinger.scenes.length) {
+        terminal.root.querySelector(".ending-epilogue")?.remove();
+        terminal.root.querySelector(".ending-credits")?.remove();
+        terminal.root.querySelector(".game-over-hint")?.remove();
+        terminal.phase("silence");
+        const bgLayers = Array.from(terminal.root.querySelectorAll<HTMLElement>(".ending-cg, .game-over-bg"));
+        for (const el of bgLayers) el.hidden = true;
+        if (!await terminal.wait(terminal.reducedMotion ? 0 : 320)) return;
+        const activeMusicId = presentation?.musicResourceId ?? presentation?.sequence?.musicResourceId;
+        const stingerForPlayback = stinger.musicResourceId && stinger.musicResourceId === activeMusicId
+          ? { ...stinger, musicResourceId: undefined }
+          : stinger;
+        terminal.root.dataset.endingSequence = "after-credits";
+        const res = await playCinematicSequence({
+          host: terminal.root,
+          project: store.getCurrent(),
+          sequence: stingerForPlayback,
+          signal: terminal.signal,
+          musicVolume: () => getPlayerPreferences().bgm,
+          softCutTails: true,
+        }).done;
+        delete terminal.root.dataset.endingSequence;
+        if (res === "aborted" || terminal.signal.aborted) return;
+        for (const el of bgLayers) el.hidden = false;
+      }
+      finish();
+    };
+    const finishOnce = (): void => { if (finished || terminal.signal.aborted) return; finished = true; terminal.keys(); void playAfterCreditsThenFinish(); };
     const rollAnimation = terminal.reducedMotion ? undefined : roll.getAnimations()[0];
     if (rollAnimation) void rollAnimation.finished.then(() => finishOnce(), () => undefined);
     else if (!terminal.reducedMotion) void terminal.wait(duration).then(alive => { if (alive) finishOnce(); });

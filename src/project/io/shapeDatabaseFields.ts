@@ -1093,10 +1093,13 @@ export function validateEndingContinueTo(value: unknown, label = "ending.continu
 
 export function validateEndingPresentation(value: unknown, label = "ending.presentation"): void {
   const settings = requireRecord(label, value);
-  requireOnlyFields(label, settings, ["tone", "backgroundResourceId", "musicResourceId", "credits", "kicker", "badge", "finalTitle", "portraits", "textSide", "particles", "summary"]);
+  requireOnlyFields(label, settings, ["tone", "backgroundResourceId", "musicResourceId", "credits", "kicker", "badge", "finalTitle", "portraits", "textSide", "particles", "summary", "sequence", "afterCredits", "skipEpilogueCard"]);
   if (settings.portraits !== undefined) assert(settings.portraits === "auto" || settings.portraits === "none", `${label}.portraits is invalid.`);
   if (settings.textSide !== undefined) assert(settings.textSide === "center" || settings.textSide === "left" || settings.textSide === "right", `${label}.textSide is invalid.`);
   if (settings.particles !== undefined) assert(settings.particles === "petals" || settings.particles === "none", `${label}.particles is invalid.`);
+  if (settings.skipEpilogueCard !== undefined) assert(typeof settings.skipEpilogueCard === "boolean", `${label}.skipEpilogueCard must be a boolean.`);
+  if (settings.sequence !== undefined) validateCinematicSequence(`${label}.sequence`, settings.sequence);
+  if (settings.afterCredits !== undefined) validateCinematicSequence(`${label}.afterCredits`, settings.afterCredits);
   for (const key of ["kicker", "badge", "finalTitle"] as const) {
     if (settings[key] === undefined) continue;
     requireString(`${label}.${key}`, settings[key]);

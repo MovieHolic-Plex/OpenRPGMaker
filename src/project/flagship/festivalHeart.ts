@@ -42,6 +42,7 @@ import type {
   Trigger,
 } from "@/project/types";
 import { FLAGSHIP_BEAT_MANIFESTS } from "./beats";
+import { attachFestivalHeartEndingCinematics } from "./festivalHeartEndings";
 import { buildFestivalHeartOpening } from "./festivalHeartOpening";
 import {
   bgm,
@@ -716,6 +717,7 @@ function configureSystemAndTitle(project: Project): void {
       },
     },
   ];
+  attachFestivalHeartEndingCinematics(endings);
   project.endings = endings;
 }
 

@@ -112,7 +112,7 @@ export const TOOL_ALIASES: readonly ToolAlias[] = [
   { terms: ["조수 스킬", "교훈", "장면 다듬기", "장면 검수", "assistant skill", "scene polish", "lesson"], tools: ["read_assistant_skill", "list_assistant_skills"], label: "조수 스킬" },
   { terms: ["컷신", "연출", "장면", "cutscene", "scene"], tools: ["script_cutscene", "script_cutscene_staged", "read_directing_guide", "preview_cutscene"], label: "컷신" },
   { terms: ["오프닝", "타이틀", "opening", "title screen", "intro"], tools: ["set_opening", "plan_opening", "generate_title_art", "set_title_screen"], label: "오프닝·타이틀" },
-  { terms: ["엔딩", "결말", "ending", "credits"], tools: ["define_ending", "list_endings", "script_cutscene"], label: "엔딩" },
+  { terms: ["엔딩", "결말", "ending", "credits"], tools: ["define_ending", "compose_ending", "list_endings", "script_cutscene"], label: "엔딩" },
   { terms: ["이벤트", "event"], tools: ["upsert_event", "patch_event_page", "event_command_assist", "place_npc"], label: "이벤트" },
   { terms: ["npc", "주민", "마을 사람", "villager", "대화"], tools: ["place_npc", "make_villager", "author_npc_cast"], label: "NPC" },
   { terms: ["스위치", "변수", "플래그", "story flag", "flag", "switch", "variable"], tools: ["declare_story_flag", "find_flag_usage", "rename_switch", "rename_variable"], label: "스위치·변수·플래그" },

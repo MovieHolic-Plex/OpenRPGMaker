@@ -124,6 +124,9 @@ function schemasForIntent(intent: IntentDeclaration | null): OpenAiTool[] {
       "review_opening", "list_opening_media",
     );
   }
+  if (names.some(n => ["define_ending", "compose_ending", "list_endings", "set_deadline_ending"].includes(n))) {
+    names.push("define_ending", "compose_ending", "list_endings");
+  }
   return toolSchemasForNames(names) as OpenAiTool[];
 }
 
