@@ -1287,6 +1287,29 @@ function checkActorUnderFurniture(project: Project, issues: LintIssue[]): void {
         message: `인물 ${event.id} 가 (${event.x},${event.y}) 의 위층 가구(지나갈 수 없는 칸, 인물보다 앞에 그려짐) 위에 서 있다 — 등받이·탁자가 얼굴을 덮는다. 가구 옆 빈 바닥 칸에 세운다. 앉힌 것이면 책상 아래쪽(화면 쪽) 의자에 위를 보고 세우고 그 쪽을 priority \"above\"(의자 위에 그림)로 둔다 — 같은 층이면 등받이가 머리를 가로지른다. 일어설 때 스위치로 같은 층 쌍둥이 쪽으로 바꾼다.`,
       });
     }
+    // 시간표(schedule)에 적힌 이동 좌표도 같이 검사한다 — 밤 번화가 뽑기 기계 뒤 오버행처럼
+    // 스케줄 칸이 위층 가구·기계 위에 떨어져 NPC가 기물 속에 반쯤 묻히는 사고를 막는다(festival-heart R14).
+    for (const event of map.events ?? []) {
+      const sched = (event as { schedule?: ReadonlyArray<{ at?: { mapId?: string; x?: number; y?: number } }> }).schedule;
+      if (!Array.isArray(sched) || sched.length === 0) continue;
+      if (!pagesOf(event).some((p) => visibleGraphic(p))) continue;
+      for (const entry of sched) {
+        const at = entry?.at;
+        if (!at || typeof at.mapId !== "string" || typeof at.x !== "number" || typeof at.y !== "number") continue;
+        const targetMap = project.maps[at.mapId];
+        const targetTs = targetMap ? project.tilesets?.[targetMap.tilesetId] : undefined;
+        const targetUpper = (targetMap as { upperTiles?: readonly number[] } | undefined)?.upperTiles;
+        if (!targetMap || !targetTs || !targetUpper) continue;
+        const tile = targetUpper[at.y * targetMap.width + at.x];
+        if (tile === undefined || tile < 0 || targetTs.priority?.[tile] !== "upper") continue;
+        const tags = targetTs.tileMeta?.[tile]?.tags ?? [];
+        if (isPassable(project, targetMap, at.x, at.y) && tags.some((tag) => /stair/i.test(tag) || tag.includes("계단") || tag.includes("사다리") || /^foot-dy:/.test(tag))) continue;
+        issues.push({
+          severity: "warning", code: "scene-actor-under-furniture", mapId: targetMap.id, eventId: event.id, x: at.x, y: at.y,
+          message: `인물 ${event.id} 의 시간표 좌표 (${targetMap.id} ${at.x},${at.y}) 가 위층 기물·오버행 위에 겹친다 — NPC 가 기물 뒤로 숨어 투명 오브젝트처럼 보인다. upperTiles < 0 인 열린 바닥 칸으로 옮긴다.`,
+        });
+      }
+    }
   }
 }
 

@@ -351,6 +351,9 @@ function advanceOneSlot(spots: FestivalHeartMapSpots): Command[] {
             setSw(FH_SW.giftedDohyunToday, false),
             setSw(FH_SW.giftedSoraToday, false),
             setSw(FH_EXP_SW.fountainWishToday, false),
+            setSw(FH_EXP_SW.campusFountainToday, false),
+            setSw(FH_EXP_SW.vendingBonusToday, false),
+            setSw(FH_EXP_SW.koiFedToday, false),
             { kind: "sleepUntilMorning" } as Command,
             { kind: "setTime", hour: 8, minute: 0 } as Command,
             clearTint(320),
@@ -1143,10 +1146,11 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
     ...say("siwoo", "어, 안녕 유나야! 마침 어디부터 도우면 될지 궁금했는데.", "base"),
     ...say("yuna", "지금 별관 기획부실에 도현 선배랑 소라도 모여 있어! 민재 너도 같이 내려와, 첫 회의 시작하자!", "happy"),
     ...hideGalleryCg(),
+    setSw(FH_SW.yunaEnteredClass, false),
     transfer(FH_MAP.clubroom, spots.clubroomMeetingEntry.x, spots.clubroomMeetingEntry.y, "up", "black"),
   ];
 
-  // (a0) 오프닝 전용 한유나 교실 난입 스프라이트 (문이 열릴 때 등장해 부실 이동 직전 퇴장!)
+  // (a0) 오프닝 전용 한유나 교실 난입 스프라이트 (문이 열릴 때 등장해 부실 이동 직전 퇴장! 재방문 시 유령 클론 잔류 원천 차단)
   classroom.events.push({
     id: "fh_opening_yuna",
     name: "한유나(교실 난입)",
@@ -1156,7 +1160,8 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
     commands: [],
     pages: [
       { id: "fh_op_yuna_hidden", name: "대기", conditions: [swOff(FH_SW.yunaEnteredClass)], graphic: { transparent: true }, trigger: ACTION_TRIGGER, priority: "below", movement: FIXED_MOVEMENT, commands: [] },
-      { id: "fh_op_yuna_shown", name: "난입", conditions: [swOn(FH_SW.yunaEnteredClass)], graphic: castGraphic("yuna", "up"), trigger: ACTION_TRIGGER, priority: "same", movement: FIXED_MOVEMENT, commands: [] },
+      { id: "fh_op_yuna_shown", name: "난입", conditions: [swOn(FH_SW.yunaEnteredClass), swOff(FH_SW.openingDone)], graphic: castGraphic("yuna", "up"), trigger: ACTION_TRIGGER, priority: "same", movement: FIXED_MOVEMENT, commands: [] },
+      { id: "fh_op_yuna_done", name: "퇴장 완료", conditions: [swOn(FH_SW.openingDone)], graphic: { transparent: true }, trigger: ACTION_TRIGGER, priority: "below", movement: FIXED_MOVEMENT, commands: [] },
     ],
   });
 
@@ -1847,7 +1852,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
     }),
   );
 
-  // (b) 옥상 난간 전망 스팟 (유령 데이트 제거 — 유나가 실제로 옥상에 없는 시간엔 전망 안내만!)
+  // (b) 옥상 난간 전망 스팟 — 인터랙티브 4지점 한빛시 파노라마 탐색(`inspectHotspot`) 탑재!
   rooftop.events.push(
     propHotspotEvent("fh_ev_rooftop_fence", "노을이 보이는 옥상 난간", spots.rooftopFenceSpot, [
       textAtBottom(),
@@ -1857,9 +1862,76 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
           ...narrate("붉은 노을이 한빛 강변 불꽃공원 무대까지 길게 물들인다. 바로 옆에서 한유나가 난간에 기대어 바람을 맞고 있다."),
         ],
         [
-          ...narrate("한빛고 옥상에서 내려다보는 강변 전경이 탁 트여 있다.\n(방과후 노을 시간대인 17:00에 올라오면 한유나와 노을을 함께 볼 수 있다!)"),
+          ...narrate("한빛고 옥상에서 내려다보는 한빛시와 강변 전경이 탁 트여 있다.\n(방과후 노을 시간대인 17:00에 올라오면 한유나와 노을을 함께 볼 수 있다!)"),
         ],
       ),
+      choices([
+        {
+          text: "한빛시 파노라마 전망을 자세히 살핀다 (4곳 인터랙티브 탐색!)",
+          then: [
+            clearBust(),
+            {
+              kind: "inspectHotspot",
+              title: "한빛고 옥상 파노라마 전망대",
+              subtitle: "4곳의 랜드마크를 눌러 한빛시 축제 준비 현황과 숨은 단서를 확인하세요! (숫자키 1~4 가능)",
+              allowCancel: true,
+              completedSwitchId: FH_EXP_SW.rooftopPanoramaDone,
+              hotspots: [
+                {
+                  label: "한빛고 교정 환영 아치",
+                  x: 24,
+                  y: 66,
+                  clueText: "정문 산책로 위로 '환영' 축제 아치와 분수대 물보라가 반짝인다! 중앙 자판기와 연못 쪽에도 학생들이 모여 있다.",
+                  switchId: FH_EXP_SW.rooftopPin1,
+                },
+                {
+                  label: "한빛역 앞 번화가 광장",
+                  x: 48,
+                  y: 44,
+                  clueText: "분수대 물줄기 옆으로 캡슐 뽑기와 새 인형뽑기 크레인, 무인 택배 보관함이 보인다! 유나가 주문한 택배가 와 있을지도?",
+                  switchId: FH_EXP_SW.rooftopPin2,
+                },
+                {
+                  label: "카페 '커피공방' 지붕",
+                  x: 68,
+                  y: 54,
+                  clueText: "따뜻한 원두 볶는 김이 피어오른다. 창가 방명록과 본관 복도 비밀 사물함(4자리 암호) 사이에 뭔가 연결된 이야기가 숨어 있다!",
+                  switchId: FH_EXP_SW.rooftopPin3,
+                },
+                {
+                  label: "한빛 강변 불꽃 발사대",
+                  x: 84,
+                  y: 26,
+                  clueText: "강변 무대 양옆 깃발과 청사초롱이 바람에 펄럭이고, 동쪽 비단잉어 연못이 반짝인다. D-DAY 20:00 불꽃이 여기서 터진다!",
+                  switchId: FH_EXP_SW.rooftopPin4,
+                },
+              ],
+            } as Command,
+            ifCond(
+              swOn(FH_EXP_SW.rooftopPanoramaDone),
+              [
+                ifCond(
+                  swOff(FH_EXP_SW.rooftopPanoramaReward),
+                  [
+                    setSw(FH_EXP_SW.rooftopPanoramaReward, true),
+                    playSe(FH_AUDIO.seChime),
+                    flash("white", 220),
+                    ...narrate("옥상에서 한빛시 전체 동선과 숨은 축제 명소들을 한눈에 파악했다! 가슴이 두근거린다."),
+                    ...addStat("sense", 1),
+                    ...addPrep(6),
+                    { kind: "changeGold", op: "+=", amount: 1000 } as Command,
+                    setVar(FH_VAR.money, "+=", 1000),
+                    toastMsg("옥상 파노라마 탐색 완료!", "감성 +1 · 축제 준비도 +6 · +1,000원", "unlock"),
+                  ],
+                  narrate("가을 바람을 맞으며 한빛시 전경을 다시 한 번 눈에 담았다."),
+                ),
+              ],
+              [],
+            ),
+          ],
+        },
+        { text: "시원한 가을 바람만 쐰다", then: [] },
+      ]),
     ]),
   );
 
@@ -2529,7 +2601,7 @@ export function createFestivalHeartFlagshipDemo(): FlagshipDemoBuildResult {
   // 5. 전 맵 이벤트(오프닝·스케줄 NPC·3대 미니게임·선물 숍·D-4 질투·changeTile·D-DAY 엔딩)
   installAllEvents(project, spots);
 
-  // 5b. 전 맵 탐색·수집·생활 콘텐츠(8맵 추억 단서 수집 루프·승부차기·500원 뽑기·소원의 분수·조연 NPC 8인·고양이/강아지)
+  // 5b. 전 맵 탐색·수집·생활 콘텐츠(8맵 추억 단서·타임캡슐 4자리 암호 사물함·5프레임 인터랙티브 프롭 4종·미니게임·순찰 NPC)
   installFestivalHeartExploration(project, {
     vars: {
       slot: FH_VAR.slot,
@@ -2551,6 +2623,9 @@ export function createFestivalHeartFlagshipDemo(): FlagshipDemoBuildResult {
     addAffection,
     addStat,
     addPrep,
+    showGalleryCg,
+    hideGalleryCg,
+    clubroomPosterChanges: spots.clubroomPosterChanges,
   });
 
   // 6. 「이야기」 탭(세계 개요·설정집 18건·인물 프로필 5인)

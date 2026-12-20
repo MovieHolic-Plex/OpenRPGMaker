@@ -20,7 +20,7 @@ import { conditionWaitScenes } from "@/player/runtimeConditionWait";
 import { canMoveFootprint, inBounds, isPassable, ledgeDirectionAt } from "@/project/collision";
 import { qaGodModeForScene, qaNoclipForScene, qaNoEncountersForScene } from "@/player/qaRuntimeControls";
 import { slideAfterStep, slideRuleAt } from "@/project/slideTiles";
-import { findActionableEventAt, findActionEventAcrossCounter, isTalkableAcrossCounter } from "@/player/counterActionTarget";
+import { findActionableEventAt, findActionEventAcrossCounter, hasActionableBehavior, isTalkableAcrossCounter } from "@/player/counterActionTarget";
 import { objectClusterAt } from "@/project/objectFootprint";
 import { loopStepTarget, wrapLoopPosition } from "@/project/mapLoop";
 // 경로 세팅은 잎 모듈에 있다(가벼운 소비자가 이 파일 전체를 끌어오지 않도록) — 기존
@@ -1061,9 +1061,10 @@ function performAction(
   let ty = candidateFrontCells[0]?.y ?? defaultTy;
   let rawEvent: RuntimeEventView | undefined;
   for (const cand of candidateFrontCells) {
+    // findActionableEventAt 만 사용해 명령이 비어 있는 투명 마커/퇴장 완료 컷신 배우가 Z 입력을 가로채
+    // "투명 오브젝트에 말을 거는" 현상이나 뒤쪽/옆 실제 대상 조사를 막는 버그를 원천 차단한다.
     const hit = findActionableEventAt(scene, world.project, cand.x, cand.y)
       ?? findActionEventAcrossCounter(scene, world.project, cand.x, cand.y, delta)
-      ?? findRuntimeEventInScene(scene, cand.x, cand.y, "action")
       ?? findWalkerLeaving(scene, world.project, cand.x, cand.y)
       ?? findEventOnFacedObject(scene, world.project, cand.x, cand.y)
       ?? findFieldFoeFacing(scene, cand.x, cand.y);
@@ -1121,7 +1122,8 @@ function performAction(
   if (tryInteractFieldHm(scene as PlaySceneContext, tx, ty)) return true;
   // RM2K3 관례: 정면에 없으면 발밑(하위 우선순위) 액션 이벤트를 조사한다.
   // 바닥의 반짝임/문서처럼 플레이어가 올라선 채 조사하는 오브젝트가 여기 해당한다.
-  const underfoot = findRuntimeEventInScene(scene, scene.tileX, scene.tileY, "action");
+  // 단, 명령이 비어 있는 투명 마커(퇴장한 컷신 배우 등)는 무시해 곁의 실제 조사 대상을 가로막지 않는다.
+  const underfoot = findActionableEventAt(scene, world.project, scene.tileX, scene.tileY);
   if (underfoot) {
     if (underfoot.event.id === scene.lastActionTargetKey) return true;
     if (scene.running) return true;
@@ -1196,7 +1198,7 @@ function findWalkerLeaving(
     const left = mover.vacated && mover.vacated.x === tx && mover.vacated.y === ty && mover.vacated.until > now;
     if (!leaving && !left) continue;
     const view = runtimeEventViewById(project, scene.map, scene.session, scene.eventPositions, id);
-    if (view && view.trigger.kind === "action") return view;
+    if (view && view.trigger.kind === "action" && hasActionableBehavior(view)) return view;
   }
   return undefined;
 }
@@ -1225,7 +1227,7 @@ function findEventOnFacedObject(
     // 몸 안쪽에 묻힌 이벤트는 몸이 손 닿는 링에 걸릴 때만, 나머지는 이벤트 칸이 링에 있어야 열린다.
     // 예전에는 가장 가까운 것만 골라서 1×1 기물도 두 칸 건너에서 발동했다(2026-11-05 사장 보고).
     if (!canExamineFrom(cluster.cells, map.width, scene.tileX, scene.tileY, x, y)) continue;
-    const view = findRuntimeEventInScene(scene, x, y, "action");
+    const view = findActionableEventAt(scene, project, x, y);
     // 가구 클러스터 확장은 책장·벽 장치 같은 기물 조사 지점 전용이다 — 기물 너머·오버행에 서 있는 사람 NPC 대화를 열어 주지 않는다.
     if (!view || isTalkableAcrossCounter(view)) continue;
     const d = Math.abs(x - tx) + Math.abs(y - ty);

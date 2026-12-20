@@ -1655,6 +1655,28 @@
     "scene-action-on-empty-air",
     "scene-event-name-dev-note"
    ]
+  },
+  {
+   "id": "animated-fountains-and-active-exploration",
+   "label": "애니메이션 분수·연못 + 5프레임 인터랙티브 프롭·연쇄 암호·오버행 매몰 금지",
+   "port": 19595,
+   "lessons": [
+    "animated-fountain-and-water-kits",
+    "interactive-prop-strips-and-combination-lock",
+    "no-npc-on-upper-overhang",
+    "no-inert-empty-action-blocking"
+   ],
+   "prompt": "현대 번화가 공원과 학교 복도 2개 맵을 이어 만들어 줘. 번화가 공원에는 정지 분수 대신 12프레임 애니메이션 분수대(7737..7750)와 헤엄치는 비단잉어 연못(mc-ul-water-park-koi-pond), 펄럭이는 축제 깃발(mc-ul-street-banner-flag), 5프레임 인형 뽑기 크레인(iprop:modern-claw-machine + actionGauge)을 배치하고, 학교 복도에는 4자리 다이얼 암호(combinationLock)를 풀면 문이 실제로 열리는 5프레임 비밀 사물함(iprop:modern-lockers)을 놓아 줘. 모든 NPC와 스케줄 좌표는 upperTiles < 0 인 열린 바닥에 세워 가구·기계 뒤에 파묻히지 않게 해 줘.",
+   "requirements": [
+    "Downtown fountain uses live animated tiles (animationStrips) and pond/banners animate at runtime",
+    "Interactive props use iprop:modern-claw-machine and iprop:modern-lockers with fx:prop:<id> playback and actionGauge/combinationLock",
+    "All NPC positions and schedule coordinates sit on clear passable floor (upperTiles < 0)",
+    "Zero scene-actor-under-furniture and zero scene-action-on-empty-air warnings"
+   ],
+   "lint0": [
+    "scene-actor-under-furniture",
+    "scene-action-on-empty-air"
+   ]
   }
  ]
 }
