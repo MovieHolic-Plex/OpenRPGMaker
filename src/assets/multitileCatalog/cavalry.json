@@ -2708,6 +2708,5406 @@
         "chariot"
       ],
       "sha256": "92cd6a592d8714fa4d3989c6a120ef552b2bcaf5878f02a2b8c9cca06de23595"
+    },
+    {
+      "id": "oprn-multitile-c3a-001-roman-cornicen",
+      "textureKey": "tex_oprn_multitile_c3a_001_roman_cornicen",
+      "fileName": "$RomanCornicen_4x3.png",
+      "path": "assets/generated/boss-charsets/$RomanCornicen_4x3.png",
+      "label": "로마 기마 나팔수",
+      "desc": "4×3 4방향(64×48) — 로마 기마 나팔수",
+      "genre": "fantasy",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "로마 기마 나팔수",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "로마",
+        "나팔",
+        "roman",
+        "cornu"
+      ],
+      "sha256": "44dc3f83edd7265fb87c0714b2d047ba1e848a0ee930c14767333ebb04ea7aa0"
+    },
+    {
+      "id": "oprn-multitile-c3a-002-roman-draco-bearer",
+      "textureKey": "tex_oprn_multitile_c3a_002_roman_draco_bearer",
+      "fileName": "$RomanDracoBearer_5x4.png",
+      "path": "assets/generated/boss-charsets/$RomanDracoBearer_5x4.png",
+      "label": "로마 용군기 기수",
+      "desc": "5×4 4방향(80×64) — 로마 용군기 기수",
+      "genre": "fantasy",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "로마 용군기 기수",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "로마",
+        "용군기",
+        "roman",
+        "draco"
+      ],
+      "sha256": "0c9a496edc1a9c943e34cf28b9b5232e7c83f858690a29b4e504d9c75d1e020e"
+    },
+    {
+      "id": "oprn-multitile-c3a-003-thessalian-javelineer",
+      "textureKey": "tex_oprn_multitile_c3a_003_thessalian_javelineer",
+      "fileName": "$ThessalianJavelineer_3x2.png",
+      "path": "assets/generated/boss-charsets/$ThessalianJavelineer_3x2.png",
+      "label": "테살리아 투창 기병",
+      "desc": "3×2 4방향(48×32) — 테살리아 투창 기병",
+      "genre": "fantasy",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "테살리아 투창 기병",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "그리스",
+        "투창",
+        "greek",
+        "javelin"
+      ],
+      "sha256": "724ca0b3fea0bf22dd1e661617416d8d9b78b266c87f7dd908a53d6fc9bcbdd4"
+    },
+    {
+      "id": "oprn-multitile-c3a-004-macedonian-companion",
+      "textureKey": "tex_oprn_multitile_c3a_004_macedonian_companion",
+      "fileName": "$MacedonianCompanion_4x3.png",
+      "path": "assets/generated/boss-charsets/$MacedonianCompanion_4x3.png",
+      "label": "마케도니아 헤타이로이 장창병",
+      "desc": "4×3 4방향(64×48) — 마케도니아 헤타이로이 장창병",
+      "genre": "fantasy",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "마케도니아 헤타이로이 장창병",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "마케도니아",
+        "장창",
+        "companion",
+        "xyston"
+      ],
+      "sha256": "540be2443f53a74a1730c8e112311c88cccd1b6999a01e33d81d5e746a81a75f"
+    },
+    {
+      "id": "oprn-multitile-c3a-005-mongol-yam-courier",
+      "textureKey": "tex_oprn_multitile_c3a_005_mongol_yam_courier",
+      "fileName": "$MongolYamCourier_3x2.png",
+      "path": "assets/generated/boss-charsets/$MongolYamCourier_3x2.png",
+      "label": "몽골 역참 파발꾼",
+      "desc": "3×2 4방향(48×32) — 몽골 역참 파발꾼",
+      "genre": "fantasy",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "몽골 역참 파발꾼",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "몽골",
+        "역참",
+        "mongol",
+        "courier"
+      ],
+      "sha256": "b61893daea37b1d6b9c39cc50df62cd3ef3ecb0bbfdfbde245c2d35f634a64f3"
+    },
+    {
+      "id": "oprn-multitile-c3a-006-mongol-falconer",
+      "textureKey": "tex_oprn_multitile_c3a_006_mongol_falconer",
+      "fileName": "$MongolFalconer_4x3.png",
+      "path": "assets/generated/boss-charsets/$MongolFalconer_4x3.png",
+      "label": "몽골 검독수리 사냥꾼",
+      "desc": "4×3 4방향(64×48) — 몽골 검독수리 사냥꾼",
+      "genre": "fantasy",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "몽골 검독수리 사냥꾼",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "몽골",
+        "매사냥",
+        "eagle",
+        "hunter"
+      ],
+      "sha256": "42a0fed025e5adad74c035ad03ba21e553aad24f1e4cc7ddbf5508b609fd3594"
+    },
+    {
+      "id": "oprn-multitile-c3a-007-mamluk-polo-player",
+      "textureKey": "tex_oprn_multitile_c3a_007_mamluk_polo_player",
+      "fileName": "$MamlukPoloPlayer_4x3.png",
+      "path": "assets/generated/boss-charsets/$MamlukPoloPlayer_4x3.png",
+      "label": "맘루크 기마 폴로 선수",
+      "desc": "4×3 4방향(64×48) — 맘루크 기마 폴로 선수",
+      "genre": "fantasy",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "맘루크 기마 폴로 선수",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "맘루크",
+        "격구",
+        "mamluk",
+        "polo"
+      ],
+      "sha256": "49dc95325971dcba3c54a6ec33f463677e7356b15adde7e2fe1aaed543711b4c"
+    },
+    {
+      "id": "oprn-multitile-c3a-008-mamluk-mace-guard",
+      "textureKey": "tex_oprn_multitile_c3a_008_mamluk_mace_guard",
+      "fileName": "$MamlukMaceGuard_3x3.png",
+      "path": "assets/generated/boss-charsets/$MamlukMaceGuard_3x3.png",
+      "label": "맘루크 철퇴 근위병",
+      "desc": "3×3 4방향(48×48) — 맘루크 철퇴 근위병",
+      "genre": "fantasy",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "맘루크 철퇴 근위병",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "맘루크",
+        "철퇴",
+        "mace",
+        "guard"
+      ],
+      "sha256": "bcea9586b329300d70c730d5f934f84b13b783b8d83cf339cb6d056ff4a00cf6"
+    },
+    {
+      "id": "oprn-multitile-c3a-009-persian-apple-bearer",
+      "textureKey": "tex_oprn_multitile_c3a_009_persian_apple_bearer",
+      "fileName": "$PersianAppleBearer_4x3.png",
+      "path": "assets/generated/boss-charsets/$PersianAppleBearer_4x3.png",
+      "label": "페르시아 황금사과창 기병",
+      "desc": "4×3 4방향(64×48) — 페르시아 황금사과창 기병",
+      "genre": "fantasy",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "페르시아 황금사과창 기병",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "페르시아",
+        "근위병",
+        "persian",
+        "spear"
+      ],
+      "sha256": "74d4c956a17f3aa4b308bace5be2a57d2d247833586ef3d5f5181acef15a2e08"
+    },
+    {
+      "id": "oprn-multitile-c3a-010-persian-camel-drums",
+      "textureKey": "tex_oprn_multitile_c3a_010_persian_camel_drums",
+      "fileName": "$PersianCamelDrums_5x4.png",
+      "path": "assets/generated/boss-charsets/$PersianCamelDrums_5x4.png",
+      "label": "페르시아 낙타 군악수",
+      "desc": "5×4 4방향(80×64) — 페르시아 낙타 군악수",
+      "genre": "fantasy",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "페르시아 낙타 군악수",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "페르시아",
+        "북",
+        "camel",
+        "drums"
+      ],
+      "sha256": "0fa312977734d6e837f5b012a9c61082e43dbdcafd369e0d415372b075d70491"
+    },
+    {
+      "id": "oprn-multitile-c3a-011-polish-lisowczyk",
+      "textureKey": "tex_oprn_multitile_c3a_011_polish_lisowczyk",
+      "fileName": "$PolishLisowczyk_3x2.png",
+      "path": "assets/generated/boss-charsets/$PolishLisowczyk_3x2.png",
+      "label": "폴란드 리소프치치 경기병",
+      "desc": "3×2 4방향(48×32) — 폴란드 리소프치치 경기병",
+      "genre": "fantasy",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "폴란드 리소프치치 경기병",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "폴란드",
+        "사브르",
+        "polish",
+        "raider"
+      ],
+      "sha256": "7ffac2ad6df6d2684b5f9ac53e719bb8071d90590854e2c17c5e35162b454acb"
+    },
+    {
+      "id": "oprn-multitile-c3a-012-polish-pancerny",
+      "textureKey": "tex_oprn_multitile_c3a_012_polish_pancerny",
+      "fileName": "$PolishPancerny_4x3.png",
+      "path": "assets/generated/boss-charsets/$PolishPancerny_4x3.png",
+      "label": "폴란드 판체르니 방패기병",
+      "desc": "4×3 4방향(64×48) — 폴란드 판체르니 방패기병",
+      "genre": "fantasy",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "폴란드 판체르니 방패기병",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "폴란드",
+        "방패",
+        "polish",
+        "shield"
+      ],
+      "sha256": "85abaee4c32fd7d0b05de785a072a681ad9d51e91595688c4a3d3e7cd1daad2c"
+    },
+    {
+      "id": "oprn-multitile-c3a-013-levant-turcopole",
+      "textureKey": "tex_oprn_multitile_c3a_013_levant_turcopole",
+      "fileName": "$LevantTurcopole_3x2.png",
+      "path": "assets/generated/boss-charsets/$LevantTurcopole_3x2.png",
+      "label": "십자군 튀르코폴 경기병",
+      "desc": "3×2 4방향(48×32) — 십자군 튀르코폴 경기병",
+      "genre": "fantasy",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "십자군 튀르코폴 경기병",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "십자군",
+        "정찰",
+        "turcopole",
+        "scout"
+      ],
+      "sha256": "764a40ac64e8079dc95b22e67436312bfa23527d91ff5ee4af376121a6dda55c"
+    },
+    {
+      "id": "oprn-multitile-c3a-014-hospitaller-litter",
+      "textureKey": "tex_oprn_multitile_c3a_014_hospitaller_litter",
+      "fileName": "$HospitallerLitter_6x4.png",
+      "path": "assets/generated/boss-charsets/$HospitallerLitter_6x4.png",
+      "label": "구호기사단 기마 들것대",
+      "desc": "6×4 4방향(96×64) — 구호기사단 기마 들것대",
+      "genre": "fantasy",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "구호기사단 기마 들것대",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "십자군",
+        "들것",
+        "litter",
+        "escort"
+      ],
+      "sha256": "0edbfc68416981915bb1481cbff41e0449f1e73de8e2157deb04d2efd328fb2b"
+    },
+    {
+      "id": "oprn-multitile-c3a-015-italian-rondel-jouster",
+      "textureKey": "tex_oprn_multitile_c3a_015_italian_rondel_jouster",
+      "fileName": "$ItalianRondelJouster_5x5.png",
+      "path": "assets/generated/boss-charsets/$ItalianRondelJouster_5x5.png",
+      "label": "이탈리아 마상시합 기사",
+      "desc": "5×5 4방향(80×80) — 이탈리아 마상시합 기사",
+      "genre": "fantasy",
+      "role": "5×5 4방향 멀티타일(80×80)",
+      "cellWidth": 80,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "이탈리아 마상시합 기사",
+        "5×5",
+        "4방향",
+        "multitile",
+        "single",
+        "이탈리아",
+        "시합",
+        "joust",
+        "lance"
+      ],
+      "sha256": "7ec8d8d5d5f10e13fb86e1eddb6ee535987742b7e925b4c1179bbb4a9d33e023"
+    },
+    {
+      "id": "oprn-multitile-c3a-016-german-reiter",
+      "textureKey": "tex_oprn_multitile_c3a_016_german_reiter",
+      "fileName": "$GermanReiter_4x3.png",
+      "path": "assets/generated/boss-charsets/$GermanReiter_4x3.png",
+      "label": "독일 쌍권총 기병",
+      "desc": "4×3 4방향(64×48) — 독일 쌍권총 기병",
+      "genre": "fantasy",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "독일 쌍권총 기병",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "독일",
+        "권총",
+        "reiter",
+        "pistol"
+      ],
+      "sha256": "272528d1f7588e105c281f6c4df572de0827cbec7eefabc3274fd934936019dd"
+    },
+    {
+      "id": "oprn-multitile-c3a-017-stradiot",
+      "textureKey": "tex_oprn_multitile_c3a_017_stradiot",
+      "fileName": "$Stradiot_3x3.png",
+      "path": "assets/generated/boss-charsets/$Stradiot_3x3.png",
+      "label": "발칸 스트라디오티 기병",
+      "desc": "3×3 4방향(48×48) — 발칸 스트라디오티 기병",
+      "genre": "fantasy",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "발칸 스트라디오티 기병",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "발칸",
+        "경기병",
+        "stradiot",
+        "spear"
+      ],
+      "sha256": "16ef7c1594c3d93d0ee374c0ac8d470ff97fd2c571ce0f7871ebb4c02514b97a"
+    },
+    {
+      "id": "oprn-multitile-c3a-018-french-hussar-trumpeter",
+      "textureKey": "tex_oprn_multitile_c3a_018_french_hussar_trumpeter",
+      "fileName": "$FrenchHussarTrumpeter_3x3.png",
+      "path": "assets/generated/boss-charsets/$FrenchHussarTrumpeter_3x3.png",
+      "label": "프랑스 후사르 나팔수",
+      "desc": "3×3 4방향(48×48) — 프랑스 후사르 나팔수",
+      "genre": "fantasy",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "프랑스 후사르 나팔수",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "프랑스",
+        "군악",
+        "hussar",
+        "bugle"
+      ],
+      "sha256": "5ad09d6f8ba2b85e7650b0b9b7d5c6a34f002e7be9ed39990369deea9a269b7b"
+    },
+    {
+      "id": "oprn-multitile-c3a-019-british-rocket-trooper",
+      "textureKey": "tex_oprn_multitile_c3a_019_british_rocket_trooper",
+      "fileName": "$BritishRocketTrooper_5x4.png",
+      "path": "assets/generated/boss-charsets/$BritishRocketTrooper_5x4.png",
+      "label": "영국 기마 로켓병",
+      "desc": "5×4 4방향(80×64) — 영국 기마 로켓병",
+      "genre": "fantasy",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "영국 기마 로켓병",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "영국",
+        "로켓",
+        "rocket",
+        "pack"
+      ],
+      "sha256": "9e5ed76621edc7fe2a3122bbd752f868301c09d0f701158b466fa36e81f0bf86"
+    },
+    {
+      "id": "oprn-multitile-c3a-020-napoleonic-horse-gunner",
+      "textureKey": "tex_oprn_multitile_c3a_020_napoleonic_horse_gunner",
+      "fileName": "$NapoleonicHorseGunner_7x5.png",
+      "path": "assets/generated/boss-charsets/$NapoleonicHorseGunner_7x5.png",
+      "label": "나폴레옹 기마포병 견인대",
+      "desc": "7×5 4방향(112×80) — 나폴레옹 기마포병 견인대",
+      "genre": "fantasy",
+      "role": "7×5 4방향 멀티타일(112×80)",
+      "cellWidth": 112,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "나폴레옹 기마포병 견인대",
+        "7×5",
+        "4방향",
+        "multitile",
+        "single",
+        "프랑스",
+        "포병",
+        "limber",
+        "team"
+      ],
+      "sha256": "989a158415d33bbf9255b73a3b7a4003c065e15fd82a827fa4f7f439d64742bb"
+    },
+    {
+      "id": "oprn-multitile-c3a-021-vaquero-roper",
+      "textureKey": "tex_oprn_multitile_c3a_021_vaquero_roper",
+      "fileName": "$VaqueroRoper_4x3.png",
+      "path": "assets/generated/boss-charsets/$VaqueroRoper_4x3.png",
+      "label": "서부 바케로 올가미꾼",
+      "desc": "4×3 4방향(64×48) — 서부 바케로 올가미꾼",
+      "genre": "fantasy",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "서부 바케로 올가미꾼",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "서부",
+        "올가미",
+        "vaquero",
+        "rope"
+      ],
+      "sha256": "1b75e6cff30cda3e719e7a285f436a9d7e4ef5694b5db8087873ad37a6aaed84"
+    },
+    {
+      "id": "oprn-multitile-c3a-022-frontier-prospector",
+      "textureKey": "tex_oprn_multitile_c3a_022_frontier_prospector",
+      "fileName": "$FrontierProspector_3x2.png",
+      "path": "assets/generated/boss-charsets/$FrontierProspector_3x2.png",
+      "label": "서부 노새 탄 사금꾼",
+      "desc": "3×2 4방향(48×32) — 서부 노새 탄 사금꾼",
+      "genre": "fantasy",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "서부 노새 탄 사금꾼",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "서부",
+        "사금",
+        "mule",
+        "miner"
+      ],
+      "sha256": "c3e54feb3296211a88e4684810a8898dafffad49b26df45049a0f2ed07484630"
+    },
+    {
+      "id": "oprn-multitile-c3a-023-plains-travois",
+      "textureKey": "tex_oprn_multitile_c3a_023_plains_travois",
+      "fileName": "$PlainsTravois_6x4.png",
+      "path": "assets/generated/boss-charsets/$PlainsTravois_6x4.png",
+      "label": "대평원 기마 끌채 운반대",
+      "desc": "6×4 4방향(96×64) — 대평원 기마 끌채 운반대",
+      "genre": "fantasy",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "대평원 기마 끌채 운반대",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "평원",
+        "끌채",
+        "plains",
+        "travois"
+      ],
+      "sha256": "802cb5ab4ee5ce4e7cb3cac1e2ac735e7fe31dbe545f854743f10a82afcb351d"
+    },
+    {
+      "id": "oprn-multitile-c3a-024-frontier-marshal",
+      "textureKey": "tex_oprn_multitile_c3a_024_frontier_marshal",
+      "fileName": "$FrontierMarshal_4x3.png",
+      "path": "assets/generated/boss-charsets/$FrontierMarshal_4x3.png",
+      "label": "서부 연방보안관 기병",
+      "desc": "4×3 4방향(64×48) — 서부 연방보안관 기병",
+      "genre": "fantasy",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "서부 연방보안관 기병",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "서부",
+        "보안관",
+        "marshal",
+        "law"
+      ],
+      "sha256": "cfcdab2ad5520b27d8bdc7e552a860951c42d5f19572ad750fab37846c304fec"
+    },
+    {
+      "id": "oprn-multitile-c3a-025-frontier-sidesaddle-shot",
+      "textureKey": "tex_oprn_multitile_c3a_025_frontier_sidesaddle_shot",
+      "fileName": "$FrontierSidesaddleShot_3x2.png",
+      "path": "assets/generated/boss-charsets/$FrontierSidesaddleShot_3x2.png",
+      "label": "서부 옆안장 명사수",
+      "desc": "3×2 4방향(48×32) — 서부 옆안장 명사수",
+      "genre": "fantasy",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "서부 옆안장 명사수",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "서부",
+        "명사수",
+        "sidesaddle",
+        "rifle"
+      ],
+      "sha256": "368950892eb4f20ce0b14059bbb9bda3add4006ac8f60fa61ec523e407276140"
+    },
+    {
+      "id": "oprn-multitile-c3a-026-pixie-snail-herald",
+      "textureKey": "tex_oprn_multitile_c3a_026_pixie_snail_herald",
+      "fileName": "$PixieSnailHerald_2x2.png",
+      "path": "assets/generated/boss-charsets/$PixieSnailHerald_2x2.png",
+      "label": "달팽이 탄 요정 전령",
+      "desc": "2×2 4방향(32×32) — 달팽이 탄 요정 전령",
+      "genre": "fantasy",
+      "role": "2×2 4방향 멀티타일(32×32)",
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 2,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "달팽이 탄 요정 전령",
+        "2×2",
+        "4방향",
+        "multitile",
+        "single",
+        "요정",
+        "달팽이",
+        "pixie",
+        "snail"
+      ],
+      "sha256": "7f6f964160004b7e4fda5abeb728e859da792b28b9ad23f64762b634b68bbbc3"
+    },
+    {
+      "id": "oprn-multitile-c3a-027-kobold-gecko-locksmith",
+      "textureKey": "tex_oprn_multitile_c3a_027_kobold_gecko_locksmith",
+      "fileName": "$KoboldGeckoLocksmith_3x2.png",
+      "path": "assets/generated/boss-charsets/$KoboldGeckoLocksmith_3x2.png",
+      "label": "도마뱀붙이 탄 코볼트 열쇠공",
+      "desc": "3×2 4방향(48×32) — 도마뱀붙이 탄 코볼트 열쇠공",
+      "genre": "fantasy",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "도마뱀붙이 탄 코볼트 열쇠공",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "코볼트",
+        "열쇠",
+        "gecko",
+        "smith"
+      ],
+      "sha256": "2b357ab65e8b7ee18b3e1bc60f956605d09dd73b7cea77d117ff42f7e3757a3b"
+    },
+    {
+      "id": "oprn-multitile-c3a-028-gnome-mole-surveyor",
+      "textureKey": "tex_oprn_multitile_c3a_028_gnome_mole_surveyor",
+      "fileName": "$GnomeMoleSurveyor_3x2.png",
+      "path": "assets/generated/boss-charsets/$GnomeMoleSurveyor_3x2.png",
+      "label": "두더지 탄 노움 측량사",
+      "desc": "3×2 4방향(48×32) — 두더지 탄 노움 측량사",
+      "genre": "fantasy",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "두더지 탄 노움 측량사",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "노움",
+        "측량",
+        "mole",
+        "surveyor"
+      ],
+      "sha256": "c813ca92fbfcbc9f38dd15c194480207a9fc37062e128b0f11fea7ac80d71967"
+    },
+    {
+      "id": "oprn-multitile-c3a-029-halfling-hare-chef",
+      "textureKey": "tex_oprn_multitile_c3a_029_halfling_hare_chef",
+      "fileName": "$HalflingHareChef_3x3.png",
+      "path": "assets/generated/boss-charsets/$HalflingHareChef_3x3.png",
+      "label": "산토끼 탄 하플링 요리사",
+      "desc": "3×3 4방향(48×48) — 산토끼 탄 하플링 요리사",
+      "genre": "fantasy",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "산토끼 탄 하플링 요리사",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "하플링",
+        "요리",
+        "hare",
+        "chef"
+      ],
+      "sha256": "b6ac6e9e9b6d166b8a32d7e2c2d43f0744bf933e9c049bd48ec0420116cc78d7"
+    },
+    {
+      "id": "oprn-multitile-c3a-030-imp-bat-lamplighter",
+      "textureKey": "tex_oprn_multitile_c3a_030_imp_bat_lamplighter",
+      "fileName": "$ImpBatLamplighter_4x3.png",
+      "path": "assets/generated/boss-charsets/$ImpBatLamplighter_4x3.png",
+      "label": "박쥐 탄 임프 등지기",
+      "desc": "4×3 4방향(64×48) — 박쥐 탄 임프 등지기",
+      "genre": "fantasy",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "박쥐 탄 임프 등지기",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "임프",
+        "등불",
+        "bat",
+        "lantern"
+      ],
+      "sha256": "d1fa10aeae414fd09638948f6d6bb88f615170ed0db3c6f908f0644bad00d1d7"
+    },
+    {
+      "id": "oprn-multitile-c3a-031-marsh-toad-oracle",
+      "textureKey": "tex_oprn_multitile_c3a_031_marsh_toad_oracle",
+      "fileName": "$MarshToadOracle_4x4.png",
+      "path": "assets/generated/boss-charsets/$MarshToadOracle_4x4.png",
+      "label": "늪두꺼비 탄 늪지 예언자",
+      "desc": "4×4 4방향(64×64) — 늪두꺼비 탄 늪지 예언자",
+      "genre": "fantasy",
+      "role": "4×4 4방향 멀티타일(64×64)",
+      "cellWidth": 64,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "늪두꺼비 탄 늪지 예언자",
+        "4×4",
+        "4방향",
+        "multitile",
+        "single",
+        "두꺼비",
+        "예언",
+        "toad",
+        "oracle"
+      ],
+      "sha256": "ab0d57ceb9bc9defa7406340ddbd0f33844eca97478473e14fedeee4796878f6"
+    },
+    {
+      "id": "oprn-multitile-c3a-032-dwarf-pangolin-smith",
+      "textureKey": "tex_oprn_multitile_c3a_032_dwarf_pangolin_smith",
+      "fileName": "$DwarfPangolinSmith_5x4.png",
+      "path": "assets/generated/boss-charsets/$DwarfPangolinSmith_5x4.png",
+      "label": "천산갑 탄 드워프 대장장이",
+      "desc": "5×4 4방향(80×64) — 천산갑 탄 드워프 대장장이",
+      "genre": "fantasy",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "천산갑 탄 드워프 대장장이",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "드워프",
+        "대장장이",
+        "pangolin",
+        "forge"
+      ],
+      "sha256": "05eebaf6d425c59ca48566360f7cf0541739911d517a4a9e453de2eca59fd1fa"
+    },
+    {
+      "id": "oprn-multitile-c3a-033-sylph-crane-dancer",
+      "textureKey": "tex_oprn_multitile_c3a_033_sylph_crane_dancer",
+      "fileName": "$SylphCraneDancer_4x5.png",
+      "path": "assets/generated/boss-charsets/$SylphCraneDancer_4x5.png",
+      "label": "두루미 탄 바람정령 무희",
+      "desc": "4×5 4방향(64×80) — 두루미 탄 바람정령 무희",
+      "genre": "fantasy",
+      "role": "4×5 4방향 멀티타일(64×80)",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "두루미 탄 바람정령 무희",
+        "4×5",
+        "4방향",
+        "multitile",
+        "single",
+        "정령",
+        "무희",
+        "crane",
+        "dancer"
+      ],
+      "sha256": "b6461dad8d7b71326421891ba4118ffdcef00ce76afa3ebc5b7696c59bd35816"
+    },
+    {
+      "id": "oprn-multitile-c3a-034-gnoll-hyena-tracker",
+      "textureKey": "tex_oprn_multitile_c3a_034_gnoll_hyena_tracker",
+      "fileName": "$GnollHyenaTracker_4x4.png",
+      "path": "assets/generated/boss-charsets/$GnollHyenaTracker_4x4.png",
+      "label": "줄무늬하이에나 탄 놀 추적자",
+      "desc": "4×4 4방향(64×64) — 줄무늬하이에나 탄 놀 추적자",
+      "genre": "fantasy",
+      "role": "4×4 4방향 멀티타일(64×64)",
+      "cellWidth": 64,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "줄무늬하이에나 탄 놀 추적자",
+        "4×4",
+        "4방향",
+        "multitile",
+        "single",
+        "놀",
+        "추적",
+        "hyena",
+        "tracker"
+      ],
+      "sha256": "fc0e2298d88b321b87a6fc48471a46fa79ebc21a03fae81e12cb0b84f54b8cdf"
+    },
+    {
+      "id": "oprn-multitile-c3a-035-merfolk-lobster-warden",
+      "textureKey": "tex_oprn_multitile_c3a_035_merfolk_lobster_warden",
+      "fileName": "$MerfolkLobsterWarden_6x4.png",
+      "path": "assets/generated/boss-charsets/$MerfolkLobsterWarden_6x4.png",
+      "label": "바닷가재 탄 인어 간수",
+      "desc": "6×4 4방향(96×64) — 바닷가재 탄 인어 간수",
+      "genre": "fantasy",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "바닷가재 탄 인어 간수",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "인어",
+        "간수",
+        "lobster",
+        "warden"
+      ],
+      "sha256": "c8934c33dad9a5c47044be5805eb3941e0ee75e70d0a9fdbce8628cb5baa97b1"
+    },
+    {
+      "id": "oprn-multitile-c3a-036-ratfolk-porcupine-alchemist",
+      "textureKey": "tex_oprn_multitile_c3a_036_ratfolk_porcupine_alchemist",
+      "fileName": "$RatfolkPorcupineAlchemist_5x4.png",
+      "path": "assets/generated/boss-charsets/$RatfolkPorcupineAlchemist_5x4.png",
+      "label": "호저 탄 생쥐족 연금술사",
+      "desc": "5×4 4방향(80×64) — 호저 탄 생쥐족 연금술사",
+      "genre": "fantasy",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "호저 탄 생쥐족 연금술사",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "생쥐",
+        "연금술",
+        "porcupine",
+        "potion"
+      ],
+      "sha256": "a55e640141dba634e847c08ca165c090fd87b6b2ac892fcf484e8cad633b6faf"
+    },
+    {
+      "id": "oprn-multitile-c3a-037-dryad-orchid-mantis",
+      "textureKey": "tex_oprn_multitile_c3a_037_dryad_orchid_mantis",
+      "fileName": "$DryadOrchidMantis_5x5.png",
+      "path": "assets/generated/boss-charsets/$DryadOrchidMantis_5x5.png",
+      "label": "난초사마귀 탄 드리아드 정원사",
+      "desc": "5×5 4방향(80×80) — 난초사마귀 탄 드리아드 정원사",
+      "genre": "fantasy",
+      "role": "5×5 4방향 멀티타일(80×80)",
+      "cellWidth": 80,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "난초사마귀 탄 드리아드 정원사",
+        "5×5",
+        "4방향",
+        "multitile",
+        "single",
+        "정원",
+        "사마귀",
+        "mantis",
+        "dryad"
+      ],
+      "sha256": "d44064dabb1e5eb9fc04efb8d31a91bffe2d084ddba1eef05be51bff84c2a742"
+    },
+    {
+      "id": "oprn-multitile-c3a-038-tiefling-vulture-judge",
+      "textureKey": "tex_oprn_multitile_c3a_038_tiefling_vulture_judge",
+      "fileName": "$TieflingVultureJudge_6x5.png",
+      "path": "assets/generated/boss-charsets/$TieflingVultureJudge_6x5.png",
+      "label": "대머리수리 탄 마족 재판관",
+      "desc": "6×5 4방향(96×80) — 대머리수리 탄 마족 재판관",
+      "genre": "fantasy",
+      "role": "6×5 4방향 멀티타일(96×80)",
+      "cellWidth": 96,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "대머리수리 탄 마족 재판관",
+        "6×5",
+        "4방향",
+        "multitile",
+        "single",
+        "마족",
+        "재판관",
+        "vulture",
+        "judge"
+      ],
+      "sha256": "b925ebee11e5f48851dd3c3c03b9a0158898c7169b1f5b82c5e673c0f98e6969"
+    },
+    {
+      "id": "oprn-multitile-c3a-039-frost-troll-walrus",
+      "textureKey": "tex_oprn_multitile_c3a_039_frost_troll_walrus",
+      "fileName": "$FrostTrollWalrus_6x4.png",
+      "path": "assets/generated/boss-charsets/$FrostTrollWalrus_6x4.png",
+      "label": "바다코끼리 탄 서리트롤 어부",
+      "desc": "6×4 4방향(96×64) — 바다코끼리 탄 서리트롤 어부",
+      "genre": "fantasy",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "바다코끼리 탄 서리트롤 어부",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "트롤",
+        "어부",
+        "walrus",
+        "fisher"
+      ],
+      "sha256": "dae517654a931ec61d95d934825b5ce894534badc11e862335912dccd85d9e4b"
+    },
+    {
+      "id": "oprn-multitile-c3a-040-myconid-millipede-monk",
+      "textureKey": "tex_oprn_multitile_c3a_040_myconid_millipede_monk",
+      "fileName": "$MyconidMillipedeMonk_7x4.png",
+      "path": "assets/generated/boss-charsets/$MyconidMillipedeMonk_7x4.png",
+      "label": "노래기 탄 버섯족 수도승",
+      "desc": "7×4 4방향(112×64) — 노래기 탄 버섯족 수도승",
+      "genre": "fantasy",
+      "role": "7×4 4방향 멀티타일(112×64)",
+      "cellWidth": 112,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "노래기 탄 버섯족 수도승",
+        "7×4",
+        "4방향",
+        "multitile",
+        "single",
+        "버섯",
+        "수도승",
+        "monk",
+        "millipede"
+      ],
+      "sha256": "c564b4ad01f8682effe7bacb002c0865238718bf0ed58688ffa17047ab4b1661"
+    },
+    {
+      "id": "oprn-multitile-c3a-041-fairy-bee-beekeeper",
+      "textureKey": "tex_oprn_multitile_c3a_041_fairy_bee_beekeeper",
+      "fileName": "$FairyBeeBeekeeper_4x4.png",
+      "path": "assets/generated/boss-charsets/$FairyBeeBeekeeper_4x4.png",
+      "label": "꿀벌 탄 꽃요정 양봉가",
+      "desc": "4×4 4방향(64×64) — 꿀벌 탄 꽃요정 양봉가",
+      "genre": "fantasy",
+      "role": "4×4 4방향 멀티타일(64×64)",
+      "cellWidth": 64,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "꿀벌 탄 꽃요정 양봉가",
+        "4×4",
+        "4방향",
+        "multitile",
+        "single",
+        "요정",
+        "양봉",
+        "bee",
+        "keeper"
+      ],
+      "sha256": "763b2c8a47c80b599c09ce587996972ccc4d0d2de44a19e25b5e5d6a5436aba5"
+    },
+    {
+      "id": "oprn-multitile-c3a-042-minotaur-hippo-ferryman",
+      "textureKey": "tex_oprn_multitile_c3a_042_minotaur_hippo_ferryman",
+      "fileName": "$MinotaurHippoFerryman_5x4.png",
+      "path": "assets/generated/boss-charsets/$MinotaurHippoFerryman_5x4.png",
+      "label": "하마 탄 미노타우로스 뱃사공",
+      "desc": "5×4 4방향(80×64) — 하마 탄 미노타우로스 뱃사공",
+      "genre": "fantasy",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "하마 탄 미노타우로스 뱃사공",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "미노타우로스",
+        "하마",
+        "hippo",
+        "ferryman"
+      ],
+      "sha256": "5d53e186e614006fdfc5f5be985376f31b9894a6717076191b3b2f0ba4cc230c"
+    },
+    {
+      "id": "oprn-multitile-c3a-043-lizardfolk-basilisk-mirror",
+      "textureKey": "tex_oprn_multitile_c3a_043_lizardfolk_basilisk_mirror",
+      "fileName": "$LizardfolkBasiliskMirror_7x5.png",
+      "path": "assets/generated/boss-charsets/$LizardfolkBasiliskMirror_7x5.png",
+      "label": "바실리스크 탄 도마뱀족 거울기사",
+      "desc": "7×5 4방향(112×80) — 바실리스크 탄 도마뱀족 거울기사",
+      "genre": "fantasy",
+      "role": "7×5 4방향 멀티타일(112×80)",
+      "cellWidth": 112,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "바실리스크 탄 도마뱀족 거울기사",
+        "7×5",
+        "4방향",
+        "multitile",
+        "single",
+        "도마뱀",
+        "거울",
+        "basilisk",
+        "mirror"
+      ],
+      "sha256": "c20bfa6b52b2b2665099f000aab1bf8e2cb594d3bf74167caca5d1e7c65eee92"
+    },
+    {
+      "id": "oprn-multitile-c3a-044-cloud-giant-whale",
+      "textureKey": "tex_oprn_multitile_c3a_044_cloud_giant_whale",
+      "fileName": "$CloudGiantWhale_10x5.png",
+      "path": "assets/generated/boss-charsets/$CloudGiantWhale_10x5.png",
+      "label": "구름고래 탄 거인 항해사",
+      "desc": "10×5 4방향(160×80) — 구름고래 탄 거인 항해사",
+      "genre": "fantasy",
+      "role": "10×5 4방향 멀티타일(160×80)",
+      "cellWidth": 160,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 10,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "구름고래 탄 거인 항해사",
+        "10×5",
+        "4방향",
+        "multitile",
+        "single",
+        "거인",
+        "항해",
+        "whale",
+        "navigator"
+      ],
+      "sha256": "e926974b9a93e4afbe7344dcb0953c4036158d7d300cfcec662bb6f7a7d365ed"
+    },
+    {
+      "id": "oprn-multitile-c3a-045-necromancer-centipede",
+      "textureKey": "tex_oprn_multitile_c3a_045_necromancer_centipede",
+      "fileName": "$NecromancerCentipede_9x4.png",
+      "path": "assets/generated/boss-charsets/$NecromancerCentipede_9x4.png",
+      "label": "지네 탄 강령술사",
+      "desc": "9×4 4방향(144×64) — 지네 탄 강령술사",
+      "genre": "fantasy",
+      "role": "9×4 4방향 멀티타일(144×64)",
+      "cellWidth": 144,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 9,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "지네 탄 강령술사",
+        "9×4",
+        "4방향",
+        "multitile",
+        "single",
+        "지네",
+        "강령술",
+        "centipede",
+        "necromancer"
+      ],
+      "sha256": "4dacfaed3237acb7d4244459065cab8367d92e8464cec13aeb2cca965a10ad0e"
+    },
+    {
+      "id": "oprn-multitile-c3a-046-salamander-lava-tortoise",
+      "textureKey": "tex_oprn_multitile_c3a_046_salamander_lava_tortoise",
+      "fileName": "$SalamanderLavaTortoise_8x6.png",
+      "path": "assets/generated/boss-charsets/$SalamanderLavaTortoise_8x6.png",
+      "label": "용암거북 탄 불도롱뇽 도공",
+      "desc": "8×6 4방향(128×96) — 용암거북 탄 불도롱뇽 도공",
+      "genre": "fantasy",
+      "role": "8×6 4방향 멀티타일(128×96)",
+      "cellWidth": 128,
+      "cellHeight": 96,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 8,
+        "height": 6
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "용암거북 탄 불도롱뇽 도공",
+        "8×6",
+        "4방향",
+        "multitile",
+        "single",
+        "용암",
+        "도공",
+        "tortoise",
+        "potter"
+      ],
+      "sha256": "388bf2e5b104f011efee4fd5d436d67730cb66f6ed973281221e2579c18ffbea"
+    },
+    {
+      "id": "oprn-multitile-c3a-047-naga-nautilus-archivist",
+      "textureKey": "tex_oprn_multitile_c3a_047_naga_nautilus_archivist",
+      "fileName": "$NagaNautilusArchivist_8x8.png",
+      "path": "assets/generated/boss-charsets/$NagaNautilusArchivist_8x8.png",
+      "label": "앵무조개 탄 나가 기록관",
+      "desc": "8×8 4방향(128×128) — 앵무조개 탄 나가 기록관",
+      "genre": "fantasy",
+      "role": "8×8 4방향 멀티타일(128×128)",
+      "cellWidth": 128,
+      "cellHeight": 128,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 8,
+        "height": 8
+      },
+      "passRows": 3,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "앵무조개 탄 나가 기록관",
+        "8×8",
+        "4방향",
+        "multitile",
+        "single",
+        "나가",
+        "기록",
+        "nautilus",
+        "archive"
+      ],
+      "sha256": "e247486a97eb87175423602655e4515a22211b296314f26e31b87d9f7dcab5c3"
+    },
+    {
+      "id": "oprn-multitile-c3a-048-cyclops-stilt-crab",
+      "textureKey": "tex_oprn_multitile_c3a_048_cyclops_stilt_crab",
+      "fileName": "$CyclopsStiltCrab_9x8.png",
+      "path": "assets/generated/boss-charsets/$CyclopsStiltCrab_9x8.png",
+      "label": "장다리게 탄 외눈박이 등대지기",
+      "desc": "9×8 4방향(144×128) — 장다리게 탄 외눈박이 등대지기",
+      "genre": "fantasy",
+      "role": "9×8 4방향 멀티타일(144×128)",
+      "cellWidth": 144,
+      "cellHeight": 128,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 9,
+        "height": 8
+      },
+      "passRows": 3,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "장다리게 탄 외눈박이 등대지기",
+        "9×8",
+        "4방향",
+        "multitile",
+        "single",
+        "외눈박이",
+        "등대",
+        "crab",
+        "beacon"
+      ],
+      "sha256": "a97384a8fcd30a119711972a016e8fb1622a8d02b4746d184febc0015580e2e0"
+    },
+    {
+      "id": "oprn-multitile-c3a-049-djinn-dune-serpent",
+      "textureKey": "tex_oprn_multitile_c3a_049_djinn_dune_serpent",
+      "fileName": "$DjinnDuneSerpent_11x4.png",
+      "path": "assets/generated/boss-charsets/$DjinnDuneSerpent_11x4.png",
+      "label": "모래뱀 탄 진 사막지도사",
+      "desc": "11×4 4방향(176×64) — 모래뱀 탄 진 사막지도사",
+      "genre": "fantasy",
+      "role": "11×4 4방향 멀티타일(176×64)",
+      "cellWidth": 176,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 11,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "모래뱀 탄 진 사막지도사",
+        "11×4",
+        "4방향",
+        "multitile",
+        "single",
+        "사막",
+        "지도",
+        "serpent",
+        "djinn"
+      ],
+      "sha256": "1b97ea93dcb3495048d89854630f1237e524fef1484179df87eb3332f1cb6438"
+    },
+    {
+      "id": "oprn-multitile-c3a-050-titan-world-tree-sauropod",
+      "textureKey": "tex_oprn_multitile_c3a_050_titan_world_tree_sauropod",
+      "fileName": "$TitanWorldTreeSauropod_12x10.png",
+      "path": "assets/generated/boss-charsets/$TitanWorldTreeSauropod_12x10.png",
+      "label": "세계수목룡 탄 티탄 숲지기",
+      "desc": "12×10 4방향(192×160) — 세계수목룡 탄 티탄 숲지기",
+      "genre": "fantasy",
+      "role": "12×10 4방향 멀티타일(192×160)",
+      "cellWidth": 192,
+      "cellHeight": 160,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 12,
+        "height": 10
+      },
+      "passRows": 4,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "세계수목룡 탄 티탄 숲지기",
+        "12×10",
+        "4방향",
+        "multitile",
+        "single",
+        "티탄",
+        "세계수",
+        "sauropod",
+        "titan"
+      ],
+      "sha256": "c2e52b5053a138d24bae5ad7c6aa923b2fb2b494ac055c8194e19643f8e49a5d"
+    },
+    {
+      "id": "oprn-multitile-c3b-001-pangolin-courier",
+      "textureKey": "tex_oprn_multitile_c3b_001_pangolin_courier",
+      "fileName": "$PangolinCourier_3x2.png",
+      "path": "assets/generated/boss-charsets/$PangolinCourier_3x2.png",
+      "label": "솔방울 천산갑 전령",
+      "desc": "3×2 4방향(48×32) — 솔방울 천산갑 전령",
+      "genre": "fantasy",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "솔방울 천산갑 전령",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "천산갑",
+        "전령",
+        "pangolin",
+        "courier"
+      ],
+      "sha256": "de7f77748d1287e77fbe0fc263bf9921ce2f426ecf880191fbee5c7e39044ad9"
+    },
+    {
+      "id": "oprn-multitile-c3b-002-tapir-herbalist",
+      "textureKey": "tex_oprn_multitile_c3b_002_tapir_herbalist",
+      "fileName": "$TapirHerbalist_3x2.png",
+      "path": "assets/generated/boss-charsets/$TapirHerbalist_3x2.png",
+      "label": "안개숲 맥 약초꾼",
+      "desc": "3×2 4방향(48×32) — 안개숲 맥 약초꾼",
+      "genre": "fantasy",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "안개숲 맥 약초꾼",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "맥",
+        "약초꾼",
+        "tapir",
+        "herbalist"
+      ],
+      "sha256": "d0d349aafc0ad4a6b1ed0c2673ee05c38868fd9b4fc199048fe59f9f3f0b60f4"
+    },
+    {
+      "id": "oprn-multitile-c3b-003-kangaroo-boxer",
+      "textureKey": "tex_oprn_multitile_c3b_003_kangaroo_boxer",
+      "fileName": "$KangarooBoxer_3x3.png",
+      "path": "assets/generated/boss-charsets/$KangarooBoxer_3x3.png",
+      "label": "황토벌 캥거루 권투가",
+      "desc": "3×3 4방향(48×48) — 황토벌 캥거루 권투가",
+      "genre": "fantasy",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "황토벌 캥거루 권투가",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "캥거루",
+        "권투가",
+        "kangaroo",
+        "boxer"
+      ],
+      "sha256": "75d9e5ad694d9a2e40636cf61d151dc8b0a5aa17d0b8e41ac3a4204b837d6d87"
+    },
+    {
+      "id": "oprn-multitile-c3b-004-aardvark-miner",
+      "textureKey": "tex_oprn_multitile_c3b_004_aardvark_miner",
+      "fileName": "$AardvarkMiner_3x2.png",
+      "path": "assets/generated/boss-charsets/$AardvarkMiner_3x2.png",
+      "label": "동굴 땅돼지 광부",
+      "desc": "3×2 4방향(48×32) — 동굴 땅돼지 광부",
+      "genre": "fantasy",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "동굴 땅돼지 광부",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "땅돼지",
+        "광부",
+        "aardvark",
+        "miner"
+      ],
+      "sha256": "0885f13c8472945715f2e64a5ae45dd46b95d6749e976dd0bad53d220900c182"
+    },
+    {
+      "id": "oprn-multitile-c3b-005-cassowary-warden",
+      "textureKey": "tex_oprn_multitile_c3b_005_cassowary_warden",
+      "fileName": "$CassowaryWarden_3x3.png",
+      "path": "assets/generated/boss-charsets/$CassowaryWarden_3x3.png",
+      "label": "우림 화식조 파수꾼",
+      "desc": "3×3 4방향(48×48) — 우림 화식조 파수꾼",
+      "genre": "fantasy",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "우림 화식조 파수꾼",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "화식조",
+        "파수꾼",
+        "cassowary",
+        "warden"
+      ],
+      "sha256": "5966c2aa08a9bbf02ab3f18a81eab0779377aed6462660300661e03df64b6ddd"
+    },
+    {
+      "id": "oprn-multitile-c3b-006-salamander-potter",
+      "textureKey": "tex_oprn_multitile_c3b_006_salamander_potter",
+      "fileName": "$SalamanderPotter_3x2.png",
+      "path": "assets/generated/boss-charsets/$SalamanderPotter_3x2.png",
+      "label": "온천 도롱뇽 도공",
+      "desc": "3×2 4방향(48×32) — 온천 도롱뇽 도공",
+      "genre": "fantasy",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "온천 도롱뇽 도공",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "도롱뇽",
+        "도공",
+        "salamander",
+        "potter"
+      ],
+      "sha256": "a15bd963174b474413c1bdf9977ad8877c8868800cda71fb5fa1ff7e64c90b69"
+    },
+    {
+      "id": "oprn-multitile-c3b-007-chameleon-spy",
+      "textureKey": "tex_oprn_multitile_c3b_007_chameleon_spy",
+      "fileName": "$ChameleonSpy_3x2.png",
+      "path": "assets/generated/boss-charsets/$ChameleonSpy_3x2.png",
+      "label": "덩굴 카멜레온 첩자",
+      "desc": "3×2 4방향(48×32) — 덩굴 카멜레온 첩자",
+      "genre": "fantasy",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "덩굴 카멜레온 첩자",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "카멜레온",
+        "첩자",
+        "chameleon",
+        "spy"
+      ],
+      "sha256": "7f997a4279d768717870364f3e2303a189a0ac6a53862de8fa5f6d03e97e7b27"
+    },
+    {
+      "id": "oprn-multitile-c3b-008-basilisk-duelist",
+      "textureKey": "tex_oprn_multitile_c3b_008_basilisk_duelist",
+      "fileName": "$BasiliskDuelist_3x3.png",
+      "path": "assets/generated/boss-charsets/$BasiliskDuelist_3x3.png",
+      "label": "검날 바실리스크 결투가",
+      "desc": "3×3 4방향(48×48) — 검날 바실리스크 결투가",
+      "genre": "fantasy",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "검날 바실리스크 결투가",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "바실리스크",
+        "결투가",
+        "basilisk",
+        "duelist"
+      ],
+      "sha256": "c1015f0448d18cb411117a83c2d09012ad3034306cb69da044c2526a4f864c07"
+    },
+    {
+      "id": "oprn-multitile-c3b-009-kitsune-priestess",
+      "textureKey": "tex_oprn_multitile_c3b_009_kitsune_priestess",
+      "fileName": "$KitsunePriestess_3x3.png",
+      "path": "assets/generated/boss-charsets/$KitsunePriestess_3x3.png",
+      "label": "신사 구미호 무녀",
+      "desc": "3×3 4방향(48×48) — 신사 구미호 무녀",
+      "genre": "fantasy",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "신사 구미호 무녀",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "구미호",
+        "무녀",
+        "kitsune",
+        "priestess"
+      ],
+      "sha256": "95d24efe87e7d91a6e3522f83103e4cb39c1f8eec07c1abe86f1c817655010db"
+    },
+    {
+      "id": "oprn-multitile-c3b-010-tortoise-surveyor",
+      "textureKey": "tex_oprn_multitile_c3b_010_tortoise_surveyor",
+      "fileName": "$TortoiseSurveyor_3x2.png",
+      "path": "assets/generated/boss-charsets/$TortoiseSurveyor_3x2.png",
+      "label": "돌등 육지거북 측량사",
+      "desc": "3×2 4방향(48×32) — 돌등 육지거북 측량사",
+      "genre": "fantasy",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "돌등 육지거북 측량사",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "육지거북",
+        "측량사",
+        "tortoise",
+        "surveyor"
+      ],
+      "sha256": "f25307d7fd14b44aff29416f0e567f8d941ea30b2097226843890c1f680a5c4b"
+    },
+    {
+      "id": "oprn-multitile-c3b-011-pachycephalosaurus-drummer",
+      "textureKey": "tex_oprn_multitile_c3b_011_pachycephalosaurus_drummer",
+      "fileName": "$PachycephalosaurusDrummer_3x3.png",
+      "path": "assets/generated/boss-charsets/$PachycephalosaurusDrummer_3x3.png",
+      "label": "북소리 파키케팔로사우루스 고수",
+      "desc": "3×3 4방향(48×48) — 북소리 파키케팔로사우루스 고수",
+      "genre": "fantasy",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "북소리 파키케팔로사우루스 고수",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "파키케팔로사우루스",
+        "고수",
+        "pachycephalosaurus",
+        "drummer"
+      ],
+      "sha256": "c343ad04859faa872f09fc803ea15e5f542ec029914b86932701c1df91b1d7da"
+    },
+    {
+      "id": "oprn-multitile-c3b-012-stegosaurus-gardener",
+      "textureKey": "tex_oprn_multitile_c3b_012_stegosaurus_gardener",
+      "fileName": "$StegosaurusGardener_4x3.png",
+      "path": "assets/generated/boss-charsets/$StegosaurusGardener_4x3.png",
+      "label": "꽃등 스테고사우루스 정원사",
+      "desc": "4×3 4방향(64×48) — 꽃등 스테고사우루스 정원사",
+      "genre": "fantasy",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "꽃등 스테고사우루스 정원사",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "스테고사우루스",
+        "정원사",
+        "stegosaurus",
+        "gardener"
+      ],
+      "sha256": "679097e5a792e04745b28a1baa007c573f93ef3a4396df6b1b79f502fe7317f9"
+    },
+    {
+      "id": "oprn-multitile-c3b-013-protoceratops-scribe",
+      "textureKey": "tex_oprn_multitile_c3b_013_protoceratops_scribe",
+      "fileName": "$ProtoceratopsScribe_4x3.png",
+      "path": "assets/generated/boss-charsets/$ProtoceratopsScribe_4x3.png",
+      "label": "석판 프로토케라톱스 서기관",
+      "desc": "4×3 4방향(64×48) — 석판 프로토케라톱스 서기관",
+      "genre": "fantasy",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "석판 프로토케라톱스 서기관",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "프로토케라톱스",
+        "서기관",
+        "protoceratops",
+        "scribe"
+      ],
+      "sha256": "0ef251151da703e6e5769143853be7d30e48f83ad9901e59f6487e5b562a4b9e"
+    },
+    {
+      "id": "oprn-multitile-c3b-014-mantis-fencer",
+      "textureKey": "tex_oprn_multitile_c3b_014_mantis_fencer",
+      "fileName": "$MantisFencer_3x3.png",
+      "path": "assets/generated/boss-charsets/$MantisFencer_3x3.png",
+      "label": "낫팔 사마귀 검객",
+      "desc": "3×3 4방향(48×48) — 낫팔 사마귀 검객",
+      "genre": "fantasy",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "낫팔 사마귀 검객",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "사마귀",
+        "검객",
+        "mantis",
+        "fencer"
+      ],
+      "sha256": "b4422cfcb14aa847f7f0190a0b44b796a405774373195686ed3121d029ed40a8"
+    },
+    {
+      "id": "oprn-multitile-c3b-015-ant-porter",
+      "textureKey": "tex_oprn_multitile_c3b_015_ant_porter",
+      "fileName": "$AntPorter_3x2.png",
+      "path": "assets/generated/boss-charsets/$AntPorter_3x2.png",
+      "label": "곡물창고 개미 운반꾼",
+      "desc": "3×2 4방향(48×32) — 곡물창고 개미 운반꾼",
+      "genre": "fantasy",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "곡물창고 개미 운반꾼",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "개미",
+        "운반꾼",
+        "ant",
+        "porter"
+      ],
+      "sha256": "0245fcfc7d6ed6b9c9fcddfc15d6dec63b3a521e3c1fa22f960c19fb4b3a0455"
+    },
+    {
+      "id": "oprn-multitile-c3b-016-flea-acrobat",
+      "textureKey": "tex_oprn_multitile_c3b_016_flea_acrobat",
+      "fileName": "$FleaAcrobat_3x2.png",
+      "path": "assets/generated/boss-charsets/$FleaAcrobat_3x2.png",
+      "label": "곡예단 벼룩 곡예사",
+      "desc": "3×2 4방향(48×32) — 곡예단 벼룩 곡예사",
+      "genre": "fantasy",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "곡예단 벼룩 곡예사",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "벼룩",
+        "곡예사",
+        "flea",
+        "acrobat"
+      ],
+      "sha256": "1a18ab8000f83d2916bdee44d96e9044a76e2a841be3c29a7510b6234bbd0f3d"
+    },
+    {
+      "id": "oprn-multitile-c3b-017-cicada-herald",
+      "textureKey": "tex_oprn_multitile_c3b_017_cicada_herald",
+      "fileName": "$CicadaHerald_3x3.png",
+      "path": "assets/generated/boss-charsets/$CicadaHerald_3x3.png",
+      "label": "여름 매미 포고관",
+      "desc": "3×3 4방향(48×48) — 여름 매미 포고관",
+      "genre": "fantasy",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "여름 매미 포고관",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "매미",
+        "포고관",
+        "cicada",
+        "herald"
+      ],
+      "sha256": "692d562461f60e0bcf99696b81cc92f49ac094d19b66ee28dbae038cdf10e7a9"
+    },
+    {
+      "id": "oprn-multitile-c3b-018-dragonfly-falconer",
+      "textureKey": "tex_oprn_multitile_c3b_018_dragonfly_falconer",
+      "fileName": "$DragonflyFalconer_4x3.png",
+      "path": "assets/generated/boss-charsets/$DragonflyFalconer_4x3.png",
+      "label": "갈대밭 잠자리 매사냥꾼",
+      "desc": "4×3 4방향(64×48) — 갈대밭 잠자리 매사냥꾼",
+      "genre": "fantasy",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "갈대밭 잠자리 매사냥꾼",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "잠자리",
+        "매사냥꾼",
+        "dragonfly",
+        "falconer"
+      ],
+      "sha256": "9f5d408f53f17ae35b7bd1a0b0c73c138f5d13505474af522c479c6db8cb1d9d"
+    },
+    {
+      "id": "oprn-multitile-c3b-019-lobster-cook",
+      "textureKey": "tex_oprn_multitile_c3b_019_lobster_cook",
+      "fileName": "$LobsterCook_3x2.png",
+      "path": "assets/generated/boss-charsets/$LobsterCook_3x2.png",
+      "label": "항구 바닷가재 요리사",
+      "desc": "3×2 4방향(48×32) — 항구 바닷가재 요리사",
+      "genre": "fantasy",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "항구 바닷가재 요리사",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "바닷가재",
+        "요리사",
+        "lobster",
+        "cook"
+      ],
+      "sha256": "055e928f73a0b1e3a490eddaaffe61d7d29453ad05240e95c3004313719ca3c6"
+    },
+    {
+      "id": "oprn-multitile-c3b-020-puffer-alchemist",
+      "textureKey": "tex_oprn_multitile_c3b_020_puffer_alchemist",
+      "fileName": "$PufferAlchemist_3x3.png",
+      "path": "assets/generated/boss-charsets/$PufferAlchemist_3x3.png",
+      "label": "독가시 복어 연금술사",
+      "desc": "3×3 4방향(48×48) — 독가시 복어 연금술사",
+      "genre": "fantasy",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "독가시 복어 연금술사",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "복어",
+        "연금술사",
+        "puffer",
+        "alchemist"
+      ],
+      "sha256": "33c1dacc7f9c2a7219e7e97647ef293fa7b1ebd563069b1df1608b06360b6c3d"
+    },
+    {
+      "id": "oprn-multitile-c3b-021-swordfish-harpooner",
+      "textureKey": "tex_oprn_multitile_c3b_021_swordfish_harpooner",
+      "fileName": "$SwordfishHarpooner_4x3.png",
+      "path": "assets/generated/boss-charsets/$SwordfishHarpooner_4x3.png",
+      "label": "해협 황새치 작살잡이",
+      "desc": "4×3 4방향(64×48) — 해협 황새치 작살잡이",
+      "genre": "fantasy",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "해협 황새치 작살잡이",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "황새치",
+        "작살잡이",
+        "swordfish",
+        "harpooner"
+      ],
+      "sha256": "908dded84318464604b216e1bf40905a889d5e873ddd3d21daef057e26f44a09"
+    },
+    {
+      "id": "oprn-multitile-c3b-022-puffin-postmaster",
+      "textureKey": "tex_oprn_multitile_c3b_022_puffin_postmaster",
+      "fileName": "$PuffinPostmaster_3x3.png",
+      "path": "assets/generated/boss-charsets/$PuffinPostmaster_3x3.png",
+      "label": "섬마을 퍼핀 우편국장",
+      "desc": "3×3 4방향(48×48) — 섬마을 퍼핀 우편국장",
+      "genre": "fantasy",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "섬마을 퍼핀 우편국장",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "퍼핀",
+        "우편국장",
+        "puffin",
+        "postmaster"
+      ],
+      "sha256": "d6848f8304733a2a54f9d0ffb637d5e76988a7f1feb4aac206c3d68583d8b3ea"
+    },
+    {
+      "id": "oprn-multitile-c3b-023-bat-bellringer",
+      "textureKey": "tex_oprn_multitile_c3b_023_bat_bellringer",
+      "fileName": "$BatBellringer_4x3.png",
+      "path": "assets/generated/boss-charsets/$BatBellringer_4x3.png",
+      "label": "종루 박쥐 종지기",
+      "desc": "4×3 4방향(64×48) — 종루 박쥐 종지기",
+      "genre": "fantasy",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "종루 박쥐 종지기",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "박쥐",
+        "종지기",
+        "bat",
+        "bellringer"
+      ],
+      "sha256": "daf072a1597dec8e40dcd396d3f3c45fda8e3e6810749e2818d1fd744f218671"
+    },
+    {
+      "id": "oprn-multitile-c3b-024-bison-blacksmith",
+      "textureKey": "tex_oprn_multitile_c3b_024_bison_blacksmith",
+      "fileName": "$BisonBlacksmith_5x4.png",
+      "path": "assets/generated/boss-charsets/$BisonBlacksmith_5x4.png",
+      "label": "불꽃들 들소 대장장이",
+      "desc": "5×4 4방향(80×64) — 불꽃들 들소 대장장이",
+      "genre": "fantasy",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "불꽃들 들소 대장장이",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "들소",
+        "대장장이",
+        "bison",
+        "blacksmith"
+      ],
+      "sha256": "95a547ee1c6ff34b766cfd2ef9ccda81c0de213df23e69f783366da9eb29da7f"
+    },
+    {
+      "id": "oprn-multitile-c3b-025-gorilla-monk",
+      "textureKey": "tex_oprn_multitile_c3b_025_gorilla_monk",
+      "fileName": "$GorillaMonk_4x4.png",
+      "path": "assets/generated/boss-charsets/$GorillaMonk_4x4.png",
+      "label": "절벽 고릴라 수도승",
+      "desc": "4×4 4방향(64×64) — 절벽 고릴라 수도승",
+      "genre": "fantasy",
+      "role": "4×4 4방향 멀티타일(64×64)",
+      "cellWidth": 64,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "절벽 고릴라 수도승",
+        "4×4",
+        "4방향",
+        "multitile",
+        "single",
+        "고릴라",
+        "수도승",
+        "gorilla",
+        "monk"
+      ],
+      "sha256": "9bb7bf3b128449590108ec9269cd096084a6b18959f03d07a8ca3ee0f71c969e"
+    },
+    {
+      "id": "oprn-multitile-c3b-026-hippopotamus-ferryman",
+      "textureKey": "tex_oprn_multitile_c3b_026_hippopotamus_ferryman",
+      "fileName": "$HippopotamusFerryman_5x4.png",
+      "path": "assets/generated/boss-charsets/$HippopotamusFerryman_5x4.png",
+      "label": "큰강 하마 뱃사공",
+      "desc": "5×4 4방향(80×64) — 큰강 하마 뱃사공",
+      "genre": "fantasy",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "큰강 하마 뱃사공",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "하마",
+        "뱃사공",
+        "hippopotamus",
+        "ferryman"
+      ],
+      "sha256": "47885da80520885416c198669ec4a6f875a3bd0aac07e7c60cd298962809d21d"
+    },
+    {
+      "id": "oprn-multitile-c3b-027-walrus-scrimshander",
+      "textureKey": "tex_oprn_multitile_c3b_027_walrus_scrimshander",
+      "fileName": "$WalrusScrimshander_5x4.png",
+      "path": "assets/generated/boss-charsets/$WalrusScrimshander_5x4.png",
+      "label": "빙해 바다코끼리 조각가",
+      "desc": "5×4 4방향(80×64) — 빙해 바다코끼리 조각가",
+      "genre": "fantasy",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "빙해 바다코끼리 조각가",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "바다코끼리",
+        "조각가",
+        "walrus",
+        "scrimshander"
+      ],
+      "sha256": "b546302f6af9926b396b5448dfd2d1b0f3bf002b8528f02a50a10a55db72a5dc"
+    },
+    {
+      "id": "oprn-multitile-c3b-028-kappa-wrestler",
+      "textureKey": "tex_oprn_multitile_c3b_028_kappa_wrestler",
+      "fileName": "$KappaWrestler_4x4.png",
+      "path": "assets/generated/boss-charsets/$KappaWrestler_4x4.png",
+      "label": "연못 갓파 씨름꾼",
+      "desc": "4×4 4방향(64×64) — 연못 갓파 씨름꾼",
+      "genre": "fantasy",
+      "role": "4×4 4방향 멀티타일(64×64)",
+      "cellWidth": 64,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "연못 갓파 씨름꾼",
+        "4×4",
+        "4방향",
+        "multitile",
+        "single",
+        "갓파",
+        "씨름꾼",
+        "kappa",
+        "wrestler"
+      ],
+      "sha256": "418a00df8fe97b9aeae6cf6089c44fa0225038976abd2fd94df570e0f17b8d81"
+    },
+    {
+      "id": "oprn-multitile-c3b-029-sphinx-oracle",
+      "textureKey": "tex_oprn_multitile_c3b_029_sphinx_oracle",
+      "fileName": "$SphinxOracle_6x5.png",
+      "path": "assets/generated/boss-charsets/$SphinxOracle_6x5.png",
+      "label": "석양 스핑크스 예언자",
+      "desc": "6×5 4방향(96×80) — 석양 스핑크스 예언자",
+      "genre": "fantasy",
+      "role": "6×5 4방향 멀티타일(96×80)",
+      "cellWidth": 96,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "석양 스핑크스 예언자",
+        "6×5",
+        "4방향",
+        "multitile",
+        "single",
+        "스핑크스",
+        "예언자",
+        "sphinx",
+        "oracle"
+      ],
+      "sha256": "76fef8a8658c55cddfeeef992ba415365795f7e1881f95c7869a0da3ad82c215"
+    },
+    {
+      "id": "oprn-multitile-c3b-030-baku-dreamweaver",
+      "textureKey": "tex_oprn_multitile_c3b_030_baku_dreamweaver",
+      "fileName": "$BakuDreamweaver_5x4.png",
+      "path": "assets/generated/boss-charsets/$BakuDreamweaver_5x4.png",
+      "label": "꿈길 바쿠 직조공",
+      "desc": "5×4 4방향(80×64) — 꿈길 바쿠 직조공",
+      "genre": "fantasy",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "꿈길 바쿠 직조공",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "바쿠",
+        "직조공",
+        "baku",
+        "dreamweaver"
+      ],
+      "sha256": "b9de2c074be6f668b2435085435523f7aa5bcdf56f97576a081d74a15dfb9c99"
+    },
+    {
+      "id": "oprn-multitile-c3b-031-ankylosaurus-locksmith",
+      "textureKey": "tex_oprn_multitile_c3b_031_ankylosaurus_locksmith",
+      "fileName": "$AnkylosaurusLocksmith_6x4.png",
+      "path": "assets/generated/boss-charsets/$AnkylosaurusLocksmith_6x4.png",
+      "label": "철문 안킬로사우루스 자물쇠공",
+      "desc": "6×4 4방향(96×64) — 철문 안킬로사우루스 자물쇠공",
+      "genre": "fantasy",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "철문 안킬로사우루스 자물쇠공",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "안킬로사우루스",
+        "자물쇠공",
+        "ankylosaurus",
+        "locksmith"
+      ],
+      "sha256": "e8d01d3651203004d6807f393a31a1c68f8abaea003d4fc639f265f12c946804"
+    },
+    {
+      "id": "oprn-multitile-c3b-032-parasaurolophus-piper",
+      "textureKey": "tex_oprn_multitile_c3b_032_parasaurolophus_piper",
+      "fileName": "$ParasaurolophusPiper_6x5.png",
+      "path": "assets/generated/boss-charsets/$ParasaurolophusPiper_6x5.png",
+      "label": "메아리 파라사우롤로푸스 피리꾼",
+      "desc": "6×5 4방향(96×80) — 메아리 파라사우롤로푸스 피리꾼",
+      "genre": "fantasy",
+      "role": "6×5 4방향 멀티타일(96×80)",
+      "cellWidth": 96,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "메아리 파라사우롤로푸스 피리꾼",
+        "6×5",
+        "4방향",
+        "multitile",
+        "single",
+        "파라사우롤로푸스",
+        "피리꾼",
+        "parasaurolophus",
+        "piper"
+      ],
+      "sha256": "9f7134fb64c6f08eeff1f1f659b0cdd003bb54b1771223d1a960a743348ab41d"
+    },
+    {
+      "id": "oprn-multitile-c3b-033-spinosaurus-netter",
+      "textureKey": "tex_oprn_multitile_c3b_033_spinosaurus_netter",
+      "fileName": "$SpinosaurusNetter_7x5.png",
+      "path": "assets/generated/boss-charsets/$SpinosaurusNetter_7x5.png",
+      "label": "늪지 스피노사우루스 투망꾼",
+      "desc": "7×5 4방향(112×80) — 늪지 스피노사우루스 투망꾼",
+      "genre": "fantasy",
+      "role": "7×5 4방향 멀티타일(112×80)",
+      "cellWidth": 112,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "늪지 스피노사우루스 투망꾼",
+        "7×5",
+        "4방향",
+        "multitile",
+        "single",
+        "스피노사우루스",
+        "투망꾼",
+        "spinosaurus",
+        "netter"
+      ],
+      "sha256": "7c8465f12a66b42a4cd53d3a857e08945ce1d43c419aaaa12add35758e1a64d1"
+    },
+    {
+      "id": "oprn-multitile-c3b-034-therizinosaurus-reaper",
+      "textureKey": "tex_oprn_multitile_c3b_034_therizinosaurus_reaper",
+      "fileName": "$TherizinosaurusReaper_6x5.png",
+      "path": "assets/generated/boss-charsets/$TherizinosaurusReaper_6x5.png",
+      "label": "밀밭 테리지노사우루스 수확꾼",
+      "desc": "6×5 4방향(96×80) — 밀밭 테리지노사우루스 수확꾼",
+      "genre": "fantasy",
+      "role": "6×5 4방향 멀티타일(96×80)",
+      "cellWidth": 96,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "밀밭 테리지노사우루스 수확꾼",
+        "6×5",
+        "4방향",
+        "multitile",
+        "single",
+        "테리지노사우루스",
+        "수확꾼",
+        "therizinosaurus",
+        "reaper"
+      ],
+      "sha256": "cdc056e7a769e787bb32172cdf5c429dce9cdc985ca4c71fa904976ef80fcf6b"
+    },
+    {
+      "id": "oprn-multitile-c3b-035-stag-beetle-armorer",
+      "textureKey": "tex_oprn_multitile_c3b_035_stag_beetle_armorer",
+      "fileName": "$StagBeetleArmorer_5x4.png",
+      "path": "assets/generated/boss-charsets/$StagBeetleArmorer_5x4.png",
+      "label": "대장간 사슴벌레 갑주공",
+      "desc": "5×4 4방향(80×64) — 대장간 사슴벌레 갑주공",
+      "genre": "fantasy",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "대장간 사슴벌레 갑주공",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "사슴벌레",
+        "갑주공",
+        "stagbeetle",
+        "armorer"
+      ],
+      "sha256": "356c36836afb7731abea4e04d39b73506010523846de0e7fcc60c934b2bd548c"
+    },
+    {
+      "id": "oprn-multitile-c3b-036-bumblebee-beekeeper",
+      "textureKey": "tex_oprn_multitile_c3b_036_bumblebee_beekeeper",
+      "fileName": "$BumblebeeBeekeeper_5x4.png",
+      "path": "assets/generated/boss-charsets/$BumblebeeBeekeeper_5x4.png",
+      "label": "꿀벌정원 뒤영벌 양봉가",
+      "desc": "5×4 4방향(80×64) — 꿀벌정원 뒤영벌 양봉가",
+      "genre": "fantasy",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "꿀벌정원 뒤영벌 양봉가",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "뒤영벌",
+        "양봉가",
+        "bumblebee",
+        "beekeeper"
+      ],
+      "sha256": "792d120ad3c721882e3d646a5da4b9497ae15750d4e26f58d1bb149d64eeef67"
+    },
+    {
+      "id": "oprn-multitile-c3b-037-moth-tailor",
+      "textureKey": "tex_oprn_multitile_c3b_037_moth_tailor",
+      "fileName": "$MothTailor_6x5.png",
+      "path": "assets/generated/boss-charsets/$MothTailor_6x5.png",
+      "label": "비단 나방 재단사",
+      "desc": "6×5 4방향(96×80) — 비단 나방 재단사",
+      "genre": "fantasy",
+      "role": "6×5 4방향 멀티타일(96×80)",
+      "cellWidth": 96,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "비단 나방 재단사",
+        "6×5",
+        "4방향",
+        "multitile",
+        "single",
+        "나방",
+        "재단사",
+        "moth",
+        "tailor"
+      ],
+      "sha256": "11fe9db286c87bfc9513182c003da78b01f8385d120e691ea4acaadacd533f38"
+    },
+    {
+      "id": "oprn-multitile-c3b-038-hermit-crab-collector",
+      "textureKey": "tex_oprn_multitile_c3b_038_hermit_crab_collector",
+      "fileName": "$HermitCrabCollector_5x4.png",
+      "path": "assets/generated/boss-charsets/$HermitCrabCollector_5x4.png",
+      "label": "소라집 소라게 수집가",
+      "desc": "5×4 4방향(80×64) — 소라집 소라게 수집가",
+      "genre": "fantasy",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "소라집 소라게 수집가",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "소라게",
+        "수집가",
+        "hermitcrab",
+        "collector"
+      ],
+      "sha256": "9528f9ce198894fb10844480765c667c4215f7f668c3c1cb820ee1e2e2a17c04"
+    },
+    {
+      "id": "oprn-multitile-c3b-039-hammerhead-navigator",
+      "textureKey": "tex_oprn_multitile_c3b_039_hammerhead_navigator",
+      "fileName": "$HammerheadNavigator_6x4.png",
+      "path": "assets/generated/boss-charsets/$HammerheadNavigator_6x4.png",
+      "label": "남해 귀상어 항해사",
+      "desc": "6×4 4방향(96×64) — 남해 귀상어 항해사",
+      "genre": "fantasy",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "남해 귀상어 항해사",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "귀상어",
+        "항해사",
+        "hammerhead",
+        "navigator"
+      ],
+      "sha256": "89f17920395e845695e3cba82810234607f3848202d18b59fcdd7f92c03a13e1"
+    },
+    {
+      "id": "oprn-multitile-c3b-040-octopus-puppeteer",
+      "textureKey": "tex_oprn_multitile_c3b_040_octopus_puppeteer",
+      "fileName": "$OctopusPuppeteer_5x5.png",
+      "path": "assets/generated/boss-charsets/$OctopusPuppeteer_5x5.png",
+      "label": "심해 문어 인형사",
+      "desc": "5×5 4방향(80×80) — 심해 문어 인형사",
+      "genre": "fantasy",
+      "role": "5×5 4방향 멀티타일(80×80)",
+      "cellWidth": 80,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "심해 문어 인형사",
+        "5×5",
+        "4방향",
+        "multitile",
+        "single",
+        "문어",
+        "인형사",
+        "octopus",
+        "puppeteer"
+      ],
+      "sha256": "1c69a4a70b1afb15a64da38110c2ef61f8873493402feda693a063ae68ec6fdb"
+    },
+    {
+      "id": "oprn-multitile-c3b-041-albatross-cartographer",
+      "textureKey": "tex_oprn_multitile_c3b_041_albatross_cartographer",
+      "fileName": "$AlbatrossCartographer_7x4.png",
+      "path": "assets/generated/boss-charsets/$AlbatrossCartographer_7x4.png",
+      "label": "바람길 신천옹 지도제작자",
+      "desc": "7×4 4방향(112×64) — 바람길 신천옹 지도제작자",
+      "genre": "fantasy",
+      "role": "7×4 4방향 멀티타일(112×64)",
+      "cellWidth": 112,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "바람길 신천옹 지도제작자",
+        "7×4",
+        "4방향",
+        "multitile",
+        "single",
+        "신천옹",
+        "지도제작자",
+        "albatross",
+        "cartographer"
+      ],
+      "sha256": "4a1445930c8fc7f1f2f1fb2da838292404cd6c93c28db25f1e7b0225540d5135"
+    },
+    {
+      "id": "oprn-multitile-c3b-042-pteranodon-lookout",
+      "textureKey": "tex_oprn_multitile_c3b_042_pteranodon_lookout",
+      "fileName": "$PteranodonLookout_6x5.png",
+      "path": "assets/generated/boss-charsets/$PteranodonLookout_6x5.png",
+      "label": "절벽 프테라노돈 망루지기",
+      "desc": "6×5 4방향(96×80) — 절벽 프테라노돈 망루지기",
+      "genre": "fantasy",
+      "role": "6×5 4방향 멀티타일(96×80)",
+      "cellWidth": 96,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "절벽 프테라노돈 망루지기",
+        "6×5",
+        "4방향",
+        "multitile",
+        "single",
+        "프테라노돈",
+        "망루지기",
+        "pteranodon",
+        "lookout"
+      ],
+      "sha256": "811e1b791332d68dff96f99653ff8e2f8b1449d40f61d004bd38c1113d6d2c6e"
+    },
+    {
+      "id": "oprn-multitile-c3b-043-jellyfish-lamplighter",
+      "textureKey": "tex_oprn_multitile_c3b_043_jellyfish_lamplighter",
+      "fileName": "$JellyfishLamplighter_5x5.png",
+      "path": "assets/generated/boss-charsets/$JellyfishLamplighter_5x5.png",
+      "label": "밤바다 해파리 점등원",
+      "desc": "5×5 4방향(80×80) — 밤바다 해파리 점등원",
+      "genre": "fantasy",
+      "role": "5×5 4방향 멀티타일(80×80)",
+      "cellWidth": 80,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "밤바다 해파리 점등원",
+        "5×5",
+        "4방향",
+        "multitile",
+        "single",
+        "해파리",
+        "점등원",
+        "jellyfish",
+        "lamplighter"
+      ],
+      "sha256": "2cfa6037aa3aa8ae83be673ae639382a1864a409e0219f26aa02b94dc2542ff2"
+    },
+    {
+      "id": "oprn-multitile-c3b-044-diplodocus-librarian",
+      "textureKey": "tex_oprn_multitile_c3b_044_diplodocus_librarian",
+      "fileName": "$DiplodocusLibrarian_10x5.png",
+      "path": "assets/generated/boss-charsets/$DiplodocusLibrarian_10x5.png",
+      "label": "서고 디플로도쿠스 사서",
+      "desc": "10×5 4방향(160×80) — 서고 디플로도쿠스 사서",
+      "genre": "fantasy",
+      "role": "10×5 4방향 멀티타일(160×80)",
+      "cellWidth": 160,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 10,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "서고 디플로도쿠스 사서",
+        "10×5",
+        "4방향",
+        "multitile",
+        "single",
+        "디플로도쿠스",
+        "사서",
+        "diplodocus",
+        "librarian"
+      ],
+      "sha256": "3426302f42c0fd403fdea25d3e0a3bef7118bd0e821a0974162d9d8c80c03db4"
+    },
+    {
+      "id": "oprn-multitile-c3b-045-crane-astronomer",
+      "textureKey": "tex_oprn_multitile_c3b_045_crane_astronomer",
+      "fileName": "$CraneAstronomer_8x10.png",
+      "path": "assets/generated/boss-charsets/$CraneAstronomer_8x10.png",
+      "label": "별늪 두루미 천문관",
+      "desc": "8×10 4방향(128×160) — 별늪 두루미 천문관",
+      "genre": "fantasy",
+      "role": "8×10 4방향 멀티타일(128×160)",
+      "cellWidth": 128,
+      "cellHeight": 160,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 8,
+        "height": 10
+      },
+      "passRows": 4,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "별늪 두루미 천문관",
+        "8×10",
+        "4방향",
+        "multitile",
+        "single",
+        "두루미",
+        "천문관",
+        "crane",
+        "astronomer"
+      ],
+      "sha256": "eb0ce8ab4287aed19f6f08c49df5db134ad08dfe90912df1e80331681b6e0bef"
+    },
+    {
+      "id": "oprn-multitile-c3b-046-mosasaurus-admiral",
+      "textureKey": "tex_oprn_multitile_c3b_046_mosasaurus_admiral",
+      "fileName": "$MosasaurusAdmiral_9x5.png",
+      "path": "assets/generated/boss-charsets/$MosasaurusAdmiral_9x5.png",
+      "label": "대양 모사사우루스 제독",
+      "desc": "9×5 4방향(144×80) — 대양 모사사우루스 제독",
+      "genre": "fantasy",
+      "role": "9×5 4방향 멀티타일(144×80)",
+      "cellWidth": 144,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 9,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "대양 모사사우루스 제독",
+        "9×5",
+        "4방향",
+        "multitile",
+        "single",
+        "모사사우루스",
+        "제독",
+        "mosasaurus",
+        "admiral"
+      ],
+      "sha256": "e724a3e73de4ac8c064e74e395f1d0eb5603b61574a61252133b55800968b846"
+    },
+    {
+      "id": "oprn-multitile-c3b-047-whale-conductor",
+      "textureKey": "tex_oprn_multitile_c3b_047_whale_conductor",
+      "fileName": "$WhaleConductor_10x8.png",
+      "path": "assets/generated/boss-charsets/$WhaleConductor_10x8.png",
+      "label": "고래합창단 혹등고래 지휘자",
+      "desc": "10×8 4방향(160×128) — 고래합창단 혹등고래 지휘자",
+      "genre": "fantasy",
+      "role": "10×8 4방향 멀티타일(160×128)",
+      "cellWidth": 160,
+      "cellHeight": 128,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 10,
+        "height": 8
+      },
+      "passRows": 3,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "고래합창단 혹등고래 지휘자",
+        "10×8",
+        "4방향",
+        "multitile",
+        "single",
+        "혹등고래",
+        "지휘자",
+        "whale",
+        "conductor"
+      ],
+      "sha256": "6043c0c3cfe39ae00288d9d93367700fd386711f4e80297efb325725ce9b314e"
+    },
+    {
+      "id": "oprn-multitile-c3b-048-nautilus-archivist",
+      "textureKey": "tex_oprn_multitile_c3b_048_nautilus_archivist",
+      "fileName": "$NautilusArchivist_8x6.png",
+      "path": "assets/generated/boss-charsets/$NautilusArchivist_8x6.png",
+      "label": "나선궁 앵무조개 기록관",
+      "desc": "8×6 4방향(128×96) — 나선궁 앵무조개 기록관",
+      "genre": "fantasy",
+      "role": "8×6 4방향 멀티타일(128×96)",
+      "cellWidth": 128,
+      "cellHeight": 96,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 8,
+        "height": 6
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "나선궁 앵무조개 기록관",
+        "8×6",
+        "4방향",
+        "multitile",
+        "single",
+        "앵무조개",
+        "기록관",
+        "nautilus",
+        "archivist"
+      ],
+      "sha256": "8cb5398cff6e2b2a03779b72c30ef9b24dd6bc8fcfbee4408d07fa10a3f2b594"
+    },
+    {
+      "id": "oprn-multitile-c3b-049-centipede-marshal",
+      "textureKey": "tex_oprn_multitile_c3b_049_centipede_marshal",
+      "fileName": "$CentipedeMarshal_12x6.png",
+      "path": "assets/generated/boss-charsets/$CentipedeMarshal_12x6.png",
+      "label": "백족군 지네 원수",
+      "desc": "12×6 4방향(192×96) — 백족군 지네 원수",
+      "genre": "fantasy",
+      "role": "12×6 4방향 멀티타일(192×96)",
+      "cellWidth": 192,
+      "cellHeight": 96,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 12,
+        "height": 6
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "백족군 지네 원수",
+        "12×6",
+        "4방향",
+        "multitile",
+        "single",
+        "지네",
+        "원수",
+        "centipede",
+        "marshal"
+      ],
+      "sha256": "f067cdced1ef5a27a7f49b2132f3ac14372e25f7d4cd79b61bfc1d4453f20cb3"
+    },
+    {
+      "id": "oprn-multitile-c3b-050-roc-windcaller",
+      "textureKey": "tex_oprn_multitile_c3b_050_roc_windcaller",
+      "fileName": "$RocWindcaller_9x8.png",
+      "path": "assets/generated/boss-charsets/$RocWindcaller_9x8.png",
+      "label": "폭풍 로크 바람술사",
+      "desc": "9×8 4방향(144×128) — 폭풍 로크 바람술사",
+      "genre": "fantasy",
+      "role": "9×8 4방향 멀티타일(144×128)",
+      "cellWidth": 144,
+      "cellHeight": 128,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 9,
+        "height": 8
+      },
+      "passRows": 3,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "폭풍 로크 바람술사",
+        "9×8",
+        "4방향",
+        "multitile",
+        "single",
+        "로크",
+        "바람술사",
+        "roc",
+        "windcaller"
+      ],
+      "sha256": "2ad3190296bf0756560181efa2c03fbc088bad2306d6fd12c4ada6fc1f1a44a9"
+    },
+    {
+      "id": "oprn-multitile-c3c-001-bread-oven-cart",
+      "textureKey": "tex_oprn_multitile_c3c_001_bread_oven_cart",
+      "fileName": "$BreadOvenCart_3x2.png",
+      "path": "assets/generated/boss-charsets/$BreadOvenCart_3x2.png",
+      "label": "빵집 돌화덕 수레",
+      "desc": "3×2 4방향(48×32) — 빵집 돌화덕 수레",
+      "genre": "fantasy",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "빵집 돌화덕 수레",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "제빵",
+        "화덕",
+        "bakery",
+        "oven"
+      ],
+      "sha256": "fcbe9452689c633f16ea6a4f03d3a1521a19829dea28123d6459d06453237bea"
+    },
+    {
+      "id": "oprn-multitile-c3c-002-well-drum-wagon",
+      "textureKey": "tex_oprn_multitile_c3c_002_well_drum_wagon",
+      "fileName": "$WellDrumWagon_4x3.png",
+      "path": "assets/generated/boss-charsets/$WellDrumWagon_4x3.png",
+      "label": "마을 급수 물통차",
+      "desc": "4×3 4방향(64×48) — 마을 급수 물통차",
+      "genre": "fantasy",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "마을 급수 물통차",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "급수",
+        "물통",
+        "water",
+        "barrel"
+      ],
+      "sha256": "e612bdb0bf2a0b9b751c91a2dcd4a713e3a8cde215be8b518200383abed159dd"
+    },
+    {
+      "id": "oprn-multitile-c3c-003-town-litter-coach",
+      "textureKey": "tex_oprn_multitile_c3c_003_town_litter_coach",
+      "fileName": "$TownLitterCoach_3x3.png",
+      "path": "assets/generated/boss-charsets/$TownLitterCoach_3x3.png",
+      "label": "골목길 가마 마차",
+      "desc": "3×3 4방향(48×48) — 골목길 가마 마차",
+      "genre": "fantasy",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "골목길 가마 마차",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "가마",
+        "승객",
+        "litter",
+        "transit"
+      ],
+      "sha256": "a8da23bb5e2d88ea0346eec48e007730500a77e4095660573f952bf401eadef4"
+    },
+    {
+      "id": "oprn-multitile-c3c-004-potter-rack-cart",
+      "textureKey": "tex_oprn_multitile_c3c_004_potter_rack_cart",
+      "fileName": "$PotterRackCart_3x3.png",
+      "path": "assets/generated/boss-charsets/$PotterRackCart_3x3.png",
+      "label": "옹기장 층시렁 수레",
+      "desc": "3×3 4방향(48×48) — 옹기장 층시렁 수레",
+      "genre": "fantasy",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "옹기장 층시렁 수레",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "옹기",
+        "도공",
+        "pottery",
+        "rack"
+      ],
+      "sha256": "4f335da896e9dd282f3a0868d49d68e719fc2a8e4639f48581232291d5d6da09"
+    },
+    {
+      "id": "oprn-multitile-c3c-005-goose-market-cart",
+      "textureKey": "tex_oprn_multitile_c3c_005_goose_market_cart",
+      "fileName": "$GooseMarketCart_2x2.png",
+      "path": "assets/generated/boss-charsets/$GooseMarketCart_2x2.png",
+      "label": "거위장 바구니 수레",
+      "desc": "2×2 4방향(32×32) — 거위장 바구니 수레",
+      "genre": "fantasy",
+      "role": "2×2 4방향 멀티타일(32×32)",
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 2,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "거위장 바구니 수레",
+        "2×2",
+        "4방향",
+        "multitile",
+        "single",
+        "거위",
+        "장터",
+        "geese",
+        "wicker"
+      ],
+      "sha256": "e95ad5e444944c3ad6c66d2a20ad8a4254f57f753cab030a022821a7200c2463"
+    },
+    {
+      "id": "oprn-multitile-c3c-006-fish-ice-sledge",
+      "textureKey": "tex_oprn_multitile_c3c_006_fish_ice_sledge",
+      "fileName": "$FishIceSledge_4x2.png",
+      "path": "assets/generated/boss-charsets/$FishIceSledge_4x2.png",
+      "label": "어시장 얼음 운반썰매",
+      "desc": "4×2 4방향(64×32) — 어시장 얼음 운반썰매",
+      "genre": "fantasy",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "어시장 얼음 운반썰매",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "생선",
+        "얼음",
+        "fish",
+        "sledge"
+      ],
+      "sha256": "bcabfe043a38b61d2351e5e8b5da051c5909ad2b96d7c0ea9a1a99f08d67a022"
+    },
+    {
+      "id": "oprn-multitile-c3c-007-treadle-grinder-cart",
+      "textureKey": "tex_oprn_multitile_c3c_007_treadle_grinder_cart",
+      "fileName": "$TreadleGrinderCart_2x2.png",
+      "path": "assets/generated/boss-charsets/$TreadleGrinderCart_2x2.png",
+      "label": "떠돌이 칼갈이 수레",
+      "desc": "2×2 4방향(32×32) — 떠돌이 칼갈이 수레",
+      "genre": "fantasy",
+      "role": "2×2 4방향 멀티타일(32×32)",
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 2,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "떠돌이 칼갈이 수레",
+        "2×2",
+        "4방향",
+        "multitile",
+        "single",
+        "숫돌",
+        "칼갈이",
+        "grinder",
+        "pedal"
+      ],
+      "sha256": "e845637f2c28201571217c4753ab5d9deab4c2a8138f9c5171ee0074eaf81af1"
+    },
+    {
+      "id": "oprn-multitile-c3c-008-postal-pannier-gig",
+      "textureKey": "tex_oprn_multitile_c3c_008_postal_pannier_gig",
+      "fileName": "$PostalPannierGig_4x2.png",
+      "path": "assets/generated/boss-charsets/$PostalPannierGig_4x2.png",
+      "label": "우체국 쌍행낭 마차",
+      "desc": "4×2 4방향(64×32) — 우체국 쌍행낭 마차",
+      "genre": "fantasy",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "우체국 쌍행낭 마차",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "우편",
+        "행낭",
+        "mail",
+        "gig"
+      ],
+      "sha256": "994834ffd59b06bcc81692a2d6c4c90b9d2252544bc358c6c1443cc9a738b5c8"
+    },
+    {
+      "id": "oprn-multitile-c3c-009-orchard-tip-wagon",
+      "textureKey": "tex_oprn_multitile_c3c_009_orchard_tip_wagon",
+      "fileName": "$OrchardTipWagon_4x3.png",
+      "path": "assets/generated/boss-charsets/$OrchardTipWagon_4x3.png",
+      "label": "과수원 기울임 짐차",
+      "desc": "4×3 4방향(64×48) — 과수원 기울임 짐차",
+      "genre": "fantasy",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "과수원 기울임 짐차",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "과일",
+        "수확",
+        "orchard",
+        "hopper"
+      ],
+      "sha256": "f575d298eb7dc95e73a884691431e0094c2a517bd7014575da0abffa8e607306"
+    },
+    {
+      "id": "oprn-multitile-c3c-010-reed-race-chariot",
+      "textureKey": "tex_oprn_multitile_c3c_010_reed_race_chariot",
+      "fileName": "$ReedRaceChariot_4x2.png",
+      "path": "assets/generated/boss-charsets/$ReedRaceChariot_4x2.png",
+      "label": "갈대밭 경주 전차",
+      "desc": "4×2 4방향(64×32) — 갈대밭 경주 전차",
+      "genre": "fantasy",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "갈대밭 경주 전차",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "경주",
+        "갈대",
+        "racing",
+        "reeds"
+      ],
+      "sha256": "82db282d507b299e3d2d7b852e6b9132438189ff4b0b75e44bc90974a5f9e59d"
+    },
+    {
+      "id": "oprn-multitile-c3c-011-yak-butter-sled",
+      "textureKey": "tex_oprn_multitile_c3c_011_yak_butter_sled",
+      "fileName": "$YakButterSled_4x3.png",
+      "path": "assets/generated/boss-charsets/$YakButterSled_4x3.png",
+      "label": "고원 야크 버터썰매",
+      "desc": "4×3 4방향(64×48) — 고원 야크 버터썰매",
+      "genre": "fantasy",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "고원 야크 버터썰매",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "야크",
+        "버터",
+        "yak",
+        "churn"
+      ],
+      "sha256": "0bcc1f4e7abfdd8a1d7d20762f1ffa46fe515a34fbb65f0deb8ec1dac25cb03e"
+    },
+    {
+      "id": "oprn-multitile-c3c-012-kite-parade-cart",
+      "textureKey": "tex_oprn_multitile_c3c_012_kite_parade_cart",
+      "fileName": "$KiteParadeCart_3x3.png",
+      "path": "assets/generated/boss-charsets/$KiteParadeCart_3x3.png",
+      "label": "연날리기 축제 수레",
+      "desc": "3×3 4방향(48×48) — 연날리기 축제 수레",
+      "genre": "fantasy",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "연날리기 축제 수레",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "연",
+        "축제",
+        "kite",
+        "parade"
+      ],
+      "sha256": "d541949a035f8c73b9e2ea88a8b179891426fcf9898e2107c6a69ca00a7d94cf"
+    },
+    {
+      "id": "oprn-multitile-c3c-013-pearl-audience-coach",
+      "textureKey": "tex_oprn_multitile_c3c_013_pearl_audience_coach",
+      "fileName": "$PearlAudienceCoach_6x5.png",
+      "path": "assets/generated/boss-charsets/$PearlAudienceCoach_6x5.png",
+      "label": "진주조개 알현 마차",
+      "desc": "6×5 4방향(96×80) — 진주조개 알현 마차",
+      "genre": "fantasy",
+      "role": "6×5 4방향 멀티타일(96×80)",
+      "cellWidth": 96,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "진주조개 알현 마차",
+        "6×5",
+        "4방향",
+        "multitile",
+        "single",
+        "왕실",
+        "알현",
+        "shell",
+        "audience"
+      ],
+      "sha256": "366bf0080bb61266991bd0aff697817a0ccbe918111691ec1cf0d3838f37565a"
+    },
+    {
+      "id": "oprn-multitile-c3c-014-regency-cradle-wagon",
+      "textureKey": "tex_oprn_multitile_c3c_014_regency_cradle_wagon",
+      "fileName": "$RegencyCradleWagon_5x4.png",
+      "path": "assets/generated/boss-charsets/$RegencyCradleWagon_5x4.png",
+      "label": "왕세손 요람 마차",
+      "desc": "5×4 4방향(80×64) — 왕세손 요람 마차",
+      "genre": "fantasy",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "왕세손 요람 마차",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "왕손",
+        "요람",
+        "cradle",
+        "canopy"
+      ],
+      "sha256": "d1ae54f72b3a86ce0e9befb038251d643385913edbaa55b2ebf238565f7cf89f"
+    },
+    {
+      "id": "oprn-multitile-c3c-015-crown-archive-coach",
+      "textureKey": "tex_oprn_multitile_c3c_015_crown_archive_coach",
+      "fileName": "$CrownArchiveCoach_5x4.png",
+      "path": "assets/generated/boss-charsets/$CrownArchiveCoach_5x4.png",
+      "label": "왕립 문서고 마차",
+      "desc": "5×4 4방향(80×64) — 왕립 문서고 마차",
+      "genre": "fantasy",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "왕립 문서고 마차",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "문서",
+        "왕실",
+        "archive",
+        "scrolls"
+      ],
+      "sha256": "7882f5cda96493bfc366589b6f91b56fa8f5189004e3e30c64d2848227ec4242"
+    },
+    {
+      "id": "oprn-multitile-c3c-016-embassy-tea-carriage",
+      "textureKey": "tex_oprn_multitile_c3c_016_embassy_tea_carriage",
+      "fileName": "$EmbassyTeaCarriage_7x5.png",
+      "path": "assets/generated/boss-charsets/$EmbassyTeaCarriage_7x5.png",
+      "label": "사절단 찻정자 마차",
+      "desc": "7×5 4방향(112×80) — 사절단 찻정자 마차",
+      "genre": "fantasy",
+      "role": "7×5 4방향 멀티타일(112×80)",
+      "cellWidth": 112,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "사절단 찻정자 마차",
+        "7×5",
+        "4방향",
+        "multitile",
+        "single",
+        "사절",
+        "찻집",
+        "embassy",
+        "tea"
+      ],
+      "sha256": "f8a748e1fe349a13842000d2991849fc2caaafc963fb419b944bcfd1dacd5383"
+    },
+    {
+      "id": "oprn-multitile-c3c-017-salt-balance-wagon",
+      "textureKey": "tex_oprn_multitile_c3c_017_salt_balance_wagon",
+      "fileName": "$SaltBalanceWagon_6x4.png",
+      "path": "assets/generated/boss-charsets/$SaltBalanceWagon_6x4.png",
+      "label": "소금상단 저울 마차",
+      "desc": "6×4 4방향(96×64) — 소금상단 저울 마차",
+      "genre": "fantasy",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "소금상단 저울 마차",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "소금",
+        "저울",
+        "salt",
+        "scales"
+      ],
+      "sha256": "16c52364d6dcae6f53130e48ed7c2db2d51844d3d97c4dc4ee3fd3b1c90f693b"
+    },
+    {
+      "id": "oprn-multitile-c3c-018-loom-merchant-wagon",
+      "textureKey": "tex_oprn_multitile_c3c_018_loom_merchant_wagon",
+      "fileName": "$LoomMerchantWagon_5x5.png",
+      "path": "assets/generated/boss-charsets/$LoomMerchantWagon_5x5.png",
+      "label": "비단상인 베틀 마차",
+      "desc": "5×5 4방향(80×80) — 비단상인 베틀 마차",
+      "genre": "fantasy",
+      "role": "5×5 4방향 멀티타일(80×80)",
+      "cellWidth": 80,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "비단상인 베틀 마차",
+        "5×5",
+        "4방향",
+        "multitile",
+        "single",
+        "비단",
+        "베틀",
+        "silk",
+        "loom"
+      ],
+      "sha256": "2227a5d16c6c090b7ab7ba91b4fd179f83ad678a6a3e859bac75b771dde64a22"
+    },
+    {
+      "id": "oprn-multitile-c3c-019-steppe-yurt-dray",
+      "textureKey": "tex_oprn_multitile_c3c_019_steppe_yurt_dray",
+      "fileName": "$SteppeYurtDray_7x5.png",
+      "path": "assets/generated/boss-charsets/$SteppeYurtDray_7x5.png",
+      "label": "초원 게르 운반차",
+      "desc": "7×5 4방향(112×80) — 초원 게르 운반차",
+      "genre": "fantasy",
+      "role": "7×5 4방향 멀티타일(112×80)",
+      "cellWidth": 112,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "초원 게르 운반차",
+        "7×5",
+        "4방향",
+        "multitile",
+        "single",
+        "유목",
+        "게르",
+        "yurt",
+        "steppe"
+      ],
+      "sha256": "a3a6bb333874bd0e68def236e01529b4d6ea6fb9cf63bd94719ddd7ce47e298d"
+    },
+    {
+      "id": "oprn-multitile-c3c-020-dune-sail-sled",
+      "textureKey": "tex_oprn_multitile_c3c_020_dune_sail_sled",
+      "fileName": "$DuneSailSled_6x5.png",
+      "path": "assets/generated/boss-charsets/$DuneSailSled_6x5.png",
+      "label": "사막 돛썰매",
+      "desc": "6×5 4방향(96×80) — 사막 돛썰매",
+      "genre": "fantasy",
+      "role": "6×5 4방향 멀티타일(96×80)",
+      "cellWidth": 96,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "사막 돛썰매",
+        "6×5",
+        "4방향",
+        "multitile",
+        "single",
+        "사막",
+        "돛",
+        "sail",
+        "sand"
+      ],
+      "sha256": "03544a51318bc21583731c6b207813d997b934406c932998e075437717d2c6d7"
+    },
+    {
+      "id": "oprn-multitile-c3c-021-lantern-carp-float",
+      "textureKey": "tex_oprn_multitile_c3c_021_lantern_carp_float",
+      "fileName": "$LanternCarpFloat_6x4.png",
+      "path": "assets/generated/boss-charsets/$LanternCarpFloat_6x4.png",
+      "label": "잉어등 행렬차",
+      "desc": "6×4 4방향(96×64) — 잉어등 행렬차",
+      "genre": "fantasy",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "잉어등 행렬차",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "잉어",
+        "등불",
+        "carp",
+        "lantern"
+      ],
+      "sha256": "4201f909e9b70ff41ac0e8caac342c6d79e7246901e3cf626f29039067448b46"
+    },
+    {
+      "id": "oprn-multitile-c3c-022-harvest-wheel-chariot",
+      "textureKey": "tex_oprn_multitile_c3c_022_harvest_wheel_chariot",
+      "fileName": "$HarvestWheelChariot_5x5.png",
+      "path": "assets/generated/boss-charsets/$HarvestWheelChariot_5x5.png",
+      "label": "풍년제 물레방아 전차",
+      "desc": "5×5 4방향(80×80) — 풍년제 물레방아 전차",
+      "genre": "fantasy",
+      "role": "5×5 4방향 멀티타일(80×80)",
+      "cellWidth": 80,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "풍년제 물레방아 전차",
+        "5×5",
+        "4방향",
+        "multitile",
+        "single",
+        "풍년",
+        "물레방아",
+        "harvest",
+        "wheel"
+      ],
+      "sha256": "16bf81e1ee8bfec426ca5110434f638ee9bfbfcd829eabf5e86a5c640232076f"
+    },
+    {
+      "id": "oprn-multitile-c3c-023-bridge-wedding-train",
+      "textureKey": "tex_oprn_multitile_c3c_023_bridge_wedding_train",
+      "fileName": "$BridgeWeddingTrain_9x5.png",
+      "path": "assets/generated/boss-charsets/$BridgeWeddingTrain_9x5.png",
+      "label": "혼례 홍예교 가마차",
+      "desc": "9×5 4방향(144×80) — 혼례 홍예교 가마차",
+      "genre": "fantasy",
+      "role": "9×5 4방향 멀티타일(144×80)",
+      "cellWidth": 144,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 9,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "혼례 홍예교 가마차",
+        "9×5",
+        "4방향",
+        "multitile",
+        "single",
+        "혼례",
+        "다리",
+        "wedding",
+        "bridge"
+      ],
+      "sha256": "fdaeb6bfcc45d5547d42333c19806e07389ed7280856d1e0d7e358795fb54f87"
+    },
+    {
+      "id": "oprn-multitile-c3c-024-glacier-trade-convoy",
+      "textureKey": "tex_oprn_multitile_c3c_024_glacier_trade_convoy",
+      "fileName": "$GlacierTradeConvoy_11x4.png",
+      "path": "assets/generated/boss-charsets/$GlacierTradeConvoy_11x4.png",
+      "label": "빙하 교역 연결썰매",
+      "desc": "11×4 4방향(176×64) — 빙하 교역 연결썰매",
+      "genre": "fantasy",
+      "role": "11×4 4방향 멀티타일(176×64)",
+      "cellWidth": 176,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 11,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "빙하 교역 연결썰매",
+        "11×4",
+        "4방향",
+        "multitile",
+        "single",
+        "빙하",
+        "교역",
+        "glacier",
+        "convoy"
+      ],
+      "sha256": "3872554cbcd793c434c455bf4bebb2e5b5f53fb37c584746647b26c259b664c6"
+    },
+    {
+      "id": "oprn-multitile-c3c-025-equinox-drum-ship",
+      "textureKey": "tex_oprn_multitile_c3c_025_equinox_drum_ship",
+      "fileName": "$EquinoxDrumShip_10x8.png",
+      "path": "assets/generated/boss-charsets/$EquinoxDrumShip_10x8.png",
+      "label": "춘분제 북배 행렬차",
+      "desc": "10×8 4방향(160×128) — 춘분제 북배 행렬차",
+      "genre": "fantasy",
+      "role": "10×8 4방향 멀티타일(160×128)",
+      "cellWidth": 160,
+      "cellHeight": 128,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 10,
+        "height": 8
+      },
+      "passRows": 3,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "춘분제 북배 행렬차",
+        "10×8",
+        "4방향",
+        "multitile",
+        "single",
+        "춘분",
+        "큰북",
+        "drum",
+        "procession"
+      ],
+      "sha256": "04483fca70b3dac91db156ac4417b38f1ca9a8f3259820e9cb03e9016bcfec83"
+    },
+    {
+      "id": "oprn-multitile-c3c-026-burrow-assault-tower",
+      "textureKey": "tex_oprn_multitile_c3c_026_burrow_assault_tower",
+      "fileName": "$BurrowAssaultTower_4x3.png",
+      "path": "assets/generated/boss-charsets/$BurrowAssaultTower_4x3.png",
+      "label": "땅굴 돌격 승강탑",
+      "desc": "4×3 4방향(64×48) — 땅굴 돌격 승강탑",
+      "genre": "fantasy",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "땅굴 돌격 승강탑",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "땅굴",
+        "승강",
+        "siege",
+        "lift"
+      ],
+      "sha256": "17c818f7da62a30bf0ec3eb22ac14f8285be00f59e089102b61fa2fce3643e7f"
+    },
+    {
+      "id": "oprn-multitile-c3c-027-rope-ladder-turret",
+      "textureKey": "tex_oprn_multitile_c3c_027_rope_ladder_turret",
+      "fileName": "$RopeLadderTurret_3x3.png",
+      "path": "assets/generated/boss-charsets/$RopeLadderTurret_3x3.png",
+      "label": "밧줄사다리 권양탑",
+      "desc": "3×3 4방향(48×48) — 밧줄사다리 권양탑",
+      "genre": "fantasy",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "밧줄사다리 권양탑",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "사다리",
+        "권양",
+        "ladder",
+        "winch"
+      ],
+      "sha256": "e065033b89d82955bfe6ed803c82aa2f3d3669b907a54d0bac4b1ed32a3c7c9f"
+    },
+    {
+      "id": "oprn-multitile-c3c-028-grapnel-ballista",
+      "textureKey": "tex_oprn_multitile_c3c_028_grapnel_ballista",
+      "fileName": "$GrapnelBallista_4x3.png",
+      "path": "assets/generated/boss-charsets/$GrapnelBallista_4x3.png",
+      "label": "갈고리 닻노포",
+      "desc": "4×3 4방향(64×48) — 갈고리 닻노포",
+      "genre": "fantasy",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "갈고리 닻노포",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "갈고리",
+        "쇠사슬",
+        "grapnel",
+        "chain"
+      ],
+      "sha256": "d748dbaa5a5f3f92af35cc12532e6cea4acd24dbb43a4a9383ccfe02fd025502"
+    },
+    {
+      "id": "oprn-multitile-c3c-029-scissor-bolt-thrower",
+      "textureKey": "tex_oprn_multitile_c3c_029_scissor_bolt_thrower",
+      "fileName": "$ScissorBoltThrower_3x3.png",
+      "path": "assets/generated/boss-charsets/$ScissorBoltThrower_3x3.png",
+      "label": "가위팔 쌍노포",
+      "desc": "3×3 4방향(48×48) — 가위팔 쌍노포",
+      "genre": "fantasy",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "가위팔 쌍노포",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "가위",
+        "쌍궁",
+        "scissors",
+        "bolts"
+      ],
+      "sha256": "41c14a23e46a8d18d780bbe71f46da358c379c6d6e34cb97bdfec0e7eaa8e8db"
+    },
+    {
+      "id": "oprn-multitile-c3c-030-hive-repeater",
+      "textureKey": "tex_oprn_multitile_c3c_030_hive_repeater",
+      "fileName": "$HiveRepeater_3x3.png",
+      "path": "assets/generated/boss-charsets/$HiveRepeater_3x3.png",
+      "label": "벌집 탄창 연노차",
+      "desc": "3×3 4방향(48×48) — 벌집 탄창 연노차",
+      "genre": "fantasy",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "벌집 탄창 연노차",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "연노",
+        "탄창",
+        "repeater",
+        "hive"
+      ],
+      "sha256": "281e7d01b53f8b68919169a7118e45d66e4a8814465a6a231c9fdd794881c11d"
+    },
+    {
+      "id": "oprn-multitile-c3c-031-tusk-springald",
+      "textureKey": "tex_oprn_multitile_c3c_031_tusk_springald",
+      "fileName": "$TuskSpringald_4x3.png",
+      "path": "assets/generated/boss-charsets/$TuskSpringald_4x3.png",
+      "label": "엄니틀 비틀림 노포",
+      "desc": "4×3 4방향(64×48) — 엄니틀 비틀림 노포",
+      "genre": "fantasy",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "엄니틀 비틀림 노포",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "엄니",
+        "노포",
+        "springald",
+        "tusks"
+      ],
+      "sha256": "e5a8c1838cc59bf1797f92651294246873930ab0be443f70a86cc17d9bd7433e"
+    },
+    {
+      "id": "oprn-multitile-c3c-032-toad-mortar",
+      "textureKey": "tex_oprn_multitile_c3c_032_toad_mortar",
+      "fileName": "$ToadMortar_3x2.png",
+      "path": "assets/generated/boss-charsets/$ToadMortar_3x2.png",
+      "label": "두꺼비 절구포",
+      "desc": "3×2 4방향(48×32) — 두꺼비 절구포",
+      "genre": "fantasy",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "두꺼비 절구포",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "두꺼비",
+        "박격포",
+        "toad",
+        "mortar"
+      ],
+      "sha256": "159b4f8b68ad7ba0c038e10d2fd0b9d3387004e211e6ee3df9fecb5f2ad7326c"
+    },
+    {
+      "id": "oprn-multitile-c3c-033-monk-bell-culverin",
+      "textureKey": "tex_oprn_multitile_c3c_033_monk_bell_culverin",
+      "fileName": "$MonkBellCulverin_4x2.png",
+      "path": "assets/generated/boss-charsets/$MonkBellCulverin_4x2.png",
+      "label": "범종 장포차",
+      "desc": "4×2 4방향(64×32) — 범종 장포차",
+      "genre": "fantasy",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "범종 장포차",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "범종",
+        "장포",
+        "bell",
+        "culverin"
+      ],
+      "sha256": "d9597b4c0a656d9f58cef0300a08980eb2c565dcd5c3b1fd6347786060acf118"
+    },
+    {
+      "id": "oprn-multitile-c3c-034-ice-lens-cannon",
+      "textureKey": "tex_oprn_multitile_c3c_034_ice_lens_cannon",
+      "fileName": "$IceLensCannon_3x3.png",
+      "path": "assets/generated/boss-charsets/$IceLensCannon_3x3.png",
+      "label": "빙정 렌즈포",
+      "desc": "3×3 4방향(48×48) — 빙정 렌즈포",
+      "genre": "fantasy",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "빙정 렌즈포",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "빙정",
+        "렌즈",
+        "frost",
+        "lens"
+      ],
+      "sha256": "c350e59add9d484f368fba89892a614e13cc71af09725585fb458e5ac2b4e75c"
+    },
+    {
+      "id": "oprn-multitile-c3c-035-crow-reliquary",
+      "textureKey": "tex_oprn_multitile_c3c_035_crow_reliquary",
+      "fileName": "$CrowReliquary_2x3.png",
+      "path": "assets/generated/boss-charsets/$CrowReliquary_2x3.png",
+      "label": "까마귀 군령 성물차",
+      "desc": "2×3 4방향(32×48) — 까마귀 군령 성물차",
+      "genre": "fantasy",
+      "role": "2×3 4방향 멀티타일(32×48)",
+      "cellWidth": 32,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 2,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "까마귀 군령 성물차",
+        "2×3",
+        "4방향",
+        "multitile",
+        "single",
+        "까마귀",
+        "성물",
+        "raven",
+        "relic"
+      ],
+      "sha256": "1ed4dd9e16a27a113f71fb9ebe1f7a832d93d5d7548d77069dc871740b2a292b"
+    },
+    {
+      "id": "oprn-multitile-c3c-036-pavise-wheel-nest",
+      "textureKey": "tex_oprn_multitile_c3c_036_pavise_wheel_nest",
+      "fileName": "$PaviseWheelNest_4x3.png",
+      "path": "assets/generated/boss-charsets/$PaviseWheelNest_4x3.png",
+      "label": "원형 방패 보루차",
+      "desc": "4×3 4방향(64×48) — 원형 방패 보루차",
+      "genre": "fantasy",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "원형 방패 보루차",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "방패",
+        "보루",
+        "pavise",
+        "bunker"
+      ],
+      "sha256": "e12736bdd7672a4ef250b058244981c74fa6a71cdfde9731794d2a95f2bf075d"
+    },
+    {
+      "id": "oprn-multitile-c3c-037-canal-lock-tower",
+      "textureKey": "tex_oprn_multitile_c3c_037_canal_lock_tower",
+      "fileName": "$CanalLockTower_6x5.png",
+      "path": "assets/generated/boss-charsets/$CanalLockTower_6x5.png",
+      "label": "해자 수문 공성탑",
+      "desc": "6×5 4방향(96×80) — 해자 수문 공성탑",
+      "genre": "fantasy",
+      "role": "6×5 4방향 멀티타일(96×80)",
+      "cellWidth": 96,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "해자 수문 공성탑",
+        "6×5",
+        "4방향",
+        "multitile",
+        "single",
+        "해자",
+        "수문",
+        "moat",
+        "sluice"
+      ],
+      "sha256": "34bc89672f784e27d91b7e6dee084edea3c5a228944f1bdc62b32b398735401a"
+    },
+    {
+      "id": "oprn-multitile-c3c-038-mushroom-spore-keep",
+      "textureKey": "tex_oprn_multitile_c3c_038_mushroom_spore_keep",
+      "fileName": "$MushroomSporeKeep_5x5.png",
+      "path": "assets/generated/boss-charsets/$MushroomSporeKeep_5x5.png",
+      "label": "포자갓 공성망루",
+      "desc": "5×5 4방향(80×80) — 포자갓 공성망루",
+      "genre": "fantasy",
+      "role": "5×5 4방향 멀티타일(80×80)",
+      "cellWidth": 80,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "포자갓 공성망루",
+        "5×5",
+        "4방향",
+        "multitile",
+        "single",
+        "포자",
+        "망루",
+        "spores",
+        "tower"
+      ],
+      "sha256": "7390b4426e27ac28ccafbb5393456fc87b4f9442ad7f2676c2c9b123fabe4181"
+    },
+    {
+      "id": "oprn-multitile-c3c-039-spiral-auger-tower",
+      "textureKey": "tex_oprn_multitile_c3c_039_spiral_auger_tower",
+      "fileName": "$SpiralAugerTower_5x5.png",
+      "path": "assets/generated/boss-charsets/$SpiralAugerTower_5x5.png",
+      "label": "나선 송곳 공성탑",
+      "desc": "5×5 4방향(80×80) — 나선 송곳 공성탑",
+      "genre": "fantasy",
+      "role": "5×5 4방향 멀티타일(80×80)",
+      "cellWidth": 80,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "나선 송곳 공성탑",
+        "5×5",
+        "4방향",
+        "multitile",
+        "single",
+        "송곳",
+        "나선",
+        "auger",
+        "spiral"
+      ],
+      "sha256": "3e40b1a8e7844160c5e9319dcbc8bfc335158f14dbe9926a59dd9ab9b411b6df"
+    },
+    {
+      "id": "oprn-multitile-c3c-040-harpoon-crane-ballista",
+      "textureKey": "tex_oprn_multitile_c3c_040_harpoon_crane_ballista",
+      "fileName": "$HarpoonCraneBallista_7x5.png",
+      "path": "assets/generated/boss-charsets/$HarpoonCraneBallista_7x5.png",
+      "label": "기중식 작살 노포",
+      "desc": "7×5 4방향(112×80) — 기중식 작살 노포",
+      "genre": "fantasy",
+      "role": "7×5 4방향 멀티타일(112×80)",
+      "cellWidth": 112,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "기중식 작살 노포",
+        "7×5",
+        "4방향",
+        "multitile",
+        "single",
+        "작살",
+        "기중기",
+        "harpoon",
+        "crane"
+      ],
+      "sha256": "072c207eaa09ebbf1e14f2b0cb4651f514d7a2b09afe78e7fe1c5c3a875177e7"
+    },
+    {
+      "id": "oprn-multitile-c3c-041-bat-wing-ballista",
+      "textureKey": "tex_oprn_multitile_c3c_041_bat_wing_ballista",
+      "fileName": "$BatWingBallista_6x4.png",
+      "path": "assets/generated/boss-charsets/$BatWingBallista_6x4.png",
+      "label": "박쥐 날개 활포",
+      "desc": "6×4 4방향(96×64) — 박쥐 날개 활포",
+      "genre": "fantasy",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "박쥐 날개 활포",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "박쥐",
+        "날개",
+        "bat",
+        "ballista"
+      ],
+      "sha256": "91d997ecdd175bbf6e00802f70a1fc6afb7edce7e74a3b1dcc6f1806254365e3"
+    },
+    {
+      "id": "oprn-multitile-c3c-042-tide-conch-cannon",
+      "textureKey": "tex_oprn_multitile_c3c_042_tide_conch_cannon",
+      "fileName": "$TideConchCannon_5x4.png",
+      "path": "assets/generated/boss-charsets/$TideConchCannon_5x4.png",
+      "label": "해일 소라 대포",
+      "desc": "5×4 4방향(80×64) — 해일 소라 대포",
+      "genre": "fantasy",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "해일 소라 대포",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "소라",
+        "해일",
+        "conch",
+        "tide"
+      ],
+      "sha256": "b16f1aff7e0edd148b083ea69d4278385d275814fbdab04be46228be8937aa4d"
+    },
+    {
+      "id": "oprn-multitile-c3c-043-runic-ring-howitzer",
+      "textureKey": "tex_oprn_multitile_c3c_043_runic_ring_howitzer",
+      "fileName": "$RunicRingHowitzer_6x5.png",
+      "path": "assets/generated/boss-charsets/$RunicRingHowitzer_6x5.png",
+      "label": "룬 고리 곡사포",
+      "desc": "6×5 4방향(96×80) — 룬 고리 곡사포",
+      "genre": "fantasy",
+      "role": "6×5 4방향 멀티타일(96×80)",
+      "cellWidth": 96,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "룬 고리 곡사포",
+        "6×5",
+        "4방향",
+        "multitile",
+        "single",
+        "룬",
+        "곡사포",
+        "rings",
+        "howitzer"
+      ],
+      "sha256": "11983b667346a30ac313443e0fe34d116b3f66b625eb7ef1f0fc3216d18dc32b"
+    },
+    {
+      "id": "oprn-multitile-c3c-044-ancestor-mask-shrine",
+      "textureKey": "tex_oprn_multitile_c3c_044_ancestor_mask_shrine",
+      "fileName": "$AncestorMaskShrine_5x5.png",
+      "path": "assets/generated/boss-charsets/$AncestorMaskShrine_5x5.png",
+      "label": "조상신 가면 전쟁당",
+      "desc": "5×5 4방향(80×80) — 조상신 가면 전쟁당",
+      "genre": "fantasy",
+      "role": "5×5 4방향 멀티타일(80×80)",
+      "cellWidth": 80,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "조상신 가면 전쟁당",
+        "5×5",
+        "4방향",
+        "multitile",
+        "single",
+        "가면",
+        "조상",
+        "mask",
+        "shrine"
+      ],
+      "sha256": "3b39283aa71b5becbe8e89e9cdaba947d67c48b309b0806d4210841b0344f68a"
+    },
+    {
+      "id": "oprn-multitile-c3c-045-serpent-incense-car",
+      "textureKey": "tex_oprn_multitile_c3c_045_serpent_incense_car",
+      "fileName": "$SerpentIncenseCar_6x4.png",
+      "path": "assets/generated/boss-charsets/$SerpentIncenseCar_6x4.png",
+      "label": "쌍사 향로 전차",
+      "desc": "6×4 4방향(96×64) — 쌍사 향로 전차",
+      "genre": "fantasy",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "쌍사 향로 전차",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "향로",
+        "뱀",
+        "incense",
+        "serpent"
+      ],
+      "sha256": "cba65c329c51518ce239a443665e00dd1a7662cbb2c2c7c8a2aeb9e7e684f660"
+    },
+    {
+      "id": "oprn-multitile-c3c-046-tortoise-tile-redoubt",
+      "textureKey": "tex_oprn_multitile_c3c_046_tortoise_tile_redoubt",
+      "fileName": "$TortoiseTileRedoubt_7x5.png",
+      "path": "assets/generated/boss-charsets/$TortoiseTileRedoubt_7x5.png",
+      "label": "기와등 거북 보루",
+      "desc": "7×5 4방향(112×80) — 기와등 거북 보루",
+      "genre": "fantasy",
+      "role": "7×5 4방향 멀티타일(112×80)",
+      "cellWidth": 112,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "기와등 거북 보루",
+        "7×5",
+        "4방향",
+        "multitile",
+        "single",
+        "거북",
+        "기와",
+        "turtle",
+        "redoubt"
+      ],
+      "sha256": "ac6619d47674a091e2f071fcb8538e0558124ac45b2f02e4c6ba96f5f25436cb"
+    },
+    {
+      "id": "oprn-multitile-c3c-047-cliff-span-siege-tower",
+      "textureKey": "tex_oprn_multitile_c3c_047_cliff_span_siege_tower",
+      "fileName": "$CliffSpanSiegeTower_10x9.png",
+      "path": "assets/generated/boss-charsets/$CliffSpanSiegeTower_10x9.png",
+      "label": "절벽 가교 공성쌍탑",
+      "desc": "10×9 4방향(160×144) — 절벽 가교 공성쌍탑",
+      "genre": "fantasy",
+      "role": "10×9 4방향 멀티타일(160×144)",
+      "cellWidth": 160,
+      "cellHeight": 144,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 10,
+        "height": 9
+      },
+      "passRows": 3,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "절벽 가교 공성쌍탑",
+        "10×9",
+        "4방향",
+        "multitile",
+        "single",
+        "가교",
+        "쌍탑",
+        "bridge",
+        "towers"
+      ],
+      "sha256": "17ab2c43d30d083c48daee2c3a4ec8b2e0abb3307063825c4c2d97176969c1e3"
+    },
+    {
+      "id": "oprn-multitile-c3c-048-worldroot-war-shrine",
+      "textureKey": "tex_oprn_multitile_c3c_048_worldroot_war_shrine",
+      "fileName": "$WorldrootWarShrine_9x10.png",
+      "path": "assets/generated/boss-charsets/$WorldrootWarShrine_9x10.png",
+      "label": "세계수 뿌리 전쟁신전",
+      "desc": "9×10 4방향(144×160) — 세계수 뿌리 전쟁신전",
+      "genre": "fantasy",
+      "role": "9×10 4방향 멀티타일(144×160)",
+      "cellWidth": 144,
+      "cellHeight": 160,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 9,
+        "height": 10
+      },
+      "passRows": 4,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "세계수 뿌리 전쟁신전",
+        "9×10",
+        "4방향",
+        "multitile",
+        "single",
+        "세계수",
+        "신전",
+        "roots",
+        "sanctuary"
+      ],
+      "sha256": "3a5d469dc15c616c53c1ac53059eca1bce5076093929849cfafb0f9008852f75"
+    },
+    {
+      "id": "oprn-multitile-c3c-049-eclipse-disc-bastion",
+      "textureKey": "tex_oprn_multitile_c3c_049_eclipse_disc_bastion",
+      "fileName": "$EclipseDiscBastion_12x8.png",
+      "path": "assets/generated/boss-charsets/$EclipseDiscBastion_12x8.png",
+      "label": "일식 원반 이동성채",
+      "desc": "12×8 4방향(192×128) — 일식 원반 이동성채",
+      "genre": "fantasy",
+      "role": "12×8 4방향 멀티타일(192×128)",
+      "cellWidth": 192,
+      "cellHeight": 128,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 12,
+        "height": 8
+      },
+      "passRows": 3,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "일식 원반 이동성채",
+        "12×8",
+        "4방향",
+        "multitile",
+        "single",
+        "일식",
+        "원반",
+        "eclipse",
+        "bastion"
+      ],
+      "sha256": "0448c08fa0fadf9661283bb90bc4c7afe5b8962d797556023ad5ced60d61c6ab"
+    },
+    {
+      "id": "oprn-multitile-c3c-050-leviathan-rib-battery",
+      "textureKey": "tex_oprn_multitile_c3c_050_leviathan_rib_battery",
+      "fileName": "$LeviathanRibBattery_11x5.png",
+      "path": "assets/generated/boss-charsets/$LeviathanRibBattery_11x5.png",
+      "label": "거수 늑골 해안포대",
+      "desc": "11×5 4방향(176×80) — 거수 늑골 해안포대",
+      "genre": "fantasy",
+      "role": "11×5 4방향 멀티타일(176×80)",
+      "cellWidth": 176,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 11,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "거수 늑골 해안포대",
+        "11×5",
+        "4방향",
+        "multitile",
+        "single",
+        "늑골",
+        "포대",
+        "ribs",
+        "battery"
+      ],
+      "sha256": "3bf488e30e3429168d59df8444dfee336f413aa8bea78d5088ec3112d1c4f8e7"
     }
   ]
 }

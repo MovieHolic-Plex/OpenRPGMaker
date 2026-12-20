@@ -42,7 +42,7 @@ describe("3x3 Giant Boss Walking Charset (UndeadBoss1, 48x48 native 1:1)", () =>
     const singleSheets = GIANT_BOSS_CHARSET_ASSETS.filter((sheet) => Boolean(sheet.sheetGrid));
     expect(legacySheets).toHaveLength(9);
     expect(singleSheets).toHaveLength(MULTITILE_SHARD_ASSETS.length);
-    expect(singleSheets.length).toBeGreaterThanOrEqual(500);
+    expect(singleSheets.length).toBeGreaterThanOrEqual(1500);
 
     const PNG_SIG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
     for (const sheet of GIANT_BOSS_CHARSET_ASSETS) {

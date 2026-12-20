@@ -2180,6 +2180,4326 @@
         "mothership"
       ],
       "sha256": "5911bf7ec6faadfc3fea9224d222cd0327b860a1f291f4c8b3fb9e5be84329b8"
+    },
+    {
+      "id": "oprn-multitile-s3a-001-bell-diver",
+      "textureKey": "tex_oprn_multitile_s3a_001_bell_diver",
+      "fileName": "$BellDiver_3x3.png",
+      "path": "assets/generated/boss-charsets/$BellDiver_3x3.png",
+      "label": "해저 인양 잠수메카",
+      "desc": "3×3 4방향(48×48) — 해저 인양 잠수메카",
+      "genre": "scifi",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "해저 인양 잠수메카",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "인간형",
+        "잠수",
+        "humanoid",
+        "salvage"
+      ],
+      "sha256": "5ea38fb1bf7321ad62f7b943f1b7d5ec164603226c0a38695a83b7cc0e49bd54"
+    },
+    {
+      "id": "oprn-multitile-s3a-002-spindle-weaver",
+      "textureKey": "tex_oprn_multitile_s3a_002_spindle_weaver",
+      "fileName": "$SpindleWeaver_2x3.png",
+      "path": "assets/generated/boss-charsets/$SpindleWeaver_2x3.png",
+      "label": "광섬유 직조 메카",
+      "desc": "2×3 4방향(32×48) — 광섬유 직조 메카",
+      "genre": "scifi",
+      "role": "2×3 4방향 멀티타일(32×48)",
+      "cellWidth": 32,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 2,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "광섬유 직조 메카",
+        "2×3",
+        "4방향",
+        "multitile",
+        "single",
+        "인간형",
+        "직조",
+        "humanoid",
+        "fiber"
+      ],
+      "sha256": "677498646251d32ff3f871293f4f7de78103cbd54f8858cd17082adc7cc54679"
+    },
+    {
+      "id": "oprn-multitile-s3a-003-cable-fencer",
+      "textureKey": "tex_oprn_multitile_s3a_003_cable_fencer",
+      "fileName": "$CableFencer_4x5.png",
+      "path": "assets/generated/boss-charsets/$CableFencer_4x5.png",
+      "label": "송전선 활선 정비메카",
+      "desc": "4×5 4방향(64×80) — 송전선 활선 정비메카",
+      "genre": "scifi",
+      "role": "4×5 4방향 멀티타일(64×80)",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "송전선 활선 정비메카",
+        "4×5",
+        "4방향",
+        "multitile",
+        "single",
+        "인간형",
+        "송전",
+        "humanoid",
+        "lineman"
+      ],
+      "sha256": "b2e1a384faa9a09eacbf0014ac6fa14a2263a4d48e0c1572bd8fe97fc83f4cf0"
+    },
+    {
+      "id": "oprn-multitile-s3a-004-flood-gate-keeper",
+      "textureKey": "tex_oprn_multitile_s3a_004_flood_gate_keeper",
+      "fileName": "$FloodGateKeeper_5x5.png",
+      "path": "assets/generated/boss-charsets/$FloodGateKeeper_5x5.png",
+      "label": "수문 조작 거인 메카",
+      "desc": "5×5 4방향(80×80) — 수문 조작 거인 메카",
+      "genre": "scifi",
+      "role": "5×5 4방향 멀티타일(80×80)",
+      "cellWidth": 80,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "수문 조작 거인 메카",
+        "5×5",
+        "4방향",
+        "multitile",
+        "single",
+        "인간형",
+        "수문",
+        "humanoid",
+        "sluice"
+      ],
+      "sha256": "7adc630269ea25db6b2c65b2d72ec62451313ce1dbee10fc3595675a8b72846a"
+    },
+    {
+      "id": "oprn-multitile-s3a-005-hull-stitcher",
+      "textureKey": "tex_oprn_multitile_s3a_005_hull_stitcher",
+      "fileName": "$HullStitcher_4x4.png",
+      "path": "assets/generated/boss-charsets/$HullStitcher_4x4.png",
+      "label": "선체 봉합 용접메카",
+      "desc": "4×4 4방향(64×64) — 선체 봉합 용접메카",
+      "genre": "scifi",
+      "role": "4×4 4방향 멀티타일(64×64)",
+      "cellWidth": 64,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "선체 봉합 용접메카",
+        "4×4",
+        "4방향",
+        "multitile",
+        "single",
+        "인간형",
+        "용접",
+        "humanoid",
+        "welder"
+      ],
+      "sha256": "20449193ebabbcfd3ac16b4720a21bee24ec8381452e057f0cde5615f6e938eb"
+    },
+    {
+      "id": "oprn-multitile-s3a-006-skyhook-atlas",
+      "textureKey": "tex_oprn_multitile_s3a_006_skyhook_atlas",
+      "fileName": "$SkyhookAtlas_8x10.png",
+      "path": "assets/generated/boss-charsets/$SkyhookAtlas_8x10.png",
+      "label": "궤도 엘리베이터 정비 거신",
+      "desc": "8×10 4방향(128×160) — 궤도 엘리베이터 정비 거신",
+      "genre": "scifi",
+      "role": "8×10 4방향 멀티타일(128×160)",
+      "cellWidth": 128,
+      "cellHeight": 160,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 8,
+        "height": 10
+      },
+      "passRows": 4,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "궤도 엘리베이터 정비 거신",
+        "8×10",
+        "4방향",
+        "multitile",
+        "single",
+        "인간형",
+        "승강기",
+        "humanoid",
+        "tether"
+      ],
+      "sha256": "8cbc7fc49eaf1104e6c7ecf36d4c721ce874aa1d93a02133bede3327359731d4"
+    },
+    {
+      "id": "oprn-multitile-s3a-007-reef-ibex",
+      "textureKey": "tex_oprn_multitile_s3a_007_reef_ibex",
+      "fileName": "$ReefIbex_4x3.png",
+      "path": "assets/generated/boss-charsets/$ReefIbex_4x3.png",
+      "label": "산호초 복원 산양메카",
+      "desc": "4×3 4방향(64×48) — 산호초 복원 산양메카",
+      "genre": "scifi",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "산호초 복원 산양메카",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "사족",
+        "산호",
+        "quadruped",
+        "ibex"
+      ],
+      "sha256": "f3a4a0b20e0a1550ecbbb16f98e6b4d394253a019fcf210a8fdc74dbfcf456cc"
+    },
+    {
+      "id": "oprn-multitile-s3a-008-vault-tortoise",
+      "textureKey": "tex_oprn_multitile_s3a_008_vault_tortoise",
+      "fileName": "$VaultTortoise_4x3.png",
+      "path": "assets/generated/boss-charsets/$VaultTortoise_4x3.png",
+      "label": "종자 보존 거북메카",
+      "desc": "4×3 4방향(64×48) — 종자 보존 거북메카",
+      "genre": "scifi",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "종자 보존 거북메카",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "사족",
+        "종자",
+        "quadruped",
+        "tortoise"
+      ],
+      "sha256": "77ebdc975210461dfc78f7e50d4e610e6271c8d49df2b0a7812eccf2c527b3f4"
+    },
+    {
+      "id": "oprn-multitile-s3a-009-avalanche-yak",
+      "textureKey": "tex_oprn_multitile_s3a_009_avalanche_yak",
+      "fileName": "$AvalancheYak_5x4.png",
+      "path": "assets/generated/boss-charsets/$AvalancheYak_5x4.png",
+      "label": "설사태 구조 야크메카",
+      "desc": "5×4 4방향(80×64) — 설사태 구조 야크메카",
+      "genre": "scifi",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "설사태 구조 야크메카",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "사족",
+        "설산",
+        "quadruped",
+        "rescue"
+      ],
+      "sha256": "590bf3d40cd7a6945026fb60ccac6aeb84aa9fdca21ecd36a0a76088f8d8d403"
+    },
+    {
+      "id": "oprn-multitile-s3a-010-pylon-giraffe",
+      "textureKey": "tex_oprn_multitile_s3a_010_pylon_giraffe",
+      "fileName": "$PylonGiraffe_4x5.png",
+      "path": "assets/generated/boss-charsets/$PylonGiraffe_4x5.png",
+      "label": "고가선 점검 기린메카",
+      "desc": "4×5 4방향(64×80) — 고가선 점검 기린메카",
+      "genre": "scifi",
+      "role": "4×5 4방향 멀티타일(64×80)",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "고가선 점검 기린메카",
+        "4×5",
+        "4방향",
+        "multitile",
+        "single",
+        "사족",
+        "점검",
+        "quadruped",
+        "giraffe"
+      ],
+      "sha256": "0a012132907af030107fb9d2838bf2386de96ec581abd0a5f1dfdb7fac8def29"
+    },
+    {
+      "id": "oprn-multitile-s3a-011-salt-pangolin",
+      "textureKey": "tex_oprn_multitile_s3a_011_salt_pangolin",
+      "fileName": "$SaltPangolin_6x4.png",
+      "path": "assets/generated/boss-charsets/$SaltPangolin_6x4.png",
+      "label": "염전 수확 천산갑메카",
+      "desc": "6×4 4방향(96×64) — 염전 수확 천산갑메카",
+      "genre": "scifi",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "염전 수확 천산갑메카",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "사족",
+        "염전",
+        "quadruped",
+        "harvest"
+      ],
+      "sha256": "037b8224f538ea4d804d598e26417b7a76541fe17e4fa6a161b439705ee3f2e1"
+    },
+    {
+      "id": "oprn-multitile-s3a-012-bridge-mammoth",
+      "textureKey": "tex_oprn_multitile_s3a_012_bridge_mammoth",
+      "fileName": "$BridgeMammoth_9x5.png",
+      "path": "assets/generated/boss-charsets/$BridgeMammoth_9x5.png",
+      "label": "협곡 가교 매머드메카",
+      "desc": "9×5 4방향(144×80) — 협곡 가교 매머드메카",
+      "genre": "scifi",
+      "role": "9×5 4방향 멀티타일(144×80)",
+      "cellWidth": 144,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 9,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "협곡 가교 매머드메카",
+        "9×5",
+        "4방향",
+        "multitile",
+        "single",
+        "사족",
+        "가교",
+        "quadruped",
+        "mammoth"
+      ],
+      "sha256": "e1405bd8ab43f65106d910e4bc8358b9619fe09ea3aee08d4c8eaea370aed38c"
+    },
+    {
+      "id": "oprn-multitile-s3a-013-coil-runner",
+      "textureKey": "tex_oprn_multitile_s3a_013_coil_runner",
+      "fileName": "$CoilRunner_3x3.png",
+      "path": "assets/generated/boss-charsets/$CoilRunner_3x3.png",
+      "label": "외륜 변신 질주메카",
+      "desc": "3×3 4방향(48×48) — 외륜 변신 질주메카",
+      "genre": "scifi",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "외륜 변신 질주메카",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "변신",
+        "외륜",
+        "transformer",
+        "wheel"
+      ],
+      "sha256": "628c46aedb76084e4e270b1e1703b528b747d84871fe3f1bc7a4b4188d71af97"
+    },
+    {
+      "id": "oprn-multitile-s3a-014-buoy-skipper",
+      "textureKey": "tex_oprn_multitile_s3a_014_buoy_skipper",
+      "fileName": "$BuoySkipper_3x2.png",
+      "path": "assets/generated/boss-charsets/$BuoySkipper_3x2.png",
+      "label": "부표 변신 수상메카",
+      "desc": "3×2 4방향(48×32) — 부표 변신 수상메카",
+      "genre": "scifi",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "부표 변신 수상메카",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "변신",
+        "부표",
+        "transformer",
+        "buoy"
+      ],
+      "sha256": "c529159263408f1ac91c83499959d7ffa4d3eb7cafb9bba08051824c550f67ba"
+    },
+    {
+      "id": "oprn-multitile-s3a-015-mantle-glider",
+      "textureKey": "tex_oprn_multitile_s3a_015_mantle_glider",
+      "fileName": "$MantleGlider_5x4.png",
+      "path": "assets/generated/boss-charsets/$MantleGlider_5x4.png",
+      "label": "활공막 변신 가오리메카",
+      "desc": "5×4 4방향(80×64) — 활공막 변신 가오리메카",
+      "genre": "scifi",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "활공막 변신 가오리메카",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "변신",
+        "활공",
+        "transformer",
+        "manta"
+      ],
+      "sha256": "fb6c8aac072117807d9b11b2ab88d186eeac229f775c3ca3aba06224d57618d5"
+    },
+    {
+      "id": "oprn-multitile-s3a-016-bastion-cube",
+      "textureKey": "tex_oprn_multitile_s3a_016_bastion_cube",
+      "fileName": "$BastionCube_4x4.png",
+      "path": "assets/generated/boss-charsets/$BastionCube_4x4.png",
+      "label": "방벽 변신 입방메카",
+      "desc": "4×4 4방향(64×64) — 방벽 변신 입방메카",
+      "genre": "scifi",
+      "role": "4×4 4방향 멀티타일(64×64)",
+      "cellWidth": 64,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "방벽 변신 입방메카",
+        "4×4",
+        "4방향",
+        "multitile",
+        "single",
+        "변신",
+        "방벽",
+        "transformer",
+        "cube"
+      ],
+      "sha256": "ed5ed8e6903f073404cabfed3a126257fe52f802a78b123934fe8ce9045df38f"
+    },
+    {
+      "id": "oprn-multitile-s3a-017-tunnel-mole",
+      "textureKey": "tex_oprn_multitile_s3a_017_tunnel_mole",
+      "fileName": "$TunnelMole_6x4.png",
+      "path": "assets/generated/boss-charsets/$TunnelMole_6x4.png",
+      "label": "굴착열차 변신 두더지메카",
+      "desc": "6×4 4방향(96×64) — 굴착열차 변신 두더지메카",
+      "genre": "scifi",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "굴착열차 변신 두더지메카",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "변신",
+        "터널",
+        "transformer",
+        "mole"
+      ],
+      "sha256": "90f2f6bbfac3000e1f81a22e5742c470ee52d0d9a55f1d40176c34c8a8330aac"
+    },
+    {
+      "id": "oprn-multitile-s3a-018-harbor-colossus",
+      "textureKey": "tex_oprn_multitile_s3a_018_harbor_colossus",
+      "fileName": "$HarborColossus_10x6.png",
+      "path": "assets/generated/boss-charsets/$HarborColossus_10x6.png",
+      "label": "부유 도크 변신 항만거신",
+      "desc": "10×6 4방향(160×96) — 부유 도크 변신 항만거신",
+      "genre": "scifi",
+      "role": "10×6 4방향 멀티타일(160×96)",
+      "cellWidth": 160,
+      "cellHeight": 96,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 10,
+        "height": 6
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "부유 도크 변신 항만거신",
+        "10×6",
+        "4방향",
+        "multitile",
+        "single",
+        "변신",
+        "항만",
+        "transformer",
+        "dock"
+      ],
+      "sha256": "4e1f16bce33823509017b53f92bd97e01c67a05667ea490cda133428bbe84ea4"
+    },
+    {
+      "id": "oprn-multitile-s3a-019-sling-mortar",
+      "textureKey": "tex_oprn_multitile_s3a_019_sling_mortar",
+      "fileName": "$SlingMortar_3x3.png",
+      "path": "assets/generated/boss-charsets/$SlingMortar_3x3.png",
+      "label": "투석 박격 메카",
+      "desc": "3×3 4방향(48×48) — 투석 박격 메카",
+      "genre": "scifi",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "투석 박격 메카",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "포격",
+        "투석",
+        "artillery",
+        "mortar"
+      ],
+      "sha256": "474cc49d40c9d86b00da05aa952ac239e043d849f5811faba6117e2c1d14d03c"
+    },
+    {
+      "id": "oprn-multitile-s3a-020-organ-salvo",
+      "textureKey": "tex_oprn_multitile_s3a_020_organ_salvo",
+      "fileName": "$OrganSalvo_5x5.png",
+      "path": "assets/generated/boss-charsets/$OrganSalvo_5x5.png",
+      "label": "파이프 오르간 로켓메카",
+      "desc": "5×5 4방향(80×80) — 파이프 오르간 로켓메카",
+      "genre": "scifi",
+      "role": "5×5 4방향 멀티타일(80×80)",
+      "cellWidth": 80,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "파이프 오르간 로켓메카",
+        "5×5",
+        "4방향",
+        "multitile",
+        "single",
+        "포격",
+        "로켓",
+        "artillery",
+        "salvo"
+      ],
+      "sha256": "ba21ea1e0528bd219d59867d924d3858f9beb5577bae49254d7b7c2c74d1ad59"
+    },
+    {
+      "id": "oprn-multitile-s3a-021-bowstring-rail",
+      "textureKey": "tex_oprn_multitile_s3a_021_bowstring_rail",
+      "fileName": "$BowstringRail_7x4.png",
+      "path": "assets/generated/boss-charsets/$BowstringRail_7x4.png",
+      "label": "장궁형 전자포 메카",
+      "desc": "7×4 4방향(112×64) — 장궁형 전자포 메카",
+      "genre": "scifi",
+      "role": "7×4 4방향 멀티타일(112×64)",
+      "cellWidth": 112,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "장궁형 전자포 메카",
+        "7×4",
+        "4방향",
+        "multitile",
+        "single",
+        "포격",
+        "장궁",
+        "artillery",
+        "railgun"
+      ],
+      "sha256": "d3f33c556a51522dafe696d94c9601b274b580ee1b6fa19203d252f87234a822"
+    },
+    {
+      "id": "oprn-multitile-s3a-022-mine-sower",
+      "textureKey": "tex_oprn_multitile_s3a_022_mine_sower",
+      "fileName": "$MineSower_5x4.png",
+      "path": "assets/generated/boss-charsets/$MineSower_5x4.png",
+      "label": "지뢰 살포 회전포 메카",
+      "desc": "5×4 4방향(80×64) — 지뢰 살포 회전포 메카",
+      "genre": "scifi",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "지뢰 살포 회전포 메카",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "포격",
+        "지뢰",
+        "artillery",
+        "minelayer"
+      ],
+      "sha256": "7562b53b558f3b20f47e13098da6430fee6fcc710413001ab99f9979ad161314"
+    },
+    {
+      "id": "oprn-multitile-s3a-023-fog-lobber",
+      "textureKey": "tex_oprn_multitile_s3a_023_fog_lobber",
+      "fileName": "$FogLobber_4x5.png",
+      "path": "assets/generated/boss-charsets/$FogLobber_4x5.png",
+      "label": "연막탄 곡사 메카",
+      "desc": "4×5 4방향(64×80) — 연막탄 곡사 메카",
+      "genre": "scifi",
+      "role": "4×5 4방향 멀티타일(64×80)",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "연막탄 곡사 메카",
+        "4×5",
+        "4방향",
+        "multitile",
+        "single",
+        "포격",
+        "연막",
+        "artillery",
+        "smoke"
+      ],
+      "sha256": "77f8e1b2bc82273c2522b5f940f00ecf34f7ae2e7219eeebab811a17b7a06923"
+    },
+    {
+      "id": "oprn-multitile-s3a-024-rift-bombard",
+      "textureKey": "tex_oprn_multitile_s3a_024_rift_bombard",
+      "fileName": "$RiftBombard_11x8.png",
+      "path": "assets/generated/boss-charsets/$RiftBombard_11x8.png",
+      "label": "균열 파쇄 공성포 거신",
+      "desc": "11×8 4방향(176×128) — 균열 파쇄 공성포 거신",
+      "genre": "scifi",
+      "role": "11×8 4방향 멀티타일(176×128)",
+      "cellWidth": 176,
+      "cellHeight": 128,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 11,
+        "height": 8
+      },
+      "passRows": 3,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "균열 파쇄 공성포 거신",
+        "11×8",
+        "4방향",
+        "multitile",
+        "single",
+        "포격",
+        "공성",
+        "artillery",
+        "bombard"
+      ],
+      "sha256": "04a7cf4eff2a234037aa185772d03a32d5dd3e813bfb50958c990c7fd3cb43b8"
+    },
+    {
+      "id": "oprn-multitile-s3a-025-periscope-crab",
+      "textureKey": "tex_oprn_multitile_s3a_025_periscope_crab",
+      "fileName": "$PeriscopeCrab_3x2.png",
+      "path": "assets/generated/boss-charsets/$PeriscopeCrab_3x2.png",
+      "label": "잠망경 게 정찰메카",
+      "desc": "3×2 4방향(48×32) — 잠망경 게 정찰메카",
+      "genre": "scifi",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "잠망경 게 정찰메카",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "정찰",
+        "잠망경",
+        "recon",
+        "crab"
+      ],
+      "sha256": "4a17d1ebe53f25ea50967e7e6947a40a69e5b4008cd94721bcebf5dec191316d"
+    },
+    {
+      "id": "oprn-multitile-s3a-026-whisker-vole",
+      "textureKey": "tex_oprn_multitile_s3a_026_whisker_vole",
+      "fileName": "$WhiskerVole_2x2.png",
+      "path": "assets/generated/boss-charsets/$WhiskerVole_2x2.png",
+      "label": "지하 진동 탐지 들쥐메카",
+      "desc": "2×2 4방향(32×32) — 지하 진동 탐지 들쥐메카",
+      "genre": "scifi",
+      "role": "2×2 4방향 멀티타일(32×32)",
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 2,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "지하 진동 탐지 들쥐메카",
+        "2×2",
+        "4방향",
+        "multitile",
+        "single",
+        "정찰",
+        "진동",
+        "recon",
+        "seismic"
+      ],
+      "sha256": "c4b47e3f1379a4bfd0b517de38662ff6496396fb62a6f00a74ed2617c551a6f8"
+    },
+    {
+      "id": "oprn-multitile-s3a-027-kite-spotter",
+      "textureKey": "tex_oprn_multitile_s3a_027_kite_spotter",
+      "fileName": "$KiteSpotter_4x3.png",
+      "path": "assets/generated/boss-charsets/$KiteSpotter_4x3.png",
+      "label": "연줄 관측 정찰메카",
+      "desc": "4×3 4방향(64×48) — 연줄 관측 정찰메카",
+      "genre": "scifi",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "연줄 관측 정찰메카",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "정찰",
+        "관측",
+        "recon",
+        "kite"
+      ],
+      "sha256": "16a46a7598fff03ea16364b00b1db9aa1c65be282224fa140d427c807be264e8"
+    },
+    {
+      "id": "oprn-multitile-s3a-028-echo-snail",
+      "textureKey": "tex_oprn_multitile_s3a_028_echo_snail",
+      "fileName": "$EchoSnail_3x3.png",
+      "path": "assets/generated/boss-charsets/$EchoSnail_3x3.png",
+      "label": "음향 추적 달팽이메카",
+      "desc": "3×3 4방향(48×48) — 음향 추적 달팽이메카",
+      "genre": "scifi",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "음향 추적 달팽이메카",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "정찰",
+        "음향",
+        "recon",
+        "sonar"
+      ],
+      "sha256": "242e27fba343429dea20e12d05e2bb25bd71b81dc6b55cf5015803646999d781"
+    },
+    {
+      "id": "oprn-multitile-s3a-029-dune-ostrich",
+      "textureKey": "tex_oprn_multitile_s3a_029_dune_ostrich",
+      "fileName": "$DuneOstrich_4x5.png",
+      "path": "assets/generated/boss-charsets/$DuneOstrich_4x5.png",
+      "label": "사막 지평선 관측 타조메카",
+      "desc": "4×5 4방향(64×80) — 사막 지평선 관측 타조메카",
+      "genre": "scifi",
+      "role": "4×5 4방향 멀티타일(64×80)",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "사막 지평선 관측 타조메카",
+        "4×5",
+        "4방향",
+        "multitile",
+        "single",
+        "정찰",
+        "사막",
+        "recon",
+        "horizon"
+      ],
+      "sha256": "fbf7ba07fa6080babca7ee9ce27e1ff98e8a7a9bb8daa6536fc64c79d118e747"
+    },
+    {
+      "id": "oprn-multitile-s3a-030-canopy-lemur",
+      "textureKey": "tex_oprn_multitile_s3a_030_canopy_lemur",
+      "fileName": "$CanopyLemur_5x4.png",
+      "path": "assets/generated/boss-charsets/$CanopyLemur_5x4.png",
+      "label": "수관 감시 여우원숭이메카",
+      "desc": "5×4 4방향(80×64) — 수관 감시 여우원숭이메카",
+      "genre": "scifi",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "수관 감시 여우원숭이메카",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "정찰",
+        "수관",
+        "recon",
+        "surveillance"
+      ],
+      "sha256": "fd28afb7cc71dcef7b8b660fc92213fba4654c82e00f72c60e58a1b1d385f416"
+    },
+    {
+      "id": "oprn-multitile-s3a-031-lantern-cab",
+      "textureKey": "tex_oprn_multitile_s3a_031_lantern_cab",
+      "fileName": "$LanternCab_3x3.png",
+      "path": "assets/generated/boss-charsets/$LanternCab_3x3.png",
+      "label": "홍등 공중 인력택시",
+      "desc": "3×3 4방향(48×48) — 홍등 공중 인력택시",
+      "genre": "scifi",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "홍등 공중 인력택시",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "비행차",
+        "택시",
+        "aircar",
+        "cab"
+      ],
+      "sha256": "48161d6475af3b57709e95068a8813853defefba9e511a92e3ede506ae70ec65"
+    },
+    {
+      "id": "oprn-multitile-s3a-032-gull-coupe",
+      "textureKey": "tex_oprn_multitile_s3a_032_gull_coupe",
+      "fileName": "$GullCoupe_4x2.png",
+      "path": "assets/generated/boss-charsets/$GullCoupe_4x2.png",
+      "label": "갈매기익 비행 쿠페",
+      "desc": "4×2 4방향(64×32) — 갈매기익 비행 쿠페",
+      "genre": "scifi",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "갈매기익 비행 쿠페",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "비행차",
+        "쿠페",
+        "aircar",
+        "coupe"
+      ],
+      "sha256": "30585486fe5c1243e4367e07931f50aa7b58225baebb1689f8c630eda757c7de"
+    },
+    {
+      "id": "oprn-multitile-s3a-033-stack-commuter",
+      "textureKey": "tex_oprn_multitile_s3a_033_stack_commuter",
+      "fileName": "$StackCommuter_3x3.png",
+      "path": "assets/generated/boss-charsets/$StackCommuter_3x3.png",
+      "label": "복층 통근 비행차",
+      "desc": "3×3 4방향(48×48) — 복층 통근 비행차",
+      "genre": "scifi",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "복층 통근 비행차",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "비행차",
+        "통근",
+        "aircar",
+        "commuter"
+      ],
+      "sha256": "c3281e3b80cd00a12ee15e20f8bbb2d4677e0b7884e309cc908c72a074b55e5c"
+    },
+    {
+      "id": "oprn-multitile-s3a-034-news-skimmer",
+      "textureKey": "tex_oprn_multitile_s3a_034_news_skimmer",
+      "fileName": "$NewsSkimmer_4x3.png",
+      "path": "assets/generated/boss-charsets/$NewsSkimmer_4x3.png",
+      "label": "생중계 방송 비행차",
+      "desc": "4×3 4방향(64×48) — 생중계 방송 비행차",
+      "genre": "scifi",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "생중계 방송 비행차",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "비행차",
+        "방송",
+        "aircar",
+        "broadcast"
+      ],
+      "sha256": "7aacba0c6ff370893c8b72d4461d166431f0c3143929e7c61ed55478da521cdd"
+    },
+    {
+      "id": "oprn-multitile-s3a-035-funeral-barge",
+      "textureKey": "tex_oprn_multitile_s3a_035_funeral_barge",
+      "fileName": "$FuneralBarge_7x4.png",
+      "path": "assets/generated/boss-charsets/$FuneralBarge_7x4.png",
+      "label": "추모 행렬 공중 영구차",
+      "desc": "7×4 4방향(112×64) — 추모 행렬 공중 영구차",
+      "genre": "scifi",
+      "role": "7×4 4방향 멀티타일(112×64)",
+      "cellWidth": 112,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "추모 행렬 공중 영구차",
+        "7×4",
+        "4방향",
+        "multitile",
+        "single",
+        "비행차",
+        "장례",
+        "aircar",
+        "hearse"
+      ],
+      "sha256": "e98a287acd19df4b8e1b83c32d66300b3b0fd02f6d0b4c98f2e82e6afe650bf7"
+    },
+    {
+      "id": "oprn-multitile-s3a-036-opera-limousine",
+      "textureKey": "tex_oprn_multitile_s3a_036_opera_limousine",
+      "fileName": "$OperaLimousine_9x4.png",
+      "path": "assets/generated/boss-charsets/$OperaLimousine_9x4.png",
+      "label": "오페라 극장 비행 리무진",
+      "desc": "9×4 4방향(144×64) — 오페라 극장 비행 리무진",
+      "genre": "scifi",
+      "role": "9×4 4방향 멀티타일(144×64)",
+      "cellWidth": 144,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 9,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "오페라 극장 비행 리무진",
+        "9×4",
+        "4방향",
+        "multitile",
+        "single",
+        "비행차",
+        "의전",
+        "aircar",
+        "limousine"
+      ],
+      "sha256": "85a1cbe2d2f925b91bf416985dfc9c752cd0aa5a508744dabbee2776f3c09a99"
+    },
+    {
+      "id": "oprn-multitile-s3a-037-post-needle",
+      "textureKey": "tex_oprn_multitile_s3a_037_post_needle",
+      "fileName": "$PostNeedle_3x2.png",
+      "path": "assets/generated/boss-charsets/$PostNeedle_3x2.png",
+      "label": "특급 우편 호버바이크",
+      "desc": "3×2 4방향(48×32) — 특급 우편 호버바이크",
+      "genre": "scifi",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "특급 우편 호버바이크",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "호버바이크",
+        "우편",
+        "hoverbike",
+        "courier"
+      ],
+      "sha256": "bec40951076709865fa082f0d5571fe9b11d25ae62feef0c00e7647c56df5bfe"
+    },
+    {
+      "id": "oprn-multitile-s3a-038-sidecar-wasp",
+      "textureKey": "tex_oprn_multitile_s3a_038_sidecar_wasp",
+      "fileName": "$SidecarWasp_4x3.png",
+      "path": "assets/generated/boss-charsets/$SidecarWasp_4x3.png",
+      "label": "측차형 호버바이크",
+      "desc": "4×3 4방향(64×48) — 측차형 호버바이크",
+      "genre": "scifi",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "측차형 호버바이크",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "호버바이크",
+        "측차",
+        "hoverbike",
+        "sidecar"
+      ],
+      "sha256": "703e4921e5d32db3eed2b2db5545534b4c53058f69e4a2c50886754051b1935b"
+    },
+    {
+      "id": "oprn-multitile-s3a-039-wall-gecko",
+      "textureKey": "tex_oprn_multitile_s3a_039_wall_gecko",
+      "fileName": "$WallGecko_2x3.png",
+      "path": "assets/generated/boss-charsets/$WallGecko_2x3.png",
+      "label": "외벽 순찰 호버바이크",
+      "desc": "2×3 4방향(32×48) — 외벽 순찰 호버바이크",
+      "genre": "scifi",
+      "role": "2×3 4방향 멀티타일(32×48)",
+      "cellWidth": 32,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 2,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "외벽 순찰 호버바이크",
+        "2×3",
+        "4방향",
+        "multitile",
+        "single",
+        "호버바이크",
+        "외벽",
+        "hoverbike",
+        "patrol"
+      ],
+      "sha256": "108c964d918ba11929bd52d539004542122ea33227a7a54de61bf2b5d3462821"
+    },
+    {
+      "id": "oprn-multitile-s3a-040-board-fin",
+      "textureKey": "tex_oprn_multitile_s3a_040_board_fin",
+      "fileName": "$BoardFin_3x2.png",
+      "path": "assets/generated/boss-charsets/$BoardFin_3x2.png",
+      "label": "파도타기 호버바이크",
+      "desc": "3×2 4방향(48×32) — 파도타기 호버바이크",
+      "genre": "scifi",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "파도타기 호버바이크",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "호버바이크",
+        "파도",
+        "hoverbike",
+        "surf"
+      ],
+      "sha256": "b9e628b5ea1298346b29c7104ddb48fedadd07c06a5c4150f1a479d23655bc78"
+    },
+    {
+      "id": "oprn-multitile-s3a-041-tow-mantis",
+      "textureKey": "tex_oprn_multitile_s3a_041_tow_mantis",
+      "fileName": "$TowMantis_4x3.png",
+      "path": "assets/generated/boss-charsets/$TowMantis_4x3.png",
+      "label": "견인용 사마귀 호버바이크",
+      "desc": "4×3 4방향(64×48) — 견인용 사마귀 호버바이크",
+      "genre": "scifi",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "견인용 사마귀 호버바이크",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "호버바이크",
+        "견인",
+        "hoverbike",
+        "tow"
+      ],
+      "sha256": "2b6dc7a222ba6b13f9d27b7f3efcd70c51b43a9055cf876d71d7d133d5a2ae44"
+    },
+    {
+      "id": "oprn-multitile-s3a-042-choir-trike",
+      "textureKey": "tex_oprn_multitile_s3a_042_choir_trike",
+      "fileName": "$ChoirTrike_4x4.png",
+      "path": "assets/generated/boss-charsets/$ChoirTrike_4x4.png",
+      "label": "거리 공연 호버삼륜차",
+      "desc": "4×4 4방향(64×64) — 거리 공연 호버삼륜차",
+      "genre": "scifi",
+      "role": "4×4 4방향 멀티타일(64×64)",
+      "cellWidth": 64,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "거리 공연 호버삼륜차",
+        "4×4",
+        "4방향",
+        "multitile",
+        "single",
+        "호버바이크",
+        "공연",
+        "hoverbike",
+        "sound"
+      ],
+      "sha256": "31a2a7fabf4d0e420e1a87fdc97785e28d3e4c3376bff48f7fe58bc1bc1072ee"
+    },
+    {
+      "id": "oprn-multitile-s3a-043-brine-sampler",
+      "textureKey": "tex_oprn_multitile_s3a_043_brine_sampler",
+      "fileName": "$BrineSampler_4x3.png",
+      "path": "assets/generated/boss-charsets/$BrineSampler_4x3.png",
+      "label": "염수 채취 행성로버",
+      "desc": "4×3 4방향(64×48) — 염수 채취 행성로버",
+      "genre": "scifi",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "염수 채취 행성로버",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "탐사차",
+        "염수",
+        "rover",
+        "brine"
+      ],
+      "sha256": "6a4ae29c5abfb6fa520d43e0c809ef8a44ed1c297afb6945f0c53a1ef283cfa2"
+    },
+    {
+      "id": "oprn-multitile-s3a-044-basalt-hopper",
+      "textureKey": "tex_oprn_multitile_s3a_044_basalt_hopper",
+      "fileName": "$BasaltHopper_3x3.png",
+      "path": "assets/generated/boss-charsets/$BasaltHopper_3x3.png",
+      "label": "현무암 도약 탐사차",
+      "desc": "3×3 4방향(48×48) — 현무암 도약 탐사차",
+      "genre": "scifi",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "현무암 도약 탐사차",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "탐사차",
+        "현무암",
+        "rover",
+        "hopper"
+      ],
+      "sha256": "ec5f7b04f4f4ad393c832e9147536e56983f7cc92427c26c47cac42ef3f0518e"
+    },
+    {
+      "id": "oprn-multitile-s3a-045-ice-sail",
+      "textureKey": "tex_oprn_multitile_s3a_045_ice_sail",
+      "fileName": "$IceSail_4x3.png",
+      "path": "assets/generated/boss-charsets/$IceSail_4x3.png",
+      "label": "빙원 돛 탐사차",
+      "desc": "4×3 4방향(64×48) — 빙원 돛 탐사차",
+      "genre": "scifi",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "빙원 돛 탐사차",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "탐사차",
+        "빙원",
+        "rover",
+        "sail"
+      ],
+      "sha256": "d1f6ce7671b581732a3027b0d7708aa9ea3f1809709d156bb9c6d0af67c0b249"
+    },
+    {
+      "id": "oprn-multitile-s3a-046-crater-cable",
+      "textureKey": "tex_oprn_multitile_s3a_046_crater_cable",
+      "fileName": "$CraterCable_6x4.png",
+      "path": "assets/generated/boss-charsets/$CraterCable_6x4.png",
+      "label": "분화구 절벽 하강 로버",
+      "desc": "6×4 4방향(96×64) — 분화구 절벽 하강 로버",
+      "genre": "scifi",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "분화구 절벽 하강 로버",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "탐사차",
+        "절벽",
+        "rover",
+        "rappel"
+      ],
+      "sha256": "10c4369fdb52a3c34ec49f39dca081b9a8d3d595479fc02b20534188e8c2b13c"
+    },
+    {
+      "id": "oprn-multitile-s3a-047-spore-garden",
+      "textureKey": "tex_oprn_multitile_s3a_047_spore_garden",
+      "fileName": "$SporeGarden_5x5.png",
+      "path": "assets/generated/boss-charsets/$SporeGarden_5x5.png",
+      "label": "포자 배양 온실 로버",
+      "desc": "5×5 4방향(80×80) — 포자 배양 온실 로버",
+      "genre": "scifi",
+      "role": "5×5 4방향 멀티타일(80×80)",
+      "cellWidth": 80,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "포자 배양 온실 로버",
+        "5×5",
+        "4방향",
+        "multitile",
+        "single",
+        "탐사차",
+        "온실",
+        "rover",
+        "greenhouse"
+      ],
+      "sha256": "953a48c279ac4bd88e7fca3328b52941a4e0e6b3491d3528f0048e59d10a186b"
+    },
+    {
+      "id": "oprn-multitile-s3a-048-terminator-array",
+      "textureKey": "tex_oprn_multitile_s3a_048_terminator_array",
+      "fileName": "$TerminatorArray_10x5.png",
+      "path": "assets/generated/boss-charsets/$TerminatorArray_10x5.png",
+      "label": "명암 경계 태양광 로버",
+      "desc": "10×5 4방향(160×80) — 명암 경계 태양광 로버",
+      "genre": "scifi",
+      "role": "10×5 4방향 멀티타일(160×80)",
+      "cellWidth": 160,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 10,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "명암 경계 태양광 로버",
+        "10×5",
+        "4방향",
+        "multitile",
+        "single",
+        "탐사차",
+        "태양광",
+        "rover",
+        "solar"
+      ],
+      "sha256": "94ba1b48c7f88a2fd6ea65aa78f37e52501f0b381a9f6ab63dd6cb7b66894a18"
+    },
+    {
+      "id": "oprn-multitile-s3a-049-lockbox-tug",
+      "textureKey": "tex_oprn_multitile_s3a_049_lockbox_tug",
+      "fileName": "$LockboxTug_4x3.png",
+      "path": "assets/generated/boss-charsets/$LockboxTug_4x3.png",
+      "label": "금고 견인 장갑차",
+      "desc": "4×3 4방향(64×48) — 금고 견인 장갑차",
+      "genre": "scifi",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "금고 견인 장갑차",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "장갑차",
+        "금고",
+        "armored",
+        "vault"
+      ],
+      "sha256": "a7738ae5134fe36994115b9fdfbb9d6ad624830a78b5fd6d3152f9e157329910"
+    },
+    {
+      "id": "oprn-multitile-s3a-050-ram-bus",
+      "textureKey": "tex_oprn_multitile_s3a_050_ram_bus",
+      "fileName": "$RamBus_6x4.png",
+      "path": "assets/generated/boss-charsets/$RamBus_6x4.png",
+      "label": "돌파용 장갑 병력수송차",
+      "desc": "6×4 4방향(96×64) — 돌파용 장갑 병력수송차",
+      "genre": "scifi",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "돌파용 장갑 병력수송차",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "장갑차",
+        "돌파",
+        "armored",
+        "breach"
+      ],
+      "sha256": "4a306cfb112d23eb1738b194a63ac85c18860cc2e5e402fdf83480b8183b02ad"
+    },
+    {
+      "id": "oprn-multitile-s3a-051-prison-spool",
+      "textureKey": "tex_oprn_multitile_s3a_051_prison_spool",
+      "fileName": "$PrisonSpool_5x5.png",
+      "path": "assets/generated/boss-charsets/$PrisonSpool_5x5.png",
+      "label": "회전식 호송 장갑차",
+      "desc": "5×5 4방향(80×80) — 회전식 호송 장갑차",
+      "genre": "scifi",
+      "role": "5×5 4방향 멀티타일(80×80)",
+      "cellWidth": 80,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "회전식 호송 장갑차",
+        "5×5",
+        "4방향",
+        "multitile",
+        "single",
+        "장갑차",
+        "호송",
+        "armored",
+        "prison"
+      ],
+      "sha256": "f3e16ee4504ba8cbfa76cc78301463acf94557e03da2f6adc057dc9d48c04ffa"
+    },
+    {
+      "id": "oprn-multitile-s3a-052-river-clam",
+      "textureKey": "tex_oprn_multitile_s3a_052_river_clam",
+      "fileName": "$RiverClam_7x4.png",
+      "path": "assets/generated/boss-charsets/$RiverClam_7x4.png",
+      "label": "도하용 조개 장갑수송차",
+      "desc": "7×4 4방향(112×64) — 도하용 조개 장갑수송차",
+      "genre": "scifi",
+      "role": "7×4 4방향 멀티타일(112×64)",
+      "cellWidth": 112,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "도하용 조개 장갑수송차",
+        "7×4",
+        "4방향",
+        "multitile",
+        "single",
+        "장갑차",
+        "도하",
+        "armored",
+        "amphibious"
+      ],
+      "sha256": "05d761d1cc471c770982be214d4e6101da6ee26b430a41317dbdf5ed03434a01"
+    },
+    {
+      "id": "oprn-multitile-s3a-053-sanctuary-arch",
+      "textureKey": "tex_oprn_multitile_s3a_053_sanctuary_arch",
+      "fileName": "$SanctuaryArch_9x6.png",
+      "path": "assets/generated/boss-charsets/$SanctuaryArch_9x6.png",
+      "label": "피난민 수송 장갑회랑",
+      "desc": "9×6 4방향(144×96) — 피난민 수송 장갑회랑",
+      "genre": "scifi",
+      "role": "9×6 4방향 멀티타일(144×96)",
+      "cellWidth": 144,
+      "cellHeight": 96,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 9,
+        "height": 6
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "피난민 수송 장갑회랑",
+        "9×6",
+        "4방향",
+        "multitile",
+        "single",
+        "장갑차",
+        "피난",
+        "armored",
+        "shelter"
+      ],
+      "sha256": "a3f4f004ee619c500e5e224b2d0e4329bf17deb39907b994bdc35f9a85dd0b14"
+    },
+    {
+      "id": "oprn-multitile-s3a-054-reactor-cask",
+      "textureKey": "tex_oprn_multitile_s3a_054_reactor_cask",
+      "fileName": "$ReactorCask_12x10.png",
+      "path": "assets/generated/boss-charsets/$ReactorCask_12x10.png",
+      "label": "원자로 차폐 수송차",
+      "desc": "12×10 4방향(192×160) — 원자로 차폐 수송차",
+      "genre": "scifi",
+      "role": "12×10 4방향 멀티타일(192×160)",
+      "cellWidth": 192,
+      "cellHeight": 160,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 12,
+        "height": 10
+      },
+      "passRows": 4,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "원자로 차폐 수송차",
+        "12×10",
+        "4방향",
+        "multitile",
+        "single",
+        "장갑차",
+        "원자로",
+        "armored",
+        "reactor"
+      ],
+      "sha256": "eb856148b3a4934f73dbb42427f840e4b37a43c2b38b4550b963da76bb07b0c8"
+    },
+    {
+      "id": "oprn-multitile-s3a-055-capsule-desk",
+      "textureKey": "tex_oprn_multitile_s3a_055_capsule_desk",
+      "fileName": "$CapsuleDesk_2x2.png",
+      "path": "assets/generated/boss-charsets/$CapsuleDesk_2x2.png",
+      "label": "일인 사무용 자기부상 캡슐",
+      "desc": "2×2 4방향(32×32) — 일인 사무용 자기부상 캡슐",
+      "genre": "scifi",
+      "role": "2×2 4방향 멀티타일(32×32)",
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 2,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "일인 사무용 자기부상 캡슐",
+        "2×2",
+        "4방향",
+        "multitile",
+        "single",
+        "자기부상",
+        "사무",
+        "maglev",
+        "office"
+      ],
+      "sha256": "5c0d541388c83571d5f3c5e442c9ad574df86574c858812a0ef0bcc3f77bb6fb"
+    },
+    {
+      "id": "oprn-multitile-s3a-056-parcel-claw",
+      "textureKey": "tex_oprn_multitile_s3a_056_parcel_claw",
+      "fileName": "$ParcelClaw_3x2.png",
+      "path": "assets/generated/boss-charsets/$ParcelClaw_3x2.png",
+      "label": "소포 집게 자기부상 포드",
+      "desc": "3×2 4방향(48×32) — 소포 집게 자기부상 포드",
+      "genre": "scifi",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "소포 집게 자기부상 포드",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "자기부상",
+        "소포",
+        "maglev",
+        "parcel"
+      ],
+      "sha256": "ae4fd216f3747c09e0512eeadd8279d9ce07d583ee8e3474c9320f1b8d3c3bb4"
+    },
+    {
+      "id": "oprn-multitile-s3a-057-sleeper-seed",
+      "textureKey": "tex_oprn_multitile_s3a_057_sleeper_seed",
+      "fileName": "$SleeperSeed_4x2.png",
+      "path": "assets/generated/boss-charsets/$SleeperSeed_4x2.png",
+      "label": "수면용 자기부상 포드",
+      "desc": "4×2 4방향(64×32) — 수면용 자기부상 포드",
+      "genre": "scifi",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "수면용 자기부상 포드",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "자기부상",
+        "수면",
+        "maglev",
+        "sleeper"
+      ],
+      "sha256": "e82c0ff4ca6a78175c676017055049219fe73f3960f3a01208e7fe5656a4d5c8"
+    },
+    {
+      "id": "oprn-multitile-s3a-058-junction-gyro",
+      "textureKey": "tex_oprn_multitile_s3a_058_junction_gyro",
+      "fileName": "$JunctionGyro_4x4.png",
+      "path": "assets/generated/boss-charsets/$JunctionGyro_4x4.png",
+      "label": "환승 교차로 자기부상 포드",
+      "desc": "4×4 4방향(64×64) — 환승 교차로 자기부상 포드",
+      "genre": "scifi",
+      "role": "4×4 4방향 멀티타일(64×64)",
+      "cellWidth": 64,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "환승 교차로 자기부상 포드",
+        "4×4",
+        "4방향",
+        "multitile",
+        "single",
+        "자기부상",
+        "환승",
+        "maglev",
+        "junction"
+      ],
+      "sha256": "b232da32ca0c33563cc4fcbd8d795601197bb3f7ae1768144ff173877890c74b"
+    },
+    {
+      "id": "oprn-multitile-s3a-059-bath-car",
+      "textureKey": "tex_oprn_multitile_s3a_059_bath_car",
+      "fileName": "$BathCar_6x4.png",
+      "path": "assets/generated/boss-charsets/$BathCar_6x4.png",
+      "label": "온천 관광 자기부상 포드",
+      "desc": "6×4 4방향(96×64) — 온천 관광 자기부상 포드",
+      "genre": "scifi",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "온천 관광 자기부상 포드",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "자기부상",
+        "온천",
+        "maglev",
+        "spa"
+      ],
+      "sha256": "e3ce9bc7cb1ba68e5680c8cd44d7d19788e6eb29e900976cc920ec5fa520b3a3"
+    },
+    {
+      "id": "oprn-multitile-s3a-060-observatory-halo",
+      "textureKey": "tex_oprn_multitile_s3a_060_observatory_halo",
+      "fileName": "$ObservatoryHalo_8x5.png",
+      "path": "assets/generated/boss-charsets/$ObservatoryHalo_8x5.png",
+      "label": "전망 순환 자기부상 포드",
+      "desc": "8×5 4방향(128×80) — 전망 순환 자기부상 포드",
+      "genre": "scifi",
+      "role": "8×5 4방향 멀티타일(128×80)",
+      "cellWidth": 128,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 8,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "전망 순환 자기부상 포드",
+        "8×5",
+        "4방향",
+        "multitile",
+        "single",
+        "자기부상",
+        "전망",
+        "maglev",
+        "panorama"
+      ],
+      "sha256": "21184198253c1481aa5dc3ca0711cc7389d4027d67d010aadf9e6a617c0b870d"
+    },
+    {
+      "id": "oprn-multitile-s3b-001-crescent-disarmer",
+      "textureKey": "tex_oprn_multitile_s3b_001_crescent_disarmer",
+      "fileName": "$CrescentDisarmer_2x2.png",
+      "path": "assets/generated/boss-charsets/$CrescentDisarmer_2x2.png",
+      "label": "초승달 무장해제 드론",
+      "desc": "2×2 4방향(32×32) — 초승달 무장해제 드론",
+      "genre": "scifi",
+      "role": "2×2 4방향 멀티타일(32×32)",
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 2,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "초승달 무장해제 드론",
+        "2×2",
+        "4방향",
+        "multitile",
+        "single",
+        "무장해제",
+        "드론",
+        "crescent",
+        "disarm"
+      ],
+      "sha256": "e9e40a2bc6cd9830479654983f28faa4892136c5bc24d0fbb5ec004e31965223"
+    },
+    {
+      "id": "oprn-multitile-s3b-002-ribbon-jammer",
+      "textureKey": "tex_oprn_multitile_s3b_002_ribbon_jammer",
+      "fileName": "$RibbonJammer_3x2.png",
+      "path": "assets/generated/boss-charsets/$RibbonJammer_3x2.png",
+      "label": "교란띠 전자전 드론",
+      "desc": "3×2 4방향(48×32) — 교란띠 전자전 드론",
+      "genre": "scifi",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "교란띠 전자전 드론",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "전파",
+        "교란",
+        "jammer",
+        "ribbon"
+      ],
+      "sha256": "6e6f66c144134a27649d1a5b390ab13ede6d613fae7c523873bbbebce645f7fe"
+    },
+    {
+      "id": "oprn-multitile-s3b-003-spool-welder",
+      "textureKey": "tex_oprn_multitile_s3b_003_spool_welder",
+      "fileName": "$SpoolWelder_2x3.png",
+      "path": "assets/generated/boss-charsets/$SpoolWelder_2x3.png",
+      "label": "선체 용접 드론",
+      "desc": "2×3 4방향(32×48) — 선체 용접 드론",
+      "genre": "scifi",
+      "role": "2×3 4방향 멀티타일(32×48)",
+      "cellWidth": 32,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 2,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "선체 용접 드론",
+        "2×3",
+        "4방향",
+        "multitile",
+        "single",
+        "용접",
+        "정비",
+        "spool",
+        "welder"
+      ],
+      "sha256": "61ca8d2db862750d1f58f72bb94b9b3a6482897b764d7ed5bbb191e04b8684a9"
+    },
+    {
+      "id": "oprn-multitile-s3b-004-mine-broom",
+      "textureKey": "tex_oprn_multitile_s3b_004_mine_broom",
+      "fileName": "$MineBroom_3x3.png",
+      "path": "assets/generated/boss-charsets/$MineBroom_3x3.png",
+      "label": "지뢰 수거 빗살 드론",
+      "desc": "3×3 4방향(48×48) — 지뢰 수거 빗살 드론",
+      "genre": "scifi",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "지뢰 수거 빗살 드론",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "지뢰",
+        "수거",
+        "mine",
+        "sweeper"
+      ],
+      "sha256": "81ecdfef5c6a46b6af83facd7303b0f3edc9cbefe3ad831247cc14d7b9ebdc62"
+    },
+    {
+      "id": "oprn-multitile-s3b-005-harpoon-kite",
+      "textureKey": "tex_oprn_multitile_s3b_005_harpoon_kite",
+      "fileName": "$HarpoonKite_4x2.png",
+      "path": "assets/generated/boss-charsets/$HarpoonKite_4x2.png",
+      "label": "작살 견인 드론",
+      "desc": "4×2 4방향(64×32) — 작살 견인 드론",
+      "genre": "scifi",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "작살 견인 드론",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "작살",
+        "견인",
+        "tether",
+        "kite"
+      ],
+      "sha256": "30faa6f70a113e6679c48da5a51d26eecf4f4e0b15ad0c330c13858503bb60d1"
+    },
+    {
+      "id": "oprn-multitile-s3b-006-cipher-urchin",
+      "textureKey": "tex_oprn_multitile_s3b_006_cipher_urchin",
+      "fileName": "$CipherUrchin_2x2.png",
+      "path": "assets/generated/boss-charsets/$CipherUrchin_2x2.png",
+      "label": "암호 중계 성게 드론",
+      "desc": "2×2 4방향(32×32) — 암호 중계 성게 드론",
+      "genre": "scifi",
+      "role": "2×2 4방향 멀티타일(32×32)",
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 2,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "암호 중계 성게 드론",
+        "2×2",
+        "4방향",
+        "multitile",
+        "single",
+        "암호",
+        "중계",
+        "cipher",
+        "relay"
+      ],
+      "sha256": "d0b77d167b5251a851b56c5340b9aad0febca4eba14156bd743754d26218df16"
+    },
+    {
+      "id": "oprn-multitile-s3b-007-foam-skimmer",
+      "textureKey": "tex_oprn_multitile_s3b_007_foam_skimmer",
+      "fileName": "$FoamSkimmer_3x2.png",
+      "path": "assets/generated/boss-charsets/$FoamSkimmer_3x2.png",
+      "label": "소화 거품 살포기",
+      "desc": "3×2 4방향(48×32) — 소화 거품 살포기",
+      "genre": "scifi",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "소화 거품 살포기",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "소방",
+        "거품",
+        "foam",
+        "skimmer"
+      ],
+      "sha256": "109a71aae12014de03e4c8ea57a06e0033313aa57a5620a7ad0bfbefa4c5d3c7"
+    },
+    {
+      "id": "oprn-multitile-s3b-008-clamp-courier",
+      "textureKey": "tex_oprn_multitile_s3b_008_clamp_courier",
+      "fileName": "$ClampCourier_3x3.png",
+      "path": "assets/generated/boss-charsets/$ClampCourier_3x3.png",
+      "label": "봉인 금고 운반 드론",
+      "desc": "3×3 4방향(48×48) — 봉인 금고 운반 드론",
+      "genre": "scifi",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "봉인 금고 운반 드론",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "금고",
+        "운반",
+        "vault",
+        "courier"
+      ],
+      "sha256": "32b03de0127f58d661391b0237883cf17510646b335a4eca404d8012ef9df450"
+    },
+    {
+      "id": "oprn-multitile-s3b-009-needle-sentry",
+      "textureKey": "tex_oprn_multitile_s3b_009_needle_sentry",
+      "fileName": "$NeedleSentry_2x3.png",
+      "path": "assets/generated/boss-charsets/$NeedleSentry_2x3.png",
+      "label": "침탄 경계 포탑",
+      "desc": "2×3 4방향(32×48) — 침탄 경계 포탑",
+      "genre": "scifi",
+      "role": "2×3 4방향 멀티타일(32×48)",
+      "cellWidth": 32,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 2,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "침탄 경계 포탑",
+        "2×3",
+        "4방향",
+        "multitile",
+        "single",
+        "침탄",
+        "경계",
+        "needle",
+        "turret"
+      ],
+      "sha256": "498d35c95ec8d2ae8bb9e2f8516a99f72eca99042f557881c211ccb9a6eae60d"
+    },
+    {
+      "id": "oprn-multitile-s3b-010-sonic-fork",
+      "textureKey": "tex_oprn_multitile_s3b_010_sonic_fork",
+      "fileName": "$SonicFork_4x3.png",
+      "path": "assets/generated/boss-charsets/$SonicFork_4x3.png",
+      "label": "공명 소닉 포탑",
+      "desc": "4×3 4방향(64×48) — 공명 소닉 포탑",
+      "genre": "scifi",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "공명 소닉 포탑",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "음파",
+        "공명",
+        "sonic",
+        "fork"
+      ],
+      "sha256": "f106d23ca82a66f362dc914df934d7916bc4c7352ca5b7c66ea954b8e8f856d0"
+    },
+    {
+      "id": "oprn-multitile-s3b-011-mortar-lotus",
+      "textureKey": "tex_oprn_multitile_s3b_011_mortar_lotus",
+      "fileName": "$MortarLotus_3x3.png",
+      "path": "assets/generated/boss-charsets/$MortarLotus_3x3.png",
+      "label": "연꽃 박격포탑",
+      "desc": "3×3 4방향(48×48) — 연꽃 박격포탑",
+      "genre": "scifi",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "연꽃 박격포탑",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "박격포",
+        "포탑",
+        "mortar",
+        "lotus"
+      ],
+      "sha256": "55114e059342ece80c91ae6e48463a6a66ab275baa1a27e144920f1e211b8498"
+    },
+    {
+      "id": "oprn-multitile-s3b-012-tripwire-reel",
+      "textureKey": "tex_oprn_multitile_s3b_012_tripwire_reel",
+      "fileName": "$TripwireReel_4x2.png",
+      "path": "assets/generated/boss-charsets/$TripwireReel_4x2.png",
+      "label": "자동 인계철선 발사탑",
+      "desc": "4×2 4방향(64×32) — 자동 인계철선 발사탑",
+      "genre": "scifi",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "자동 인계철선 발사탑",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "철선",
+        "함정",
+        "tripwire",
+        "reel"
+      ],
+      "sha256": "27aa547bc168fd15374ebd69cc43d3bd1bc67cdb8db66337fd50128978ff4765"
+    },
+    {
+      "id": "oprn-multitile-s3b-013-rail-spire",
+      "textureKey": "tex_oprn_multitile_s3b_013_rail_spire",
+      "fileName": "$RailSpire_5x4.png",
+      "path": "assets/generated/boss-charsets/$RailSpire_5x4.png",
+      "label": "수직 궤도 레일포탑",
+      "desc": "5×4 4방향(80×64) — 수직 궤도 레일포탑",
+      "genre": "scifi",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "수직 궤도 레일포탑",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "레일포",
+        "포탑",
+        "rail",
+        "spire"
+      ],
+      "sha256": "ee730872aa5e7d1adb3eee2a5d267d0c0e7a7645040c268b3cb763a9be32bc78"
+    },
+    {
+      "id": "oprn-multitile-s3b-014-acid-cistern",
+      "textureKey": "tex_oprn_multitile_s3b_014_acid_cistern",
+      "fileName": "$AcidCistern_4x4.png",
+      "path": "assets/generated/boss-charsets/$AcidCistern_4x4.png",
+      "label": "부식액 분사 포탑",
+      "desc": "4×4 4방향(64×64) — 부식액 분사 포탑",
+      "genre": "scifi",
+      "role": "4×4 4방향 멀티타일(64×64)",
+      "cellWidth": 64,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "부식액 분사 포탑",
+        "4×4",
+        "4방향",
+        "multitile",
+        "single",
+        "부식",
+        "분사",
+        "acid",
+        "cistern"
+      ],
+      "sha256": "80c24626ae2c5df41d2eb90da86412e3eb08c2d88f7b370b6bc8eefb5995b4c0"
+    },
+    {
+      "id": "oprn-multitile-s3b-015-drone-apiary",
+      "textureKey": "tex_oprn_multitile_s3b_015_drone_apiary",
+      "fileName": "$DroneApiary_6x5.png",
+      "path": "assets/generated/boss-charsets/$DroneApiary_6x5.png",
+      "label": "무인기 출격 벌집탑",
+      "desc": "6×5 4방향(96×80) — 무인기 출격 벌집탑",
+      "genre": "scifi",
+      "role": "6×5 4방향 멀티타일(96×80)",
+      "cellWidth": 96,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "무인기 출격 벌집탑",
+        "6×5",
+        "4방향",
+        "multitile",
+        "single",
+        "격납",
+        "출격",
+        "apiary",
+        "launcher"
+      ],
+      "sha256": "524d639352a3d61aba2610557a67b1cf145e3e6de0bdf2568b2c71ee1542ab12"
+    },
+    {
+      "id": "oprn-multitile-s3b-016-verdict-scales",
+      "textureKey": "tex_oprn_multitile_s3b_016_verdict_scales",
+      "fileName": "$VerdictScales_5x5.png",
+      "path": "assets/generated/boss-charsets/$VerdictScales_5x5.png",
+      "label": "판결 연산핵",
+      "desc": "5×5 4방향(80×80) — 판결 연산핵",
+      "genre": "scifi",
+      "role": "5×5 4방향 멀티타일(80×80)",
+      "cellWidth": 80,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "판결 연산핵",
+        "5×5",
+        "4방향",
+        "multitile",
+        "single",
+        "심판",
+        "연산",
+        "verdict",
+        "scales"
+      ],
+      "sha256": "9c177af7270a1ab4fed46dba19fdab13ed6bb9bf1901d99de9f056bbd7820ec3"
+    },
+    {
+      "id": "oprn-multitile-s3b-017-memory-organ",
+      "textureKey": "tex_oprn_multitile_s3b_017_memory_organ",
+      "fileName": "$MemoryOrgan_6x4.png",
+      "path": "assets/generated/boss-charsets/$MemoryOrgan_6x4.png",
+      "label": "기억 보관 파이프 코어",
+      "desc": "6×4 4방향(96×64) — 기억 보관 파이프 코어",
+      "genre": "scifi",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "기억 보관 파이프 코어",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "기억",
+        "보관",
+        "memory",
+        "organ"
+      ],
+      "sha256": "eb86db9a191cc20be7ff958ddc7f4c6ee3ab100d08638f079e7bf1a998a807dd"
+    },
+    {
+      "id": "oprn-multitile-s3b-018-eclipse-iris",
+      "textureKey": "tex_oprn_multitile_s3b_018_eclipse_iris",
+      "fileName": "$EclipseIris_4x5.png",
+      "path": "assets/generated/boss-charsets/$EclipseIris_4x5.png",
+      "label": "일식 홍채 제어핵",
+      "desc": "4×5 4방향(64×80) — 일식 홍채 제어핵",
+      "genre": "scifi",
+      "role": "4×5 4방향 멀티타일(64×80)",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "일식 홍채 제어핵",
+        "4×5",
+        "4방향",
+        "multitile",
+        "single",
+        "홍채",
+        "제어",
+        "eclipse",
+        "iris"
+      ],
+      "sha256": "c9390441737bcc40e8cd617f2312ec5e5d027f90953b8833440f2c124dbd350c"
+    },
+    {
+      "id": "oprn-multitile-s3b-019-clockwork-tribunal",
+      "textureKey": "tex_oprn_multitile_s3b_019_clockwork_tribunal",
+      "fileName": "$ClockworkTribunal_7x5.png",
+      "path": "assets/generated/boss-charsets/$ClockworkTribunal_7x5.png",
+      "label": "삼면 재판관 코어",
+      "desc": "7×5 4방향(112×80) — 삼면 재판관 코어",
+      "genre": "scifi",
+      "role": "7×5 4방향 멀티타일(112×80)",
+      "cellWidth": 112,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "삼면 재판관 코어",
+        "7×5",
+        "4방향",
+        "multitile",
+        "single",
+        "재판",
+        "가면",
+        "tribunal",
+        "masks"
+      ],
+      "sha256": "3a642ef1589f4fa871a9ebfd56308bfc9e7e529ce0670c036f6479e89038849b"
+    },
+    {
+      "id": "oprn-multitile-s3b-020-atlas-gyroscope",
+      "textureKey": "tex_oprn_multitile_s3b_020_atlas_gyroscope",
+      "fileName": "$AtlasGyroscope_9x8.png",
+      "path": "assets/generated/boss-charsets/$AtlasGyroscope_9x8.png",
+      "label": "천구 구동핵 아틀라스",
+      "desc": "9×8 4방향(144×128) — 천구 구동핵 아틀라스",
+      "genre": "scifi",
+      "role": "9×8 4방향 멀티타일(144×128)",
+      "cellWidth": 144,
+      "cellHeight": 128,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 9,
+        "height": 8
+      },
+      "passRows": 3,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "천구 구동핵 아틀라스",
+        "9×8",
+        "4방향",
+        "multitile",
+        "single",
+        "천구",
+        "중력",
+        "atlas",
+        "gyroscope"
+      ],
+      "sha256": "507f88e826f58a88579ef1fb393cfdad74c477e6c6ff39ddac97328c1c89eb6c"
+    },
+    {
+      "id": "oprn-multitile-s3b-021-lance-duelist",
+      "textureKey": "tex_oprn_multitile_s3b_021_lance_duelist",
+      "fileName": "$LanceDuelist_3x2.png",
+      "path": "assets/generated/boss-charsets/$LanceDuelist_3x2.png",
+      "label": "결투기 은창",
+      "desc": "3×2 4방향(48×32) — 결투기 은창",
+      "genre": "scifi",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "결투기 은창",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "결투",
+        "전투기",
+        "lance",
+        "duelist"
+      ],
+      "sha256": "66c21caa34b4373f99437cd9631abc9baf9c159d00f08e5a634986a9fc901744"
+    },
+    {
+      "id": "oprn-multitile-s3b-022-scissor-bomber",
+      "textureKey": "tex_oprn_multitile_s3b_022_scissor_bomber",
+      "fileName": "$ScissorBomber_4x3.png",
+      "path": "assets/generated/boss-charsets/$ScissorBomber_4x3.png",
+      "label": "가위날 폭격기",
+      "desc": "4×3 4방향(64×48) — 가위날 폭격기",
+      "genre": "scifi",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "가위날 폭격기",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "폭격",
+        "가변익",
+        "scissor",
+        "bomber"
+      ],
+      "sha256": "d3d7d6799f704302762f1a114a96c5827b1cfc0b3241fc0b570bad329721ea4f"
+    },
+    {
+      "id": "oprn-multitile-s3b-023-corkscrew-raider",
+      "textureKey": "tex_oprn_multitile_s3b_023_corkscrew_raider",
+      "fileName": "$CorkscrewRaider_3x3.png",
+      "path": "assets/generated/boss-charsets/$CorkscrewRaider_3x3.png",
+      "label": "나선 돌격기",
+      "desc": "3×3 4방향(48×48) — 나선 돌격기",
+      "genre": "scifi",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "나선 돌격기",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "나선",
+        "돌격",
+        "helix",
+        "raider"
+      ],
+      "sha256": "0846bb304ebf5484485f79f0bab97b0f780fd15440a6607027a1dc63dddf4d65"
+    },
+    {
+      "id": "oprn-multitile-s3b-024-bowstring-fighter",
+      "textureKey": "tex_oprn_multitile_s3b_024_bowstring_fighter",
+      "fileName": "$BowstringFighter_4x2.png",
+      "path": "assets/generated/boss-charsets/$BowstringFighter_4x2.png",
+      "label": "장궁 전투기",
+      "desc": "4×2 4방향(64×32) — 장궁 전투기",
+      "genre": "scifi",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "장궁 전투기",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "장궁",
+        "전투기",
+        "bow",
+        "fighter"
+      ],
+      "sha256": "86627d0bd6b5a4b60ce3f45f1713478c3163238f5d60fb6d12ffbefa80aea907"
+    },
+    {
+      "id": "oprn-multitile-s3b-025-sidecar-lancer",
+      "textureKey": "tex_oprn_multitile_s3b_025_sidecar_lancer",
+      "fileName": "$SidecarLancer_3x2.png",
+      "path": "assets/generated/boss-charsets/$SidecarLancer_3x2.png",
+      "label": "편측 포격기 짝별",
+      "desc": "3×2 4방향(48×32) — 편측 포격기 짝별",
+      "genre": "scifi",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "편측 포격기 짝별",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "편측",
+        "포격",
+        "sidecar",
+        "cannon"
+      ],
+      "sha256": "68dd0122af099fda46b2c46ca1f286624e445278cb144ca52ea56aaa9bc00d70"
+    },
+    {
+      "id": "oprn-multitile-s3b-026-bell-scout",
+      "textureKey": "tex_oprn_multitile_s3b_026_bell_scout",
+      "fileName": "$BellScout_4x3.png",
+      "path": "assets/generated/boss-charsets/$BellScout_4x3.png",
+      "label": "종형 전파 탐사선",
+      "desc": "4×3 4방향(64×48) — 종형 전파 탐사선",
+      "genre": "scifi",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "종형 전파 탐사선",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "전파",
+        "탐사",
+        "bell",
+        "survey"
+      ],
+      "sha256": "5fd4acf28cf2e3e96c0950941211c73d87f6078caf7072c4bab57f1f86d7c762"
+    },
+    {
+      "id": "oprn-multitile-s3b-027-spine-hauler",
+      "textureKey": "tex_oprn_multitile_s3b_027_spine_hauler",
+      "fileName": "$SpineHauler_7x4.png",
+      "path": "assets/generated/boss-charsets/$SpineHauler_7x4.png",
+      "label": "척추형 컨테이너 화물선",
+      "desc": "7×4 4방향(112×64) — 척추형 컨테이너 화물선",
+      "genre": "scifi",
+      "role": "7×4 4방향 멀티타일(112×64)",
+      "cellWidth": 112,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "척추형 컨테이너 화물선",
+        "7×4",
+        "4방향",
+        "multitile",
+        "single",
+        "화물",
+        "연결",
+        "spine",
+        "hauler"
+      ],
+      "sha256": "35ebc87f38e645da63f5bdd7835f604ca647f6dacd626c2ad907633f198a811c"
+    },
+    {
+      "id": "oprn-multitile-s3b-028-globe-tanker",
+      "textureKey": "tex_oprn_multitile_s3b_028_globe_tanker",
+      "fileName": "$GlobeTanker_5x5.png",
+      "path": "assets/generated/boss-charsets/$GlobeTanker_5x5.png",
+      "label": "구형 연료 수송선",
+      "desc": "5×5 4방향(80×80) — 구형 연료 수송선",
+      "genre": "scifi",
+      "role": "5×5 4방향 멀티타일(80×80)",
+      "cellWidth": 80,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "구형 연료 수송선",
+        "5×5",
+        "4방향",
+        "multitile",
+        "single",
+        "연료",
+        "수송",
+        "globe",
+        "tanker"
+      ],
+      "sha256": "71b0b21153481e6a57ccf95d291237cc2d0dedffd3faeda1ee34923bbb9f625a"
+    },
+    {
+      "id": "oprn-multitile-s3b-029-loom-freighter",
+      "textureKey": "tex_oprn_multitile_s3b_029_loom_freighter",
+      "fileName": "$LoomFreighter_6x5.png",
+      "path": "assets/generated/boss-charsets/$LoomFreighter_6x5.png",
+      "label": "초전도선 운반선",
+      "desc": "6×5 4방향(96×80) — 초전도선 운반선",
+      "genre": "scifi",
+      "role": "6×5 4방향 멀티타일(96×80)",
+      "cellWidth": 96,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "초전도선 운반선",
+        "6×5",
+        "4방향",
+        "multitile",
+        "single",
+        "전선",
+        "화물",
+        "loom",
+        "freighter"
+      ],
+      "sha256": "96885ccf637b36a771757af3cea91e40633c8364483bba2bb16b4e197061aa71"
+    },
+    {
+      "id": "oprn-multitile-s3b-030-ark-nursery",
+      "textureKey": "tex_oprn_multitile_s3b_030_ark_nursery",
+      "fileName": "$ArkNursery_5x4.png",
+      "path": "assets/generated/boss-charsets/$ArkNursery_5x4.png",
+      "label": "묘목 보존 수송선",
+      "desc": "5×4 4방향(80×64) — 묘목 보존 수송선",
+      "genre": "scifi",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "묘목 보존 수송선",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "묘목",
+        "보존",
+        "nursery",
+        "ark"
+      ],
+      "sha256": "9f929b67c47b5226039ef25ffe8e8befc48508f1cb8d32713a1718414dc35535"
+    },
+    {
+      "id": "oprn-multitile-s3b-031-ice-tongs",
+      "textureKey": "tex_oprn_multitile_s3b_031_ice_tongs",
+      "fileName": "$IceTongs_7x5.png",
+      "path": "assets/generated/boss-charsets/$IceTongs_7x5.png",
+      "label": "혜성 얼음 예인선",
+      "desc": "7×5 4방향(112×80) — 혜성 얼음 예인선",
+      "genre": "scifi",
+      "role": "7×5 4방향 멀티타일(112×80)",
+      "cellWidth": 112,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "혜성 얼음 예인선",
+        "7×5",
+        "4방향",
+        "multitile",
+        "single",
+        "혜성",
+        "예인",
+        "ice",
+        "tug"
+      ],
+      "sha256": "8566c9a444eca8943a0985fd5a1325418ad3b981ea4f4e8f7feb6362497e3992"
+    },
+    {
+      "id": "oprn-multitile-s3b-032-plumb-laboratory",
+      "textureKey": "tex_oprn_multitile_s3b_032_plumb_laboratory",
+      "fileName": "$PlumbLaboratory_4x5.png",
+      "path": "assets/generated/boss-charsets/$PlumbLaboratory_4x5.png",
+      "label": "중력추 실험선",
+      "desc": "4×5 4방향(64×80) — 중력추 실험선",
+      "genre": "scifi",
+      "role": "4×5 4방향 멀티타일(64×80)",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "중력추 실험선",
+        "4×5",
+        "4방향",
+        "multitile",
+        "single",
+        "중력",
+        "실험",
+        "plumb",
+        "laboratory"
+      ],
+      "sha256": "ca18de9970fd6e4ae8f8c614d57d56aa8a70a344bdc8040d9da54f50dacfc5b0"
+    },
+    {
+      "id": "oprn-multitile-s3b-033-prism-spectrometer",
+      "textureKey": "tex_oprn_multitile_s3b_033_prism_spectrometer",
+      "fileName": "$PrismSpectrometer_6x4.png",
+      "path": "assets/generated/boss-charsets/$PrismSpectrometer_6x4.png",
+      "label": "분광 관측선 색띠",
+      "desc": "6×4 4방향(96×64) — 분광 관측선 색띠",
+      "genre": "scifi",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "분광 관측선 색띠",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "분광",
+        "관측",
+        "spectrum",
+        "prism"
+      ],
+      "sha256": "38765ba9e6dbc94a9236d4ef204ee0b311505107162b5aabd56fa07f551804b6"
+    },
+    {
+      "id": "oprn-multitile-s3b-034-petri-vessel",
+      "textureKey": "tex_oprn_multitile_s3b_034_petri_vessel",
+      "fileName": "$PetriVessel_5x5.png",
+      "path": "assets/generated/boss-charsets/$PetriVessel_5x5.png",
+      "label": "무균 배양 연구선",
+      "desc": "5×5 4방향(80×80) — 무균 배양 연구선",
+      "genre": "scifi",
+      "role": "5×5 4방향 멀티타일(80×80)",
+      "cellWidth": 80,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "무균 배양 연구선",
+        "5×5",
+        "4방향",
+        "multitile",
+        "single",
+        "배양",
+        "연구",
+        "culture",
+        "vessel"
+      ],
+      "sha256": "e23ba0617ed20da5454efa8aa033e8db0be650526ee5dae9da257c491eef1c1a"
+    },
+    {
+      "id": "oprn-multitile-s3b-035-sail-cartographer",
+      "textureKey": "tex_oprn_multitile_s3b_035_sail_cartographer",
+      "fileName": "$SailCartographer_7x5.png",
+      "path": "assets/generated/boss-charsets/$SailCartographer_7x5.png",
+      "label": "광돛 성도 제작선",
+      "desc": "7×5 4방향(112×80) — 광돛 성도 제작선",
+      "genre": "scifi",
+      "role": "7×5 4방향 멀티타일(112×80)",
+      "cellWidth": 112,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "광돛 성도 제작선",
+        "7×5",
+        "4방향",
+        "multitile",
+        "single",
+        "광돛",
+        "측량",
+        "sail",
+        "mapper"
+      ],
+      "sha256": "74e39ef588c3700c8cbaf92031059dab1bfa3514a797e0c6056b005c3861f1e9"
+    },
+    {
+      "id": "oprn-multitile-s3b-036-cathedral-dreadnought",
+      "textureKey": "tex_oprn_multitile_s3b_036_cathedral_dreadnought",
+      "fileName": "$CathedralDreadnought_10x4.png",
+      "path": "assets/generated/boss-charsets/$CathedralDreadnought_10x4.png",
+      "label": "성채 전함 대성당",
+      "desc": "10×4 4방향(160×64) — 성채 전함 대성당",
+      "genre": "scifi",
+      "role": "10×4 4방향 멀티타일(160×64)",
+      "cellWidth": 160,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 10,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "성채 전함 대성당",
+        "10×4",
+        "4방향",
+        "multitile",
+        "single",
+        "성채",
+        "전함",
+        "cathedral",
+        "dreadnought"
+      ],
+      "sha256": "4f318c06832e07204bfba1c8fff6ffbf43bd806fc27a9dde6a2154f87cf3ee72"
+    },
+    {
+      "id": "oprn-multitile-s3b-037-guillotine-dreadnought",
+      "textureKey": "tex_oprn_multitile_s3b_037_guillotine_dreadnought",
+      "fileName": "$GuillotineDreadnought_8x6.png",
+      "path": "assets/generated/boss-charsets/$GuillotineDreadnought_8x6.png",
+      "label": "단두대 결전함",
+      "desc": "8×6 4방향(128×96) — 단두대 결전함",
+      "genre": "scifi",
+      "role": "8×6 4방향 멀티타일(128×96)",
+      "cellWidth": 128,
+      "cellHeight": 96,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 8,
+        "height": 6
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "단두대 결전함",
+        "8×6",
+        "4방향",
+        "multitile",
+        "single",
+        "칼날",
+        "결전함",
+        "blade",
+        "dreadnought"
+      ],
+      "sha256": "f4aa1f04afc845dcf499de68eb639afbc4880c2cae1c5c7bd0523ed2ae2208ec"
+    },
+    {
+      "id": "oprn-multitile-s3b-038-viaduct-freighter",
+      "textureKey": "tex_oprn_multitile_s3b_038_viaduct_freighter",
+      "fileName": "$ViaductFreighter_11x5.png",
+      "path": "assets/generated/boss-charsets/$ViaductFreighter_11x5.png",
+      "label": "교량형 선박 운반함",
+      "desc": "11×5 4방향(176×80) — 교량형 선박 운반함",
+      "genre": "scifi",
+      "role": "11×5 4방향 멀티타일(176×80)",
+      "cellWidth": 176,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 11,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "교량형 선박 운반함",
+        "11×5",
+        "4방향",
+        "multitile",
+        "single",
+        "선박",
+        "운반",
+        "viaduct",
+        "transport"
+      ],
+      "sha256": "ffa6487e0518b90cce89476db0db1c7311438547461e9b755895867843fca082"
+    },
+    {
+      "id": "oprn-multitile-s3b-039-labyrinth-dreadnought",
+      "textureKey": "tex_oprn_multitile_s3b_039_labyrinth_dreadnought",
+      "fileName": "$LabyrinthDreadnought_12x8.png",
+      "path": "assets/generated/boss-charsets/$LabyrinthDreadnought_12x8.png",
+      "label": "미궁 전함 미노스",
+      "desc": "12×8 4방향(192×128) — 미궁 전함 미노스",
+      "genre": "scifi",
+      "role": "12×8 4방향 멀티타일(192×128)",
+      "cellWidth": 192,
+      "cellHeight": 128,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 12,
+        "height": 8
+      },
+      "passRows": 3,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "미궁 전함 미노스",
+        "12×8",
+        "4방향",
+        "multitile",
+        "single",
+        "미궁",
+        "전함",
+        "maze",
+        "flagship"
+      ],
+      "sha256": "53e5f0fe198100be37acfe421b71e344c25fd8826b52ad8683090c2a8b111859"
+    },
+    {
+      "id": "oprn-multitile-s3b-040-polar-observatory",
+      "textureKey": "tex_oprn_multitile_s3b_040_polar_observatory",
+      "fileName": "$PolarObservatory_9x10.png",
+      "path": "assets/generated/boss-charsets/$PolarObservatory_9x10.png",
+      "label": "극축 심우주 천문선",
+      "desc": "9×10 4방향(144×160) — 극축 심우주 천문선",
+      "genre": "scifi",
+      "role": "9×10 4방향 멀티타일(144×160)",
+      "cellWidth": 144,
+      "cellHeight": 160,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 9,
+        "height": 10
+      },
+      "passRows": 4,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "극축 심우주 천문선",
+        "9×10",
+        "4방향",
+        "multitile",
+        "single",
+        "심우주",
+        "천문",
+        "polar",
+        "observatory"
+      ],
+      "sha256": "163bd21f805b15642361119caa10a914b244f6f97041a5a18f3fcc24baad709f"
+    },
+    {
+      "id": "oprn-multitile-s3b-041-umbrella-grazer",
+      "textureKey": "tex_oprn_multitile_s3b_041_umbrella_grazer",
+      "fileName": "$UmbrellaGrazer_2x2.png",
+      "path": "assets/generated/boss-charsets/$UmbrellaGrazer_2x2.png",
+      "label": "우산갓 초식수",
+      "desc": "2×2 4방향(32×32) — 우산갓 초식수",
+      "genre": "scifi",
+      "role": "2×2 4방향 멀티타일(32×32)",
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 2,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "우산갓 초식수",
+        "2×2",
+        "4방향",
+        "multitile",
+        "single",
+        "초식",
+        "우산",
+        "grazer",
+        "canopy"
+      ],
+      "sha256": "60d1a2d8602f7757d87c62e31c9d67a7c136427dcb5a51b3a16738cada763ba6"
+    },
+    {
+      "id": "oprn-multitile-s3b-042-flute-mole",
+      "textureKey": "tex_oprn_multitile_s3b_042_flute_mole",
+      "fileName": "$FluteMole_3x2.png",
+      "path": "assets/generated/boss-charsets/$FluteMole_3x2.png",
+      "label": "피리등 굴짐승",
+      "desc": "3×2 4방향(48×32) — 피리등 굴짐승",
+      "genre": "scifi",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "피리등 굴짐승",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "굴착",
+        "피리",
+        "flute",
+        "mole"
+      ],
+      "sha256": "7e41d51b722ff6e62dcdc9ec3bf4a683884dee64a8aa94a90f373624aed8fdab"
+    },
+    {
+      "id": "oprn-multitile-s3b-043-lantern-stilt",
+      "textureKey": "tex_oprn_multitile_s3b_043_lantern_stilt",
+      "fileName": "$LanternStilt_2x3.png",
+      "path": "assets/generated/boss-charsets/$LanternStilt_2x3.png",
+      "label": "등불 외다리새",
+      "desc": "2×3 4방향(32×48) — 등불 외다리새",
+      "genre": "scifi",
+      "role": "2×3 4방향 멀티타일(32×48)",
+      "cellWidth": 32,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 2,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "등불 외다리새",
+        "2×3",
+        "4방향",
+        "multitile",
+        "single",
+        "외다리",
+        "등불",
+        "lantern",
+        "stilt"
+      ],
+      "sha256": "621de01c75e4559f4324d1b46cfa7af8e6bce2082d9bbac1234052ef892235b8"
+    },
+    {
+      "id": "oprn-multitile-s3b-044-carpet-ray",
+      "textureKey": "tex_oprn_multitile_s3b_044_carpet_ray",
+      "fileName": "$CarpetRay_4x3.png",
+      "path": "assets/generated/boss-charsets/$CarpetRay_4x3.png",
+      "label": "융단 비행가오리",
+      "desc": "4×3 4방향(64×48) — 융단 비행가오리",
+      "genre": "scifi",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "융단 비행가오리",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "비행",
+        "가오리",
+        "carpet",
+        "ray"
+      ],
+      "sha256": "fe4fa951173d9e96bba7b5645f927b60bfcdd4f88c9a66c457422011d237e843"
+    },
+    {
+      "id": "oprn-multitile-s3b-045-kettle-snail",
+      "textureKey": "tex_oprn_multitile_s3b_045_kettle_snail",
+      "fileName": "$KettleSnail_3x3.png",
+      "path": "assets/generated/boss-charsets/$KettleSnail_3x3.png",
+      "label": "주전자 달팽이",
+      "desc": "3×3 4방향(48×48) — 주전자 달팽이",
+      "genre": "scifi",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "주전자 달팽이",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "갑각",
+        "달팽이",
+        "kettle",
+        "snail"
+      ],
+      "sha256": "cf3104af5ce2c44054d9c62429cd733b61ba39422fe75d61f61a6e49643a7c89"
+    },
+    {
+      "id": "oprn-multitile-s3b-046-comb-runner",
+      "textureKey": "tex_oprn_multitile_s3b_046_comb_runner",
+      "fileName": "$CombRunner_4x2.png",
+      "path": "assets/generated/boss-charsets/$CombRunner_4x2.png",
+      "label": "빗살 질주충",
+      "desc": "4×2 4방향(64×32) — 빗살 질주충",
+      "genre": "scifi",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "빗살 질주충",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "빗살",
+        "질주",
+        "comb",
+        "runner"
+      ],
+      "sha256": "6503859d3c95004931452f5be600039d51a984d883be7cfe3f7ef9102aa49803"
+    },
+    {
+      "id": "oprn-multitile-s3b-047-fan-ear-forager",
+      "textureKey": "tex_oprn_multitile_s3b_047_fan_ear_forager",
+      "fileName": "$FanEarForager_3x2.png",
+      "path": "assets/generated/boss-charsets/$FanEarForager_3x2.png",
+      "label": "부채귀 채집수",
+      "desc": "3×2 4방향(48×32) — 부채귀 채집수",
+      "genre": "scifi",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "부채귀 채집수",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "채집",
+        "부채귀",
+        "fan",
+        "forager"
+      ],
+      "sha256": "ccd0fc67e04a3edab49558e9b4cf84f125d2fbbbf4c3b5a322ef56b5db389818"
+    },
+    {
+      "id": "oprn-multitile-s3b-048-knuckle-pod",
+      "textureKey": "tex_oprn_multitile_s3b_048_knuckle_pod",
+      "fileName": "$KnucklePod_3x3.png",
+      "path": "assets/generated/boss-charsets/$KnucklePod_3x3.png",
+      "label": "주먹걸음 씨앗수",
+      "desc": "3×3 4방향(48×48) — 주먹걸음 씨앗수",
+      "genre": "scifi",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "주먹걸음 씨앗수",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "씨앗",
+        "보행",
+        "knuckle",
+        "pod"
+      ],
+      "sha256": "dbfaa7d6064ddcdf6504518d3b3399fdee5ed1678fa872119bbf6da48070b335"
+    },
+    {
+      "id": "oprn-multitile-s3b-049-coil-heron",
+      "textureKey": "tex_oprn_multitile_s3b_049_coil_heron",
+      "fileName": "$CoilHeron_2x3.png",
+      "path": "assets/generated/boss-charsets/$CoilHeron_2x3.png",
+      "label": "용수철 왜가리",
+      "desc": "2×3 4방향(32×48) — 용수철 왜가리",
+      "genre": "scifi",
+      "role": "2×3 4방향 멀티타일(32×48)",
+      "cellWidth": 32,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 2,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "용수철 왜가리",
+        "2×3",
+        "4방향",
+        "multitile",
+        "single",
+        "나선",
+        "조류",
+        "coil",
+        "heron"
+      ],
+      "sha256": "789c19f117e247bbbd4719c0eff1f6af167916c7b07875b7f15867dda809a3d9"
+    },
+    {
+      "id": "oprn-multitile-s3b-050-sieve-whale",
+      "textureKey": "tex_oprn_multitile_s3b_050_sieve_whale",
+      "fileName": "$SieveWhale_5x4.png",
+      "path": "assets/generated/boss-charsets/$SieveWhale_5x4.png",
+      "label": "체수염 부유고래",
+      "desc": "5×4 4방향(80×64) — 체수염 부유고래",
+      "genre": "scifi",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "체수염 부유고래",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "여과",
+        "고래",
+        "sieve",
+        "whale"
+      ],
+      "sha256": "f853c9f63af071c5d863f5b8064dbb3a8afe80d0db7868d843a2ec7f39191bff"
+    },
+    {
+      "id": "oprn-multitile-s3b-051-crown-strider",
+      "textureKey": "tex_oprn_multitile_s3b_051_crown_strider",
+      "fileName": "$CrownStrider_4x5.png",
+      "path": "assets/generated/boss-charsets/$CrownStrider_4x5.png",
+      "label": "왕관목 활보수",
+      "desc": "4×5 4방향(64×80) — 왕관목 활보수",
+      "genre": "scifi",
+      "role": "4×5 4방향 멀티타일(64×80)",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "왕관목 활보수",
+        "4×5",
+        "4방향",
+        "multitile",
+        "single",
+        "왕관",
+        "장경",
+        "crown",
+        "strider"
+      ],
+      "sha256": "7c734c1fbe831a4e8d2c1a4b385a1b1263864903412dddf802c504fb029790ed"
+    },
+    {
+      "id": "oprn-multitile-s3b-052-saddle-toad",
+      "textureKey": "tex_oprn_multitile_s3b_052_saddle_toad",
+      "fileName": "$SaddleToad_6x5.png",
+      "path": "assets/generated/boss-charsets/$SaddleToad_6x5.png",
+      "label": "안장등 늪두꺼비",
+      "desc": "6×5 4방향(96×80) — 안장등 늪두꺼비",
+      "genre": "scifi",
+      "role": "6×5 4방향 멀티타일(96×80)",
+      "cellWidth": 96,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "안장등 늪두꺼비",
+        "6×5",
+        "4방향",
+        "multitile",
+        "single",
+        "늪",
+        "양서류",
+        "saddle",
+        "toad"
+      ],
+      "sha256": "eee6b789ed1ae216d76ca96bea621370dac5f73889bc5c2f1f006560273b7cf5"
+    },
+    {
+      "id": "oprn-multitile-s3b-053-basket-weaver",
+      "textureKey": "tex_oprn_multitile_s3b_053_basket_weaver",
+      "fileName": "$BasketWeaver_5x5.png",
+      "path": "assets/generated/boss-charsets/$BasketWeaver_5x5.png",
+      "label": "바구니 촉수짐승",
+      "desc": "5×5 4방향(80×80) — 바구니 촉수짐승",
+      "genre": "scifi",
+      "role": "5×5 4방향 멀티타일(80×80)",
+      "cellWidth": 80,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "바구니 촉수짐승",
+        "5×5",
+        "4방향",
+        "multitile",
+        "single",
+        "촉수",
+        "둥지",
+        "basket",
+        "weaver"
+      ],
+      "sha256": "03ae6f3eced9879f56a399443dec949609a9d6a4bef95b8d7716859b3d2691da"
+    },
+    {
+      "id": "oprn-multitile-s3b-054-sawfin-leviathan",
+      "textureKey": "tex_oprn_multitile_s3b_054_sawfin_leviathan",
+      "fileName": "$SawfinLeviathan_7x4.png",
+      "path": "assets/generated/boss-charsets/$SawfinLeviathan_7x4.png",
+      "label": "톱지느러미 유영수",
+      "desc": "7×4 4방향(112×64) — 톱지느러미 유영수",
+      "genre": "scifi",
+      "role": "7×4 4방향 멀티타일(112×64)",
+      "cellWidth": 112,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "톱지느러미 유영수",
+        "7×4",
+        "4방향",
+        "multitile",
+        "single",
+        "톱날",
+        "유영",
+        "sawfin",
+        "leviathan"
+      ],
+      "sha256": "f0ec3d27e4cb773b63abb4982d75ba5ae1f22d93ae29d0d60a25cb7af058d624"
+    },
+    {
+      "id": "oprn-multitile-s3b-055-bellows-ram",
+      "textureKey": "tex_oprn_multitile_s3b_055_bellows_ram",
+      "fileName": "$BellowsRam_4x4.png",
+      "path": "assets/generated/boss-charsets/$BellowsRam_4x4.png",
+      "label": "풀무옆구리 돌진수",
+      "desc": "4×4 4방향(64×64) — 풀무옆구리 돌진수",
+      "genre": "scifi",
+      "role": "4×4 4방향 멀티타일(64×64)",
+      "cellWidth": 64,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "풀무옆구리 돌진수",
+        "4×4",
+        "4방향",
+        "multitile",
+        "single",
+        "풀무",
+        "뿔",
+        "bellows",
+        "ram"
+      ],
+      "sha256": "e63ee88c1c1444f6e24de8c6f21522bc91636be62f01c52950c617d3238c4b79"
+    },
+    {
+      "id": "oprn-multitile-s3b-056-mangrove-walker",
+      "textureKey": "tex_oprn_multitile_s3b_056_mangrove_walker",
+      "fileName": "$MangroveWalker_6x5.png",
+      "path": "assets/generated/boss-charsets/$MangroveWalker_6x5.png",
+      "label": "맹그로브 뿌리거수",
+      "desc": "6×5 4방향(96×80) — 맹그로브 뿌리거수",
+      "genre": "scifi",
+      "role": "6×5 4방향 멀티타일(96×80)",
+      "cellWidth": 96,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "맹그로브 뿌리거수",
+        "6×5",
+        "4방향",
+        "multitile",
+        "single",
+        "뿌리",
+        "거수",
+        "mangrove",
+        "walker"
+      ],
+      "sha256": "5a62f67651e0cf233ac51f057ffafe7e7296556d3278eb0059510c0a5d54313d"
+    },
+    {
+      "id": "oprn-multitile-s3b-057-parasol-jelly",
+      "textureKey": "tex_oprn_multitile_s3b_057_parasol_jelly",
+      "fileName": "$ParasolJelly_5x5.png",
+      "path": "assets/generated/boss-charsets/$ParasolJelly_5x5.png",
+      "label": "겹치마 해파리",
+      "desc": "5×5 4방향(80×80) — 겹치마 해파리",
+      "genre": "scifi",
+      "role": "5×5 4방향 멀티타일(80×80)",
+      "cellWidth": 80,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "겹치마 해파리",
+        "5×5",
+        "4방향",
+        "multitile",
+        "single",
+        "겹치마",
+        "해파리",
+        "jelly",
+        "mantle"
+      ],
+      "sha256": "0d2a0d92ec834053ddc24680e938f11f42f4dcd2691ff9839718a7f67dc8c520"
+    },
+    {
+      "id": "oprn-multitile-s3b-058-canyon-tortoise",
+      "textureKey": "tex_oprn_multitile_s3b_058_canyon_tortoise",
+      "fileName": "$CanyonTortoise_10x5.png",
+      "path": "assets/generated/boss-charsets/$CanyonTortoise_10x5.png",
+      "label": "협곡등 거대땅거북",
+      "desc": "10×5 4방향(160×80) — 협곡등 거대땅거북",
+      "genre": "scifi",
+      "role": "10×5 4방향 멀티타일(160×80)",
+      "cellWidth": 160,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 10,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "협곡등 거대땅거북",
+        "10×5",
+        "4방향",
+        "multitile",
+        "single",
+        "협곡",
+        "거북",
+        "canyon",
+        "tortoise"
+      ],
+      "sha256": "dabf417456b97ed4f032e615371968535c05ba955a878b11b1ad6599e49a40ae"
+    },
+    {
+      "id": "oprn-multitile-s3b-059-furnace-colossus",
+      "textureKey": "tex_oprn_multitile_s3b_059_furnace_colossus",
+      "fileName": "$FurnaceColossus_8x9.png",
+      "path": "assets/generated/boss-charsets/$FurnaceColossus_8x9.png",
+      "label": "화산숨 생체거신",
+      "desc": "8×9 4방향(128×144) — 화산숨 생체거신",
+      "genre": "scifi",
+      "role": "8×9 4방향 멀티타일(128×144)",
+      "cellWidth": 128,
+      "cellHeight": 144,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 8,
+        "height": 9
+      },
+      "passRows": 3,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "화산숨 생체거신",
+        "8×9",
+        "4방향",
+        "multitile",
+        "single",
+        "화산",
+        "거신",
+        "furnace",
+        "titan"
+      ],
+      "sha256": "bea479a5d77e668e0cd8ea10f9058b3cf4604100733325c95cf9857803c340ac"
+    },
+    {
+      "id": "oprn-multitile-s3b-060-horizon-devourer",
+      "textureKey": "tex_oprn_multitile_s3b_060_horizon_devourer",
+      "fileName": "$HorizonDevourer_12x11.png",
+      "path": "assets/generated/boss-charsets/$HorizonDevourer_12x11.png",
+      "label": "지평선 포식성 거대환충",
+      "desc": "12×11 4방향(192×176) — 지평선 포식성 거대환충",
+      "genre": "scifi",
+      "role": "12×11 4방향 멀티타일(192×176)",
+      "cellWidth": 192,
+      "cellHeight": 176,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 12,
+        "height": 11
+      },
+      "passRows": 4,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "지평선 포식성 거대환충",
+        "12×11",
+        "4방향",
+        "multitile",
+        "single",
+        "환충",
+        "포식",
+        "torus",
+        "devourer"
+      ],
+      "sha256": "260a57609ca4237d529b2a6cda1dbc3f9d60f934399c86155dab2e32f52b76ed"
     }
   ]
 }
