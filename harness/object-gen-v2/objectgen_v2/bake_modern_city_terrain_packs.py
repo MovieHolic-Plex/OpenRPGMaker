@@ -30,7 +30,12 @@ from .terrain_packs import (
     verify_terrain_pack_dir,
 )
 from .terrain_pack_biomes import BIOME_PACK_SPECS, PACK_E_BIOMES
-from .terrain_pack_cliffs import CLIFF_PACK_SPECS, CLIFF_TILE_NAMES, PACK_C_CLIFFS
+from .terrain_pack_cliffs import (
+    CLIFF_PACK_SPECS,
+    CLIFF_TILE_NAMES,
+    CLIFF_VARIANT_TILE_NAMES,
+    PACK_C_CLIFFS,
+)
 from .terrain_pack_fences import FENCE_PACK_SPECS, PACK_B_FENCES
 from .terrain_pack_props import PACK_F_PROPS, PROP_PACK_SPECS
 from .terrain_pack_tracks import PACK_D_TRACKS, TRACK_PACK_SPECS
@@ -459,6 +464,103 @@ def bake_terrain_packs_a_d(*, dry: bool = False) -> dict[str, Any]:
                 "growthAxis": "horizontal",
             },
         })
+
+        # Additive 48x32 3-variant non-repeating cliff extension (Astra v3)
+        cdir = REPO_ROOT / PACK_C_CLIFFS.default_out_rel / slug
+        if all((cdir / f"{vname}.png").is_file() for vname in CLIFF_VARIANT_TILE_NAMES):
+            vtmap: dict[str, int] = {}
+            variant_tids: list[int] = []
+            for vname in CLIFF_VARIANT_TILE_NAMES:
+                vp = cdir / f"{vname}.png"
+                vim = Image.open(vp).convert("RGBA")
+                if vim.size != (T, T):
+                    raise RuntimeError(f"{vp}: expected 16x16, got {vim.size}")
+                vpkey = f"mc:cliff:{slug}:{vname}"
+                if vname.startswith("rim_"):
+                    base_rim = "rim_n" if vname.startswith("rim_n") else "rim_s"
+                    vmobj = {
+                        "label": f"{cname} 상단 테두리 변주 ({vname})",
+                        "description": desc,
+                        "role": "edge",
+                        "passage": "passable",
+                        "defaultLayer": "lower",
+                        "tags": ctags,
+                        "source": "bundled-default",
+                        "confidence": "high",
+                        "repeatability": "repeat",
+                    }
+                    vtid = alloc_slot(vpkey, vim, vmobj, _rim_passability(base_rim), "lower")
+                else:
+                    vmobj = {
+                        "label": f"{cname} 48×32 절벽면 변주 ({vname})",
+                        "description": desc,
+                        "role": "edge",
+                        "passage": "solid",
+                        "defaultLayer": "lower",
+                        "tags": ctags,
+                        "source": "bundled-default",
+                        "confidence": "high",
+                        "repeatability": "repeat",
+                    }
+                    vtid = alloc_slot(vpkey, vim, vmobj, BLOCK, "lower")
+                vtmap[vname] = vtid
+                variant_tids.append(vtid)
+
+            new_groups.append({
+                "id": f"{cg_id}-variants",
+                "name": f"{cname} · 48×32 변주",
+                "role": "edge",
+                "defaultLayer": "lower",
+                "layerHome": "lower",
+                "tileIds": variant_tids,
+                "description": f"{cname} 16px 반복을 없애는 48×32 연속 3변주 절벽면(m1/m2)·림(n1/s1) 변주 타일.",
+                "placementRules": "긴 절벽을 칠 때 face_top/bot_m 과 m1·m2 를 번갈아 섞어 16px 도장 반복을 제거한다.",
+                "source": "bundled-default",
+                "confidence": "high",
+            })
+            new_kits.append({
+                "id": f"mc-cliff-{slug}-facade-wide",
+                "kind": "section",
+                "name": f"{cname} 무반복 절벽면 (5×2)",
+                "width": 5,
+                "height": 2,
+                "tileSize": T,
+                "rows": [
+                    {
+                        "tiles": [
+                            tmap["face_top_l"],
+                            tmap["face_top_m"],
+                            vtmap["face_top_m1"],
+                            vtmap["face_top_m2"],
+                            tmap["face_top_r"],
+                        ],
+                        "upperTiles": [-1, -1, -1, -1, -1],
+                    },
+                    {
+                        "tiles": [
+                            tmap["face_bot_l"],
+                            tmap["face_bot_m"],
+                            vtmap["face_bot_m1"],
+                            vtmap["face_bot_m2"],
+                            tmap["face_bot_r"],
+                        ],
+                        "upperTiles": [-1, -1, -1, -1, -1],
+                    },
+                ],
+                "learnedFrom": "db-authored",
+                "ai": {
+                    "description": f"{cname}({spec['en']}) 48×32 연속 3변주(m0·m1·m2) 무반복 절벽 단면(5×2).",
+                    "placementRules": "1층(lower). 긴 고지대 남쪽 끝에 배치하면 16px 도장 반복 없이 자연스러운 암벽/옹벽이 이어진다.",
+                    "tags": list(dict.fromkeys(ctags + ["무반복", "3변주", "wide-cliff"])),
+                    "role": "edge",
+                    "repeatability": "repeat",
+                    "layerHome": "lower",
+                    "themes": ["현대 도시"],
+                    "origin": "ai",
+                    "confidence": "high",
+                    "growthAxis": "horizontal",
+                },
+            })
 
     # ── Pack D: 6 Rail, Drain & Conduit Tracks (4-way 16-mask upper-layer walkable) ──
     for spec in TRACK_PACK_SPECS:

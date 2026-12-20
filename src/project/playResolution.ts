@@ -1,9 +1,18 @@
 import type { PlayResolution, Project, SystemRecords } from "@/project/types";
 
+/** 옛 프로젝트(playResolution 생략)의 호환 폴백 해상도(320×240). */
 export const DEFAULT_PLAY_RESOLUTION: Readonly<PlayResolution> = Object.freeze({
   width: 320,
   height: 240,
 });
+
+/** 새 프로젝트 기본 논리 해상도(1280×720, 16:9 HD)와 기본 카메라 배율(3배 = 26.7×15타일 시야). */
+export const NEW_PROJECT_DEFAULT_PLAY_RESOLUTION: Readonly<PlayResolution> = Object.freeze({
+  width: 1280,
+  height: 720,
+});
+
+export const NEW_PROJECT_DEFAULT_CAMERA_ZOOM = 3;
 
 /** 전신 양쪽 스탠딩(dual-fullbody-veil) 대화창 프리셋의 기본 고해상도 논리 화면(1024×768, 4:3)과 카메라 배율(3.2배 = 20×15타일 시야 유지). */
 export const HIGH_RES_FULLBODY_PLAY_RESOLUTION: Readonly<PlayResolution> = Object.freeze({
@@ -137,27 +146,34 @@ export function analyzePlayResolution(
   resolution: Readonly<PlayResolution>,
   maps: Project["maps"],
   referenceTileSize: number = PLAY_RESOLUTION_REFERENCE_TILE_SIZE,
+  cameraZoom = 1,
 ): PlayResolutionAnalysis {
   const tileSize = Number.isFinite(referenceTileSize) && referenceTileSize > 0
     ? referenceTileSize
     : PLAY_RESOLUTION_REFERENCE_TILE_SIZE;
+  const zoom = Number.isFinite(cameraZoom) && cameraZoom > 0 ? cameraZoom : 1;
+  const effectiveTileSize = tileSize * zoom;
   const divisor = greatestCommonDivisor(resolution.width, resolution.height);
   const incompatibleMaps = Object.values(maps)
     .filter((map) => {
       const mapTileSize = Number.isFinite(map.tileSize) && map.tileSize > 0 ? map.tileSize : tileSize;
-      return map.width * mapTileSize < resolution.width || map.height * mapTileSize < resolution.height;
+      const mapZoom = Number.isFinite(map.cameraZoom) && (map.cameraZoom ?? 0) > 0 ? (map.cameraZoom as number) : zoom;
+      return map.width * mapTileSize * mapZoom < resolution.width || map.height * mapTileSize * mapZoom < resolution.height;
     })
     .map((map) => ({ id: map.id, name: map.name, width: map.width, height: map.height }));
+
+  const tileColumns = resolution.width / effectiveTileSize;
+  const tileRows = resolution.height / effectiveTileSize;
 
   return {
     aspectWidth: resolution.width / divisor,
     aspectHeight: resolution.height / divisor,
-    tileColumns: resolution.width / tileSize,
-    tileRows: resolution.height / tileSize,
-    minMapWidth: Math.ceil(resolution.width / tileSize),
-    minMapHeight: Math.ceil(resolution.height / tileSize),
-    partialTileX: resolution.width % tileSize !== 0,
-    partialTileY: resolution.height % tileSize !== 0,
+    tileColumns,
+    tileRows,
+    minMapWidth: Math.ceil(tileColumns),
+    minMapHeight: Math.ceil(tileRows),
+    partialTileX: Math.abs(tileColumns - Math.round(tileColumns)) > 1e-6,
+    partialTileY: Math.abs(tileRows - Math.round(tileRows)) > 1e-6,
     incompatibleMaps,
   };
 }

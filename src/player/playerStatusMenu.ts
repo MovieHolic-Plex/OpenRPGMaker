@@ -97,7 +97,13 @@ export function renderPlayerStatusMenu(options: PlayerStatusMenuOptions): HTMLEl
   // 글자·레일이 원래 크기 그대로라 1280×720 에서 10px 남짓으로 눌렸다(2026-10-25 S6 club-festival). 정수배로 키워 같은 배치를 그린다.
   const stageRes = options.stageResolution ?? resolvePlayResolution(options.project.system);
   const zoom = statusMenuZoom(stageRes);
-  if (!emerald && zoom > 1) {
+  if (emerald && (stageRes.width > 480 || stageRes.height > 320)) {
+    const emeraldScale = Math.max(1, Math.floor(Math.min(stageRes.width / 480, stageRes.height / 320)));
+    panel.dataset.emeraldMenuScale = String(emeraldScale);
+    panel.style.setProperty("--emerald-menu-scale", String(emeraldScale));
+    panel.style.setProperty("--emerald-menu-offset-x", `${Math.max(0, Math.floor((stageRes.width - 480 * emeraldScale) / 2))}px`);
+    panel.style.setProperty("--emerald-menu-offset-y", `${Math.max(0, Math.floor((stageRes.height - 320 * emeraldScale) / 2))}px`);
+  } else if (!emerald && zoom > 1) {
     panel.dataset.menuZoom = String(zoom);
     panel.style.setProperty("--status-menu-zoom", String(zoom));
   }

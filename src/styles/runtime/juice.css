@@ -452,6 +452,69 @@
   font-weight: 500;
 }
 
+/* 맵 전환 시 자동 표시되는 좌상단 지역명 표지판(포켓몬/탐험 RPG 공용) */
+.oprn-auto-loc-banner {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 43;
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0;
+  max-width: 68%;
+  pointer-events: none;
+  background: rgb(15 23 42 / 0.88);
+  border: 1.5px solid rgb(226 232 240 / 0.4);
+  border-radius: 5px;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 0.42);
+  overflow: hidden;
+  animation: oprn-auto-loc-in 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: opacity 260ms ease, transform 260ms ease;
+}
+.oprn-auto-loc-banner.is-leaving {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+/* 전투·컷신·메뉴 오버레이가 열리면 떠 있던 자동 지역명 표지판을 즉시 숨겨 겹침을 방지한다. */
+.play-viewport:has([data-testid="battle-scene"], [data-testid="cinematic-sequence"], [data-testid="status-menu"]) .oprn-auto-loc-banner {
+  display: none;
+}
+@keyframes oprn-auto-loc-in {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.oprn-auto-loc-accent {
+  width: 5px;
+  flex: none;
+  background: #48b888;
+}
+.oprn-auto-loc-banner[data-location-kind="route"] .oprn-auto-loc-accent { background: #68c858; }
+.oprn-auto-loc-banner[data-location-kind="dungeon"] .oprn-auto-loc-accent { background: #d89038; }
+.oprn-auto-loc-banner[data-location-kind="league"] .oprn-auto-loc-accent { background: #e8b830; }
+.oprn-auto-loc-body {
+  display: grid;
+  gap: 1px;
+  padding: 5px 11px 6px 9px;
+}
+.oprn-auto-loc-kicker {
+  font-family: var(--font-ui);
+  font-size: 7.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: rgb(186 230 253 / 0.86);
+  line-height: 1.1;
+}
+.oprn-auto-loc-title {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 800;
+  color: rgb(248 250 252);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .oprn-exp-impact-flash {
   inset: 0;
   opacity: 0.78;

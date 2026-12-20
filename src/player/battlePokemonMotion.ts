@@ -1,7 +1,15 @@
 import type { BattleActionBeat } from "@/player/battleActionBeats";
 import { battlerSpriteNode, findBattlerNode } from "@/player/battleFieldDom";
-import { spriteEmitPoint, type PokemonMoveMotion } from "@/battle/pokemonMoveMotion";
+import {
+  getLatestPokemonImpactAnimKey,
+  pokemonImpactAnimKeyForColor,
+  spriteEmitPoint,
+  type PokemonMoveMotion,
+  type ScarloxyBattleAnimKey,
+} from "@/battle/pokemonMoveMotion";
 import { playBattleSample, preloadBattleSamples } from "@/player/battleSeSamples";
+import { resolveAssetResourceUrl } from "@/assets/generatedAssetResourceResolver";
+import { store } from "@/project/store";
 
 /**
  * 포켓몬 스킨 기술 안무 (2026-10-02).
@@ -29,6 +37,8 @@ export interface PokemonMoveContext {
   readonly fromBelow: boolean;
   /** 같은 행동의 엔트리를 묶는 번호 — 범위기의 필드 흔들림을 한 번만 */
   readonly actionId?: number;
+  /** 선택적 속성/픽셀 타격 이펙트 키 오버라이드 */
+  readonly impactAnimKey?: ScarloxyBattleAnimKey;
 }
 
 type Vec = { readonly x: number; readonly y: number };
@@ -46,6 +56,8 @@ interface Pose {
 export interface PokemonHit {
   readonly power: number;
   readonly critical: boolean;
+  /** 상성 배율(2× / 4× 초효과 시 +40ms 히트스톱 및 1.03× 카메라 펀치). */
+  readonly effectiveness?: number;
 }
 
 /** 피해 → 세기(0.15..1). 급소는 최소 0.8. 안무와 타격음(battleSfx.playBattleImpactLayer)이 같은 값을 쓴다. */
@@ -500,6 +512,25 @@ function impactBurst(field: HTMLElement, at: Vec, color: string, hit: PokemonHit
     { transform: `rotate(${spin}deg)`, opacity: 1 },
     { transform: `rotate(${spin}deg)`, opacity: 0 },
   ], { duration: 8 * GBA_FRAME_MS, easing: "steps(1, end)" });
+
+  // GBA 포켓몬 스타일 픽셀 속성 스파크 파편(8방위 정수 2px 격자 입자): 물리·속성 타격마다 즉각 손맛 강화
+  const sparkCount = hit.critical ? 10 : 8;
+  const radius = (hit.critical ? 34 : 26) + Math.round(hit.power * 10);
+  for (let i = 0; i < sparkCount; i += 1) {
+    const ang = (Math.PI * 2 * i) / sparkCount + (i % 2 === 0 ? 0.14 : -0.14);
+    const dx = Math.round((Math.cos(ang) * radius) / 2) * 2;
+    const dy = Math.round((Math.sin(ang) * radius) / 2) * 2;
+    const spark = document.createElement("span");
+    const sz = i % 2 === 0 ? 6 : 4;
+    const col = i % 3 === 0 ? "#ffffff" : (i % 3 === 1 ? rim : "#ffe058");
+    spark.style.cssText = `position:absolute;left:${Math.round(at.x - sz / 2)}px;top:${Math.round(at.y - sz / 2)}px;width:${sz}px;height:${sz}px;background:${col};box-shadow:0 0 0 2px #241c34;pointer-events:none;z-index:26;`;
+    field.append(spark);
+    play(spark, [
+      { transform: "translate(0px, 0px) scale(1)", opacity: 1 },
+      { transform: `translate(${Math.round(dx * 0.6)}px, ${Math.round(dy * 0.6)}px) scale(1)`, opacity: 1, offset: 0.55 },
+      { transform: `translate(${dx}px, ${dy}px) scale(0.5)`, opacity: 0 },
+    ], { duration: 14 * GBA_FRAME_MS, easing: "steps(4, end)" });
+  }
 }
 
 /** 착탄 정지 비트 — 접촉 자리에서 찌그러졌다 펴진다. 앞 비트에 돌진이 없었으면(예고 0) 여기서 짧게 덮친다. */
@@ -554,10 +585,71 @@ function returnHome(user: HTMLElement, durationMs: number): void {
 
 // ---- 맞는 쪽 ----------------------------------------------------------------
 
+const scarloxySheetStatus = new Map<string, "ok" | "fail">();
+
+/** Scarloxy 4프레임(384×96) 타입별 픽셀 타격 이펙트 시트 오버레이. 시트가 없거나 실패하면 CSS 픽셀 버스트 폴백. */
+function spawnPixelImpactSprite(
+  field: HTMLElement,
+  at: Vec,
+  animKey: ScarloxyBattleAnimKey,
+  hit: PokemonHit,
+  superEffective: boolean,
+): boolean {
+  const resourceId = `scarloxy-battle-anim-${animKey}`;
+  const url = resolveAssetResourceUrl(resourceId, { project: store.getCurrent() });
+  if (!url) return false;
+  if (scarloxySheetStatus.get(url) === "fail") return false;
+  if (!scarloxySheetStatus.has(url) && typeof Image !== "undefined") {
+    const probe = new Image();
+    probe.onload = () => scarloxySheetStatus.set(url, "ok");
+    probe.onerror = () => scarloxySheetStatus.set(url, "fail");
+    probe.src = url;
+  }
+  const scaleMult = (hit.effectiveness ?? 1) >= 4 ? 1.25 : superEffective ? 1.15 : hit.critical ? 1.1 : 1;
+  const size = Math.round((96 * scaleMult) / 4) * 4;
+  const node = fx(
+    field,
+    at,
+    `width:${size}px;height:${size}px;margin:${-size / 2}px 0 0 ${-size / 2}px;`
+      + `background:url("${url}") 0% 0% / 400% 100% no-repeat;image-rendering:pixelated;`
+      + `z-index:42;filter:${superEffective ? "drop-shadow(0 0 6px rgba(255,224,96,0.85))" : "drop-shadow(0 2px 0 rgba(20,16,28,0.45))"};`,
+  );
+  node.dataset.pixelImpactAnim = resourceId;
+  play(node, [
+    { backgroundPosition: "0% 0%", opacity: 1, offset: 0, easing: "steps(1, end)" },
+    { backgroundPosition: "33.333% 0%", opacity: 1, offset: 0.25, easing: "steps(1, end)" },
+    { backgroundPosition: "66.667% 0%", opacity: 1, offset: 0.5, easing: "steps(1, end)" },
+    { backgroundPosition: "100% 0%", opacity: 1, offset: 0.75, easing: "steps(1, end)" },
+    { backgroundPosition: "100% 0%", opacity: 0, offset: 1 },
+  ], { duration: superEffective ? 280 : 240, easing: "linear" });
+  return true;
+}
+
+/** 초효과(2×/4×) 착탄 시 무대 1.03× 카메라 펀치. */
+function superEffectiveCameraPunch(field: HTMLElement, quadEffective: boolean): void {
+  if (typeof field.animate !== "function") return;
+  const peak = quadEffective ? 1.04 : 1.03;
+  field.animate([
+    { transform: "scale(1)" },
+    { transform: `scale(${peak})`, offset: 0.24 },
+    { transform: "scale(0.995)", offset: 0.68 },
+    { transform: "scale(1)" },
+  ], { duration: 190, easing: "cubic-bezier(0.2, 0.85, 0.3, 1)" });
+}
+
 /** 착탄 — 맞은 쪽이 제자리에서 떨고 착탄 별이 뜬다(포켓몬 3세대 기술 연출의 접촉 순간). 피해 순간(깜빡임·HP)은 뒤에 따로 온다.
  *  방향은 approach 를 시작할 때 제자리에서 잰 값을 쓴다 — 착탄 순간의 공격자 그림은 상대 몸 안까지 들어와 있어서
  *  지금 위치로 재면 별 자리가 공격자 쪽으로 뒤집혔다(2026-10-02 녹화). */
-function pushTarget(field: HTMLElement, target: HTMLElement, attacker: HTMLElement | null, motion: PokemonMoveMotion, fromBelow: boolean, color: string, hit: PokemonHit): void {
+function pushTarget(
+  field: HTMLElement,
+  target: HTMLElement,
+  attacker: HTMLElement | null,
+  motion: PokemonMoveMotion,
+  fromBelow: boolean,
+  color: string,
+  hit: PokemonHit,
+  animKey: ScarloxyBattleAnimKey,
+): void {
   const sprite = battlerSpriteNode(target);
   let unit = attacker ? poses.get(attacker)?.unit : undefined;
   if (!unit || motion === "area") {
@@ -578,23 +670,36 @@ function pushTarget(field: HTMLElement, target: HTMLElement, attacker: HTMLEleme
     }
   }
   prepare(sprite);
+  const eff = hit.effectiveness ?? 1;
+  const superEffective = eff >= 2;
+  const extraHitstopMs = superEffective ? 40 : 0;
+  // 초효과(2×/4×) 착탄: +40ms 히트스톱 정지 플래시 + 1.03× 카메라 펀치
+  if (superEffective) {
+    superEffectiveCameraPunch(field, eff >= 4);
+    sprite.animate([
+      { filter: "brightness(2.2) saturate(0.4)" },
+      { filter: "brightness(1.35) saturate(1.2)", offset: 0.65 },
+      { filter: "none" },
+    ], { duration: 110 + extraHitstopMs, easing: "steps(3, end)" });
+  }
   // 맞는 쪽은 밀리지 않고 **제자리에서 좌우로 떤다** — 3세대 AnimTask_ShakeTargetBasedOnMovePowerOrDmg: 2프레임마다
   // +⌈a/2⌉ / −⌊a/2⌋ 를 오가고, 진폭 a 는 피해에 비례(피해/12, 1~16 GBA px). 몸통박치기(AnimTask_ShakeMon 3,0,6,1)는 12프레임.
-  // 예전엔 흰 번쩍임·밀림·카메라 킥·용수철 복귀였다 — 「맞은 게 아니라 피한 것」으로 읽혔다(2026-10-02 사용자 리뷰).
-  const ampGba = Math.min(16, Math.max(1, Math.round(1 + hit.power * 7 + (hit.critical ? 2 : 0))));
+  const ampGba = Math.min(16, Math.max(1, Math.round(1 + hit.power * 7 + (hit.critical ? 2 : 0) + (superEffective ? 2 : 0))));
   const amp = ampGba * GBA_TO_LOCAL;
   const right = Math.round((amp / 2) * 10) / 10;
   const left = -Math.round((amp - right) * 10) / 10;
-  const shakes = 6;
+  const shakes = superEffective ? 7 : 6;
   const frames: Keyframe[] = [];
   for (let i = 0; i < shakes; i += 1) frames.push({ translate: `${i % 2 === 0 ? right : left}px 0px`, offset: i / (shakes + 1), easing: "steps(1, end)" });
   frames.push({ translate: "0px 0px", offset: shakes / (shakes + 1) }, { translate: "0px 0px", offset: 1 });
-  sprite.animate(frames, { duration: (shakes + 1) * 2 * GBA_FRAME_MS, easing: "linear" });
+  sprite.animate(frames, { duration: (shakes + 1) * 2 * GBA_FRAME_MS, delay: extraHitstopMs, easing: "linear" });
   // 착탄 자리 — 접촉은 맞는 쪽 몸의 공격자 쪽 가장자리, 나머지는 몸 가운데
   const rect = restRectSnapshot(sprite);
   const c = center(rect);
   const edge = motion === "contact" && attacker ? Math.min(rect.width, rect.height) * 0.28 : 0;
   const at = fieldPoint(field, { x: c.x - unit.x * edge, y: c.y - unit.y * edge });
+  // 타입별 Scarloxy 픽셀 애니메이션 스프라이트 오버레이 + CSS 픽셀 버스트 폴백/보강
+  spawnPixelImpactSprite(field, at, animKey, hit, superEffective);
   impactBurst(field, at, color, hit);
 }
 
@@ -647,8 +752,16 @@ export function pokemonActionMotion(field: HTMLElement, beat: BattleActionBeat |
       if (other) aura(field, other, "status", color, Math.max(D, CALL_MS * 0.45));
     } else if (other) dash(user, other, D, lungeMs);
   } else if (beat.kind === "impact") {
+    const resolvedHit: PokemonHit = {
+      ...hit,
+      ...(hit.effectiveness === undefined && beat.feedback?.effectiveness !== undefined
+        ? { effectiveness: beat.feedback.effectiveness }
+        : {}),
+    };
+    const animKey: ScarloxyBattleAnimKey = move.impactAnimKey
+      ?? (color.toLowerCase() !== "#ffffff" ? pokemonImpactAnimKeyForColor(color, motion) : getLatestPokemonImpactAnimKey());
     if (user && other && beat.userMotion === "lunge" && motion === "contact") holdContact(user, other, beat.durationMs);
-    if (target && beat.targetMotion === "knockback") pushTarget(field, target, user, motion, move.fromBelow, color, hit);
+    if (target && beat.targetMotion === "knockback") pushTarget(field, target, user, motion, move.fromBelow, color, resolvedHit, animKey);
   } else if (beat.kind === "recover") {
     if (user) returnHome(user, beat.durationMs);
   }

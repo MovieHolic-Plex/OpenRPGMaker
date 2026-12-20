@@ -6,14 +6,12 @@ import { createBlankMap } from "@/project/defaults/defaultMaps";
 import { DEFAULT_TILESET_ID } from "@/project/defaults/constants";
 import { shapeAllAutotileGroupsAround } from "@/project/defaults/autotileEngine";
 import { WORLDMAP_AUTHORING_ID } from "@/project/defaults/worldmapAuthoring";
-import { WORLDMAP_SELECTED_ICONS, WORLDMAP_SELECTED_ID } from "@/project/defaults/worldmapSelected";
 import { appendToTree } from "@/project/mapTree";
 import { worldMapDefaultBgm } from "@/assets/worldmapBgmAssets";
 import { EXTRA_LAYER_KEYS } from "@/project/mapLayers";
 import { canMove } from "@/project/collision";
-import { stampSelectedWorldmapIcon } from "@/project/worldmapIconStamp";
 import { genId } from "@/util/id";
-import type { AutotileGroup, GameEvent, GameMap, MapId, Project, TilesetDef } from "@/project/types";
+import type { AutotileGroup, GameEvent, GameMap, MapId, Project, StructureKitDef, TilesetDef } from "@/project/types";
 
 export const AUTHORED_WORLD_WIDTH = 64;
 export const AUTHORED_WORLD_HEIGHT = 48;
@@ -217,7 +215,7 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
   ensureBundledTilesets(project);
   const tileset = project.tilesets[WORLDMAP_AUTHORING_ID];
   if (!tileset) throw new Error("월드맵 연결 붓 타일셋이 없다.");
-  if (tileset.tileSize !== 16 || !project.tilesets[WORLDMAP_SELECTED_ID]) throw new Error("16px 월드맵 연결 붓과 아이콘 타일셋이 필요하다.");
+  if (tileset.tileSize !== 16) throw new Error("16px 월드맵 연결 붓 타일셋이 필요하다.");
   const seed = options.seed ?? 11;
   const width = AUTHORED_WORLD_WIDTH, height = AUTHORED_WORLD_HEIGHT;
   const map = createBlankMap(options.name?.trim() || "세계", width, height, WORLDMAP_AUTHORING_ID, 16, tileset);
@@ -908,15 +906,15 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
     if (tile !== undefined) map.lowerTiles[y * width + x] = tile;
   }
 
-  const iconsFor = (role: string) => {
-    const icons = WORLDMAP_SELECTED_ICONS.filter((icon) => icon.theme === "fantasy" && icon.role === role);
-    if (!icons.length) throw new Error(`판타지 ${role} 아이콘이 없다.`);
-    return icons;
+  const v2Kit = (kitId: string): StructureKitDef => {
+    const kit = (tileset.structureKits ?? []).find((k) => k.id === kitId);
+    if (!kit) throw new Error(`월드맵 v2 거점 키트가 없다: ${kitId}`);
+    return kit;
   };
-  const townIcons = iconsFor("large_town");
-  const caveIcons = iconsFor("cave");
-  const townSize = townIcons[0]!;
-  const caveSize = caveIcons[0]!;
+  const townIcon = v2Kit("wmi-v2-v2-meadow-village");
+  const caveIcon = v2Kit("wmi-v2-v2-dungeon-cave");
+  const townSize = townIcon;
+  const caveSize = caveIcon;
   let townAnchor: { x: number; y: number } | undefined;
   const clear = (x: number, y: number, w: number, h: number, biome?: Biome) => {
     for (let dy = 0; dy < h; dy++) for (let dx = 0; dx < w; dx++) {
@@ -1005,16 +1003,6 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
     return mountNear(x, y, caveSize.width, caveSize.height) * 20 + (6 - nearestCrest) * 4 + inland;
   }));
   if (!townAt || !caveAt) throw new Error("마을·던전을 놓을 열린 땅이 없다.");
-  // 그림이 딛고 선 땅(시트의 ground)이 놓일 자리와 같아야 한다. 눈 지붕 마을이 풀밭에, 부두 마을이 내륙에 서지 않는다.
-  const pickIcon = (icons: typeof townIcons, at: { x: number; y: number }, salt: number) => {
-    const biome = atBiome(at.x + Math.floor(icons[0]!.width / 2), at.y + icons[0]!.height - 1);
-    const want = biome === "snow" ? "snow" : "land";
-    const matched = icons.filter((icon) => (icon.ground ?? "land") === want);
-    const pool = matched.length ? matched : icons.filter((icon) => icon.ground !== "water");
-    return pool[Math.floor(cellHash(salt, 3, seed) * pool.length)]!;
-  };
-  const townIcon = pickIcon(townIcons, townAt, 1);
-  const caveIcon = pickIcon(caveIcons, caveAt, 2);
 
   const reserved = new Set<number>();
   const hold = (x: number, y: number, w: number, h: number) => {
@@ -1208,10 +1196,20 @@ export function authorWorldMap(project: Project, options: { readonly name?: stri
       if (nx >= 0 && ny >= 0 && nx < width && ny < height) map.upperTiles[ny * width + nx] = -1;
     }
   };
+  const stampV2Landmark = (kit: StructureKitDef, at: { x: number; y: number }) => {
+    kit.rows.forEach((row, dy) => {
+      (row.upperTiles ?? []).forEach((tid, dx) => {
+        if (tid >= 0) map.upperTiles[(at.y + dy) * width + (at.x + dx)] = tid;
+      });
+    });
+    const entrance = { x: at.x + Math.floor(kit.width / 2), y: at.y + kit.height - 1 };
+    const approach = { x: entrance.x, y: at.y + kit.height };
+    return { entrance, approach };
+  };
   clearUpper(townAt, townIcon);
   clearUpper(caveAt, caveIcon);
-  const townPlace = stampSelectedWorldmapIcon(project, map.id, townIcon.id, { x: townAt.x, y: townAt.y });
-  const cavePlace = stampSelectedWorldmapIcon(project, map.id, caveIcon.id, { x: caveAt.x, y: caveAt.y });
+  const townPlace = stampV2Landmark(townIcon, { x: townAt.x, y: townAt.y });
+  const cavePlace = stampV2Landmark(caveIcon, { x: caveAt.x, y: caveAt.y });
 
   const town = linkedRoom(project, "바람마을", "town", "oprn-bgm-world-home", 18, 14);
   const dungeon = linkedRoom(project, "바위굴", "dungeon", "oprn-bgm-world-ruin", 16, 12);

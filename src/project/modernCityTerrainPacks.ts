@@ -188,8 +188,10 @@ export type ModernCliffSetSlug = (typeof MODERN_CLIFF_SET_SLUGS)[number];
 export interface ModernCliffSetDef {
   readonly slug: ModernCliffSetSlug;
   readonly cliffGroupId: string;
+  readonly variantGroupId: `${string}-variants`;
   readonly stairGroupId: string;
   readonly facadeKitId: `mc-cliff-${ModernCliffSetSlug}-facade`;
+  readonly wideFacadeKitId: `mc-cliff-${ModernCliffSetSlug}-facade-wide`;
   readonly stairKitId: `mc-stair-${ModernCliffSetSlug}-section`;
   readonly ko: string;
   readonly en: string;
@@ -197,14 +199,14 @@ export interface ModernCliffSetDef {
 }
 
 export const MODERN_CLIFF_SETS: readonly ModernCliffSetDef[] = [
-  { slug: "urban-retaining", cliffGroupId: "mc:cliff-urban-retaining", stairGroupId: "mc:stair-urban-retaining", facadeKitId: "mc-cliff-urban-retaining-facade", stairKitId: "mc-stair-urban-retaining-section", ko: "도심 콘크리트 옹벽·계단", en: "Urban Concrete Retaining Wall & Stairs", aliases: ["urban-retaining", "retaining-wall", "terrace", "옹벽", "도심옹벽", "콘크리트옹벽", "단차"] },
-  { slug: "overpass-embankment", cliffGroupId: "mc:cliff-overpass", stairGroupId: "mc:stair-overpass", facadeKitId: "mc-cliff-overpass-embankment-facade", stairKitId: "mc-stair-overpass-embankment-section", ko: "지하철·고가 철근 제방·계단", en: "Overpass & Rail Embankment", aliases: ["overpass-embankment", "overpass", "embankment", "제방", "고가제방", "고가도로", "철도제방"] },
-  { slug: "grass-cliff", cliffGroupId: "mc:cliff-grass", stairGroupId: "mc:stair-grass", facadeKitId: "mc-cliff-grass-cliff-facade", stairKitId: "mc-stair-grass-cliff-section", ko: "자연 초원 바위절벽·돌계단", en: "Natural Grass & Rock Cliff", aliases: ["grass-cliff", "cliff", "hill", "plateau", "절벽", "바위절벽", "언덕", "고지대"] },
-  { slug: "badlands-mesa", cliffGroupId: "mc:cliff-badlands", stairGroupId: "mc:stair-badlands", facadeKitId: "mc-cliff-badlands-mesa-facade", stairKitId: "mc-stair-badlands-mesa-section", ko: "배드랜드 적토 협곡·경사로", en: "Badlands Red Canyon Mesa", aliases: ["badlands-mesa", "canyon", "mesa", "badlands-cliff", "협곡", "배드랜드절벽", "메사", "적토절벽"] },
-  { slug: "snow-cliff", cliffGroupId: "mc:cliff-snow", stairGroupId: "mc:stair-snow", facadeKitId: "mc-cliff-snow-cliff-facade", stairKitId: "mc-stair-snow-cliff-section", ko: "설원 빙벽·눈계단", en: "Snowy Alpine Cliff & Ice Wall", aliases: ["snow-cliff", "ice-wall", "빙벽", "눈절벽", "설원절벽", "겨울단차"] },
-  { slug: "volcanic-cliff", cliffGroupId: "mc:cliff-volcanic", stairGroupId: "mc:stair-volcanic", facadeKitId: "mc-cliff-volcanic-cliff-facade", stairKitId: "mc-stair-volcanic-cliff-section", ko: "화산 현무암 단애·계단", en: "Volcanic Basalt Cliff", aliases: ["volcanic-cliff", "basalt-cliff", "화산절벽", "현무암단애", "마왕성절벽"] },
-  { slug: "castle-rampart", cliffGroupId: "mc:cliff-castle", stairGroupId: "mc:stair-castle", facadeKitId: "mc-cliff-castle-rampart-facade", stairKitId: "mc-stair-castle-rampart-section", ko: "중세 석축 성벽 단차·계단", en: "Medieval Stone Rampart & Stairs", aliases: ["castle-rampart", "rampart", "bastion", "석축", "성채단차", "중세석축", "성벽계단"] },
-  { slug: "seawall-quay", cliffGroupId: "mc:cliff-seawall", stairGroupId: "mc:stair-seawall", facadeKitId: "mc-cliff-seawall-quay-facade", stairKitId: "mc-stair-seawall-quay-section", ko: "해안·항구 콘크리트 방파제", en: "Harbor Concrete Seawall & Quay", aliases: ["seawall-quay", "seawall", "quay", "pier-wall", "방파제", "항구옹벽", "부두단차", "선착장계단"] },
+  { slug: "urban-retaining", cliffGroupId: "mc:cliff-urban-retaining", variantGroupId: "mc:cliff-urban-retaining-variants", stairGroupId: "mc:stair-urban-retaining", facadeKitId: "mc-cliff-urban-retaining-facade", wideFacadeKitId: "mc-cliff-urban-retaining-facade-wide", stairKitId: "mc-stair-urban-retaining-section", ko: "도심 콘크리트 옹벽·계단", en: "Urban Concrete Retaining Wall & Stairs", aliases: ["urban-retaining", "retaining-wall", "terrace", "옹벽", "도심옹벽", "콘크리트옹벽", "단차"] },
+  { slug: "overpass-embankment", cliffGroupId: "mc:cliff-overpass", variantGroupId: "mc:cliff-overpass-variants", stairGroupId: "mc:stair-overpass", facadeKitId: "mc-cliff-overpass-embankment-facade", wideFacadeKitId: "mc-cliff-overpass-embankment-facade-wide", stairKitId: "mc-stair-overpass-embankment-section", ko: "지하철·고가 철근 제방·계단", en: "Overpass & Rail Embankment", aliases: ["overpass-embankment", "overpass", "embankment", "제방", "고가제방", "고가도로", "철도제방"] },
+  { slug: "grass-cliff", cliffGroupId: "mc:cliff-grass", variantGroupId: "mc:cliff-grass-variants", stairGroupId: "mc:stair-grass", facadeKitId: "mc-cliff-grass-cliff-facade", wideFacadeKitId: "mc-cliff-grass-cliff-facade-wide", stairKitId: "mc-stair-grass-cliff-section", ko: "자연 초원 바위절벽·돌계단", en: "Natural Grass & Rock Cliff", aliases: ["grass-cliff", "cliff", "hill", "plateau", "절벽", "바위절벽", "언덕", "고지대"] },
+  { slug: "badlands-mesa", cliffGroupId: "mc:cliff-badlands", variantGroupId: "mc:cliff-badlands-variants", stairGroupId: "mc:stair-badlands", facadeKitId: "mc-cliff-badlands-mesa-facade", wideFacadeKitId: "mc-cliff-badlands-mesa-facade-wide", stairKitId: "mc-stair-badlands-mesa-section", ko: "배드랜드 적토 협곡·경사로", en: "Badlands Red Canyon Mesa", aliases: ["badlands-mesa", "canyon", "mesa", "badlands-cliff", "협곡", "배드랜드절벽", "메사", "적토절벽"] },
+  { slug: "snow-cliff", cliffGroupId: "mc:cliff-snow", variantGroupId: "mc:cliff-snow-variants", stairGroupId: "mc:stair-snow", facadeKitId: "mc-cliff-snow-cliff-facade", wideFacadeKitId: "mc-cliff-snow-cliff-facade-wide", stairKitId: "mc-stair-snow-cliff-section", ko: "설원 빙벽·눈계단", en: "Snowy Alpine Cliff & Ice Wall", aliases: ["snow-cliff", "ice-wall", "빙벽", "눈절벽", "설원절벽", "겨울단차"] },
+  { slug: "volcanic-cliff", cliffGroupId: "mc:cliff-volcanic", variantGroupId: "mc:cliff-volcanic-variants", stairGroupId: "mc:stair-volcanic", facadeKitId: "mc-cliff-volcanic-cliff-facade", wideFacadeKitId: "mc-cliff-volcanic-cliff-facade-wide", stairKitId: "mc-stair-volcanic-cliff-section", ko: "화산 현무암 단애·계단", en: "Volcanic Basalt Cliff", aliases: ["volcanic-cliff", "basalt-cliff", "화산절벽", "현무암단애", "마왕성절벽"] },
+  { slug: "castle-rampart", cliffGroupId: "mc:cliff-castle", variantGroupId: "mc:cliff-castle-variants", stairGroupId: "mc:stair-castle", facadeKitId: "mc-cliff-castle-rampart-facade", wideFacadeKitId: "mc-cliff-castle-rampart-facade-wide", stairKitId: "mc-stair-castle-rampart-section", ko: "중세 석축 성벽 단차·계단", en: "Medieval Stone Rampart & Stairs", aliases: ["castle-rampart", "rampart", "bastion", "석축", "성채단차", "중세석축", "성벽계단"] },
+  { slug: "seawall-quay", cliffGroupId: "mc:cliff-seawall", variantGroupId: "mc:cliff-seawall-variants", stairGroupId: "mc:stair-seawall", facadeKitId: "mc-cliff-seawall-quay-facade", wideFacadeKitId: "mc-cliff-seawall-quay-facade-wide", stairKitId: "mc-stair-seawall-quay-section", ko: "해안·항구 콘크리트 방파제", en: "Harbor Concrete Seawall & Quay", aliases: ["seawall-quay", "seawall", "quay", "pier-wall", "방파제", "항구옹벽", "부두단차", "선착장계단"] },
 ];
 
 export const MODERN_TRACK_AUTOTILE_SLUGS = [
@@ -429,6 +431,13 @@ export const resolveModernFenceAutotile = (query: string | undefined): ModernFen
 
 export const resolveModernCliffSet = (query: string | undefined): ModernCliffSetDef | null =>
   resolveByAlias(MODERN_CLIFF_SETS, query);
+
+/** Prefer the 5×2 non-repeating 48×32 cliff facade kit when width >= 5 (default), or fall back to 3×2 compact facade. */
+export const preferredModernCliffFacadeKitId = (
+  def: ModernCliffSetDef,
+  spanTiles = 5,
+): ModernCliffSetDef["wideFacadeKitId"] | ModernCliffSetDef["facadeKitId"] =>
+  spanTiles >= 5 ? def.wideFacadeKitId : def.facadeKitId;
 
 export const resolveModernTrackAutotile = (query: string | undefined): ModernTrackAutotileDef | null =>
   resolveByAlias(MODERN_TRACK_AUTOTILES, query);

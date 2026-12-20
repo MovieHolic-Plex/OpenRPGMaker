@@ -69,7 +69,7 @@ export function placementContentProblems(before: Project, after: Project): Findi
       const lane = by("npc-lane"), exit = by("npc-exit"), counter = by("npc-counter"), object = by("event-object");
       if (lane.length) out.push(tagged("game", "사람 자리", `${where}: ${lane.join(" / ")} — 사람은 차도·선로 한가운데 서서 말하지 않는다. move_event 로 보도·가게 문 앞·벤치 옆·광장으로 옮기고, 배회하는 사람이면 movement 를 fixed 로 바꾸거나 보도 안쪽에 둔다.`));
       if (exit.length) out.push(tagged("game", "길막", `${where}: ${exit.join(" / ")} — 출구로 가는 한 칸 길이 막히면 플레이어가 맵을 못 나간다. move_event 로 길목에서 두세 칸 떨어진 넓은 바닥으로 옮기고, 배회는 fixed 로 바꾼다.`));
-      if (counter.length) out.push(tagged("game", "카운터", `${where}: ${counter.join(" / ")} — 주인은 카운터 «뒤»(카운터 바로 위 칸, 아래를 보게) 선다. move_event 로 카운터 북쪽 칸에 옮기면 플레이어는 카운터 너머로 말을 건다.`));
+      if (counter.length) out.push(tagged("game", "카운터", `${where}: ${counter.join(" / ")} — 주인은 탁자·접수 책상 북쪽 주인 자리(또는 옆에서 걸어 닿는 열린 카운터 안쪽)에 아래를 보게 세운다. 일반 카운터·선반은 너머 대화가 되지 않고 '테이블'·'탁자'·'책상'만 너머 대화가 되므로 도달 가능한 주인 자리로 move_event 한다.`));
       const prop = by("transfer-prop"), bare = by("door-bare"), offArt = by("door-off-art");
       if (prop.length) out.push(tagged("game", "출입구", `${where}: ${prop.join(" / ")} — move_event 로 출입구를 옆 빈 바닥(계단·문 앞 칸)으로 옮기거나 그 물건을 tile_erase 로 걷는다.`, { variant: "misplaced" }));
       if (offArt.length) out.push(tagged("game", "출입구", `${where}: ${offArt.join(" / ")} — 잘못된 출입구는 remove_event 로 정리하고 create_transfer_pair 로 실제 건물 문 칸에 다시 잇는다.`, { variant: "off-art" }));

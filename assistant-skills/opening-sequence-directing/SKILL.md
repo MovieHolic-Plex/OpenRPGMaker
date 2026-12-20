@@ -7,9 +7,9 @@ description: Use when authoring or reviewing openings, title art, CG, animatics,
 
 반복 결함(그림 보행·64색 열화·끊기는 BGM·사분면 배경·소프트락·이중 발동) 방지(`read_assistant_skill({id:"opening-sequence-directing"})`).
 
-## 1. 경로 선택 (5대 핵심 엔진 × 14종 2D 양식 × 60기법)
+## 1. 경로 선택 (6대 연출 패러다임 — 작품마다 다른 호흡·기법을 능동 선택)
 
-`get_opening`·`get_title_screen`·`list_opening_media` 확인 후 **`recommend_opening_engine({genre, setting, mood, stylePreference?})`** 로 게임 장르에 맞는 핵심 오프닝 엔진을 먼저 고르고 `plan_opening` 설계(`get_opening_direction`·`get_animatic_capabilities`·`get_opening_references`, 계획 `shots` 수=`scenes` 수).
+한 가지 기본 패턴(`key-cg → title-card` 반복이나 서양풍 `hd2d-diorama` 일변도)에 갇히지 않는다. `get_opening`·`get_title_screen`·`list_opening_media` 확인 후 **`recommend_opening_engine({genre, setting, mood, stylePreference?})`** 가 제시하는 `approaches`(3~4가지 대안 방식)를 비교해 이 작품의 시대·공간·초반 훅에 가장 어울리는 패러다임을 고른다(`compose_3d_opening`·`compose_opening`·`author_opening_stage`·`make_opening_storybook` 선언형 도구는 `plan_opening` 없이 1회 호출로 조립 가능).
 
 - **3D / 2.5D 프로 오프닝 (`compose_3d_opening`):** 선언형 JSON 1회 호출로 WebGL 프로 오프닝을 조립하고 `preview_opening_animatic`으로 2~3시각 검수한다(실제 게임 맵 보행이 필요하면 `author_opening_stage`와 결합).
   1. **`hd2d-diorama` (HD-2D 디오라마 Pro — 정통 JRPG·판타지·마을/항구 기본 추천):** 실제 OPRN 건물(`church-native`·`brick-native`·`cream-native`·`ochre-native`·`cabin-native`)·나무(`tree-oak`·`birch_tree`)·소품(`bell_post_harbor`·`cart_with_hay` 등)·`FantasyPeople` 배우(`hero_boy`·`hero_girl`·`knight`·`mage` 등) + 페더링 자갈길 + 프레넬 수면 반사 + 실시간 새벽→골든아워 일출 + 원형 보케 DoF.

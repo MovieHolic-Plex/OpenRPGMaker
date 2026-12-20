@@ -1,0 +1,53 @@
+{
+  "schema": "oprn-object-gen-chipset/1",
+  "chipset": "scarloxy_pkmn",
+  "title": "CHIPSET STYLE SHEET (v5 · IMG 3/3) — scarloxy_pkmn",
+  "nonBuildingOnly": true,
+  "styleSheet": "style-sheet.png",
+  "palette": "harness/object-gen-v2/palettes/gba-pokemon.json",
+  "uniqueAnchorColors": 56,
+  "anchors": [
+    {
+      "id": "house-small",
+      "file": "anchors/house-small.png",
+      "width": 80,
+      "height": 80,
+      "pixelSha256": "ff02c5a718ce0bc14d6c3c826b5451536c3087d400d20a66ed44001a52651151"
+    },
+    {
+      "id": "palm",
+      "file": "anchors/palm.png",
+      "width": 32,
+      "height": 48,
+      "pixelSha256": "c21c7181fa1703b6458b7860c46611ac1f81e9a2e6afb9256c912e0b7500fd96"
+    },
+    {
+      "id": "green-tree",
+      "file": "anchors/green-tree.png",
+      "width": 32,
+      "height": 48,
+      "pixelSha256": "5a7150ebd3c77dbbc50a7118f9c71465b61ecd3b2a6f834d1b4c8263d826ec0f"
+    },
+    {
+      "id": "grass-rock-1",
+      "file": "anchors/grass-rock-1.png",
+      "width": 16,
+      "height": 16,
+      "pixelSha256": "0bd186aa0cc151eba3d6cedbc1113380248d4fe3296d48bcf9c7ccd4235d9b11"
+    },
+    {
+      "id": "ruin-pillar",
+      "file": "anchors/ruin-pillar.png",
+      "width": 16,
+      "height": 48,
+      "pixelSha256": "f9913febac3f3a2d0fdb32ac48f306767d24d1fbc3a903bfcffd01957b8c1b7a"
+    },
+    {
+      "id": "counter-wood",
+      "file": "anchors/counter-wood.png",
+      "width": 32,
+      "height": 32,
+      "pixelSha256": "d3fddac2fac9dc7b7e02be71ae160143d50511bbf8723a2f00298539810f8dec"
+    }
+  ]
+}

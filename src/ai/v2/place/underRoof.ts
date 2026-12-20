@@ -9,6 +9,8 @@
 //    걸어 닿는 칸이어야 하고, 옮긴 뒤 못 닿는 이벤트가 늘거나 걸어 닿는 칸이 한 칸보다 많이 줄거나 길이 끊기면 그 자리는 쓰지 않는다.
 import { isPassable } from "@/project/collision";
 import { eventBodyRect } from "@/project/eventFootprintQuery";
+import { pruneSeveredMultiRowUpperTiles, starSortsWithRowOnMap } from "@/project/starPropDepth";
+import { passageMarkForTile } from "@/project/tilesetPassage";
 import type { GameEvent, GameMap, Project } from "@/project/types";
 import { openStartCell } from "@/editor/tools/startOnBuiltMap";
 import { roadCutAt } from "@/editor/tools/roadCutGuard";
@@ -25,6 +27,26 @@ export function coveredCell(project: Project, map: GameMap, x: number, y: number
     const t = m[k]?.[i] ?? -1;
     return t >= 0 && (ts.priority as Record<number, string> | undefined)?.[t] === "upper";
   });
+}
+
+/** 칸 (x,y) 에 실제로 고정 상층(250k)으로 그려져 바로 남쪽 칸(y+1) 인물의 32px 머리를 덮는 ★ 타일이 있는가. */
+export function effectiveOverheadStarAt(project: Project, map: GameMap, x: number, y: number): boolean {
+  if (x < 0 || y < 0 || x >= map.width || y >= map.height) return false;
+  const ts = project.tilesets[map.tilesetId];
+  if (!ts || starSortsWithRowOnMap(map, ts, x, y)) return false;
+  const m = map as unknown as Record<string, ArrayLike<number> | undefined>;
+  const i = y * map.width + x;
+  return ["upperTiles", "upperOverlayTiles"].some((k) => {
+    const t = m[k]?.[i] ?? -1;
+    if (t < 0 || passageMarkForTile(ts, t) !== "star") return false;
+    const tags = ts.tileMeta?.[t]?.tags ?? [];
+    return !tags.some((tag) => /stair|^foot-dy:/i.test(tag) || tag.includes("계단") || tag.includes("사다리"));
+  });
+}
+
+/** 인물의 발 칸(x,y) 또는 머리 칸(x,y-1)이 상층 ★ 오브젝트·지붕·수관에 가려지는가. */
+export function headOrBodyCoveredCell(project: Project, map: GameMap, x: number, y: number): boolean {
+  return coveredCell(project, map, x, y) || (y > 0 && effectiveOverheadStarAt(project, map, x, y - 1));
 }
 
 const isTouchOrAutoTrigger = (trigger: string): boolean => {
@@ -52,16 +74,18 @@ export function stepOutFromUnderRoofs(run: BuildRun): string[] {
   for (const mapId of Object.keys(run.ctx.project.maps)) {
     const project = run.ctx.project;
     const map = project.maps[mapId]!;
+    const pruned = pruneSeveredMultiRowUpperTiles(project.tilesets[map.tilesetId], map);
+    if (pruned > 0) notes.push(`${map.name || mapId}: 반쪽만 남은 고아 상층 기물 ${pruned}칸 정리`);
     // 시작 자리
     const s = project.startPos;
-    if (project.startMapId === mapId && s && coveredCell(project, map, s.x, s.y)) {
+    if (project.startMapId === mapId && s && headOrBodyCoveredCell(project, map, s.x, s.y)) {
       const reach = reachableCells(project, map);
       const area: number[] = [];
-      if (reach) for (let j = 0; j < reach.length; j++) if (reach[j] && !coveredCell(project, map, j % map.width, Math.floor(j / map.width))) area.push(j);
+      if (reach) for (let j = 0; j < reach.length; j++) if (reach[j] && !headOrBodyCoveredCell(project, map, j % map.width, Math.floor(j / map.width))) area.push(j);
       const cell = area.length ? openStartCell(project, map, s, area) : null;
       if (cell) {
         run.ctx.project = { ...project, startPos: { ...s, x: cell.x, y: cell.y } } as Project;
-        notes.push(`시작 칸 (${s.x},${s.y})이 지붕·나무 그림 밑이라 (${cell.x},${cell.y})로`);
+        notes.push(`시작 칸 (${s.x},${s.y})이 지붕·상층 기물 밑이라 (${cell.x},${cell.y})로`);
       }
     }
     // 말 걸기·조사 대상
@@ -69,7 +93,7 @@ export function stepOutFromUnderRoofs(run: BuildRun): string[] {
       const project1 = run.ctx.project;
       const map1 = project1.maps[mapId]!;
       const ev = map1.events.find((e) => e.id === ev0.id);
-      if (!ev || !oneCell(ev) || !talkable(ev) || !shown(ev) || !isPassable(project1, map1, ev.x, ev.y) || !coveredCell(project1, map1, ev.x, ev.y)) continue;
+      if (!ev || !oneCell(ev) || !talkable(ev) || !shown(ev) || !isPassable(project1, map1, ev.x, ev.y) || !headOrBodyCoveredCell(project1, map1, ev.x, ev.y)) continue;
       const reach0 = reachableCells(project1, map1);
       if (!reach0) continue;
       const before = new Set(unreachableEvents(project1, mapId));
@@ -80,7 +104,7 @@ export function stepOutFromUnderRoofs(run: BuildRun): string[] {
       for (let dy = -6; dy <= 6; dy++) for (let dx = -6; dx <= 6; dx++) {
         const x = ev.x + dx, y = ev.y + dy;
         if (x < 1 || y < 1 || x >= map1.width - 1 || y >= map1.height - 1 || taken.has(`${x},${y}`)) continue;
-        if (!reach0[y * map1.width + x] || !isPassable(project1, map1, x, y) || coveredCell(project1, map1, x, y)) continue;
+        if (!reach0[y * map1.width + x] || !isPassable(project1, map1, x, y) || headOrBodyCoveredCell(project1, map1, x, y)) continue;
         spots.push({ x, y, d: Math.abs(dx) + Math.abs(dy) });
       }
       spots.sort((a, b) => a.d - b.d);

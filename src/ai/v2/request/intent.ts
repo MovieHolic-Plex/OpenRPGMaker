@@ -60,12 +60,13 @@ function combatOf(turn: TurnDeclaration): CombatAsk {
   return { mentioned: encounters || foes || boss || !!turn.topics?.includes("battle"), randomEncounters: encounters, grinding: false, encounters, foes, boss };
 }
 
-/** 선언 → 주제(전투 선언이 부르는 주제를 더한다 — 옛 gameTopics 와 같은 짝). */
+/** 선언 → 주제(전투·오프닝 킷 선언이 부르는 주제를 더한다 — 옛 gameTopics 와 같은 짝). */
 function topicsOf(turn: TurnDeclaration, combat: CombatAsk): readonly GameTopic[] {
   const hit = new Set<GameTopic>(turn.topics ?? []);
   if (combat.mentioned) hit.add("battle");
   if (combat.boss) hit.add("boss");
   if (combat.foes) hit.add("fieldEnemy");
+  if (turn.kits?.includes("opening")) hit.add("opening");
   return [...hit];
 }
 

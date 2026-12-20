@@ -74,7 +74,7 @@ export function assessOpeningQuality(opening: CinematicSequence | undefined): Op
   const moving = scenes.filter(isMovingPictureShot);
   const hasStage = !!opening?.stage;
   const movingMs = moving.reduce((sum, s) => sum + Math.max(0, s.durationMs || 0), 0) + (hasStage ? STAGE_NOMINAL_MS : 0);
-  const units = moving.reduce((sum, s) => sum + Math.max(1, s.composition.engine3d?.shots.length ?? 1), 0) + (hasStage ? 1 : 0);
+  const units = moving.reduce((sum, s) => sum + Math.max(1, s.composition.engine3d?.shots.length ?? 1), 0) + (hasStage ? MIN_MOVING_OPENING_SHOTS : 0);
   const hasStoryText = hasStage || scenes.some((s) => (s.narration ?? "").trim().length > 0
     || (s.kind === "animatic" && (
       Boolean(s.composition.engine3d?.shots.some((sh) => (sh.subtitle ?? "").trim().length > 0))
@@ -95,10 +95,12 @@ export function assessOpeningQuality(opening: CinematicSequence | undefined): Op
   };
 }
 
-/** 모델에게 줄 공통 안내 — 화풍은 게임 분위기에 맞춰 고른다(도트 격자를 기본으로 강제하지 않는다). */
+/** 모델에게 줄 공통 안내 — 한 가지 틀에 갇히지 않고 게임 시대·장르·호흡에 맞춰 오프닝 방식을 고른다. */
 export const OPENING_STYLE_GUIDE =
-  "오프닝 화풍은 게임 분위기에 맞춰 고르세요(형식은 판정하지 않고, 움직이는 그림 샷이 충분한지만 봅니다): "
-  + "① 고해상도 일러스트/CG — compose_opening{shots:[key-cg|map-tour|title-card…]} 480×270 풀블리드, Ken Burns 카메라(폴른 스타처럼; 판타지·드라마·로맨스 기본 추천) "
-  + "② 시차 파노라마 — compose_opening 의 day-sky/night-sky/cloud-sea 등 여러 겹 배경이 깊이별로 흐르는 장면(모험·여행의 시작) "
-  + "③ 엔진 무대 — author_opening_stage 로 실제 맵에서 인물이 걷고 말한다(마을 일상·코미디) "
-  + "④ 도트 격자 — create_opening_animatic_shot 384×216 + set_opening_pixel_grid(레트로 8/16비트를 분명히 원할 때만; 64색으로 눌리고 정수배 확대).";
+  "오프닝 연출 방식은 한 가지 고정 공식이 아니라 게임 장르·시대·호흡에 맞춰 고르세요(형식은 강제하지 않으며, 움직이는 장면/무대가 충분한지만 봅니다): "
+  + "① 3D / 2.5D 공간 시네마 — compose_3d_opening(hd2d-diorama 마을·일출 / depth-mesh-25d 2.5D 깊이 변위 CG / ps1-retro-3d 사이버펑크·호러 / pixelated-3d 해양·비공정·스팀펑크 / voxel-baked-ao 동화·부유섬·SRPG) "
+  + "② 2D 60기법 · 백지 자유 합성 — compose_opening(sumi-ink-scroll 무림·조선 / stained-glass·tarot-spread·before-after 다크판타지·시간여행 / tactical-map·long-march 전쟁·원정 / clockwork-gears 스팀펑크 / split-panels·kinetic-beat 액션·추리, 또는 template:'custom' 자유 레이어) "
+  + "③ 여백 에디토리얼 · 애니 리릭 OP — compose_opening(letterbox:0 + cameraFocus + editorialText + titleStyle:'airy-serif', 연애·청춘·감성 드라마) "
+  + "④ 인게임 라이브 맵 무대 — author_opening_stage(실제 맵에서 인물이 걷고 감정 표현·대화한 뒤 즉시 조작 인계; 방탈출·주점·코미디·현장 도입, 또는 앞의 2D/3D 샷과 매치컷 하이브리드) "
+  + "⑤ 넘김형 삽화 그림책 — make_opening_storybook(전설·우화·일기·사건 기록을 플레이어가 한 장씩 넘기며 읽는 도입) "
+  + "⑥ 정통 레트로 도트 격자 — create_opening_animatic_shot 384×216 + set_opening_pixel_grid(8/16비트 콘솔 감성을 의도할 때).";

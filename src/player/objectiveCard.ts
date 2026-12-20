@@ -1,4 +1,5 @@
 import { store } from "@/project/store";
+import { isEmeraldMonsterStyle } from "@/project/emeraldMonsterStyle";
 import { vnExtrasLanguage } from "@/project/vnExtras";
 import { vnUiText } from "@/player/vnExtrasStrings";
 
@@ -69,11 +70,14 @@ export function syncObjectiveCard(
   if (!state.introDone) {
     state.introDone = true;
     state.lastObjective = objective;
+    // GBA 에메랄드 몬스터 수집 스타일에서는 다크모드 웹 조작 바(방향키 이동 · Z 조사 · Esc 메뉴)를 띄우지 않는다.
+    if (isEmeraldMonsterStyle(store.getCurrent())) return;
     show(card, host, objective ? cardText("onboard.objective") : null, objective, controlsText(host), FIRST_MS, nowMs, "intro");
     return;
   }
   if (objective !== state.lastObjective) {
     state.lastObjective = objective;
+    if (isEmeraldMonsterStyle(store.getCurrent())) return;
     // 첫 카드가 떠 있는 동안 목표가 막 정해지면(병렬 이벤트가 한 프레임 늦게) 조작 안내를 지우지 말고 첫 카드에 합친다.
     if (objective && !card.element.hidden && card.element.dataset.kind === "intro") {
       show(card, host, cardText("onboard.objective"), objective, controlsText(host), FIRST_MS, nowMs, "intro");

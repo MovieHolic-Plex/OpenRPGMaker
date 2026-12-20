@@ -3,6 +3,7 @@
 
 import { listAudioResources } from "@/assets/audioResourceCatalog";
 import type { AudioDescriptionSource, AudioResourceProject } from "@/assets/audioResourceCatalog";
+import { createSeIntentBoosts, scoreSeCandidate } from "@/assets/seSearch";
 import { findNpcGraphicMatches } from "@/assets/charsetQuery";
 import { charsetFrameIndex, EASYRPG_BACKDROP_ASSETS } from "@/assets/easyrpgRtp";
 import { listMonsterResources, type MonsterResourceProject } from "@/assets/monsterResourceCatalog";
@@ -87,6 +88,16 @@ export function searchResources(kind: ResourceSearchKind, query: string, options
   // "*" / "all" / "전체"는 브라우징용 전체 목록 — LLM이 후보를 몰라 훑어볼 때 쓴다.
   if (trimmed === "*" || trimmed.toLowerCase() === "all" || trimmed === "전체") {
     return candidates.map((candidate) => ({ ...candidate, score: 1 }));
+  }
+  if (kind === "se") {
+    const intentBoosts = createSeIntentBoosts(trimmed);
+    return candidates
+      .map((candidate) => ({
+        ...candidate,
+        score: scoreSeCandidate(trimmed, candidate, { audioProject: options.audioProject, intentBoosts }),
+      }))
+      .filter((candidate) => candidate.score > 0)
+      .sort((a, b) => b.score - a.score);
   }
   return candidates
     .map((candidate) => ({

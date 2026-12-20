@@ -1,0 +1,746 @@
+/**
+ * 대표 데모 #3 『D-7: 축제의 밤에 고백할게!』 (`festival-heart`) 8개 현대 맵 구성기.
+ *
+ * 비권장/폐기 칩셋을 전혀 쓰지 않고 현행 정식 번들 2종(`modern_campus` + `modern_city`)으로만
+ * 8개 맵을 조립하고, 모든 시작점·문 이동·NPC 앵커를 `isPassable` + BFS 도달성으로 검증한다.
+ *
+ *  - `modern_campus` (4맵):
+ *    1. `fh_campus_plaza` — 한빛고 정문 & 교정 광장 (허브)
+ *    2. `fh_clubroom`     — 축제 기획부실 (아지트 · changeTile 포스터/게시판 장식)
+ *    3. `fh_classroom`    — 2학년 3반 교실 (아침 오프닝 · 민재 팁 · 서류 정리 핫스팟)
+ *    4. `fh_rooftop`      — 학교 옥상 (서도현 기타 리듬 · 한유나 노을 데이트)
+ *  - `modern_city` (4맵):
+ *    5. `fh_downtown`     — 한빛역 앞 번화가 (교정·카페·편의점·강변공원 연결 허브)
+ *    6. `fh_cafe`         — 카페 '블루아워' (라떼아트 알바 · 음료)
+ *    7. `fh_konbini`      — 24시 편의점 '별빛마트' (선물 숍 · 채소라 야간 알바)
+ *    8. `fh_riverpark`    — 한빛 강변 불꽃공원 (changeTile 야시장 부스/등불 · D-DAY 엔딩)
+ */
+import "@/editor/tools/toolRegistry";
+import { runTool } from "@/editor/tools/toolRunner";
+import { isPassable } from "@/project/collision";
+import { campusPaletteFromTileset, composeCampus } from "@/project/campusComposer";
+import { createModernCampusTileset, MODERN_CAMPUS_ID } from "@/project/defaults/modernCampus";
+import { createModernCityTileset, MODERN_CITY_ID } from "@/project/defaults/modernCity";
+import { paintRiversidePromenade } from "@/project/startRoutePaint";
+import type { Command, Dir, EventPageMovement, GameEvent, GameMap, Project, TilesetDef, Trigger } from "@/project/types";
+
+export const FH_MAP = {
+  campusPlaza: "fh_campus_plaza",
+  clubroom: "fh_clubroom",
+  classroom: "fh_classroom",
+  rooftop: "fh_rooftop",
+  downtown: "fh_downtown",
+  cafe: "fh_cafe",
+  konbini: "fh_konbini",
+  riverpark: "fh_riverpark",
+} as const;
+
+export type FestivalHeartMapId = (typeof FH_MAP)[keyof typeof FH_MAP];
+
+export interface GridPoint {
+  readonly x: number;
+  readonly y: number;
+}
+
+export interface TileChangeSpec {
+  readonly mapId: FestivalHeartMapId;
+  readonly layer: "lower" | "upper" | "lower2" | "upper2";
+  readonly x: number;
+  readonly y: number;
+  readonly tile: number;
+}
+
+export interface FestivalHeartMapSpots {
+  readonly classroomStart: GridPoint;
+  readonly classroomExit: GridPoint;
+  readonly classroomDesk: GridPoint;
+  readonly classroomMinjae: GridPoint;
+  readonly classroomYunaEntry: GridPoint;
+
+  readonly clubroomEntry: GridPoint;
+  readonly clubroomExit: GridPoint;
+  readonly clubroomWhiteboard: GridPoint;
+  readonly clubroomYuna: GridPoint;
+  readonly clubroomDohyun: GridPoint;
+  readonly clubroomSora: GridPoint;
+  readonly clubroomMinjae: GridPoint;
+  readonly clubroomPosterChanges: readonly TileChangeSpec[];
+
+  readonly plazaStart: GridPoint;
+  readonly plazaSouthGate: GridPoint;
+  readonly plazaNotice: GridPoint;
+  readonly plazaYuna: GridPoint;
+  readonly plazaDohyun: GridPoint;
+  readonly plazaSora: GridPoint;
+  readonly plazaMinjae: GridPoint;
+
+  readonly rooftopEntry: GridPoint;
+  readonly rooftopExit: GridPoint;
+  readonly rooftopGuitarSpot: GridPoint;
+  readonly rooftopFenceSpot: GridPoint;
+  readonly rooftopDohyun: GridPoint;
+  readonly rooftopYuna: GridPoint;
+
+  readonly downtownStart: GridPoint;
+  readonly downtownNorthExit: GridPoint;
+  readonly downtownRiverExit: GridPoint;
+  readonly downtownSora: GridPoint;
+  readonly downtownMinjae: GridPoint;
+  readonly downtownDohyun: GridPoint;
+
+  readonly cafeEntry: GridPoint;
+  readonly cafeExit: GridPoint;
+  readonly cafeCounter: GridPoint;
+  readonly cafeYuna: GridPoint;
+  readonly cafeDohyun: GridPoint;
+
+  readonly konbiniEntry: GridPoint;
+  readonly konbiniExit: GridPoint;
+  readonly konbiniCounter: GridPoint;
+  readonly konbiniSora: GridPoint;
+
+  readonly riverparkEntry: GridPoint;
+  readonly riverparkExit: GridPoint;
+  readonly riverparkStage: GridPoint;
+  readonly riverparkYuna: GridPoint;
+  readonly riverparkDohyun: GridPoint;
+  readonly riverparkSora: GridPoint;
+  readonly riverparkMinjae: GridPoint;
+  readonly riverparkFestivalChanges: readonly TileChangeSpec[];
+}
+
+function execMapTool(project: Project, name: string, args: Record<string, unknown>): Record<string, unknown> {
+  const ctx = { project, assistantRun: false };
+  const res = runTool(ctx, name, args, {
+    dryRun: false,
+    advisory: false,
+    commitLint: false,
+    shareUnchangedMaps: true,
+  });
+  if (!res.ok) {
+    throw new Error(`[festival-heart:maps] ${name} failed: ${res.summary} ${JSON.stringify(res.issues ?? [])}`);
+  }
+  Object.assign(project, ctx.project);
+  return ((res as { data?: Record<string, unknown> }).data ?? {}) as Record<string, unknown>;
+}
+
+function inside(map: GameMap, x: number, y: number): boolean {
+  return x >= 0 && y >= 0 && x < map.width && y < map.height;
+}
+
+/** `origin`에서 BFS로 도달 가능한 모든 통행 가능 칸 집합(`y * width + x`)을 구한다. */
+export function reachablePassableSet(project: Project, map: GameMap, origin: GridPoint): Set<number> {
+  const start = nearestPassable(project, map, origin);
+  const visited = new Set<number>([start.y * map.width + start.x]);
+  const queue: GridPoint[] = [start];
+  while (queue.length > 0) {
+    const cur = queue.shift()!;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+      const nx = cur.x + dx;
+      const ny = cur.y + dy;
+      if (!inside(map, nx, ny)) continue;
+      const k = ny * map.width + nx;
+      if (visited.has(k) || !isPassable(project, map, nx, ny)) continue;
+      visited.add(k);
+      queue.push({ x: nx, y: ny });
+    }
+  }
+  return visited;
+}
+
+/** 목표 좌표와 가장 가까운 통행 가능 칸(선택적으로 `reserved`와 `reachable` 조건 만족)을 찾는다. */
+export function nearestPassable(
+  project: Project,
+  map: GameMap,
+  target: GridPoint,
+  options: {
+    readonly reserved?: ReadonlySet<string>;
+    readonly reachable?: ReadonlySet<number>;
+    readonly margin?: number;
+  } = {},
+): GridPoint {
+  const margin = options.margin ?? 1;
+  const ok = (x: number, y: number): boolean => {
+    if (x < margin || y < margin || x >= map.width - margin || y >= map.height - margin) return false;
+    if (!isPassable(project, map, x, y)) return false;
+    if (options.reserved?.has(`${x},${y}`)) return false;
+    if (options.reachable && !options.reachable.has(y * map.width + x)) return false;
+    return true;
+  };
+  const cx = Math.max(margin, Math.min(map.width - 1 - margin, Math.round(target.x)));
+  const cy = Math.max(margin, Math.min(map.height - 1 - margin, Math.round(target.y)));
+  if (ok(cx, cy)) return { x: cx, y: cy };
+  const maxR = Math.max(map.width, map.height);
+  for (let r = 1; r <= maxR; r += 1) {
+    for (let dy = -r; dy <= r; dy += 1) {
+      for (let dx = -r; dx <= r; dx += 1) {
+        if (Math.abs(dx) !== r && Math.abs(dy) !== r) continue;
+        if (ok(cx + dx, cy + dy)) return { x: cx + dx, y: cy + dy };
+      }
+    }
+  }
+  // 최후 수단: margin=0 로 재시도
+  for (let y = 0; y < map.height; y += 1) {
+    for (let x = 0; x < map.width; x += 1) {
+      if (isPassable(project, map, x, y) && !options.reserved?.has(`${x},${y}`)) return { x, y };
+    }
+  }
+  throw new Error(`[festival-heart:maps] 통행 가능 칸을 찾지 못했습니다: ${map.id}`);
+}
+
+const FIXED_MOVEMENT: EventPageMovement = { type: "fixed", speed: 3, frequency: 3 };
+
+function makeTransferEvent(
+  id: string,
+  name: string,
+  at: GridPoint,
+  toMapId: FestivalHeartMapId,
+  to: GridPoint,
+  direction: Dir,
+  triggerKind: "playerTouch" | "action" = "playerTouch",
+): GameEvent {
+  const trigger: Trigger = { kind: triggerKind };
+  const cmds: Command[] = [
+    { kind: "playAudio", resourceId: "easyrpg-sound-move", loop: false, channel: "se" } as Command,
+    { kind: "transfer", mapId: toMapId, x: to.x, y: to.y, direction, fade: "black" } as Command,
+  ];
+  return {
+    id,
+    name,
+    x: at.x,
+    y: at.y,
+    trigger,
+    commands: cmds,
+    pages: [
+      {
+        id: `${id}_p1`,
+        name: "이동",
+        conditions: [],
+        graphic: {},
+        trigger,
+        priority: "below",
+        movement: FIXED_MOVEMENT,
+        commands: cmds,
+      },
+    ],
+  };
+}
+
+function createBlankThemedMap(
+  project: Project,
+  id: FestivalHeartMapId,
+  name: string,
+  tilesetId: string,
+  width: number,
+  height: number,
+  fillLower: number,
+  bgmResourceId: string,
+): GameMap {
+  const len = width * height;
+  const map: GameMap = {
+    id,
+    name,
+    tilesetId,
+    tileSize: 16,
+    width,
+    height,
+    lowerTiles: new Array<number>(len).fill(fillLower),
+    lowerOverlayTiles: new Array<number>(len).fill(-1),
+    upperTiles: new Array<number>(len).fill(-1),
+    upperOverlayTiles: new Array<number>(len).fill(-1),
+    events: [],
+    bgm: { mode: "custom", resourceId: bgmResourceId },
+  };
+  project.maps[id] = map;
+  return map;
+}
+
+function extractPrimaryExit(data: Record<string, unknown>, map: GameMap, project: Project): GridPoint {
+  const exits = Array.isArray(data.exits) ? (data.exits as { x?: number; y?: number }[]) : [];
+  const first = exits[0];
+  if (first && typeof first.x === "number" && typeof first.y === "number" && inside(map, first.x, first.y)) {
+    return { x: first.x, y: first.y };
+  }
+  return nearestPassable(project, map, { x: Math.floor(map.width / 2), y: map.height - 2 }, { margin: 0 });
+}
+
+function findInteriorEntryFromExit(project: Project, map: GameMap, exit: GridPoint): GridPoint {
+  // 출구 바로 위(실내 안쪽) 1칸 우선
+  for (const cand of [
+    { x: exit.x, y: exit.y - 1 },
+    { x: exit.x, y: exit.y - 2 },
+    { x: exit.x - 1, y: exit.y - 1 },
+    { x: exit.x + 1, y: exit.y - 1 },
+  ]) {
+    if (inside(map, cand.x, cand.y) && isPassable(project, map, cand.x, cand.y)) return cand;
+  }
+  return nearestPassable(project, map, { x: exit.x, y: Math.max(1, exit.y - 2) });
+}
+
+function collectKitChangeTiles(
+  ts: TilesetDef,
+  kitId: string,
+  mapId: FestivalHeartMapId,
+  x0: number,
+  y0: number,
+): TileChangeSpec[] {
+  const kit = ts.structureKits?.find((k) => k.id === kitId);
+  if (!kit) return [];
+  const out: TileChangeSpec[] = [];
+  for (let dy = 0; dy < kit.height; dy += 1) {
+    const row = kit.rows[dy];
+    for (let dx = 0; dx < kit.width; dx += 1) {
+      const tile = row?.upperTiles?.[dx] ?? row?.tiles?.[dx];
+      if (typeof tile === "number" && tile >= 0) {
+        out.push({ mapId, layer: "upper", x: x0 + dx, y: y0 + dy, tile });
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * 8개 현대 캠퍼스/도시 맵을 생성·연결하고 모든 앵커 좌표를 `isPassable` 검증해 반환한다.
+ */
+export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots {
+  // 1. 현행 정식 번들 타일셋 2종 등록
+  project.tilesets[MODERN_CAMPUS_ID] = createModernCampusTileset();
+  project.tilesets[MODERN_CITY_ID] = createModernCityTileset();
+
+  // 기존 빈 맵 제거
+  for (const oldId of Object.keys(project.maps)) {
+    delete project.maps[oldId];
+  }
+
+  // ── A. 학교 실내 2맵 먼저 생성 (campus_plaza entrances 연결 대상) ──────────
+  createBlankThemedMap(project, FH_MAP.classroom, "2학년 3반 교실", MODERN_CAMPUS_ID, 20, 14, 1, "cc0-bgm-rtp-qui-001");
+  const classroomData = execMapTool(project, "build_hand_interior_room", {
+    mapId: FH_MAP.classroom,
+    name: "2학년 3반 교실",
+    tileset: MODERN_CAMPUS_ID,
+    replace: true,
+    layout: { rooms: [{ kind: "classroom" }], seed: 1 },
+  });
+  const classroomMap = project.maps[FH_MAP.classroom]!;
+  classroomMap.bgm = { mode: "custom", resourceId: "cc0-bgm-rtp-qui-001" };
+  const classroomExit = extractPrimaryExit(classroomData, classroomMap, project);
+  const classroomEntry = findInteriorEntryFromExit(project, classroomMap, classroomExit);
+  const classroomReach = reachablePassableSet(project, classroomMap, classroomEntry);
+
+  createBlankThemedMap(project, FH_MAP.clubroom, "축제 기획부실", MODERN_CAMPUS_ID, 20, 14, 1, "cc0-bgm-rtp-qui-001");
+  const clubroomData = execMapTool(project, "build_hand_interior_room", {
+    mapId: FH_MAP.clubroom,
+    name: "축제 기획부실",
+    tileset: MODERN_CAMPUS_ID,
+    replace: true,
+    layout: { rooms: [{ kind: "club" }], seed: 2 },
+  });
+  const clubroomMap = project.maps[FH_MAP.clubroom]!;
+  clubroomMap.bgm = { mode: "custom", resourceId: "cc0-bgm-rtp-qui-001" };
+  const clubroomExit = extractPrimaryExit(clubroomData, clubroomMap, project);
+  const clubroomEntry = findInteriorEntryFromExit(project, clubroomMap, clubroomExit);
+  const clubroomReach = reachablePassableSet(project, clubroomMap, clubroomEntry);
+
+  // ── B. 한빛고 정문 & 교정 광장 (modern_campus school) ─────────────────────
+  createBlankThemedMap(project, FH_MAP.campusPlaza, "한빛고 교정 광장", MODERN_CAMPUS_ID, 48, 36, 1, "cc0-bgm-rtp-qui-001");
+  const plazaData = execMapTool(project, "compose_campus_grounds", {
+    mapId: FH_MAP.campusPlaza,
+    style: "school",
+    buildings: ["school-12", "school-annex", "gym"],
+    seed: 7,
+    replace: true,
+    entrances: [
+      { building: "school-12", interiorMapId: FH_MAP.classroom },
+      { building: "school-annex", interiorMapId: FH_MAP.clubroom },
+    ],
+  });
+  const plazaMap = project.maps[FH_MAP.campusPlaza]!;
+  plazaMap.bgm = { mode: "custom", resourceId: "cc0-bgm-rtp-qui-001" };
+  const plazaRawStart = (plazaData.start as GridPoint | undefined) ?? { x: 24, y: 20 };
+  const plazaStart = nearestPassable(project, plazaMap, plazaRawStart);
+  const plazaReach = reachablePassableSet(project, plazaMap, plazaStart);
+
+  // ── C. 학교 옥상 (modern_campus rooftop · 순수 composeCampus + 양방향 계단 이동) ──
+  const rooftopMap = createBlankThemedMap(project, FH_MAP.rooftop, "한빛고 옥상", MODERN_CAMPUS_ID, 28, 20, 1, "cc0-bgm-rtp-lnd-001");
+  const campusTs = project.tilesets[MODERN_CAMPUS_ID]!;
+  const rooftopComposed = composeCampus(
+    { width: 28, height: 20, style: "rooftop", seed: 3, entrances: ["all"] },
+    campusPaletteFromTileset(campusTs),
+  );
+  rooftopMap.lowerTiles = [...rooftopComposed.lower];
+  rooftopMap.upperTiles = [...rooftopComposed.upper];
+  const rooftopStart = nearestPassable(project, rooftopMap, rooftopComposed.start);
+  const rooftopReach = reachablePassableSet(project, rooftopMap, rooftopStart);
+
+  const rooftopExit =
+    rooftopComposed.buildings[0]?.access?.[0] &&
+    isPassable(project, rooftopMap, rooftopComposed.buildings[0].access[0].x, rooftopComposed.buildings[0].access[0].y)
+      ? rooftopComposed.buildings[0].access[0]
+      : nearestPassable(project, rooftopMap, { x: Math.floor(rooftopMap.width / 2), y: 8 }, { reachable: rooftopReach });
+  const rooftopEntry = nearestPassable(
+    project,
+    rooftopMap,
+    { x: rooftopExit.x, y: rooftopExit.y + 1 },
+    { reserved: new Set([`${rooftopExit.x},${rooftopExit.y}`]), reachable: rooftopReach },
+  );
+
+  // 교정 광장 본관 동쪽 옥상 비상계단 입구 ↔ 한빛고 옥상 계단실 문 왕복 연결
+  const plazaExisting = new Set<string>(plazaMap.events.map((e) => `${e.x},${e.y}`));
+  const plazaRooftopStair = nearestPassable(
+    project,
+    plazaMap,
+    { x: plazaStart.x + 8, y: Math.max(4, plazaStart.y - 6) },
+    { reachable: plazaReach, reserved: plazaExisting },
+  );
+  plazaExisting.add(`${plazaRooftopStair.x},${plazaRooftopStair.y}`);
+  const plazaFromRooftop = nearestPassable(
+    project,
+    plazaMap,
+    { x: plazaRooftopStair.x, y: plazaRooftopStair.y + 1 },
+    { reachable: plazaReach, reserved: plazaExisting },
+  );
+  plazaMap.events.push(
+    makeTransferEvent("fh_tr_plaza_to_rooftop", "한빛고 옥상으로 오르기", plazaRooftopStair, FH_MAP.rooftop, rooftopEntry, "down"),
+  );
+  rooftopMap.events.push(
+    makeTransferEvent("fh_tr_rooftop_to_plaza", "교정 광장으로 내려가기", rooftopExit, FH_MAP.campusPlaza, plazaFromRooftop, "down"),
+  );
+
+  // 남쪽 정문 출구 좌표 (번화가로 연결)
+  const plazaGateCells = Array.isArray(plazaData.gate) ? (plazaData.gate as GridPoint[]) : [];
+  const plazaSouthGate =
+    plazaGateCells.find((g) => inside(plazaMap, g.x, g.y) && isPassable(project, plazaMap, g.x, g.y)) ??
+    nearestPassable(project, plazaMap, { x: Math.floor(plazaMap.width / 2), y: plazaMap.height - 2 }, { reachable: plazaReach, margin: 0 });
+
+  // ── D. 도시 실내 2맵 (카페 '블루아워' · 24시 편의점 '별빛마트') ────────────
+  createBlankThemedMap(project, FH_MAP.cafe, "카페 '블루아워'", MODERN_CITY_ID, 18, 14, 17, "cc0-bgm-rtp-bks-001");
+  const cafeData = execMapTool(project, "build_hand_interior_room", {
+    mapId: FH_MAP.cafe,
+    name: "카페 '블루아워'",
+    tileset: MODERN_CITY_ID,
+    replace: true,
+    layout: { program: "cafe", seed: 5 },
+  });
+  const cafeMap = project.maps[FH_MAP.cafe]!;
+  cafeMap.bgm = { mode: "custom", resourceId: "cc0-bgm-rtp-bks-001" };
+  const cafeExit = extractPrimaryExit(cafeData, cafeMap, project);
+  const cafeEntry = findInteriorEntryFromExit(project, cafeMap, cafeExit);
+  const cafeReach = reachablePassableSet(project, cafeMap, cafeEntry);
+
+  createBlankThemedMap(project, FH_MAP.konbini, "24시 편의점 '별빛마트'", MODERN_CITY_ID, 18, 14, 17, "cc0-bgm-rtp-twn-001");
+  const konbiniData = execMapTool(project, "build_hand_interior_room", {
+    mapId: FH_MAP.konbini,
+    name: "24시 편의점 '별빛마트'",
+    tileset: MODERN_CITY_ID,
+    replace: true,
+    layout: { program: "konbini", seed: 6 },
+  });
+  const konbiniMap = project.maps[FH_MAP.konbini]!;
+  konbiniMap.bgm = { mode: "custom", resourceId: "cc0-bgm-rtp-twn-001" };
+  const konbiniExit = extractPrimaryExit(konbiniData, konbiniMap, project);
+  const konbiniEntry = findInteriorEntryFromExit(project, konbiniMap, konbiniExit);
+  const konbiniReach = reachablePassableSet(project, konbiniMap, konbiniEntry);
+
+  // ── E. 한빛역 앞 번화가 (modern_city street) ───────────────────────────────
+  createBlankThemedMap(project, FH_MAP.downtown, "한빛역 앞 번화가", MODERN_CITY_ID, 48, 36, 17, "cc0-bgm-rtp-twn-001");
+  const downtownData = execMapTool(project, "compose_modern_city_street", {
+    mapId: FH_MAP.downtown,
+    seed: 11,
+    shops: ["카페", "편의점"],
+    korean: true,
+    traffic: false,
+    replace: true,
+  });
+  const downtownMap = project.maps[FH_MAP.downtown]!;
+  downtownMap.bgm = { mode: "custom", resourceId: "cc0-bgm-rtp-twn-001" };
+  const downtownRawStart = (downtownData.start as GridPoint | undefined) ?? { x: 24, y: 18 };
+  const downtownStart = nearestPassable(project, downtownMap, downtownRawStart);
+  const downtownReach = reachablePassableSet(project, downtownMap, downtownStart);
+
+  // 번화가 건물 문 ↔ 카페 / 편의점 왕복 연결
+  const cityBuildings = Array.isArray(downtownData.buildings)
+    ? (downtownData.buildings as { name?: string; kind?: string; kit?: string; program?: string; access?: GridPoint[] }[])
+    : [];
+  const cafeBld = cityBuildings.find((b) => b.program === "cafe" || b.kind === "cafe" || (b.kit ?? "").includes("cafe"));
+  const konbiniBld = cityBuildings.find((b) => b.program === "konbini" || b.kind === "conv" || (b.kit ?? "").includes("conv"));
+
+  const cafeDoorAccess = cafeBld?.access?.[0]
+    ? nearestPassable(project, downtownMap, cafeBld.access[0], { reachable: downtownReach })
+    : nearestPassable(project, downtownMap, { x: 14, y: 18 }, { reachable: downtownReach });
+  const konbiniDoorAccess = konbiniBld?.access?.[0]
+    ? nearestPassable(project, downtownMap, konbiniBld.access[0], {
+        reachable: downtownReach,
+        reserved: new Set([`${cafeDoorAccess.x},${cafeDoorAccess.y}`]),
+      })
+    : nearestPassable(project, downtownMap, { x: 32, y: 18 }, {
+        reachable: downtownReach,
+        reserved: new Set([`${cafeDoorAccess.x},${cafeDoorAccess.y}`]),
+      });
+
+  downtownMap.events.push(
+    makeTransferEvent("fh_tr_dt_to_cafe", "카페 '블루아워' 들어가기", cafeDoorAccess, FH_MAP.cafe, cafeEntry, "up"),
+    makeTransferEvent("fh_tr_dt_to_konbini", "24시 편의점 들어가기", konbiniDoorAccess, FH_MAP.konbini, konbiniEntry, "up"),
+  );
+  cafeMap.events.push(
+    makeTransferEvent(
+      "fh_tr_cafe_to_dt",
+      "번화가로 나가기",
+      cafeExit,
+      FH_MAP.downtown,
+      nearestPassable(project, downtownMap, { x: cafeDoorAccess.x, y: cafeDoorAccess.y + 1 }, { reachable: downtownReach }),
+      "down",
+    ),
+  );
+  konbiniMap.events.push(
+    makeTransferEvent(
+      "fh_tr_konbini_to_dt",
+      "번화가로 나가기",
+      konbiniExit,
+      FH_MAP.downtown,
+      nearestPassable(project, downtownMap, { x: konbiniDoorAccess.x, y: konbiniDoorAccess.y + 1 }, { reachable: downtownReach }),
+      "down",
+    ),
+  );
+
+  // ── F. 한빛 강변 불꽃공원 (modern_city riverside promenade) ────────────────
+  const riverparkMap = createBlankThemedMap(
+    project,
+    FH_MAP.riverpark,
+    "한빛 강변 불꽃공원",
+    MODERN_CITY_ID,
+    36,
+    24,
+    17,
+    "cc0-bgm-rtp-prk-001",
+  );
+  paintRiversidePromenade(project, riverparkMap, { seed: 7 });
+  const riverparkCenter = nearestPassable(project, riverparkMap, { x: 18, y: 14 });
+  const riverparkReach = reachablePassableSet(project, riverparkMap, riverparkCenter);
+  const riverparkExit = nearestPassable(
+    project,
+    riverparkMap,
+    { x: 1, y: 14 },
+    { reachable: riverparkReach, margin: 0 },
+  );
+  const riverparkEntry = nearestPassable(
+    project,
+    riverparkMap,
+    { x: riverparkExit.x + 2, y: riverparkExit.y },
+    { reachable: riverparkReach, reserved: new Set([`${riverparkExit.x},${riverparkExit.y}`]) },
+  );
+
+  // ── G. 교정 광장 ↔ 번화가 ↔ 강변공원 왕복 연결 ───────────────────────────
+  const downtownReserved = new Set<string>([
+    `${cafeDoorAccess.x},${cafeDoorAccess.y}`,
+    `${konbiniDoorAccess.x},${konbiniDoorAccess.y}`,
+  ]);
+  const downtownNorthExit = nearestPassable(
+    project,
+    downtownMap,
+    { x: downtownStart.x, y: 1 },
+    { reachable: downtownReach, reserved: downtownReserved, margin: 0 },
+  );
+  downtownReserved.add(`${downtownNorthExit.x},${downtownNorthExit.y}`);
+  const downtownFromCampus = nearestPassable(
+    project,
+    downtownMap,
+    { x: downtownNorthExit.x, y: Math.min(downtownMap.height - 2, downtownNorthExit.y + 2) },
+    { reachable: downtownReach, reserved: downtownReserved },
+  );
+  const plazaFromDowntown = nearestPassable(
+    project,
+    plazaMap,
+    { x: plazaSouthGate.x, y: Math.max(2, plazaSouthGate.y - 2) },
+    { reachable: plazaReach, reserved: new Set([`${plazaSouthGate.x},${plazaSouthGate.y}`]) },
+  );
+
+  const downtownRiverExit = nearestPassable(
+    project,
+    downtownMap,
+    { x: downtownMap.width - 2, y: downtownStart.y },
+    { reachable: downtownReach, reserved: downtownReserved, margin: 0 },
+  );
+  downtownReserved.add(`${downtownRiverExit.x},${downtownRiverExit.y}`);
+  const downtownFromRiver = nearestPassable(
+    project,
+    downtownMap,
+    { x: Math.max(2, downtownRiverExit.x - 2), y: downtownRiverExit.y },
+    { reachable: downtownReach, reserved: downtownReserved },
+  );
+
+  plazaMap.events.push(
+    makeTransferEvent("fh_tr_plaza_to_dt", "한빛역 앞 번화가로", plazaSouthGate, FH_MAP.downtown, downtownFromCampus, "down"),
+  );
+  downtownMap.events.push(
+    makeTransferEvent("fh_tr_dt_to_plaza", "한빛고 교정으로", downtownNorthExit, FH_MAP.campusPlaza, plazaFromDowntown, "up"),
+    makeTransferEvent("fh_tr_dt_to_river", "한빛 강변 불꽃공원으로", downtownRiverExit, FH_MAP.riverpark, riverparkEntry, "right"),
+  );
+  riverparkMap.events.push(
+    makeTransferEvent("fh_tr_river_to_dt", "한빛역 앞 번화가로", riverparkExit, FH_MAP.downtown, downtownFromRiver, "left"),
+  );
+
+  // ── H. 각 맵 NPC·상호작용 앵커 좌표 확정 (중복 없이 100% 통행 가능) ───────
+  const pickUnique = (
+    map: GameMap,
+    reach: ReadonlySet<number>,
+    used: Set<string>,
+    hint: GridPoint,
+  ): GridPoint => {
+    const pt = nearestPassable(project, map, hint, { reachable: reach, reserved: used });
+    used.add(`${pt.x},${pt.y}`);
+    return pt;
+  };
+
+  // 1) Classroom
+  const clsUsed = new Set<string>([
+    `${classroomExit.x},${classroomExit.y}`,
+    `${classroomEntry.x},${classroomEntry.y}`,
+  ]);
+  const classroomStart = pickUnique(classroomMap, classroomReach, clsUsed, { x: Math.floor(classroomMap.width / 2), y: Math.floor(classroomMap.height / 2) + 1 });
+  const classroomDesk = pickUnique(classroomMap, classroomReach, clsUsed, { x: Math.floor(classroomMap.width / 2) - 2, y: 4 });
+  const classroomMinjae = pickUnique(classroomMap, classroomReach, clsUsed, { x: classroomStart.x + 2, y: classroomStart.y });
+  const classroomYunaEntry = pickUnique(classroomMap, classroomReach, clsUsed, { x: classroomEntry.x, y: Math.max(2, classroomEntry.y - 1) });
+
+  // 2) Clubroom
+  const clbUsed = new Set<string>([
+    `${clubroomExit.x},${clubroomExit.y}`,
+    `${clubroomEntry.x},${clubroomEntry.y}`,
+  ]);
+  const clubroomWhiteboard = pickUnique(clubroomMap, clubroomReach, clbUsed, { x: Math.floor(clubroomMap.width / 2), y: 4 });
+  const clubroomYuna = pickUnique(clubroomMap, clubroomReach, clbUsed, { x: Math.floor(clubroomMap.width / 2) - 2, y: 6 });
+  const clubroomDohyun = pickUnique(clubroomMap, clubroomReach, clbUsed, { x: Math.floor(clubroomMap.width / 2) + 3, y: 6 });
+  const clubroomSora = pickUnique(clubroomMap, clubroomReach, clbUsed, { x: Math.floor(clubroomMap.width / 2) + 2, y: 8 });
+  const clubroomMinjae = pickUnique(clubroomMap, clubroomReach, clbUsed, { x: Math.floor(clubroomMap.width / 2) - 3, y: 8 });
+
+  // 부실 changeTile 장식: 북쪽 벽면 코르크 포스터 보드(mc-cork-board: 3608..3611)
+  const posterX = Math.max(3, Math.min(clubroomMap.width - 5, Math.floor(clubroomMap.width / 2) - 1));
+  const posterY = 2;
+  const clubroomPosterChanges: TileChangeSpec[] = [
+    { mapId: FH_MAP.clubroom, layer: "upper", x: posterX, y: posterY, tile: 3608 },
+    { mapId: FH_MAP.clubroom, layer: "upper", x: posterX + 1, y: posterY, tile: 3609 },
+    { mapId: FH_MAP.clubroom, layer: "upper", x: posterX, y: posterY + 1, tile: 3610 },
+    { mapId: FH_MAP.clubroom, layer: "upper", x: posterX + 1, y: posterY + 1, tile: 3611 },
+  ];
+
+  // 3) Campus Plaza
+  const plzUsed = new Set<string>(plazaMap.events.map((e) => `${e.x},${e.y}`));
+  plzUsed.add(`${plazaStart.x},${plazaStart.y}`);
+  plzUsed.add(`${plazaSouthGate.x},${plazaSouthGate.y}`);
+  const plazaNotice = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaStart.x - 3, y: plazaStart.y - 2 });
+  const plazaYuna = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaStart.x + 2, y: plazaStart.y - 2 });
+  const plazaDohyun = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaStart.x + 6, y: plazaStart.y + 1 });
+  const plazaSora = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaStart.x - 6, y: plazaStart.y + 2 });
+  const plazaMinjae = pickUnique(plazaMap, plazaReach, plzUsed, { x: plazaStart.x - 2, y: plazaStart.y + 3 });
+
+  // 4) Rooftop
+  const roofUsed = new Set<string>([
+    `${rooftopExit.x},${rooftopExit.y}`,
+    `${rooftopEntry.x},${rooftopEntry.y}`,
+  ]);
+  const rooftopGuitarSpot = pickUnique(rooftopMap, rooftopReach, roofUsed, { x: 8, y: 10 });
+  const rooftopFenceSpot = pickUnique(rooftopMap, rooftopReach, roofUsed, { x: 18, y: 8 });
+  const rooftopDohyun = pickUnique(rooftopMap, rooftopReach, roofUsed, { x: 10, y: 10 });
+  const rooftopYuna = pickUnique(rooftopMap, rooftopReach, roofUsed, { x: 17, y: 10 });
+
+  // 5) Downtown
+  const dtUsed = new Set<string>(downtownMap.events.map((e) => `${e.x},${e.y}`));
+  dtUsed.add(`${downtownStart.x},${downtownStart.y}`);
+  const downtownSora = pickUnique(downtownMap, downtownReach, dtUsed, { x: konbiniDoorAccess.x + 2, y: konbiniDoorAccess.y + 1 });
+  const downtownMinjae = pickUnique(downtownMap, downtownReach, dtUsed, { x: downtownStart.x - 3, y: downtownStart.y });
+  const downtownDohyun = pickUnique(downtownMap, downtownReach, dtUsed, { x: cafeDoorAccess.x - 2, y: cafeDoorAccess.y + 1 });
+
+  // 6) Cafe
+  const cafeUsed = new Set<string>([
+    `${cafeExit.x},${cafeExit.y}`,
+    `${cafeEntry.x},${cafeEntry.y}`,
+  ]);
+  const cafeCounter = pickUnique(cafeMap, cafeReach, cafeUsed, { x: Math.floor(cafeMap.width / 2), y: 5 });
+  const cafeYuna = pickUnique(cafeMap, cafeReach, cafeUsed, { x: Math.floor(cafeMap.width / 2) - 3, y: 7 });
+  const cafeDohyun = pickUnique(cafeMap, cafeReach, cafeUsed, { x: Math.floor(cafeMap.width / 2) + 3, y: 7 });
+
+  // 7) Konbini
+  const konUsed = new Set<string>([
+    `${konbiniExit.x},${konbiniExit.y}`,
+    `${konbiniEntry.x},${konbiniEntry.y}`,
+  ]);
+  const konbiniCounter = pickUnique(konbiniMap, konbiniReach, konUsed, { x: Math.floor(konbiniMap.width / 2) - 2, y: 6 });
+  const konbiniSora = pickUnique(konbiniMap, konbiniReach, konUsed, { x: Math.floor(konbiniMap.width / 2) + 2, y: 6 });
+
+  // 8) Riverpark
+  const rivUsed = new Set<string>([
+    `${riverparkExit.x},${riverparkExit.y}`,
+    `${riverparkEntry.x},${riverparkEntry.y}`,
+  ]);
+  const riverparkStage = pickUnique(riverparkMap, riverparkReach, rivUsed, { x: 18, y: 13 });
+  const riverparkYuna = pickUnique(riverparkMap, riverparkReach, rivUsed, { x: 15, y: 14 });
+  const riverparkDohyun = pickUnique(riverparkMap, riverparkReach, rivUsed, { x: 21, y: 14 });
+  const riverparkSora = pickUnique(riverparkMap, riverparkReach, rivUsed, { x: 18, y: 16 });
+  const riverparkMinjae = pickUnique(riverparkMap, riverparkReach, rivUsed, { x: 12, y: 15 });
+
+  // 강변공원 changeTile 장식: 축제 야시장 노점(mc-prop-stall-a) + 공원 등불(mc-prop-park-lamp-a)
+  const cityTs = project.tilesets[MODERN_CITY_ID]!;
+  const stallAnchor = { x: Math.min(riverparkMap.width - 4, 24), y: Math.min(riverparkMap.height - 4, 17) };
+  const lampAnchor1 = { x: Math.max(4, 14), y: Math.min(riverparkMap.height - 4, 17) };
+  const lampAnchor2 = { x: Math.min(riverparkMap.width - 4, 22), y: Math.min(riverparkMap.height - 4, 17) };
+  const riverparkFestivalChanges: TileChangeSpec[] = [
+    ...collectKitChangeTiles(cityTs, "mc-prop-stall-a", FH_MAP.riverpark, stallAnchor.x, stallAnchor.y),
+    ...collectKitChangeTiles(cityTs, "mc-prop-park-lamp-a", FH_MAP.riverpark, lampAnchor1.x, lampAnchor1.y),
+    ...collectKitChangeTiles(cityTs, "mc-prop-park-lamp-a", FH_MAP.riverpark, lampAnchor2.x, lampAnchor2.y),
+  ];
+
+  // 시작 맵/시작 위치 지정
+  project.startMapId = FH_MAP.classroom;
+  project.startPos = { x: classroomStart.x, y: classroomStart.y };
+
+  return {
+    classroomStart,
+    classroomExit,
+    classroomDesk,
+    classroomMinjae,
+    classroomYunaEntry,
+    clubroomEntry,
+    clubroomExit,
+    clubroomWhiteboard,
+    clubroomYuna,
+    clubroomDohyun,
+    clubroomSora,
+    clubroomMinjae,
+    clubroomPosterChanges,
+    plazaStart,
+    plazaSouthGate,
+    plazaNotice,
+    plazaYuna,
+    plazaDohyun,
+    plazaSora,
+    plazaMinjae,
+    rooftopEntry,
+    rooftopExit,
+    rooftopGuitarSpot,
+    rooftopFenceSpot,
+    rooftopDohyun,
+    rooftopYuna,
+    downtownStart,
+    downtownNorthExit,
+    downtownRiverExit,
+    downtownSora,
+    downtownMinjae,
+    downtownDohyun,
+    cafeEntry,
+    cafeExit,
+    cafeCounter,
+    cafeYuna,
+    cafeDohyun,
+    konbiniEntry,
+    konbiniExit,
+    konbiniCounter,
+    konbiniSora,
+    riverparkEntry,
+    riverparkExit,
+    riverparkStage,
+    riverparkYuna,
+    riverparkDohyun,
+    riverparkSora,
+    riverparkMinjae,
+    riverparkFestivalChanges,
+  };
+}

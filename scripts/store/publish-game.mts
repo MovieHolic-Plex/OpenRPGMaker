@@ -46,21 +46,6 @@ const DEMOS: Record<string, { readonly slug: string; readonly builtin?: string; 
     slug: "astra-horizon", builtin: "emerald-crown", pointer: true,
     description: "OPRN 에디터로 만든 몬스터 수집 RPG 데모입니다. 다우닝 시티 연구소에서 첫 파트너를 고르고, 풀숲에서 몬스터를 잡고, 체육관을 돌아 아스트라 성소까지 갑니다(약 30분).",
   },
-  "first-love": {
-    slug: "first-love", builtin: "first-love",
-    description: "OPRN 에디터로 만든 오피스 로맨스 데모입니다. 첫 출근 날 사수로 배정된 사람은 10년 전 그 선배였습니다. 그런데 그는 「처음 뵙겠습니다」라고 합니다.\n선택에 따라 엔딩이 셋으로 갈립니다(약 20분).",
-  },
-  "shitamachi-fourth-season": {
-    slug: "shitamachi-fourth-season",
-    shelf: {
-      title: "시타마치의 네 번째 계절",
-      genre: "청춘 로맨스 · 약 15분 · 엔딩 4개",
-      description: "여덟 살까지 살던 시타마치로 돌아온 지 세 계절. 내일 밤은 아케이드 등롱 축제다 — 누구와 등롱 길을 걸을까.",
-      cover: "/assets/start/builtin/shitamachi-title.webp",
-      frames: ["/assets/start/builtin/shitamachi-title.webp", "/assets/start/builtin/shitamachi-op1.webp", "/assets/start/builtin/shitamachi-street.webp", "/assets/start/builtin/shitamachi-bakery.webp"],
-    },
-    description: "OPRN 에디터로 만든 청춘 로맨스 데모입니다. 하진은 어릴 적 살던 도쿄 시타마치 상점가로 돌아왔습니다. 축제 전날, 정문 큰 등롱에 넣을 소원 등롱 세 개를 모아야 합니다 — 소꿉친구 지호의 빵집, 전철에서 늘 마주치는 유나의 목욕탕, 학생회장 서연의 진흥회 사무소.\n누구와 등롱 길을 걷고 어떤 마음을 전하느냐에 따라 엔딩이 넷으로 갈립니다(약 15분).",
-  },
 };
 const ALIASES: Record<string, FlagshipDemoId> = { "fallen-star": "chrono-bell", "astra-horizon": "emerald-crown" };
 

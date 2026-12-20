@@ -130,7 +130,7 @@ export function editorDefaultsLeft(project: Project): ShipBlocker[] {
   const opening = (s.opening ?? {}) as Obj, fopening = (fs.opening ?? {}) as Obj;
   const fscenes = ((fopening.scenes as Obj[] | undefined) ?? []).map((sc) => `${String(sc.resourceId)}|${String(sc.narration ?? "")}`);
   const leftScenes = ((opening.scenes as Obj[] | undefined) ?? []).filter((sc) => fscenes.includes(`${String(sc.resourceId)}|${String(sc.narration ?? "")}`));
-  if (opening.enabled !== false && leftScenes.length) add("opening", `오프닝에 편집기 기본 장면 ${leftScenes.length}개(「${String(leftScenes[0]!.narration ?? "").slice(0, 20)}…」)가 남았다 — 이 게임의 오프닝으로 바꾼다: 맵 위 무대는 author_opening_stage{mapId, x, y, beats}, 그림 장면은 plan_opening·set_opening. 오프닝을 끄는 것은 고치기가 아니다(끄면 «오프닝 없음» 차단이 선다).`, leftScenes.map((sc) => String(sc.resourceId)).join(","));
+  if (opening.enabled !== false && leftScenes.length) add("opening", `오프닝에 편집기 기본 장면 ${leftScenes.length}개(「${String(leftScenes[0]!.narration ?? "").slice(0, 20)}…」)가 남았다 — recommend_opening_engine 으로 이 게임에 맞는 방식을 골라 compose_3d_opening(3D/2.5D), compose_opening(2D 60기법·에디토리얼 OP), author_opening_stage(실제 맵 무대), make_opening_storybook(그림책) 중 하나로 새로 짓는다. 오프닝을 끄는 것은 고치기가 아니다(끄면 «오프닝 없음» 차단이 선다).`, leftScenes.map((sc) => String(sc.resourceId)).join(","));
   if (opening.enabled !== false && opening.musicResourceId && opening.musicResourceId === fopening.musicResourceId && (leftScenes.length || !(opening.scenes as unknown[] | undefined)?.length)) add("opening-music", `오프닝 음악이 편집기 기본(${String(opening.musicResourceId)})이다 — 이 게임 분위기의 곡으로 바꾼다.`, `opening.musicResourceId=${String(opening.musicResourceId)}`);
 
   // 3) HUD: 아무도 정하지 않았다(편집기 기본 체력 HUD)

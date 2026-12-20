@@ -6,6 +6,195 @@
 
 <!-- releases -->
 
+## 0.657.0 — 2026-12-18
+
+### 주요 변경
+
+- **terrain** — Track C promote 244 edge-verified autotile pools across 21 worlds to aperiodic interiorMode=hash (`acdbaa9`)
+- **terrain** — Track B organic free-pixel groundPatches (12 seamless 64x64 surfaces, curved paths & clearings) (`5024353`)
+- **terrain** — Track A macro groundTintZones layer (10 presets, 8 biomes, cached CanvasTexture) (`339d473`)
+- **decals** — expand free-pixel ground decals to 300 across 8 biomes (2-profile locked palettes) (`fa4bbe7`)
+- **terrain** — B-Option hybrid free-pixel groundDecals layer + 36-decal atlas + aperiodic interior hash (`48987d5`)
+
+### 기능
+
+- **terrain** — Track C promote 244 edge-verified autotile pools across 21 worlds to aperiodic interiorMode=hash (`acdbaa9`)
+- **terrain** — Track B organic free-pixel groundPatches (12 seamless 64x64 surfaces, curved paths & clearings) (`5024353`)
+- **terrain** — Track A macro groundTintZones layer (10 presets, 8 biomes, cached CanvasTexture) (`339d473`)
+- **decals** — expand free-pixel ground decals to 300 across 8 biomes (2-profile locked palettes) (`fa4bbe7`)
+- **terrain** — B-Option hybrid free-pixel groundDecals layer + 36-decal atlas + aperiodic interior hash (`48987d5`)
+- **terrain** — lowerOverlay alpha-edge 47-blob engine + 60 transparent floor packs (Option A) (`491464d`)
+- **terrain** — 3-track combinatorial wall architecture (120 transparent overlays + 170 H=2 world bays + auto-composer, 4,112+ wall designs) (`c477043`)
+
+### 수정
+
+- **terrain** — allow lowerOverlay autotile layer, rebake tileset digests/views, and resolve PR #6015 review findings (`d6aaa04`)
+- **terrain** — calibrate figure-ground contrast across 25 walkable alpha-edge floor packs (`b66d136`)
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **ground-decals** — add Sunlit-29 daylight palette and re-author 16 outdoor decals (`2b8d9fc`)
+- **ground-decals** — unify all remaining 28 ground decals under Base-28+Focal-8 palette (`33b41f6`)
+- **ground-decals** — lock Base-28+Focal-6 palettes and re-author 8 dungeon decals (`725cfad`)
+- **terrain** — re-author 8 dungeon decals in vibrant fable-city palette (fix drab gothic-manor tones) (`762da92`)
+- **terrain** — re-author all 36 ground decals with gpt-6.3-astra medium + object-gen-v2 & pixel-dot-authoring skills (`a6b04eb`)
+
+</details>
+
+## 0.656.0 — 2026-12-17
+
+### 주요 변경
+
+- **emerald,ai** — default monster-collect & Astra Horizon to 1280x720 HD 3x (26.7x15 tiles) (`30b887b`)
+- **ai,emerald** — steer assistant & monster-collect to 1280x720 HD zoom 3/4 presets + HD Emerald UI scaling (`137fa25`)
+- **editor,project** — make 1280x720 HD (zoom 3) the default logical play resolution for new projects (`413eec0`)
+- **festival-heart** — upgrade playResolution to 1280x720 HD (cameraZoom 3, smooth portraits) (`74ffbbc`)
+- **astra,festival-heart** — overhaul Astra terrain/battle/18-track OST & replace first-love with Festival Heart romance sim (`dd98858`)
+
+### 기능
+
+- **emerald,ai** — default monster-collect & Astra Horizon to 1280x720 HD 3x (26.7x15 tiles) (`30b887b`)
+- **ai,emerald** — steer assistant & monster-collect to 1280x720 HD zoom 3/4 presets + HD Emerald UI scaling (`137fa25`)
+- **editor,project** — make 1280x720 HD (zoom 3) the default logical play resolution for new projects (`413eec0`)
+- **festival-heart** — upgrade playResolution to 1280x720 HD (cameraZoom 3, smooth portraits) (`74ffbbc`)
+- **astra,festival-heart** — overhaul Astra terrain/battle/18-track OST & replace first-love with Festival Heart romance sim (`dd98858`)
+- **pokemon-biomes** — add 6 GBA-Pokemon biome chipsets (71 blocks) and 8 battle backdrops with pads (`f7b76d2`)
+- **scarloxy** — add GBA-Pokemon Metropolis chipset (21 blocks) and city battle backdrop (`b69e72d`)
+- **object-gen-v2** — add gba-pokemon craft spine, palette, and pokemon-tile-gen skill (`166760a`)
+- **emerald** — Step 3 pixel Pokeball capture, themed GBA PC box, nurse heal ritual & Route 1 wild encounters (`30b5df1`)
+- **emerald** — Step 1+2 native GBA battle HUD, pixel terrain pads, VS cut-in, grass immersion & overworld tile overhaul (`55e764d`)
+- **astra-horizon** — native 64x64 GBA portraits/trainers, 3-capsule starter UI, pixel battle arenas & visual overhaul (`13f8dcd`)
+- **monster** — upgrade Pokemon-like engine, editor tools, and Astra Horizon cast with Astra 6.3 Medium (`34c976e`)
+- **first-love** — full pixel-art memory exploration reboot and remove 14 AI CGs (`2289594`)
+- **astra-horizon** — rebuild as standalone 14-map coastal lighthouse monster RPG (`30d761d`)
+
+### 수정
+
+- **css** — drop redundant !important in emerald/juice & update CSS baselines (`42748b1`)
+- **player,emerald** — scale Emerald handheld dialogue overlay at exact 2x on 1280x720 HD stages (`8b93229`)
+- **emerald-crown,player** — fix Act 2-3 softlocks, gym puzzles, battle menu leak, and potion narration (`4a4f736`)
+- **runtime,emerald** — video-vqa 10s-MP4 audit fixes (stairs/door softlock, lab rival exit & branchOnResult, top nameplate, stuck BGM toast, PRESS START) (`8658d43`)
+- **player** — declare orb.png in runtimeAssets.json for web exports (`906ee44`)
+- **astra-horizon** — remove top-level movement field on GameEvent records (`f76ab61`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **emerald-crown** — reboot names, colloquial dialogue, town quests, and 3-stage rival arc (`382f788`)
+- **demos** — eliminate all deprecated/retired assets in Astra Horizon and First Love (`7f88eae`)
+- **demos** — retire shitamachi, maou-konbini, and storm-bastion to focus on 3 flagship demos (`f5ad619`)
+
+### 잡무
+
+- **ci** — re-bake bundled tileset digests, fresh views & assistantSkills bundle (`c355002`)
+
+### 기타
+
+- **festival-heart** — replace cast art with generative anime portraits/CGs & char-gen-v3 walk sprites (`c8eac51`)
+- **monster-gyms** — warm shadow-strip turf under greenhouse gym planters (`642ea37`)
+- **astra,emerald-monster** — synchronize all 14 tilesets to gba-pokemon high-key palette (`ef38596`)
+- **scarloxy** — overhaul all 56 chipset blocks with gba-pokemon craft spine (Astra 6.3 Medium) (`34559be`)
+- **astra** — redraw all 60 monsters at true 1:1 64x64 + overhaul 67 monster-kit map objects (`2d451a5`)
+- **astra-horizon** — clean-slate Derek Yu GBA rebuild of all portraits, opening, title, battle BGs, trainers & 60 monsters (`ba244bd`)
+- **astra-horizon** — 1:1 battle trainers, live QA HUD/banner/chest fixes (`3cfd72b`)
+
+</details>
+
+## 0.655.0 — 2026-12-16
+
+### 주요 변경
+
+- **terrain** — S-tier 38 packs, N-height walls, 12 pillars & 138 H=3 wall bays across all 20 walls (#6014) (`1d72a39`)
+
+### 기능
+
+- **terrain** — S-tier 38 packs, N-height walls, 12 pillars & 138 H=3 wall bays across all 20 walls (#6014) (`1d72a39`)
+
+## 0.654.1 — 2026-12-16
+
+### 주요 변경
+
+- **player,ai** — fix speech balloons, table-only counter talk, NPC head Y-sort, SE curation & all-LLM 6-paradigm openings (#6013) (`d223110`)
+
+### 수정
+
+- **player,ai** — fix speech balloons, table-only counter talk, NPC head Y-sort, SE curation & all-LLM 6-paradigm openings (#6013) (`d223110`)
+
+## 0.654.0 — 2026-12-16
+
+### 주요 변경
+
+- **terrain** — add 90 Astra v3 RPG terrain packs across P0–P2 pillars (dungeon, forest, interior, transitions, gimmicks, boss arenas) (`e8853c7`)
+- **worldmap** — add 200 Astra 6.3 Medium overworld objects (3x3/2x3/2x2/1x1) & size filters (`bf91d19`)
+- **worldmap** — full overhaul — reskin 0..3822 legacy atlas, 29 v2 brushes, 6 bridges, 24 landmarks, 6 maritime props & UI (`8a743e2`)
+- **terrain** — wire AI/UI tools, add 6 walkable water bridges & 6 worldmap-v2 landmarks (`b994b63`)
+- **terrain** — overhaul all 19 field worlds & add worldmap-terrain-v2 with Astra 6.3 v3 (`cfe63e3`)
+
+### 기능
+
+- **terrain** — add 90 Astra v3 RPG terrain packs across P0–P2 pillars (dungeon, forest, interior, transitions, gimmicks, boss arenas) (`e8853c7`)
+- **worldmap** — add 200 Astra 6.3 Medium overworld objects (3x3/2x3/2x2/1x1) & size filters (`bf91d19`)
+- **worldmap** — full overhaul — reskin 0..3822 legacy atlas, 29 v2 brushes, 6 bridges, 24 landmarks, 6 maritime props & UI (`8a743e2`)
+- **terrain** — wire AI/UI tools, add 6 walkable water bridges & 6 worldmap-v2 landmarks (`b994b63`)
+- **terrain** — overhaul all 19 field worlds & add worldmap-terrain-v2 with Astra 6.3 v3 (`cfe63e3`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **worldmap** — drop legacy wmi-* objects from worldmap_authoring & authorWorldMap + fix PR #6003 review findings (`160fc0d`)
+
+### 기타
+
+- Revert "feat(worldmap): add 200 Astra 6.3 Medium overworld objects (3x3/2x3/2x2/1x1) & size filters" (`aeb39a5`)
+
+</details>
+
+## 0.653.0 — 2026-12-16
+
+### 주요 변경
+
+- **release** — 맥 dmg(서명 없음)를 정식 릴리스에 추가 (#6007) (`f043fde`)
+
+### 기능
+
+- **release** — 맥 dmg(서명 없음)를 정식 릴리스에 추가 (#6007) (`f043fde`)
+
+## 0.652.1 — 2026-12-16
+
+### 주요 변경
+
+- **mac-launch** — 새 클론에서 의존성 설치 전에 esbuild 를 불러 죽던 문제 (#6006) (`b497375`)
+
+### 수정
+
+- **mac-launch** — 새 클론에서 의존성 설치 전에 esbuild 를 불러 죽던 문제 (#6006) (`b497375`)
+
+## 0.652.0 — 2026-12-16
+
+### 주요 변경
+
+- **charsets** — upgrade FantasyPeople 200 & bundle 4,112 Astra 6.3 characters, mecha, animals & monsters (514 RM2000 sheets) (#6005) (`871e9fa`)
+
+### 기능
+
+- **charsets** — upgrade FantasyPeople 200 & bundle 4,112 Astra 6.3 characters, mecha, animals & monsters (514 RM2000 sheets) (#6005) (`871e9fa`)
+
+<details>
+<summary>개발</summary>
+
+### CI
+
+- 소유자 맥북을 mac-owner 러너로 (포크 PR 금지) (#6004) (`e7b562a`)
+
+</details>
+
 ## 0.651.2 — 2026-12-15
 
 ### 주요 변경

@@ -25,7 +25,8 @@ import {
   battlerIdleAnimationUrl,
   type BattlerIdleAnimation,
 } from "@/assets/battlerIdleAnimations";
-import type { BattleBattlerSnapshot, BattleSnapshot } from "@/battle/runtime";
+import { getLatestCaptureMeta, type BattleBattlerSnapshot, type BattleSnapshot } from "@/battle/runtime";
+import type { ExtendedBattleBattlerSnapshot, ExtendedBattleTimelineEntry, HeldItemTriggerMeta } from "@/battle/trainerAi";
 import { CAST_SHEET_ROWS, EXTENDED_POSE_FRAME, castFrame, type ExtendedBattlerPose, POSE_FRAME, VICTORY_POSE_FRAME } from "@/battle/battlePose";
 import { skinPartySpriteUrl } from "@/battle/partySpriteResources";
 import { getBattleSkin, resolveSkinId } from "@/battle/skins/registry";
@@ -403,6 +404,115 @@ function rollingVitals(
   return { hp, defeated: presented.defeated && hp <= 0, dying };
 }
 
+const seenTimelineJuice = new WeakMap<HTMLElement, Set<number>>();
+const prevBattlerStages = new WeakMap<HTMLElement, Record<string, number>>();
+
+/** HP 변동량에 비례하는 드레인 시간(260ms ~ 850ms)과 색상 구간(high/mid/low)을 동기화한다. */
+function syncHpBarMetrics(bar: HTMLElement, pct: number): void {
+  const prevPct = bar.dataset.hpPrevPct !== undefined ? Number(bar.dataset.hpPrevPct) : pct;
+  if (Number.isFinite(prevPct) && prevPct !== pct) {
+    const deltaPct = Math.abs(prevPct - pct) / 100;
+    const drainMs = Math.round(Math.max(260, Math.min(850, deltaPct * 900)));
+    bar.style.setProperty("--battle-hp-drain-ms", `${drainMs}ms`);
+  }
+  bar.dataset.hpPrevPct = String(pct);
+  bar.style.setProperty("--battle-stat", `${pct}%`);
+  bar.dataset.hpState = hpBarState(pct);
+}
+
+/** 능력치 단계 변화(상승=빨강 위 셰브론 스윕, 하락=파랑 아래 셰브론 스윕) VFX 를 1회 재생한다. */
+function checkStatStageSweep(node: HTMLElement, stages: BattleBattlerSnapshot["statStages"], defeated: boolean): void {
+  const next: Record<string, number> = {};
+  if (!defeated && stages) {
+    for (const key of STAT_STAGE_KEYS) {
+      const value = stages[key] ?? 0;
+      if (value !== 0) next[key] = value;
+    }
+  }
+  const prev = prevBattlerStages.get(node);
+  prevBattlerStages.set(node, next);
+  if (!prev || defeated) return;
+  let delta = 0;
+  for (const key of STAT_STAGE_KEYS) {
+    const diff = (next[key] ?? 0) - (prev[key] ?? 0);
+    if (diff !== 0) {
+      delta = diff;
+      break;
+    }
+  }
+  if (delta === 0) return;
+  node.querySelector(":scope > .battle-stage-sweep")?.remove();
+  const sweep = document.createElement("span");
+  sweep.className = "battle-stage-sweep";
+  sweep.dataset.testid = "battle-stage-sweep";
+  sweep.dataset.direction = delta > 0 ? "up" : "down";
+  sweep.setAttribute("aria-hidden", "true");
+  node.append(sweep);
+  scheduleBattleTimer(() => sweep.remove(), 720);
+}
+
+/** 지닌 도구 발동 팝업 배지 + 링 VFX. */
+function spawnHeldItemTriggerFx(field: HTMLElement, targetId: string, trigger: HeldItemTriggerMeta): void {
+  const host = findBattlerNode(field, targetId)
+    ?? field.parentElement?.querySelector<HTMLElement>(`.battle-party .battle-actor-status[data-record-id="${targetId}"]`);
+  if (!host) return;
+  host.querySelector(":scope > .battle-held-trigger-fx")?.remove();
+  const fx = document.createElement("span");
+  fx.className = "battle-held-trigger-fx";
+  fx.dataset.testid = "battle-held-trigger-fx";
+  fx.dataset.effectKind = trigger.effectKind;
+  fx.setAttribute("aria-hidden", "true");
+  const ringNode = document.createElement("span");
+  ringNode.className = "battle-held-trigger-ring";
+  const label = document.createElement("span");
+  label.className = "battle-held-trigger-label";
+  label.textContent = `◆ ${trigger.itemName}`;
+  fx.append(ringNode, label);
+  host.append(fx);
+  scheduleBattleTimer(() => fx.remove(), 1200);
+}
+
+/** 보스 에이스 아스트랄 공명 각성 충격파 VFX. */
+function spawnAstralResonanceBurst(node: HTMLElement, auraLabel?: string): void {
+  node.querySelector(":scope > .battle-astral-burst")?.remove();
+  const burst = document.createElement("span");
+  burst.className = "battle-astral-burst";
+  burst.dataset.testid = "battle-astral-burst";
+  burst.setAttribute("aria-hidden", "true");
+  if (auraLabel) {
+    const tag = document.createElement("span");
+    tag.className = "battle-astral-burst-label";
+    tag.textContent = auraLabel;
+    burst.append(tag);
+  }
+  node.append(burst);
+  scheduleBattleTimer(() => burst.remove(), 1100);
+}
+
+/** 타임라인의 지닌 도구 발동(`heldItemTrigger`) 및 보스 에이스 공명(`acePhaseTrigger`) VFX 를 1회씩 재생한다. */
+function syncTimelineSpecialJuice(field: HTMLElement, snapshot: BattleSnapshot): void {
+  let seen = seenTimelineJuice.get(field);
+  if (!seen) {
+    seen = new Set<number>();
+    seenTimelineJuice.set(field, seen);
+  }
+  for (const raw of snapshot.timeline) {
+    const entry = raw as ExtendedBattleTimelineEntry;
+    if (seen.has(entry.sequence)) continue;
+    if (entry.heldItemTrigger && entry.targetId) {
+      seen.add(entry.sequence);
+      spawnHeldItemTriggerFx(field, entry.targetId, entry.heldItemTrigger);
+    } else if (entry.acePhaseTrigger) {
+      seen.add(entry.sequence);
+      const target = findBattlerNode(field, entry.acePhaseTrigger.enemyId);
+      if (target) {
+        target.classList.add("is-astral-resonance");
+        spawnAstralResonanceBurst(target, entry.acePhaseTrigger.auraLabel);
+      }
+    }
+  }
+}
+
 export function syncBattleField(
   field: HTMLElement,
   snapshot: BattleSnapshot,
@@ -413,13 +523,19 @@ export function syncBattleField(
   syncWeatherBadge(field, presentation?.weather !== undefined ? presentation.weather ?? undefined : snapshot.weather);
   syncEnemyGroup(field, snapshot, presentation);
   syncActorGroup(field, snapshot, presentation);
+  syncTimelineSpecialJuice(field, snapshot);
   if (feedback) showDamageFeedback(field, feedback);
 }
 
-/** 날씨 배지(쾌청·비·모래바람·싸라기눈 + 남은 차례). 글자와 색만 — 새 그림 없음. 날씨가 없으면 걷는다. */
+/** 날씨 배지(쾌청·비·모래바람·싸라기눈 + 남은 차례)와 무대 날씨 VFX 오버레이(.battle-weather-stage-fx). 날씨가 없으면 걷는다. */
 function syncWeatherBadge(field: HTMLElement, weather: { readonly kind: SkillWeatherKind; readonly turnsLeft: number } | undefined): void {
   const existing = field.querySelector<HTMLElement>(".battle-weather-badge");
-  if (!weather) { existing?.remove(); return; }
+  const existingFx = field.querySelector<HTMLElement>(".battle-weather-stage-fx");
+  if (!weather) {
+    existing?.remove();
+    existingFx?.remove();
+    return;
+  }
   const badge = existing ?? document.createElement("span");
   if (!existing) {
     badge.className = "battle-weather-badge";
@@ -431,6 +547,15 @@ function syncWeatherBadge(field: HTMLElement, weather: { readonly kind: SkillWea
   badge.dataset.turnsLeft = String(weather.turnsLeft);
   badge.textContent = `${WEATHER_GLYPHS[weather.kind]} ${WEATHER_LABELS[weather.kind]} ${weather.turnsLeft}`;
   badge.setAttribute("aria-label", `날씨: ${WEATHER_LABELS[weather.kind]}, ${weather.turnsLeft}차례 남음`);
+
+  const stageFx = existingFx ?? document.createElement("div");
+  if (!existingFx) {
+    stageFx.className = "battle-weather-stage-fx";
+    stageFx.dataset.testid = "battle-weather-stage-fx";
+    stageFx.setAttribute("aria-hidden", "true");
+    field.append(stageFx);
+  }
+  stageFx.dataset.weather = weather.kind;
 }
 
 /** 원장이 있으면 원장의 HP/사망을, 없으면 스냅샷 값을 쓴다. 연출이 상태를 앞지르지 않게
@@ -510,6 +635,7 @@ export function syncBattleParty(party: HTMLElement, snapshot: BattleSnapshot, pr
     party.replaceChildren(...Array.from(rebuilt.childNodes));
   }
   syncPartyGaugeNode(party, snapshot);
+  syncPlayerPartyBalls(party, snapshot);
   for (const actor of snapshot.actors) {
     const row = party.querySelector<HTMLElement>(`.battle-actor-status[data-record-id="${actor.recordId}"]`);
     if (!row) continue;
@@ -530,8 +656,7 @@ export function syncBattleParty(party: HTMLElement, snapshot: BattleSnapshot, pr
     const hpBar = row.querySelector<HTMLElement>(".battle-stat-bar-hp");
     if (hpBar) {
       const pct = hpPercent(presented.hp, actor.maxHp);
-      hpBar.style.setProperty("--battle-stat", `${pct}%`);
-      hpBar.dataset.hpState = hpBarState(pct);
+      syncHpBarMetrics(hpBar, pct);
       // 링 게이지 HUD(_glass-variants.css)는 얼굴 둘레를 HP 로 채운다 — 원은 행 단위 변수를 읽는다.
       row.style.setProperty("--battle-hp-pct", String(pct));
       row.dataset.hpState = hpBarState(pct);
@@ -567,6 +692,43 @@ export function syncBattleParty(party: HTMLElement, snapshot: BattleSnapshot, pr
     }
     row.classList.toggle("defeated", presented.defeated);
   }
+}
+
+/** 포켓몬식 아군 6볼 파티 표시줄 — 현재 출전 + 대기 동료의 건강/상태/기절/빈칸 상태를 한눈에 보여준다. */
+function syncPlayerPartyBalls(party: HTMLElement, snapshot: BattleSnapshot): void {
+  const project = store.getCurrent();
+  const existing = party.querySelector<HTMLElement>(":scope > .battle-player-balls");
+  if (project.system.battleUiStyle !== "pokemon" || project.system.monsterCollection !== true) {
+    existing?.remove();
+    return;
+  }
+  const allMembers = [...snapshot.actors, ...snapshot.reserveActors].slice(0, 6);
+  const states: string[] = [];
+  for (let i = 0; i < 6; i++) {
+    const member = allMembers[i];
+    if (!member) states.push("empty");
+    else if (member.defeated || member.hp <= 0) states.push("fainted");
+    else if (member.stateIds.length > 0) states.push("status");
+    else states.push("alive");
+  }
+  const strip = existing ?? document.createElement("div");
+  if (!existing) {
+    strip.className = "battle-party-balls battle-player-balls";
+    strip.dataset.testid = "battle-player-balls";
+    strip.setAttribute("aria-label", "내 파티 상태");
+    party.append(strip);
+  }
+  const sig = states.join(",");
+  if (strip.dataset.ballSig === sig) return;
+  strip.dataset.ballSig = sig;
+  strip.replaceChildren(
+    ...states.map((state) => {
+      const orb = document.createElement("span");
+      orb.className = "battle-party-ball";
+      orb.dataset.ballState = state;
+      return orb;
+    }),
+  );
 }
 
 /** 스냅샷의 액터 recordId 집합과 현재 DOM 행의 recordId 집합이 같은지 비교한다.
@@ -921,7 +1083,9 @@ function syncActorGroup(field: HTMLElement, snapshot: BattleSnapshot, presentati
     node.dataset.battlerDefending = String(actor.defending);
     applyBattlerPose(node, presented.pose);
     // KO 배지는 연출 원장(presented)을 따른다 — 스냅샷은 명령 즉시 해결돼 타격 연출 전에 이미 죽어 있다.
-    syncStatusIcons(node, { ...actor, defeated: presented.defeated, stateIds: presentedStateIds(actor, presentation), statStages: presentedStatStages(actor, presentation) });
+    const actorStages = presentedStatStages(actor, presentation);
+    syncStatusIcons(node, { ...actor, defeated: presented.defeated, stateIds: presentedStateIds(actor, presentation), statStages: actorStages });
+    checkStatStageSweep(node, actorStages, presented.defeated);
     syncBattleAura(node, presented.defeated ? [] : presentedStateIds(actor, presentation));
     syncChargeMark(node, presented.defeated ? undefined : actor.charging);
     syncGimmickMarks(node,presented.defeated?[]:actor.gimmicks??[]);
@@ -1006,14 +1170,23 @@ function syncEnemyNode(node: HTMLElement, enemy: BattleBattlerSnapshot, snapshot
   const hpText = node.querySelector<HTMLElement>(".battle-enemy-hp-text");
   if (hpText) hpText.textContent = `${presented.hp}/${enemy.maxHp}`;
   const hpBar = node.querySelector<HTMLElement>(".battle-enemy-hp-bar");
-  if (hpBar) hpBar.style.setProperty("--battle-stat", `${hpPercent(presented.hp, enemy.maxHp)}%`);
+  if (hpBar) syncHpBarMetrics(hpBar, hpPercent(presented.hp, enemy.maxHp));
   const mpBar = node.querySelector<HTMLElement>(".battle-enemy-mp-bar");
   if (mpBar) mpBar.style.setProperty("--battle-stat", `${hpPercent(enemy.mp, enemy.maxMp)}%`);
   const atbBar = node.querySelector<HTMLElement>(".battle-enemy-atb-bar");
   if (atbBar) atbBar.style.setProperty("--battle-stat", `${clampGauge(enemy.gauge)}%`);
+  // 보스 에이스 아스트랄 공명 오라 클래스 유지
+  const extEnemy = enemy as ExtendedBattleBattlerSnapshot;
+  const hasAceResonance = !presented.defeated && Boolean(
+    extEnemy.astralResonance
+    || snapshot.timeline.some((raw) => (raw as ExtendedBattleTimelineEntry).acePhaseTrigger?.enemyId === enemy.id),
+  );
+  node.classList.toggle("is-astral-resonance", hasAceResonance);
   // KO 배지는 연출 원장(presented)을 따른다 — 스냅샷은 명령 즉시 해결돼 타격 연출 전에 이미 죽어 있다
   // (실측: 불꽃이 닿기 전 「KO 74/144」 가 떴다).
-  syncStatusIcons(node, { ...enemy, defeated: presented.defeated, stateIds: presentedStateIds(enemy, presentation), statStages: presentedStatStages(enemy, presentation) });
+  const enemyStages = presentedStatStages(enemy, presentation);
+  syncStatusIcons(node, { ...enemy, defeated: presented.defeated, stateIds: presentedStateIds(enemy, presentation), statStages: enemyStages });
+  checkStatStageSweep(node, enemyStages, presented.defeated);
   syncBattleAura(node, presented.defeated ? [] : presentedStateIds(enemy, presentation));
   syncChargeMark(node, presented.defeated ? undefined : enemy.charging);
   syncGimmickMarks(node,presented.defeated?[]:enemy.gimmicks??[]);
@@ -1600,7 +1773,10 @@ function enemyHpHud(enemy: BattleBattlerSnapshot): HTMLElement {
   hud.dataset.testid = `battle-enemy-hud-${enemy.id}`;
   const bar = document.createElement("span");
   bar.className = "battle-enemy-hp-bar battle-stat-bar battle-stat-bar-hp";
-  bar.style.setProperty("--battle-stat", `${hpPercent(enemy.hp, enemy.maxHp)}%`);
+  const initialPct = hpPercent(enemy.hp, enemy.maxHp);
+  bar.style.setProperty("--battle-stat", `${initialPct}%`);
+  bar.dataset.hpState = hpBarState(initialPct);
+  bar.dataset.hpPrevPct = String(initialPct);
   const text = document.createElement("span");
   text.className = "battle-enemy-hp-text";
   text.dataset.testid = `battle-enemy-hp-${enemy.id}`;
@@ -2589,13 +2765,49 @@ function captureThrowerSheetUrl(): string | undefined {
 /** 던지는 사람이 미끄러져 들어와 손을 휘두를 때까지(ms). 구슬은 이 뒤에 손에서 떠난다. */
 export const CAPTURE_THROWER_LEAD_MS = 320;
 
+/** 포획 아이템 id / captureProfile 에서 볼 시각 변종을 고른다. */
+function resolveCaptureBallVariant(captureItemId: string | undefined): "standard" | "super" | "ultra" | "master" | "net" | "quick" | "timer" | "repeat" {
+  if (!captureItemId) return "standard";
+  const project = store.getCurrent();
+  const item = project.database.items.find((record) => record.id === captureItemId);
+  const condKind = item?.captureProfile?.condition?.kind;
+  if (condKind === "type") return "net";
+  if (condKind === "firstTurn") return "quick";
+  if (condKind === "turns") return "timer";
+  if (condKind === "repeat") return "repeat";
+  const ballClass = item?.captureProfile?.ballClass;
+  if (ballClass === "master") return "master";
+  if (ballClass === "ultra") return "ultra";
+  if (ballClass === "great") return "super";
+  const token = `${captureItemId} ${item?.name ?? ""}`.toLowerCase();
+  if (/master|마스터/.test(token)) return "master";
+  if (/ultra|hyper|하이퍼|울트라/.test(token)) return "ultra";
+  if (/super|great|슈퍼/.test(token)) return "super";
+  if (/net|그물|네트/.test(token)) return "net";
+  if (/quick|퀵/.test(token)) return "quick";
+  if (/timer|타이머/.test(token)) return "timer";
+  if (/repeat|리피트/.test(token)) return "repeat";
+  return "standard";
+}
+
 /** 포획 구슬 시네마틱을 재생하고 총 소요 ms를 반환한다.
- *  (포켓몬 스킨) 주인공이 왼쪽에서 들어와 던진다(320ms) → 투척(480ms) → 흡수(240ms, 흰 섬광) → 흔들림(성공은 3회, 실패는 런타임이 정한 0~3회, 한 번 420ms + 쉼 340ms) → 성공 반짝+별/실패 탈출(420ms).
+ *  (포켓몬 스킨) 주인공이 왼쪽에서 들어와 던진다(320ms) → 투척(480ms) → 흡수(240ms, 흰 섬광) → 흔들림(크리티컬 캡처는 1회 빠른 금속 락, 일반 성공은 3회, 실패는 0~3회, 음높이 상승 0.96+i*0.05) → 성공 반짝+3별 황금 버스트/실패 탈출(420ms).
  *  다른 스킨은 던지는 사람 없이 왼쪽 아래에서 구슬이 날아간다(옛 연출). */
-export function playCaptureCinematic(field: HTMLElement, targetId: string, success: boolean, shakes?: 0 | 1 | 2 | 3): number {
+export function playCaptureCinematic(
+  field: HTMLElement,
+  targetId: string,
+  success: boolean,
+  shakes?: 0 | 1 | 2 | 3,
+  captureItemId?: string,
+  criticalCapture?: boolean,
+): number {
   const target = findBattlerNode(field, targetId);
   if (!target) return 0;
-  const rocks = success ? 3 : Math.max(0, Math.min(3, shakes ?? 3));
+  const meta = getLatestCaptureMeta(targetId);
+  const resolvedCaptureItemId = captureItemId ?? meta?.captureItemId;
+  const isCritical = criticalCapture ?? meta?.criticalCapture ?? false;
+  const ballVariant = resolveCaptureBallVariant(resolvedCaptureItemId);
+  const rocks = isCritical ? 1 : success ? 3 : Math.max(0, Math.min(3, shakes ?? 3));
   const scene = field.closest<HTMLElement>(".battle-scene");
   // 던지는 사람은 포켓몬 스킨의 일반 전투 화면에만 선다(온필드 전투는 필드 스프라이트가 자리를 맡는다).
   const withThrower = scene?.dataset.battleUiStyle === "pokemon" && scene.dataset.battlePresentation !== "onField";
@@ -2655,13 +2867,19 @@ export function playCaptureCinematic(field: HTMLElement, targetId: string, succe
       const startedAt = performance.now();
       sheet.onload = () => {
         if (sheet.naturalHeight <= 0 || sheet.naturalWidth < sheet.naturalHeight * 2) return;
-        at(() => {
-          if (!thrower) return;
-          thrower.src = sheet.src;
-          thrower.style.objectFit = "cover";
-          thrower.style.objectPosition = "100% 100%";
-          thrower.dataset.throwFrame = "last";
-        }, Math.max(0, lead - (performance.now() - startedAt)));
+        const frames = Math.max(2, Math.round(sheet.naturalWidth / sheet.naturalHeight));
+        const stepMs = Math.max(55, Math.floor(lead / frames));
+        for (let fi = 0; fi < frames; fi += 1) {
+          const pct = frames > 1 ? (fi * 100) / (frames - 1) : 100;
+          const fireAt = Math.max(0, fi * stepMs - (performance.now() - startedAt));
+          at(() => {
+            if (!thrower) return;
+            thrower.src = sheet.src;
+            thrower.style.objectFit = "cover";
+            thrower.style.objectPosition = `${pct.toFixed(2)}% 100%`;
+            if (fi === frames - 1) thrower.dataset.throwFrame = "last";
+          }, fireAt);
+        }
       };
       sheet.src = sheetUrl;
     }
@@ -2675,6 +2893,8 @@ export function playCaptureCinematic(field: HTMLElement, targetId: string, succe
   orb.className = "battle-capture-orb";
   orb.dataset.testid = "battle-capture-orb";
   orb.dataset.shakes = String(rocks);
+  orb.dataset.ballVariant = ballVariant;
+  if (isCritical) orb.dataset.criticalCapture = "true";
   orb.style.setProperty("--orb-to-x", toX);
   orb.style.setProperty("--orb-to-y", toY);
   if (orbFrom) {
@@ -2683,23 +2903,45 @@ export function playCaptureCinematic(field: HTMLElement, targetId: string, succe
     orb.style.setProperty("--orb-from-y", orbFrom.y);
   }
   // 구슬은 던지는 손짓이 끝난 뒤에 나타난다.
-  at(() => { field.append(orb); playMonsterSfxNow("ball-throw"); }, lead);
-  const ROCK_MS = 420;
-  const REST_MS = 340;
+  at(() => { field.append(orb); playMonsterSfxNow("ball-throw", 1, isCritical ? 1.18 : 1); }, lead);
+  const ROCK_MS = isCritical ? 340 : 420;
+  const REST_MS = isCritical ? 220 : 340;
   at(() => {
     target.classList.add("battle-capture-absorbed");
     spawn("battle-capture-flash", 340);
   }, lead + 460);
-  let clock = lead + 720;
+  let clock = lead + (isCritical ? 640 : 720);
   for (let i = 0; i < rocks; i += 1) {
-    at(() => { orb.classList.remove("battle-orb-shake"); void orb.offsetWidth; orb.classList.add("battle-orb-shake"); orb.dataset.rock = String(i + 1); playMonsterSfxNow("ball-shake"); }, clock);
+    const pitchRate = isCritical ? 1.16 : 0.96 + i * 0.05;
+    at(() => {
+      orb.classList.remove("battle-orb-shake");
+      void orb.offsetWidth;
+      orb.classList.add("battle-orb-shake");
+      orb.dataset.rock = String(i + 1);
+      playMonsterSfxNow("ball-shake", 1, pitchRate);
+    }, clock);
     clock += ROCK_MS + REST_MS;
   }
   at(() => {
     orb.classList.remove("battle-orb-shake");
     if (success) {
       orb.classList.add("battle-orb-caught");
-      playMonsterSfxNow("capture-success");
+      playMonsterSfxNow("capture-success", 1, isCritical ? 1.06 : 1);
+      // 3-star golden burst fanning above the locked ball
+      const starOffsets: readonly (readonly [number, number, number])[] = [
+        [-26, -34, 0],
+        [0, -44, 60],
+        [26, -34, 120],
+      ];
+      for (const [dx, dy, delayMs] of starOffsets) {
+        at(() => {
+          spawn("battle-capture-star", 680, (node) => {
+            node.dataset.testid = "battle-capture-star";
+            node.style.setProperty("--star-dx", `${dx}px`);
+            node.style.setProperty("--star-dy", `${dy}px`);
+          });
+        }, delayMs);
+      }
       for (let i = 0; i < 6; i += 1) {
         const angle = (Math.PI * 2 * i) / 6 - Math.PI / 2;
         spawn("battle-capture-spark", 620, (node) => {

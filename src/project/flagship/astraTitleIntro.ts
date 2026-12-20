@@ -8,13 +8,13 @@
  * 모두 8.6초. 아무 키나 누르면 타이틀로 간다. 엔진 기능만 쓴다(시트 걷기·크기 키·말풍선·입자·효과음 큐).
  * 새 화소 없음 — 배경은 타이틀 키아트(oprn_emerald_title_meadow, 240×160 을 정확히 2배), 몬스터는 게임 속 종의 정면 그림·필드 칩 그대로다.
  */
+import { ASTRA_INTRO_MEADOW_ID } from "@/assets/astraCast";
 import { charsetPatternIndex } from "@/project/emeraldMonsterOpeningShots";
-import { MONSTER_TITLE_ART_IDS } from "@/project/emeraldMonsterTitleArt";
 import { validateOpeningAnimatic, type AnimaticKey, type AnimaticLayer, type OpeningAnimatic } from "@/project/openingAnimatic";
 import type { CinematicSequence, Project } from "@/project/types";
 
 const STAGE = { width: 480, height: 320 } as const;
-const MEADOW = MONSTER_TITLE_ART_IDS.default;
+const MEADOW = ASTRA_INTRO_MEADOW_ID;
 
 const SE = {
   pop: "cc0-se-ors-item-gem-02",
@@ -90,7 +90,7 @@ function helloShot(cast: AstraIntroCast): OpeningAnimatic {
     meadow({ x: 0 }),
     { id: "soft", kind: "shape", shape: "rect", role: "effect", space: "screen", color: "#ffffff", x: 0, y: 0, width: STAGE.width, height: STAGE.height, opacity: 0.28 },
     ...pops,
-  ], { kind: "wipe-left", durationMs: 250, color: "#ffffff" }, cast.starters.slice(0, 3).map((_, i) => ({ id: `pop-${i}`, resourceId: SE.pop, atMs: 120 + i * 220, durationMs: 700, volume: 0.5 })));
+  ], { kind: "fade", durationMs: 220, color: "#ffffff" }, cast.starters.slice(0, 3).map((_, i) => ({ id: `pop-${i}`, resourceId: SE.pop, atMs: 120 + i * 220, durationMs: 700, volume: 0.5 })));
 }
 
 // ── 3. 로고 ─────────────────────────────────────────────────────────────
@@ -110,7 +110,7 @@ function logoShot(): OpeningAnimatic {
     { id: "soft", kind: "shape", shape: "rect", role: "effect", space: "screen", color: "#ffffff", x: 0, y: 0, width: STAGE.width, height: STAGE.height, opacity: 0.18 },
     logo("logo-shadow", "#23406e", 3, 4),
     logo("logo", "#ffd23f", 0, 0),
-    { id: "subtitle", kind: "text", role: "credit", space: "screen", text: "다우닝 시티와 여명의 날개", color: "#ffffff", x: 0, y: logoY + 66, width: STAGE.width, height: 24,
+    { id: "subtitle", kind: "text", role: "credit", space: "screen", text: "바람과 별의 제도", color: "#ffffff", x: 0, y: logoY + 66, width: STAGE.width, height: 24,
       typography: { fontSize: 17, weight: 800, align: "center" }, startMs: 700, keys: { opacity: [key(700, 0), key(1100, 1, "ease-out")] } },
     { id: "sparks", kind: "particles", role: "effect", space: "screen", color: "#fff6b0", blend: "lighter", x: 60, y: logoY - 10, width: 360, height: 100, startMs: at + 200,
       particles: { preset: "sparks", count: 36, seed: 61, speed: 14, size: 1.6 }, keys: { opacity: [key(at + 200, 1), key(ms, 0.4)] } },

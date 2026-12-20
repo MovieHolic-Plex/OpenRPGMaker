@@ -127,7 +127,7 @@ description: Use when authoring or reviewing story scenes, events, cutscenes, NP
 
 ## 10. 엔진 화면 (코딩 에이전트만)
 
-- 한 상태는 한 곳에서만 말한다(PP 0 상자 + 「남은 횟수가 없습니다」 이중 표기 금지). 좁은 고정 칸의 글은 2줄 clamp. 확인: 최악 값(PP 0·긴 이름)으로 출하 player.html 480×320 프레임.
+- 한 상태는 한 곳에서만 말한다(PP 0 상자 + 「남은 횟수가 없습니다」 이중 표기 금지). 좁은 고정 칸의 글은 2줄 clamp. 확인: 최악 값(PP 0·긴 이름)으로 출하 player.html 1280×720 프레임(기본 cameraZoom 3 표준 / 4 밀착).
 - 기절·퇴장은 발판 안으로 가라앉기(translateY + clip-path), 정보 상자는 연출이 끝날 때까지 둔다. 확인: 0.1초 간격 연속 촬영.
 - 닫히는 행은 마지막 키프레임에서 흐름에서 뺀다(position:absolute·높이 0). 확인: 다음 상자 등장 프레임의 getBoundingClientRect 를 숫자로 대조.
 - 전투 배경이 어둡고 가운데가 비면 공용 기본값을 바꾸지 말고 빛 겹을 더한다. **빛무리 `glow` 프리셋은 아직 main 에 없음 — 지금은 `lightRays`(성당·수정 위 빛줄기)를 쓸 것**, 겹 4칸이 찼으면 약한 겹(`mist`)과 바꾼다. 지금 있는 프리셋: fog·clouds·mist·rain·snow·embers·stars·lightRays. (Fallen 브랜치의 glow 가 main 에 들어오면 이 주석을 지운다. 새 프리셋을 더할 때는 battleBackdropLayers 상수·라벨·기본값, battleBackdropLayersDom PRESET_PAINT, types/database.ts 유니온, dbTools enum 여섯 곳을 같이 맞춘다.) 확인: 전투 프레임에서 빛이 보이고 이름표·HP 글자가 읽힌다.

@@ -7,6 +7,7 @@
 //  사용자 규칙(2026-10-25): 사람은 차도·선로 한가운데 서서 말하지 않는다. 보도·가게 안·벤치·카운터·문 앞에 선다.
 // 순수 함수 — 칩셋 이름표·태그(라벨)로 판정한다.
 import { canMove, isPassable } from "@/project/collision";
+import { counterApproachCells } from "@/project/counterTiles";
 import { isDoorArtCell } from "@/project/staging/doorCells";
 import type { GameEvent, GameMap, Project } from "@/project/types";
 import { buildingEntrances, isEntranceArt } from "./entrances";
@@ -335,7 +336,22 @@ export function placementProblems(project: Project, map: GameMap, eventIds?: Rea
       throats ??= exitThroats(project, map);
       const inThroat = throats.has(i) ? i : wanders(ev) ? [...roam].find((j) => throats!.has(j)) : undefined;
       if (inThroat !== undefined) out.push({ kind: "npc-exit", eventId: ev.id, name, at: { x: ev.x, y: ev.y }, detail: throats.has(i) ? `출구 길목·문 바로 앞 (${ev.x},${ev.y})에 서서 길을 막는다` : `배회하다 출구 길목·문 바로 앞 (${inThroat % w},${Math.floor(inThroat / w)})으로 들어가 길을 막는다` });
-      if (isShopkeeperName(name) && counterSide(project, map, ev) === "front") out.push({ kind: "npc-counter", eventId: ev.id, name, at: { x: ev.x, y: ev.y }, detail: `카운터 앞 손님 쪽 (${ev.x},${ev.y})에 서 있다 — 카운터는 북쪽이 주인 자리다` });
+      if (isShopkeeperName(name) && counterSide(project, map, ev) === "front") {
+        // 너머 대화는 테이블·탁자·책상에만 허용되므로, 북쪽(주인 자리)에 실제로 말을 걸 수 있는 칸(옆에서 접근 가능하거나 테이블·탁자 너머 도달 가능)이 있을 때만 옮기라고 알린다.
+        const ts = project.tilesets[map.tilesetId];
+        const hasTalkableBehind = [ev.y - 2, ev.y - 3].some((by) => {
+          if (by < 0 || !isPassable(project, map, ev.x, by) || counterSide(project, map, { x: ev.x, y: by }) !== "behind") return false;
+          const directNeighbor = DIRS.some(([dx, dy]) => {
+            const nx = ev.x + dx, ny = by + dy;
+            return nx >= 0 && ny >= 0 && nx < map.width && ny < map.height && isPassable(project, map, nx, ny);
+          });
+          if (directNeighbor) return true;
+          return counterApproachCells(ts, map, { x: ev.x, y: by }).some((a) => isPassable(project, map, a.x, a.y));
+        });
+        if (hasTalkableBehind) {
+          out.push({ kind: "npc-counter", eventId: ev.id, name, at: { x: ev.x, y: ev.y }, detail: `탁자·카운터 앞 손님 쪽 (${ev.x},${ev.y})에 서 있다 — 북쪽 주인 자리가 비어 있다` });
+        }
+      }
       continue;
     }
     if (hasTransfer(ev)) {

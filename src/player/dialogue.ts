@@ -78,6 +78,7 @@ import { withInlineAsset } from "@/assets/inlineAssetStore";
 import { PLAY_RESOLUTION } from "@/player/playResolution";
 import { el, clearChildren } from "@/util/dom";
 import { stampEmeraldSurface } from "@/player/emeraldSurfaces";
+import { detectStarterChoiceSpecies, mountStarterShowcase, type StarterShowcaseHandle } from "@/player/emeraldStarterSelect";
 import { stripSpeakerEcho } from "@/project/dialogueSpeakerEcho";
 import { parseDialogueText, resolveDialogueSpeakerName, type DialogueTextContext } from "./dialogueText";
 
@@ -132,7 +133,7 @@ export type DialogueTextRequest = DialogueSurfaceSettings & {
    * 말하는 캐릭터의 머리 위 한 점(대사 무대의 논리 px). 말풍선·흘림 대사가 여기에 붙는다.
    * 매 프레임 다시 부른다 — 캐릭터가 움직이면 말풍선도 따라간다. 없으면 말풍선은 상자가 된다.
    */
-  readonly anchor?: () => { readonly x: number; readonly y: number } | undefined;
+  readonly anchor?: () => { readonly x: number; readonly y: number; readonly footY?: number } | undefined;
   /** 초상 무대가 「같은 화자인가」를 가르는 열쇠. 생략하면 화자 이름. */
   readonly speakerKey?: string;
   /** [소리:id] 태그. 런타임이 효과음을 낸다. */
@@ -2008,8 +2009,12 @@ export function createDialogueUI(
       let sawKeyDown = false;
       let sawPointerDown = false;
       choicesEl.addEventListener("pointerdown", () => { sawPointerDown = true; });
+      let starterStage: StarterShowcaseHandle | null = null;
       const cleanup = (): void => {
         settled = true;
+        starterStage?.destroy();
+        starterStage = null;
+        overlay.classList.remove("has-starter-stage");
         document.removeEventListener("keydown", onKey);
         request.signal?.removeEventListener("abort", abort);
         if (cancelActiveChoice === abort) cancelActiveChoice = undefined;
@@ -2042,6 +2047,7 @@ export function createDialogueUI(
       const buttons: HTMLButtonElement[] = [];
       const setSelected = (nextIndex: number): void => {
         selectedIndex = nextIndex;
+        starterStage?.update(selectedIndex);
         buttons.forEach((button, buttonIndex) => {
           const selected = buttonIndex === selectedIndex;
           button.classList.toggle("selected", selected);
@@ -2088,12 +2094,13 @@ export function createDialogueUI(
         // 반복(repeat)만 CHOICE_REPEAT_STEP_MS 간격으로 늦춘다. 새로 누른 키는 늘 바로 옮긴다 —
         // 빠르게 두 번 찍어 두 줄 내리는 손을 막지 않는다. 스틱·가상패드도 같은 규칙을 받는다.
         const dir = directionForKey(key);
-        if (dir === "up" || dir === "down") {
+        const horizontalStarterStep = starterStage !== null && (dir === "left" || dir === "right");
+        if (dir === "up" || dir === "down" || horizontalStarterStep) {
           e.preventDefault();
           const now = performance.now();
           if (e.repeat && now - lastCursorStepAt < CHOICE_REPEAT_STEP_MS) return;
           lastCursorStepAt = now;
-          const delta = dir === "up" ? request.options.length - 1 : 1;
+          const delta = dir === "up" || dir === "left" ? request.options.length - 1 : 1;
           setSelected((selectedIndex + delta) % request.options.length);
           return;
         }
@@ -2155,6 +2162,13 @@ export function createDialogueUI(
       choicesWindow.append(choicesEl);
       if (frame) overlay.append(frame);
       overlay.append(choicesWindow, ...choiceBehindPortraits);
+      // 에메랄드 몬스터 수집 게임에서 스타터 3종 선택지이면 전용 3캡슐 + 능력치 UI 로 승격한다.
+      const starterSpecies = detectStarterChoiceSpecies(activeProject, request.options);
+      if (starterSpecies) {
+        overlay.classList.add("has-starter-stage");
+        starterStage = mountStarterShowcase(overlay, activeProject, starterSpecies, setSelected, pick);
+        starterStage.update(selectedIndex);
+      }
       // 질문은 타이핑되지 않는다. 창이 붙는 순간 한 번만 알린다 — 글자마다 갱신하면 질문이 조각나 읽힌다.
       if (promptId) {
         const announcement = el("div", {
@@ -2231,7 +2245,7 @@ export function createDialogueUI(
  */
 function placeBalloonNode(
   node: HTMLElement,
-  anchor: { readonly x: number; readonly y: number } | undefined,
+  anchor: { readonly x: number; readonly y: number; readonly footY?: number } | undefined,
   host: HTMLElement,
 ): void {
   const container = node.offsetParent instanceof HTMLElement ? node.offsetParent : host;
@@ -2239,14 +2253,15 @@ function placeBalloonNode(
   const hostHeight = container.clientHeight > 0 ? Math.min(logicalHostHeight(host), container.clientHeight) : logicalHostHeight(host);
   const width = node.offsetWidth;
   const height = node.offsetHeight;
-  const point = anchor ?? { x: hostWidth / 2, y: height + DIALOGUE_BALLOON_TAIL + DIALOGUE_BALLOON_EDGE * 2 };
+  const point: { readonly x: number; readonly y: number; readonly footY?: number } =
+    anchor ?? { x: hostWidth / 2, y: height + DIALOGUE_BALLOON_TAIL + DIALOGUE_BALLOON_EDGE * 2 };
   const minTop = DIALOGUE_BALLOON_EDGE + (node.classList.contains("has-speaker") ? 13 : 0);
   const maxLeft = Math.max(DIALOGUE_BALLOON_EDGE, hostWidth - width - DIALOGUE_BALLOON_EDGE);
   const maxTop = Math.max(minTop, hostHeight - height - DIALOGUE_BALLOON_EDGE);
   const left = Math.min(maxLeft, Math.max(DIALOGUE_BALLOON_EDGE, point.x - width / 2));
   let top = point.y - height - DIALOGUE_BALLOON_TAIL;
   const below = top < minTop;
-  if (below) top = point.y + DIALOGUE_BALLOON_BELOW;
+  if (below) top = point.footY !== undefined ? point.footY + DIALOGUE_BALLOON_TAIL : point.y + DIALOGUE_BALLOON_BELOW;
   top = Math.min(maxTop, Math.max(minTop, top));
   node.style.left = `${Math.round(left)}px`;
   node.style.top = `${Math.round(top)}px`;

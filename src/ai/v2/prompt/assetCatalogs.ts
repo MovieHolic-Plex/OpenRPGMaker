@@ -12,6 +12,7 @@ import { BATTLE_SCENERY_CATALOG, BATTLE_SCENERY_STILLS } from "@/assets/battleSc
 import { FIELD_BATTLE_BACKGROUND_ID } from "@/project/databaseEnemyTroopRecordModel";
 import { listOpeningStillMoods } from "@/assets/openingStillMoods";
 import { listAudioResources } from "@/assets/audioResourceCatalog";
+import { usesMonsterSfxSet } from "@/assets/monsterSfxAssets";
 import { listDatabaseResourceOptions } from "@/editor/resourceOptions";
 import { peopleCharsetCatalog } from "../place/people";
 import interactivePropsJson from "@/assets/interactivePropsCatalog.json" with { type: "json" };
@@ -270,11 +271,29 @@ export function bgmCatalogCard(project: Project): string {
   return lines.join("\n");
 }
 
+const SE_CANONICAL_PICKS =
+  "canonical-picks[doorOpen=cc0-se-osx-door-open,doorClose=cc0-se-osx-door-close-01,knock=easyrpg-sound-knock,lock=cc0-se-ors-lock-01,key=cc0-se-osx-key-open-01,chest=cc0-se-osx-wooded-box-open,switch=cc0-se-osx-switch-01,bell=cc0-se-osx-bell-01,gong=cc0-se-osx-gong-01,chime=easyrpg-sound-chime1,solvedJingle=cc0-sound-puzzle-secret-solved,itemGet=easyrpg-sound-item1,coin=cc0-se-orp-inventory-coin,potion=cc0-se-orp-inventory-bottle,bookPage=cc0-se-ors-book-01,paper=cc0-se-osx-paper-01,glass=cc0-se-osx-glass-01,chain=cc0-se-ors-chain-01,swordSlash=cc0-se-ors-blade-01,weaponSwing=cc0-se-orp-battle-swing,unsheathe=cc0-se-orp-battle-sword-unsheathe,hit=cc0-se-osx-hit-01,metalClang=cc0-se-ors-metal-01,bowOrShot=cc0-se-osx-shot-01,magic=cc0-se-orp-battle-magic1,heal=easyrpg-sound-recovery5,fire=cc0-se-ors-spell-fire-01,explosion=cc0-se-osx-explosion,thunderFlash=easyrpg-sound-flash1,ice=easyrpg-sound-ice1,wind=easyrpg-sound-wind8,waterSplash=cc0-se-osx-splash-01,wave=easyrpg-sound-wave1,earthQuake=easyrpg-sound-earth2,collapse=easyrpg-sound-collapse1,stonePush=cc0-sound-puzzle-stone-push,stepMove=easyrpg-sound-move,teleport=easyrpg-sound-teleport2,clock=easyrpg-sound-clock,confirm=easyrpg-sound-decision1,cancel=easyrpg-sound-cancel1,buzzer=easyrpg-sound-buzzer1]";
+
+export function seQuickPickCard(project: Project): string {
+  const uploaded: string[] = [];
+  for (const [id, asset] of Object.entries(project.assets?.uploaded ?? {})) {
+    if (asset?.kind === "sound") uploaded.push(`${id}:${(asset.name ?? id).split(" — ")[0]}`);
+  }
+  return [
+    "[Sound effect (SE) selection guide — match the exact physical action/material; NEVER pick monster vocal grunts (cc0-se-orp-npc-*) or spell sounds (cc0-se-ors-spell-*) for doors, footsteps, items, or UI]",
+    SE_CANONICAL_PICKS,
+    ...(uploaded.length ? [`uploaded[${uploaded.slice(0, 24).join(",")}]`] : []),
+  ].join("\n");
+}
+
 export function seCatalogCard(project: Project): string {
   const sounds = listAudioResources("sound", project);
   if (!sounds.length) return "";
+  const monsterMode = usesMonsterSfxSet(project);
   const uploaded: string[] = [];
   const seByCat = new Map<string, string[]>();
+  const monsterVocals: string[] = [];
+  const seenVocalStem = new Set<string>();
   const easyrpg: string[] = [];
   const other: string[] = [];
   for (const s of sounds) {
@@ -282,27 +301,41 @@ export function seCatalogCard(project: Project): string {
       uploaded.push(`${s.id}:${s.name.split(" — ")[0]}`);
       continue;
     }
+    if (s.id === "cc0-se-orp-misc-burp") continue;
+    if (s.id.startsWith("cc0-sound-mk-op-") || s.id.startsWith("cc0-sound-fs-op-")) continue;
+    if (s.id.startsWith("cc0-sound-monster-") && !monsterMode) continue;
     if (s.id.startsWith("cc0-se-")) {
       const rest = s.id.slice("cc0-se-".length);
       const cat = s.tags[s.tags.length - 2] ?? rest.split("-")[0] ?? "etc";
+      const label = s.name.split(" — ")[0] ?? rest;
+      if (cat === "몬스터 · 음성" || s.id.startsWith("cc0-se-orp-npc-")) {
+        const stem = label.replace(/\s+\d+$/u, "");
+        if (!seenVocalStem.has(stem)) {
+          seenVocalStem.add(stem);
+          monsterVocals.push(`${rest}:${label}`);
+        }
+        continue;
+      }
       let arr = seByCat.get(cat);
       if (!arr) { arr = []; seByCat.set(cat, arr); }
-      arr.push(`${rest}:${s.name.split(" — ")[0]}`);
+      arr.push(`${rest}:${label}`);
       continue;
     }
     if (s.id.startsWith("easyrpg-sound-")) {
-      easyrpg.push(`${s.id.slice("easyrpg-sound-".length)}:${s.name.split(" — ")[0]}`);
+      easyrpg.push(`${s.id.slice("easyrpg-sound-".length)}:${s.name.split(" · ")[0]}`);
       continue;
     }
     other.push(`${s.id}:${s.name.split(" — ")[0]}`);
   }
   const lines: string[] = [
-    `[Available sound effects (${sounds.length}) — pass exact resourceId in set_game_audio / playAudio ("cc0-se-<slug>" for se:*[...], "easyrpg-sound-<slug>" for easyrpg[...], or exact id for uploaded/other). Use store_find_sound / sfx-style if a needed style is missing.]`,
+    "[Available sound effects — pass exact resourceId in set_game_audio / playAudio (\"cc0-se-<slug>\" for se:*[...], \"easyrpg-sound-<slug>\" for easyrpg[...], or exact id for uploaded/other). Match physical action & material; NEVER use monster-vocals for non-creature events. Use store_find_sound if a needed sound is missing.]",
+    SE_CANONICAL_PICKS,
   ];
   if (uploaded.length) lines.push(`uploaded[${uploaded.join(",")}]`);
+  for (const [cat, items] of seByCat) lines.push(`se:${cat}[${items.join(",")}]`);
   if (easyrpg.length) lines.push(`easyrpg[${easyrpg.join(",")}]`);
   if (other.length) lines.push(`other[${other.join(",")}]`);
-  for (const [cat, items] of seByCat) lines.push(`se:${cat}[${items.join(",")}]`);
+  if (monsterVocals.length) lines.push(`se:몬스터 · 음성(creature/monster voice ONLY)[${monsterVocals.join(",")}]`);
   return lines.join("\n");
 }
 
@@ -363,6 +396,7 @@ const OPENING_BACKDROP_TOPICS: ReadonlySet<GameTopic> = new Set(["opening", "end
 const PROP_TOPICS: ReadonlySet<GameTopic> = new Set(["search", "examine", "chest", "storage", "door", "lockDoor"]);
 const HERO_TOPICS: ReadonlySet<GameTopic> = new Set(["hero"]);
 const WINDOWSKIN_TOPICS: ReadonlySet<GameTopic> = new Set(["opening", "readingAids", "gauge"]);
+const SE_GUIDE_TOPICS: ReadonlySet<GameTopic> = new Set(["staging", "opening", "door", "lockDoor", "chest", "search", "examine", "flashback", "vanish", "battle", "boss"]);
 
 /**
  * 이번 턴의 선언/의도(wholeGame · topics · audio)에 해당하는 에셋 카탈로그 카드만 돌려준다.
@@ -393,5 +427,8 @@ export function assetCatalogCardsFor(project: Project, intent: RequestIntent, cu
   }
   if (intent.audio.music) out.push(bgmCatalogCard(project));
   if (intent.audio.sound) out.push(seCatalogCard(project));
+  else if (!intent.audio.only && (intent.wholeGame || hasTopic(SE_GUIDE_TOPICS) || hasKit("horror") || hasKit("opening"))) {
+    out.push(seQuickPickCard(project));
+  }
   return out.filter(Boolean);
 }

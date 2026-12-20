@@ -20,6 +20,7 @@ const ciFastRunner = safeExpression
 const ciChunkRunner = safeExpression
   .replace(labels, labels.replace('"mdc2"', '"mdc2","mdc2-ci"'))
   .replace("&& fromJSON", "&& vars.CI_MDC2 != 'off' && matrix.mdc2 && fromJSON");
+const ownerMac = ["self-hosted", "macOS", "ARM64", "mac-owner"];
 const workflowSource = (name) => readFileSync(new URL(`../.github/workflows/${name}.yml`, import.meta.url), "utf8");
 
 test("heavy Linux CI runs on GitHub-hosted runners while ci-fast and related-tests share guarded mdc2 lanes", () => {
@@ -48,23 +49,49 @@ test("desktop-release uses trusted triggers, cleans mdc2 workspace, verifies pub
   assert.deepEqual(Object.keys(workflow.on).sort(), ["release", "schedule", "workflow_dispatch"]);
   assert.deepEqual(workflow.on.release.types, ["published"]);
   assert.deepEqual(workflow.on.schedule, [{ cron: "*/30 * * * *" }]);
-  const packages = workflow.jobs.packages;
+  const { plan, packages, mac, publish: publishJob } = workflow.jobs;
+  assert.equal(plan["runs-on"], fastRunner.replace(',"mdc2-fast"', ""));
+  assert.match(plan.if, /github\.repository == 'MovieHolic-Plex\/OpenRPGMaker'/);
   assert.equal(packages["runs-on"], heavyRunner);
-  assert.match(packages.if, /github\.repository == 'MovieHolic-Plex\/OpenRPGMaker'/);
+  assert.equal(packages.needs, "plan");
   const clearWorkspace = packages.steps.findIndex(({ run }) => run?.includes('find "$GITHUB_WORKSPACE" -mindepth 1 -maxdepth 1 -exec rm -rf'));
   const checkout = packages.steps.findIndex(({ uses }) => typeof uses === "string" && uses.startsWith("actions/checkout@"));
   const verifyCheckout = packages.steps.findIndex(({ run }) => run?.includes("verify-desktop-dist.mjs --stage checkout"));
   const verifyDist = packages.steps.findIndex(({ run }) => run?.includes("verify-desktop-dist.mjs --stage dist"));
   const electronBuilder = packages.steps.findIndex(({ run }) => run?.includes("npx --no-install electron-builder"));
   const upload = packages.steps.findIndex(({ run }) => run?.includes("gh release upload"));
-  const publish = packages.steps.findIndex(({ run }) => run?.includes("-F draft=false"));
   assert.ok(clearWorkspace >= 0 && checkout > clearWorkspace, "mdc2 workspace must be cleared before actions/checkout");
   assert.match(packages.steps[checkout].with["sparse-checkout"], /\/tiledata\/worldmap-kit\.lock\.json/);
   assert.ok(verifyCheckout > checkout, "verify-desktop-dist --stage checkout must run after checkout");
   assert.ok(verifyDist > verifyCheckout && verifyDist < electronBuilder, "verify-desktop-dist --stage dist must run before electron-builder");
-  assert.ok(upload >= 0 && publish > upload);
-  assert.match(packages.steps[publish].run, /if \[\[ -n "\$bad" \]\]; then[\s\S]*exit 1[\s\S]*-F draft=false/);
-  assert.match(packages.steps[publish].if, /steps\.preflight\.outputs\.draft == 'true'/);
+  assert.ok(upload >= 0);
+
+  // 맥 dmg 는 소유자 맥북에서 굽고, 서명 봉인을 검사한 뒤 올린다.
+  assert.deepEqual(mac["runs-on"], ownerMac);
+  assert.equal(isAllowedRunsOn(mac["runs-on"], mac.if), true);
+  const macBuild = mac.steps.findIndex(({ run }) => run?.includes("--mac dmg --arm64 --x64"));
+  const macUpload = mac.steps.findIndex(({ run }) => run?.includes("uploads.github.com"));
+  assert.ok(macBuild >= 0 && macUpload > macBuild);
+  assert.match(mac.steps[macBuild].run, /codesign --verify --deep --strict/);
+
+  // 발행은 두 업로드가 끝난 뒤 별도 job 에서만, 자산 검증이 통과해야 한다.
+  assert.deepEqual(publishJob.needs, ["plan", "packages", "mac"]);
+  assert.match(publishJob.if, /needs\.packages\.result/);
+  assert.match(publishJob.if, /needs\.mac\.result/);
+  const publish = publishJob.steps.findIndex(({ run }) => run?.includes("-F draft=false"));
+  assert.ok(publish >= 0);
+  assert.match(publishJob.steps[publish].run, /if \[\[ -n "\$bad" \]\]; then[\s\S]*exit 1[\s\S]*-F draft=false/);
+  assert.match(publishJob.steps[publish].run, /mac\(\$v\)/);
+  assert.match(
+    publishJob.steps[publish].run,
+    /-X PATCH "repos\/\$GITHUB_REPOSITORY\/releases\/\$id"[\s\S]*?-f tag_name="\$TAG" -F "body=@\$mac_notes"/,
+    "draft release body PATCH must pass -f tag_name=\"$TAG\" so GitHub does not turn it into untagged-<hex>",
+  );
+  assert.match(
+    publishJob.steps[publish].run,
+    /-X PATCH "repos\/\$GITHUB_REPOSITORY\/releases\/\$id"[\s\S]*?-f tag_name="\$TAG" -F draft=false/,
+    "publish PATCH must explicitly pin -f tag_name=\"$TAG\"",
+  );
 });
 
 test("every self-hosted mdc2 job with actions/checkout clears $GITHUB_WORKSPACE beforehand to prevent sparse-checkout leakage", () => {
@@ -163,6 +190,41 @@ test("requires a single expression and a JSON array with self-hosted and mdc2", 
   assert.equal(isAllowedRunsOn(safeExpression.replace(labels, '["mdc2","linux"]')), false);
   assert.equal(isAllowedRunsOn(safeExpression.replace(labels, '["self-hosted","mdc2",]')), false);
   assert.equal(isAllowedRunsOn([safeExpression]), false);
+});
+
+const trustedOnly = "${{ contains(fromJSON('[\"push\",\"workflow_dispatch\",\"schedule\"]'), github.event_name) }}";
+
+test("allows the owner Mac labels only behind a trusted-event allowlist condition", () => {
+  assert.equal(isAllowedRunsOn(ownerMac, trustedOnly), true);
+  assert.equal(isAllowedRunsOn(ownerMac, "contains(fromJSON('[\"workflow_dispatch\"]'), github.event_name) && github.ref == 'refs/heads/main'"), true);
+  // release 는 저장소 쓰기 권한자만 만든다.
+  assert.equal(isAllowedRunsOn(ownerMac, trustedOnly.replace('\"schedule\"', '\"schedule\",\"release\"')), true);
+  const [{ value, condition }] = runsOnValues(`jobs:\n  mac:\n    if: ${trustedOnly}\n    runs-on: [self-hosted, macOS, ARM64, mac-owner]\n`);
+  assert.equal(isAllowedRunsOn(value, condition), true);
+});
+
+test("rejects owner Mac labels that fork-controlled events can reach", () => {
+  assert.equal(isAllowedRunsOn(ownerMac), false);
+  assert.equal(isAllowedRunsOn(ownerMac, "github.event_name != 'pull_request'"), false);
+  assert.equal(isAllowedRunsOn(ownerMac, trustedOnly.replace('\"schedule\"', '\"pull_request\"')), false);
+  assert.equal(isAllowedRunsOn(ownerMac, trustedOnly.replace('\"schedule\"', '\"issue_comment\"')), false);
+  assert.equal(isAllowedRunsOn(ownerMac, trustedOnly.replace('\"schedule\"', '\"release\",\"pull_request_target\"')), false);
+  assert.equal(isAllowedRunsOn(ownerMac, trustedOnly.replace('[\"push\",\"workflow_dispatch\",\"schedule\"]', "[]")), false);
+  assert.equal(isAllowedRunsOn(ownerMac, trustedOnly.replace(" }}", " || github.event_name == 'pull_request' }}")), false);
+  assert.equal(isAllowedRunsOn(ownerMac, trustedOnly.replace("${{ ", "${{ github.event_name == 'pull_request' || ")), false);
+  assert.equal(isAllowedRunsOn([...ownerMac, "mdc2"], trustedOnly), false);
+  assert.equal(isAllowedRunsOn(["self-hosted", "macOS", "ARM64"], trustedOnly), false);
+  assert.equal(isAllowedRunsOn(["mac-owner"], trustedOnly), false);
+});
+
+test("mac-onboarding sends pull requests to hosted macOS and trusted events to the owner Mac", () => {
+  const workflow = load(workflowSource("mac-onboarding"));
+  const jobs = Object.fromEntries(runsOnValues(workflowSource("mac-onboarding")).map((entry) => [entry.job, entry]));
+  assert.equal(jobs["launcher-and-private-setup"].value, "macos-latest");
+  assert.equal(jobs["launcher-and-private-setup"].condition, "github.event_name == 'pull_request'");
+  assert.deepEqual(jobs["owner-mac"].value, ownerMac);
+  assert.equal(isAllowedRunsOn(jobs["owner-mac"].value, jobs["owner-mac"].condition), true);
+  assert.ok(!Object.hasOwn(workflow.on, "pull_request_target"));
 });
 
 test("allows an optional repo kill-switch (vars.* != '...') or matrix switch only as extra AND terms", () => {

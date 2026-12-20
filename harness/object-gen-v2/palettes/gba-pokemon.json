@@ -1,0 +1,29 @@
+{
+  "_doc": "GBA / DS Pokémon-Like High-Key Master Palette (--craft-spine gba-pokemon). Sunny pastel-vivid midtones (OKLab L=58..88), crisp cool-tinted cel shadows (L=38..52), clean hue-matched sel-out outlines (L=24..36), ZERO muddy medieval browns, ZERO #000000.",
+  "ramps": {
+    "ink_cool": ["#2c324a", "#444c6c", "#646e90"],
+    "grass_ground": ["#78b832", "#8ecc3c", "#a4de4c", "#baec62", "#d0f67c"],
+    "foliage_green": ["#246838", "#348e44", "#4eb84e", "#76da58", "#a6f072", "#d2fa9c"],
+    "foliage_teal": ["#24586c", "#347c92", "#4ea4b8", "#76c8d6", "#a6e4ec", "#d2f6fa"],
+    "earth_cliff": ["#683e26", "#925a34", "#bc7c44", "#dca05c", "#f0c27c", "#fce0a6"],
+    "sand_ground": ["#deb264", "#ecc476", "#f6d68c", "#fce4a6", "#fff2c6"],
+    "snow_ground": ["#b8d4ea", "#cde4f4", "#e2f0fa", "#f0f8fe", "#fafdff"],
+    "water_ground": ["#1c76c2", "#2690dc", "#38acee", "#5ec6f8", "#94e0fc"],
+    "water_deep": ["#1a4e8c", "#246cb4", "#3490d8", "#58b6f0", "#8cd6fa", "#c6eeff"],
+    "wood_warm": ["#683c24", "#925834", "#ba7a48", "#da9e62", "#f0c286", "#fce2b4"],
+    "cream_wall": ["#848296", "#aeb0c4", "#d6d8e6", "#f2eedc", "#fcf8ec", "#ffffff"],
+    "limestone": ["#6a6858", "#949078", "#bcb69c", "#dcd6be", "#eeead6", "#faf8ec"],
+    "stone_sky": ["#465068", "#66748e", "#8a98b2", "#b0bed4", "#d2dce8", "#eef4fa"],
+    "roof_emerald": ["#226656", "#308c74", "#48b696", "#72d8b6", "#a4eed2", "#d4faf0"],
+    "roof_violet": ["#3e3876", "#58509e", "#7870c4", "#9c96e0", "#c2bef2", "#e2e0fc"],
+    "roof_coral": ["#7c2838", "#b43c48", "#e05858", "#f68278", "#fcb2a4", "#fedcd4"],
+    "clinic_pink": ["#8c5064", "#bc7288", "#e29cb0", "#f4c2d0", "#fce0e8", "#fff2f6"],
+    "gold_accent": ["#88581c", "#be8226", "#e6b038", "#fad458", "#fcec8c", "#fff8c4"],
+    "glass_sky": ["#286296", "#3a88c4", "#5cb2ea", "#90d4fa", "#c6ecff", "#edf8ff"],
+    "arena_slate": ["#383e58", "#525a78", "#727c9c", "#98a2be", "#bec6dc", "#e2e8f4"],
+    "arena_fire": ["#84361c", "#bc5426", "#e67c34", "#faa84e", "#fcd07e", "#feecba"],
+    "mint_indoor": ["#387a72", "#52a498", "#78cabd", "#a6e4da", "#d0f4ee", "#eefcf9"],
+    "lavender_indoor": ["#524c7c", "#746ea4", "#9a94c8", "#c2bce4", "#e0dcf6", "#f4f2fc"],
+    "amber_indoor": ["#8a541c", "#be7e28", "#e4aa3c", "#f8cf64", "#fce696", "#fff6cc"]
+  }
+}

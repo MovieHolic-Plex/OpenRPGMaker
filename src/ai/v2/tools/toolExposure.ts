@@ -39,7 +39,7 @@ export const V2_UP_FRONT: ReadonlySet<string> = new Set([
   "move_event", "remove_event", "patch_event_page", "add_event_page", "upsert_event", "run_scene_test",
   "create_transfer_pair", "lock_door", "place_chest", "declare_story_flag", "set_start_position", "set_field_hud",
   "simulate_battle", "upsert_actor", "generate_character_appearance", "generate_battle_backdrop", "upsert_troop", "set_encounter_table", "place_field_enemy", "define_ending", "set_project_settings",
-  "get_opening", "review_opening", "recommend_opening_engine", "compose_3d_opening", "compose_opening", "set_opening", "edit_opening", "list_opening_media", "author_opening_stage", "create_opening_animatic_shot", "place_opening_background", "place_opening_charset_actor",
+  "get_opening", "get_opening_direction", "preview_opening_animatic", "review_opening", "recommend_opening_engine", "compose_3d_opening", "compose_opening", "make_opening_storybook", "set_opening", "edit_opening", "list_opening_media", "author_opening_stage", "create_opening_animatic_shot", "place_opening_background", "place_opening_charset_actor",
   "inspect_opening_timeline", "set_opening_caption", "author_forest_route",
   // 지형 감사·복구·오토타일 다듬기 + 1:1 평지 격자 언덕·절벽·돌계단·지형 도구(kits:['terrain'] 선언 시 즉시 상단에 노출 — 미선언 게임 요청에는 실리지 않는다).
   "audit_terrain", "repair_terrain", "polish_terrain",
@@ -76,6 +76,7 @@ const WHOLE_GAME_REPAIR: ReadonlySet<string> = new Set([
   "todo", "ask_user", "get_event", "find_events", "inspect", "find_switch_usage", "get_story_state", "get_database_records", "read_npc_layout", "run_scene_test", "list_endings",
   "create_transfer_pair", "lock_door", "add_event", "add_event_page",
   "patch_event_page", "move_event", "remove_event", "restore_event", "declare_story_flag", "set_objective", "set_field_hud", "define_ending", "generate_art", "generate_character_appearance", "generate_battle_backdrop", "author_pixel_art", "stamp_tileset_object",
+  "get_opening", "edit_opening", "preview_opening_animatic", "review_opening", "recommend_opening_engine", "compose_3d_opening", "compose_opening", "author_opening_stage", "make_opening_storybook", "set_title_screen",
   "stamp_object", "find_empty_ground", "list_resources", "list_spatial_designs",
 ]);
 /** 청사진의 단계마다 지은 이벤트가 적혀 있나(GameBlueprintStep.built — build_blueprint_path 가 적는다). 하나라도 비면 아직 짓는 턴이다. */
@@ -239,6 +240,8 @@ const BEODEUL_ONLY_TOOLS: ReadonlySet<string> = new Set(["author_forest_route"])
 
 /** 작은 일의 처음 싣는 도구 글자 상한 — load_tools 설명(약 6.5천 자)을 더해 4만 자 안에 든다(#5503 확률 명령 스키마 +250자 반영). */
 const SMALL_TOOL_CHARS = 32_750;
+/** 오프닝 단독/편집 턴은 6대 패러다임 핵심 도구(compose_opening·compose_3d_opening·author_opening_stage·make_opening_storybook·review_opening)가 한꺼번에 실려야 특정 도구 쏠림이 없다. */
+const OPENING_SMALL_TOOL_CHARS = 48_000;
 const FAST_REGION_TOOL_CHARS = 72_000;
 const REGION_RECIPE_UP_FRONT: readonly string[] = [
   "build_region_place", "create_transfer_pair", "set_shop_stock", "build_hand_interior_room", "list_spatial_designs", "stamp_object",
@@ -355,7 +358,12 @@ export function exposeV2Tools(env: PiAssistantV2Env, allTools: readonly PiToolSh
   const orderedNames = regionNames ?? audioNames ?? smallNames;
   const order = orderedNames ? new Map(orderedNames.map((name, i) => [name, i] as const)) : undefined;
   if (order) tools = [...tools].sort((x, y) => (order.get(x.name) ?? order.size) - (order.get(y.name) ?? order.size));
-  const small = order && withinSmallBudget(tools.filter((t) => order.has(t.name) && !hideForOpeningPolicy(t.name)), fastRegion ? FAST_REGION_TOOL_CHARS : SMALL_TOOL_CHARS);
+  const smallBudget = fastRegion
+    ? FAST_REGION_TOOL_CHARS
+    : intent.topics.includes("opening")
+      ? OPENING_SMALL_TOOL_CHARS
+      : SMALL_TOOL_CHARS;
+  const small = order && withinSmallBudget(tools.filter((t) => order.has(t.name) && !hideForOpeningPolicy(t.name)), smallBudget);
   // 게임 하나: 청사진의 단계가 다 지어져 있으면 잇는 턴(고치는 도구만 처음부터), 아니면 짓는 턴(안 쓰는 것 · 드물게 쓰는 큰 것만 뒤로). 요청 글이 아니라 프로젝트 상태로 가른다.
   const repairTurn = intent.wholeGame && pathBuilt(env.ctx.project);
   const later = (name: string) => repairTurn ? !WHOLE_GAME_REPAIR.has(name) : intent.wholeGame && WHOLE_GAME_LATER.has(name);
