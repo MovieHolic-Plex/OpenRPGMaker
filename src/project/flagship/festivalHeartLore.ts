@@ -1,7 +1,7 @@
 /**
  * 대표 데모 #3 『D-7: 축제의 밤에 고백할게!』 (`festival-heart`)의 「이야기」 탭.
  *
- * 8개 맵(한빛고 교정·부실·교실·옥상 + 한빛역 번화가·카페·편의점·강변 불꽃공원)과
+ * 16개 맵(한빛고 교정·부실·교실·실내체육관·옥상 + 한빛역 번화가·한빛아파트 101동·301호 한시우네 집·카페·우리마트·아케이드/코노·약국·문구/화방·한빛분식·지하철 한빛역·강변 불꽃공원)과
  * 주연 5인(한시우·한유나·서도현·채소라·강민재)의 관계·선물 취향·축제 7일 규칙을 정본으로 기록한다.
  */
 import type { Project } from "@/project/types";
@@ -27,7 +27,7 @@ export const FH_ITEM = {
 
 const CANON_BODY = [
   "한빛시 가을 강변 불꽃축제에 한빛고등학교 학생 부스와 밴드 무대가 함께 참여하기로 결정된 지 일주일 전(D-7). 9월 초 전학 와 이제 막 반 친구들과 가까워진 2학년 3반 한시우는, 반 대표 준비위원으로 뽑혀 축제 준비위원장 한유나가 건넨 부스 발주 바인더를 받아 들며 바쁜 일주일을 시작한다.",
-  "매일 아침·방과후·저녁 세 번의 자유 시간 동안 시우는 교정과 옥상, 한빛역 앞 번화가의 카페 '커피공방'(도현 선배 사촌 형이 운영하는 로스터리)과 동네 마트 '우리마트'(소라가 이모 가게를 돕는 곳), 그리고 무대가 설 강변 불꽃공원을 오가며 축제를 준비하고 마음을 키워 간다.",
+  "매일 아침·방과후·저녁 세 번의 자유 시간 동안 시우는 교정(본관·별관·실내체육관·옥상)과 한빛역 앞 번화가(한빛아파트 101동과 시우네 집 301호, 민재네 집 102호, 카페 '커피공방', '우리마트', 아케이드·코노, 약국, 문구·화방, 한빛분식, 지하철 한빛역), 그리고 무대가 설 강변 불꽃공원을 오가며 축제를 준비하고 마음을 키워 간다.",
   "작년 학생 부스 조명 사고를 혼자 짊어지려는 위원장 한유나, 이번 강변 무대를 끝으로 음악을 접을까 고민하는 3학년 기타리스트 서도현, 입시 실기 슬럼프를 숨긴 채 저녁마다 이모 마트를 돕는 미술부 채소라 — 그리고 같은 반 단짝 강민재까지, 세 사람과 쌓는 시간과 센스·배려·용기에 따라 7일간의 이야기가 달라진다.",
   "D-4 방과후 중간 점검일에는 세 사람의 긴급 요청이 같은 시간에 겹치는 위기가 찾아오고, D-DAY 불꽃놀이 밤에는 시우의 선택과 진심에 따라 각 인물의 트루 엔딩, 모두의 우정 엔딩, 달콤한 시작, 첫 축제 솔로 엔딩까지 총 6종의 결말이 기다린다.",
 ].join("\n\n");
@@ -72,13 +72,65 @@ const ENTRIES: readonly CodexEntry[] = [
     source: "옥상 맵",
   },
   {
+    id: "fh_place_gym",
+    type: "place",
+    name: "한빛고 실내체육관",
+    summary: "서쪽 체육관 건물. 농구 코트 자유투 미니게임과 축제 음향·조명 리허설 무대, 기구창고·탈의실이 열려 있다.",
+    tags: ["장소", "체육관", "리허설"],
+    refs: [{ kind: "map", id: FH_MAP.gym }],
+    source: "실내체육관 맵",
+  },
+  {
     id: "fh_place_downtown",
     type: "place",
     name: "한빛역 앞 번화가",
-    summary: "학교 정문 남쪽의 활기찬 상점가. 카페 '커피공방', 우리마트, 동쪽 강변 불꽃공원으로 이어진다.",
+    summary: "학교 정문 남쪽의 생활 상점가. 한빛 아파트 101동, 커피공방, 우리마트, 아케이드·코노, 약국, 문구·화방, 한빛분식, 한빛역, 동쪽 강변 불꽃공원으로 이어진다.",
     tags: ["장소", "번화가", "허브"],
     refs: [{ kind: "map", id: FH_MAP.downtown }],
     source: "번화가 맵",
+  },
+  {
+    id: "fh_place_apartment",
+    type: "place",
+    name: "한빛 아파트 101동 & 301호 한시우네 집",
+    summary: "시우와 강민재(102호), 한유나(504호)가 사는 복도식 동네 아파트. 1층 로비 무인택배함·우편함과 3층 301호 시우네 집(현관·거실·주방·시우 방·안방·욕실) 전 구역을 탐색할 수 있다.",
+    tags: ["장소", "아파트", "우리집"],
+    refs: [
+      { kind: "map", id: FH_MAP.apartment },
+      { kind: "map", id: FH_MAP.siwooHome },
+    ],
+    source: "한빛 아파트 & 301호 맵",
+  },
+  {
+    id: "fh_place_arcade",
+    type: "place",
+    name: "한빛 아케이드 · 코인노래방",
+    summary: "실내 인형뽑기 크레인, 댄스 리듬 아케이드, 코인노래방 부스, 만화카페 다락까지 갖춘 방과후 핫플레이스.",
+    tags: ["장소", "오락실", "코노"],
+    refs: [{ kind: "map", id: FH_MAP.arcade }],
+    source: "아케이드 맵",
+  },
+  {
+    id: "fh_place_shops",
+    type: "place",
+    name: "한빛 약국 · 문구화방 · 학교앞 한빛분식",
+    summary: "축제 구급함을 후원해 주는 동네 약국, 채소라의 수채화 재료를 파는 문구·화방, 따뜻한 어묵국물과 떡볶이가 있는 학교앞 분식집.",
+    tags: ["장소", "동네상점", "탐색"],
+    refs: [
+      { kind: "map", id: FH_MAP.pharmacy },
+      { kind: "map", id: FH_MAP.stationery },
+      { kind: "map", id: FH_MAP.bunsik },
+    ],
+    source: "동네 상점 3종 맵",
+  },
+  {
+    id: "fh_place_station",
+    type: "place",
+    name: "지하철 한빛역",
+    summary: "한빛시와 강변 불꽃축제를 잇는 지하철역. 대합실 물품보관함, 매점, 역무실 막차 연장 안내, 승강장까지 모두 열려 있다.",
+    tags: ["장소", "지하철역", "탐색"],
+    refs: [{ kind: "map", id: FH_MAP.station }],
+    source: "한빛역 맵",
   },
   {
     id: "fh_place_cafe",
@@ -198,9 +250,15 @@ const RELATIONS: readonly CodexRelation[] = [
   { a: "fh_place_clubroom", b: "fh_place_hanbit_school", kind: "locatedIn" },
   { a: "fh_place_classroom", b: "fh_place_hanbit_school", kind: "locatedIn" },
   { a: "fh_place_rooftop", b: "fh_place_hanbit_school", kind: "locatedIn" },
+  { a: "fh_place_gym", b: "fh_place_hanbit_school", kind: "locatedIn" },
+  { a: "fh_place_apartment", b: "fh_place_downtown", kind: "locatedIn" },
   { a: "fh_place_cafe", b: "fh_place_downtown", kind: "locatedIn" },
   { a: "fh_place_konbini", b: "fh_place_downtown", kind: "locatedIn" },
+  { a: "fh_place_arcade", b: "fh_place_downtown", kind: "locatedIn" },
+  { a: "fh_place_shops", b: "fh_place_downtown", kind: "locatedIn" },
+  { a: "fh_place_station", b: "fh_place_downtown", kind: "locatedIn" },
   { a: "fh_place_riverpark", b: "fh_place_downtown", kind: "custom", note: "동쪽 산책로로 연결" },
+  { a: "fh_char_siwoo", b: "fh_place_apartment", kind: "locatedIn" },
   { a: "fh_char_yuna", b: "fh_place_clubroom", kind: "locatedIn" },
   { a: "fh_char_dohyun", b: "fh_place_rooftop", kind: "locatedIn" },
   { a: "fh_char_sora", b: "fh_place_konbini", kind: "locatedIn" },

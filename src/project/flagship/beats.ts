@@ -303,7 +303,7 @@ export const FLAGSHIP_BEAT_MANIFESTS: Readonly<Record<FlagshipDemoId, FlagshipBe
     subtitle: "일주일 뒤 불꽃이 터지는 밤 · 현대 청춘 연애 시뮬레이션 RPG",
     genreChoiceId: "story-cutscene",
     targetMinutes: 18,
-    mapCount: 8,
+    mapCount: 16,
     endingCount: 6,
     releaseOrder: 3,
     priorityRank: 3,

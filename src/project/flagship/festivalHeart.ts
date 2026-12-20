@@ -3,8 +3,8 @@
  *
  * 삭제된 구 `first-love` 데모를 대체하는 신규 플래그십 현대 청춘 연애 시뮬레이션 RPG.
  *  - 해상도 1280×720 (16:9 HD), cameraZoom 3 (26.7×15타일 시야), `cinematic-bust-veil`, 자연스럽고 재치 있는 현대 한국어 대사
- *  - 신규 제작 82종 전용 에셋(주연 5인 걷기 칩 + 5표정 384×384 흉상 + 52종 960×540 이벤트·엔딩 CG)
- *  - 현행 정식 번들 2종(`modern_campus` 4맵 + `modern_city` 4맵 = 8맵)
+ *  - 신규 제작 86종 전용 에셋(주연 5인 걷기 칩 + 5표정 384×384 흉상 + 56종 960×540 실제 맵 건축·시간대 일치 CG)
+ *  - 16개 상호연결 맵(교정 전 건물 3동·옥상 + 번화가 전 건물 7동·한빛아파트 101동/301호 우리 집·한빛역 지하철 + 강변공원, 41개 실내 방 100% 개방)
  *  - 7일(D-7 → D-DAY) × 하루 3슬롯 루프 + `timeSystem` + `socialLoop` + `npcSchedule`
  *  - 3대 네이티브 미니게임(라떼아트 `actionGauge` · 옥상 기타 `actionGauge` · 포스터 검수 `Timed Choice`) + 교실 `inspectHotspot`
  *  - 편의점 선물 숍(`shop`) + 맞춤 선물 반응(`presentItem` · `giftPrefs` · 5표정 교체)
@@ -47,7 +47,7 @@ import { buildFestivalHeartOpening } from "./festivalHeartOpening";
 import {
   bgm,
   choices,
-  clearTint,
+  fadeIn,
   fadeOut,
   flash,
   ifCond,
@@ -160,14 +160,18 @@ function bust(cid: FestivalHeartCastId, expr: FestivalHeartExpression = "base"):
   } as Command;
 }
 
-function clearBust(): Command {
+function clearBust(position: "left" | "right" = "right"): Command {
   return {
     kind: "changeFace",
     resourceId: "",
     presentation: "bust",
-    position: "right",
+    position,
     flipHorizontally: false,
   } as Command;
+}
+
+function clearAllBusts(): Command[] {
+  return [clearBust("left"), clearBust("right")];
 }
 
 function say(cid: FestivalHeartCastId, body: string, expr: FestivalHeartExpression = "base"): Command[] {
@@ -183,7 +187,7 @@ function say(cid: FestivalHeartCastId, body: string, expr: FestivalHeartExpressi
 
 function narrate(body: string): Command[] {
   return [
-    clearBust(),
+    ...clearAllBusts(),
     {
       kind: "text",
       body,
@@ -198,7 +202,7 @@ const FH_CG_PIC_ID = "fh_climax_cg" as const;
  *  playSceneInterpreter가 전체화면 CG 위 중복 흉상을 자동 숨겨 정통 비주얼노벨처럼 연출한다. */
 function showGalleryCg(resourceId: string, durationMs = 380): Command[] {
   return [
-    clearBust(),
+    ...clearAllBusts(),
     {
       kind: "showPicture",
       pictureId: FH_CG_PIC_ID,
@@ -318,7 +322,7 @@ function applyTileChanges(specs: readonly TileChangeSpec[]): Command[] {
 }
 
 /** 시간 슬롯 1칸 진행 (0=아침 08:00 → 1=방과후 노을 17:00 → 2=밤 20:00 → 다음 날 아침 08:00).
- *  timeSystem이 시간대별 단일 패스 환경 조명(아침/노을/밤)을 자동 적용하므로 이중 tint를 겹치지 않고 clearTint로 깔끔히 복귀한다. */
+ *  timeSystem이 시간대별 단일 패스 환경 조명(아침/노을/밤)을 자동 적용하므로 fadeOut → 시간 갱신 → fadeIn으로 깔끔히 복귀한다. */
 function advanceOneSlot(spots: FestivalHeartMapSpots): Command[] {
   return [
     setVar(FH_VAR.slot, "+=", 1),
@@ -327,8 +331,7 @@ function advanceOneSlot(spots: FestivalHeartMapSpots): Command[] {
       [
         ...fadeOut(260),
         { kind: "setTime", hour: 17, minute: 0 } as Command,
-        clearTint(300),
-        wait(280),
+        ...fadeIn(280),
         toastMsg("방과후 · 노을 (17:00)", "유나(옥상)·도현(커피공방)·소라(강변공원)에 있다."),
         ...buildD4DoubleBookingCheck(spots),
       ],
@@ -338,8 +341,7 @@ function advanceOneSlot(spots: FestivalHeartMapSpots): Command[] {
           [
             ...fadeOut(260),
             { kind: "setTime", hour: 20, minute: 0 } as Command,
-            clearTint(300),
-            wait(280),
+            ...fadeIn(280),
             toastMsg("가을 저녁 (20:00)", "유나(교정)·도현(강변공원)·소라(우리마트)에 있다."),
           ],
           [
@@ -356,15 +358,14 @@ function advanceOneSlot(spots: FestivalHeartMapSpots): Command[] {
             setSw(FH_EXP_SW.koiFedToday, false),
             { kind: "sleepUntilMorning" } as Command,
             { kind: "setTime", hour: 8, minute: 0 } as Command,
-            clearTint(320),
-            wait(280),
+            ...fadeIn(300),
             ifCond(
               stageAtLeast(FH_VAR.day, 7),
               [
                 setSw(FH_SW.ddayReady, true),
                 toastMsg("D-DAY! 오늘 밤 강변 불꽃축제!", "한빛 강변 불꽃공원으로 향하자!", "unlock"),
               ],
-              [toastMsg("새로운 아침 (08:00)", "유나·소라(부실), 도현(옥상), 민재(교실)에서 하루를 시작하자.", "quest")],
+              [toastMsg("새로운 아침 (08:00)", "부실·옥상·교실·체육관·한빛아파트(301호 우리 집)를 둘러보자.", "quest")],
             ),
           ],
         ),
@@ -1231,10 +1232,11 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                 ],
               },
               {
-                text: "용돈이랑 간식은 어디서 챙겨?",
+                text: "용돈·간식·우리 동네 명소는 어디서 챙겨?",
                 then: [
                   ...cgBeat(FH_CG_IDS.downtownDusk, [
-                    ...say("minjae", "해 질 녘 한빛역 앞 번화가로 나가면 카페 '커피공방'이랑 '우리마트'가 바로 나란히 있어! 카페 실습 돕고 받은 용돈으로 마트 간식 사면 딱이지.", "happy"),
+                    ...say("minjae", "해 질 녘 정문 남쪽 한빛역 번화가로 나가면 카페 '커피공방', '우리마트', '한빛 아케이드·코노', '한빛 약국', '문구·화방', '학교앞 한빛분식', 지하철 '한빛역'까지 모든 건물에 다 들어갈 수 있어!", "happy"),
+                    ...say("minjae", "그리고 번화가 북동쪽 '한빛 아파트 101동' 알지? 1층에 무인택배함이랑 우리 집(102호)이 있고, 3층 계단 올라가면 바로 네 방 있는 너희 집(301호)이니까 꼭 들러 봐!", "happy"),
                   ]),
                 ],
               },
@@ -1330,9 +1332,8 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
     ...hideGalleryCg(),
     ...fadeOut(220),
     setSw(FH_SW.clubIntroDone, true),
-    clearTint(240),
-    wait(240),
-    toastMsg("자유 행동 시작!", "교정·옥상·번화가·카페·편의점·강변공원을 탐험하자!", "quest"),
+    ...fadeIn(240),
+    toastMsg("자유 행동 시작!", "교정 전 건물(본관·별관·체육관)과 번화가·한빛아파트(301호 우리 집)·한빛역을 모두 탐험하자!", "quest"),
   ];
 
   clubroom.events.push({
@@ -1460,7 +1461,6 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                 ...fadeOut(280),
                 ...syncClockToDdayNight(),
                 transfer(FH_MAP.riverpark, spots.riverparkEntry.x, spots.riverparkEntry.y, "right", "black"),
-                clearTint(280),
               ],
               [
                 ...narrate("아직 목요일 중간 점검도 끝나지 않았다! 조금 더 학교와 번화가를 돌아다니며 축제 준비를 챙기자."),
@@ -1637,7 +1637,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
     propHotspotEvent("fh_ev_plaza_notice", "한빛고 축제 안내판", spots.plazaNotice, [
       textAtBottom(),
       ...cgBeat(FH_CG_IDS.plazaGinkgoWalk, [
-        ...narrate("【한빛고 건물 & 일정 안내】\n• 본관(중앙): 현관·복도 → 2학년 3반 교실 · 학생회실 · 동쪽 끝 실내 계단(옥상)\n• 별관(오른쪽): 복도 → 급식실 · 축제 기획부실\n• 아침(08:00): 유나·소라(부실) / 도현(옥상) / 민재(교실)\n• 방과후(17:00): 유나(옥상) / 도현(커피공방) / 소라(강변공원) / 민재(교정)\n• 저녁(20:00): 유나(교정) / 도현(강변공원) / 소라(우리마트) / 민재(번화가)"),
+        ...narrate("【한빛고 캠퍼스 & 한빛역 번화가 전 건물 안내】\n• 별관(서쪽): 급식·매점 · 실내 음료 자판기 · 축제 기획부실 · 화장실\n• 본관(중앙): 복도 · 1027 비밀 사물함 · 2-3 교실 · 학생회실 · 동쪽 옥상 계단\n• 실내체육관(동쪽): 농구 코트 · 축제 음향 리허설 무대 · 기구창고 · 탈의실\n• 번화가(남쪽): 커피공방 · 우리마트 · 한빛 아케이드/코노 · 한빛 약국 · 문구/화방 · 한빛분식 · 한빛역 지하철 · 한빛 아파트 101동(102호 민재네 · 301호 우리 집!)"),
       ]),
     ]),
   );
@@ -1878,17 +1878,17 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
               completedSwitchId: FH_EXP_SW.rooftopPanoramaDone,
               hotspots: [
                 {
-                  label: "한빛고 교정 환영 아치",
+                  label: "한빛고 교정 환영 아치 & 체육관",
                   x: 24,
                   y: 66,
-                  clueText: "정문 산책로 위로 '환영' 축제 아치와 분수대 물보라가 반짝인다! 중앙 자판기와 연못 쪽에도 학생들이 모여 있다.",
+                  clueText: "정문 은행나무 가로수길 위로 '환영' 축제 아치와 분수대가 반짝인다! 동쪽 실내체육관 무대와 서쪽 별관 실내 자판기에도 학생들이 모여 있다.",
                   switchId: FH_EXP_SW.rooftopPin1,
                 },
                 {
-                  label: "한빛역 앞 번화가 광장",
+                  label: "한빛역 앞 번화가 & 한빛 아파트",
                   x: 48,
                   y: 44,
-                  clueText: "분수대 물줄기 옆으로 캡슐 뽑기와 새 인형뽑기 크레인, 무인 택배 보관함이 보인다! 유나가 주문한 택배가 와 있을지도?",
+                  clueText: "분수 광장을 따라 아케이드·코노, 약국, 문구·화방, 한빛분식, 한빛역, 그리고 우리 집(301호)과 민재네(102호)가 있는 한빛 아파트 101동이 한눈에 보인다! 아파트 1층 무인택배함도 확인해 보자.",
                   switchId: FH_EXP_SW.rooftopPin2,
                 },
                 {
@@ -2238,15 +2238,29 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
             text: "축제 부스 미리 점검하기 (준비도 +15% · 강변 부스 점등)",
             then: [
               ...addPrep(15),
-              ifCond(swOff(FH_SW.riverStallsUp), [
-                setSw(FH_SW.riverStallsUp, true),
-                ...applyTileChanges(spots.riverparkFestivalChanges),
-                flash("white", 240),
-                ...cgBeat(FH_CG_IDS.ddayBoothsOpen, [
-                  ...narrate("강변 야시장 노점과 공원 초롱불이 일제히 환하게 켜졌다!"),
-                ]),
-                toastMsg("강변 노점과 공원 등불이 환하게 켜졌다!", undefined, "unlock"),
-              ]),
+              ifCond(
+                swOff(FH_SW.riverStallsUp),
+                [
+                  setSw(FH_SW.riverStallsUp, true),
+                  ...applyTileChanges(spots.riverparkFestivalChanges),
+                  flash("white", 240),
+                  ifCond(
+                    stageIs(FH_VAR.slot, 2),
+                    [
+                      ...cgBeat(FH_CG_IDS.ddayBoothsOpen, [
+                        ...narrate("강변 야시장 노점과 공원 초롱불이 밤하늘 아래 일제히 환하게 켜졌다!"),
+                      ]),
+                    ],
+                    [
+                      ...narrate("강변 산책로를 따라 축제 노점 천막과 초롱불 배선을 깔끔하게 설치했다! 밤(20:00)에 다시 오면 환하게 켜진 야시장 야경을 볼 수 있다."),
+                    ],
+                  ),
+                  toastMsg("강변 노점과 공원 등불 배선이 설치됐다!", undefined, "unlock"),
+                ],
+                [
+                  ...narrate("이미 강변 노점 부스와 초롱불 배선 점검을 마쳤다. 축제 준비도가 한층 더 탄탄해졌다!"),
+                ],
+              ),
               ...advanceOneSlot(spots),
             ],
           },
@@ -2258,8 +2272,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                 [
                   ...fadeOut(280),
                   ...syncClockToDdayNight(),
-                  clearTint(320),
-                  wait(300),
+                  ...fadeIn(300),
                   ...cgBeat(FH_CG_IDS.ddayBoothsOpen, [
                     ...narrate("시간이 흘러 마침내 D-DAY 밤 — 강변 부스가 환히 열리고 첫 불꽃이 치솟는다! 다섯 명이 모두 무대 앞에 모였다! 다시 무대에 말을 걸어 결말을 맞자!"),
                   ]),
@@ -2328,7 +2341,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                           ...say("yuna", "시우야, 고마워! 조금 더 서로를 배려하는 시간을 가져 보고 싶어.", "happy"),
                           ...fadeOut(320),
                           ...showGalleryCg(FH_CG_IDS.title),
-                          clearTint(360),
+                          ...fadeIn(360),
                           triggerNonRomanceEnding(),
                         ],
                       ),
@@ -2337,7 +2350,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                       ...say("yuna", "어, 시우야! 불꽃 진짜 예쁘지? 우리 더 친해지자!", "happy"),
                       ...fadeOut(320),
                       ...showGalleryCg(FH_CG_IDS.title),
-                      clearTint(360),
+                      ...fadeIn(360),
                       triggerNonRomanceEnding(),
                     ],
                   ),
@@ -2358,7 +2371,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                           ]),
                           ...fadeOut(360),
                           ...showGalleryCg(FH_CG_IDS.dohyun),
-                          clearTint(420),
+                          ...fadeIn(420),
                           ...say("dohyun", "네가 먼저 용기 내 줬네. 나도 좋아해, 시우야. 내 음악도, 내 내일도 네 옆에 둘게.", "blush"),
                           ...showGalleryCg(FH_CG_IDS.dohyunEndingWalk),
                           ...say("siwoo", "선배, 오늘 밤 조금 더 같이 걸어요.", "happy"),
@@ -2368,7 +2381,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                           ...say("dohyun", "고마워, 시우야. 우리 조금 더 천천히 가까워지자.", "happy"),
                           ...fadeOut(320),
                           ...showGalleryCg(FH_CG_IDS.title),
-                          clearTint(360),
+                          ...fadeIn(360),
                           triggerNonRomanceEnding(),
                         ],
                       ),
@@ -2377,7 +2390,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                       ...say("dohyun", "무대 어땠어? 끝까지 응원해 줘서 고마워, 시우야!", "happy"),
                       ...fadeOut(320),
                       ...showGalleryCg(FH_CG_IDS.title),
-                      clearTint(360),
+                      ...fadeIn(360),
                       triggerNonRomanceEnding(),
                     ],
                   ),
@@ -2398,7 +2411,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                           ]),
                           ...fadeOut(360),
                           ...showGalleryCg(FH_CG_IDS.sora),
-                          clearTint(420),
+                          ...fadeIn(420),
                           ...say("sora", "...바보야, 내가 먼저 말하려고 했는데. 좋아해, 시우야. 이제 내 옆에서 도망 못 가.", "blush"),
                           ...showGalleryCg(FH_CG_IDS.soraEndingPage),
                           ...say("siwoo", "응, 네 스케치북 다음 장에도 계속 옆에 있을게.", "happy"),
@@ -2408,7 +2421,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                           ...say("sora", "...지금은 아직 쑥스럽거든. 그래도 오늘 밤 같이 있어 줘서 고마워.", "blush"),
                           ...fadeOut(320),
                           ...showGalleryCg(FH_CG_IDS.title),
-                          clearTint(360),
+                          ...fadeIn(360),
                           triggerNonRomanceEnding(),
                         ],
                       ),
@@ -2417,7 +2430,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                       ...say("sora", "불꽃 색깔 꽤 괜찮네. 나중에 스케치북 구경하러 와.", "happy"),
                       ...fadeOut(320),
                       ...showGalleryCg(FH_CG_IDS.title),
-                      clearTint(360),
+                      ...fadeIn(360),
                       triggerNonRomanceEnding(),
                     ],
                   ),
@@ -2428,7 +2441,7 @@ function installAllEvents(project: Project, spots: FestivalHeartMapSpots): void 
                 then: [
                   ...fadeOut(360),
                   ...showGalleryCg(FH_CG_IDS.group),
-                  clearTint(420),
+                  ...fadeIn(420),
                   ...say("siwoo", "일주일 동안 다 같이 뛰어서 만든 이 밤 — 절대 못 잊을 거야!", "happy"),
                   ...showGalleryCg(FH_CG_IDS.endingFriendsAfter),
                   ...say("minjae", "자, 뒤풀이 탄산 한 잔씩 들고! 내년 가을에도 다섯이서 또 모이는 거다!", "happy"),
@@ -2601,7 +2614,7 @@ export function createFestivalHeartFlagshipDemo(): FlagshipDemoBuildResult {
   // 5. 전 맵 이벤트(오프닝·스케줄 NPC·3대 미니게임·선물 숍·D-4 질투·changeTile·D-DAY 엔딩)
   installAllEvents(project, spots);
 
-  // 5b. 전 맵 탐색·수집·생활 콘텐츠(8맵 추억 단서·타임캡슐 4자리 암호 사물함·5프레임 인터랙티브 프롭 4종·미니게임·순찰 NPC)
+  // 5b. 전 맵 탐색·수집·생활 콘텐츠(16맵 41개 방 전 구역 상호작용·타임캡슐 4자리 암호 사물함·실내 프롭 재배치·미니게임·동네 주민 NPC)
   installFestivalHeartExploration(project, {
     vars: {
       slot: FH_VAR.slot,
@@ -2623,6 +2636,7 @@ export function createFestivalHeartFlagshipDemo(): FlagshipDemoBuildResult {
     addAffection,
     addStat,
     addPrep,
+    advanceOneSlot: () => advanceOneSlot(spots),
     showGalleryCg,
     hideGalleryCg,
     clubroomPosterChanges: spots.clubroomPosterChanges,

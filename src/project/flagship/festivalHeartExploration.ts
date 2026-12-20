@@ -1,15 +1,10 @@
 /**
- * 『D-7: 축제의 밤에 고백할게!』 (`festival-heart`) 전 맵 탐색·수집·생활 콘텐츠 레이어.
+ * 『D-7: 축제의 밤에 고백할게!』 (`festival-heart`) 16개 맵 · 41개 전 실내 호실 탐색·수집·생활 콘텐츠 레이어.
  *
- * 8개 맵 전체에 탐색의 재미와 살아 있는 학교·동네 감각을 채워 넣는다:
- *  1. 8맵 횡단 수집 루프: 「한빛 축제 추억 단서 8종」(맵당 1개, `var_discoveries`) + 지역지 사진기자 4/8·8/8 단계 보상
- *  2. 반복 가능한 필드 소일거리(시간 슬롯 소모 0):
- *     - 운동장 축구부 승부차기 미니게임(`actionGauge`)
- *     - 번화가 「행운의 500원 캡슐 뽑기」 머신(실제 선물 아이템 순환 획득)
- *     - 번화가 「소원의 분수」 500원 동전 던지기(원하는 상대 호감도 부스트, 일 1회)
- *     - 캠퍼스 고양이 「치즈」 쓰다듬기 & 참치마요 간식 선물 / 번화가 코기 「콩이」
- *     - 별관 매점 이모의 오늘의 간식 퀴즈(정답 시 무료 최애 간식)
- *  3. 살아 숨 쉬는 조연 NPC 8인(`ModernCity1~5`) + 동물 2종(`Animal`) + 각 건물·거리 기물 조사 14종
+ * 야외의 모든 건물과 실내의 모든 방(교실·학생회실·기획부실·화장실·매점·실내체육관 5구역·
+ * 한빛아파트 1층 로비/101호/102호 민재네·301호 한시우네 집 7실·커피공방·우리마트 매장/창고·
+ * 한빛 아케이드 5구역·한빛 약국 3구역·한빛 문구화방 3구역·한빛분식 3구역·한빛역 지하철 4구역·강변공원)에
+ * 장소 맥락과 100% 어울리는 기물 배치, 배경 일치 CG 연출, 미니게임, 숨은 단서, 이웃 이야기를 채운다.
  */
 import { charsetFrameIndex } from "@/assets/easyrpgRtp";
 import { FH_CG_IDS } from "@/assets/festivalHeartAssets";
@@ -27,7 +22,7 @@ import type {
   Project,
   Trigger,
 } from "@/project/types";
-import { choices, flash, ifCond, playSe, setSw, setVar, shake, stageAtLeast, stageIs, swOff, swOn, textAtBottom } from "./cmdKit";
+import { choices, flash, ifCond, playSe, setSw, setVar, shake, stageAtLeast, swOff, swOn, textAtBottom } from "./cmdKit";
 import { FH_ITEM } from "./festivalHeartLore";
 import { FH_MAP, nearestBlockedObject, nearestPassable, reachablePassableSet, type GridPoint, type TileChangeSpec } from "./festivalHeartMaps";
 
@@ -58,10 +53,12 @@ export const FH_EXP_SW = {
   councilTrophy: "fh_sw_council_trophy",
   councilCopier: "fh_sw_council_copier",
   annexTrophy: "fh_sw_annex_trophy",
+  annexMirror: "fh_sw_annex_mirror",
   clubSofaCroquis: "fh_sw_club_sofa_croquis",
   martCoolerCoupon: "fh_sw_mart_cooler_coupon",
+  martBackroomStock: "fh_sw_mart_backroom_stock",
   riverElderMet: "fh_sw_river_elder_met",
-  // ── 라운드 14 능동 탐색 · 연쇄 암호 · 5프레임 인터랙티브 프롭 · 미니게임 스위치 ──
+  // 타임캡슐 4자리 다이얼 잠금 & 인터랙티브 프롭
   timeCapsuleClue1: "fh_sw_tc_clue_1",
   timeCapsuleClue2: "fh_sw_tc_clue_2",
   timeCapsuleClue3: "fh_sw_tc_clue_3",
@@ -79,10 +76,36 @@ export const FH_EXP_SW = {
   koiFedToday: "fh_sw_koi_fed_today",
   rooftopPanoramaDone: "fh_sw_rooftop_panorama_done",
   rooftopPanoramaReward: "fh_sw_rooftop_panorama_reward",
-  rooftopPin1: "fh_sw_roof_pin_1",
-  rooftopPin2: "fh_sw_roof_pin_2",
-  rooftopPin3: "fh_sw_roof_pin_3",
-  rooftopPin4: "fh_sw_roof_pin_4",
+  rooftopPin1: "fh_sw_rooftop_pin_1",
+  rooftopPin2: "fh_sw_rooftop_pin_2",
+  rooftopPin3: "fh_sw_rooftop_pin_3",
+  rooftopPin4: "fh_sw_rooftop_pin_4",
+  // 라운드 15 신규 건물·전 호실 탐색 스위치
+  gymSoundChecked: "fh_sw_gym_sound_checked",
+  gymHoopGaugeOk: "fh_sw_gym_hoop_gauge_ok",
+  gymHoopWon: "fh_sw_gym_hoop_won",
+  gymCostumeChecked: "fh_sw_gym_costume_checked",
+  gymStorageCanopy: "fh_sw_gym_storage_canopy",
+  aptMailboxSeen: "fh_sw_apt_mailbox_seen",
+  aptNeighborSikhye: "fh_sw_apt_neighbor_sikhye",
+  aptMinjaeMemo: "fh_sw_apt_minjae_memo",
+  homeMomEnvelope: "fh_sw_home_mom_envelope",
+  homeFridgeSnack: "fh_sw_home_fridge_snack",
+  homeDeskDiary: "fh_sw_home_desk_diary",
+  homeLaundryCoin: "fh_sw_home_laundry_coin",
+  arcadeDanceGaugeOk: "fh_sw_arcade_dance_gauge_ok",
+  arcadeDanceWon: "fh_sw_arcade_dance_won",
+  arcadeKaraokeSung: "fh_sw_arcade_karaoke_sung",
+  arcadeMangaRead: "fh_sw_arcade_manga_read",
+  pharmFirstAidKit: "fh_sw_pharm_first_aid_kit",
+  pharmBandAid: "fh_sw_pharm_band_aid",
+  statSoraPalette: "fh_sw_stat_sora_palette",
+  statFoamBoard: "fh_sw_stat_foam_board",
+  bunsikWallNote: "fh_sw_bunsik_wall_note",
+  bunsikOdenTreat: "fh_sw_bunsik_oden_treat",
+  stationLockerCoin: "fh_sw_station_locker_coin",
+  stationTrainSchedule: "fh_sw_station_train_schedule",
+  stationPlatformMemory: "fh_sw_station_platform_memory",
 } as const;
 
 export interface ExplorationHooks {
@@ -108,11 +131,11 @@ export interface ExplorationHooks {
   readonly addPrep: (amount: number) => Command[];
   readonly showGalleryCg: (resourceId: string) => Command[];
   readonly hideGalleryCg: () => Command[];
+  readonly advanceOneSlot: () => Command[];
   readonly clubroomPosterChanges: readonly TileChangeSpec[];
 }
 
 const FIXED_MOVEMENT: EventPageMovement = { type: "fixed", speed: 3, frequency: 3 };
-/** 살아 숨 쉬는 동네·교정 느낌을 주는 천천히 배회하는 순찰 이동(대화는 엔진 findWalkerLeaving 이 부드럽게 잡는다). */
 const GENTLE_ROAM_MOVEMENT: EventPageMovement = { type: "random", speed: 2, frequency: 2 };
 const ACTION_TRIGGER: Trigger = { kind: "action" };
 
@@ -126,6 +149,7 @@ function bundledChip(textureKey: string, characterIndex: number, direction: Dir 
 
 function ambientSay(hooks: ExplorationHooks, speaker: string, body: string): Command[] {
   return [
+    { kind: "changeFace", resourceId: "", presentation: "bust", position: "left", flipHorizontally: false } as Command,
     hooks.clearBust(),
     { kind: "text", speaker, body } as Command,
   ];
@@ -154,15 +178,10 @@ function recordDiscovery(hooks: ExplorationHooks, swId: string, label: string): 
     setVar(FH_EXP_VAR.discoveries, "+=", 1),
     playSe(hooks.audio.seChime),
     flash("white", 200),
-    hooks.toastMsg(`추억 단서 발견! · ${label}`, "번화가 지하철 앞 '이 기자'에게 보여 주면 보상!", "unlock"),
+    hooks.toastMsg(`추억 단서 발견! · ${label}`, "한빛역 지하철 대합실 '이 기자'에게 보여 주면 보상!", "unlock"),
   ];
 }
 
-/**
- * 실제 보이는 막힌 기물 타일(`upperTiles >= 0`, `!isPassable`) 위에 직접 조사 이벤트를 올린다.
- * 빈 바닥(허공)에 이벤트를 놓지 않으므로, 플레이어는 항상 실제 가구·기계·분수대·안내판의 정면 한 칸 앞에서
- * 그 물건을 똑바로 바라보며 조사하게 된다(`findEventOnFacedObject` 다중 타일 기물 확장도 자동 연동).
- */
 function placePropOnObject(
   project: Project,
   map: GameMap,
@@ -200,10 +219,6 @@ function placePropOnObject(
   map.events.push(ev);
 }
 
-/**
- * 5프레임 멀티프레임 PNG 스트립 기반 정식 인터랙티브 오브젝트(`iprop:<propId>`)를 맵에 직접 배치한다.
- * `openedSwitchId`를 주면 해제/수령 후 4번(열림) 프레임 상태로 영구 유지되는 2페이지 이벤트가 된다.
- */
 function placeInteractiveProp(
   map: GameMap,
   used: Set<string>,
@@ -337,8 +352,10 @@ export function registerExplorationState(project: Project): void {
     [FH_EXP_SW.councilTrophy, "학생회실 작년 축제 앨범 열람"],
     [FH_EXP_SW.councilCopier, "학생회실 전단지 100장 출력"],
     [FH_EXP_SW.annexTrophy, "별관 밴드부 우승 트로피 열람"],
+    [FH_EXP_SW.annexMirror, "별관 세면대 거울 교복 매무새 정돈"],
     [FH_EXP_SW.clubSofaCroquis, "기획부실 소라 미완성 크로키 발견"],
     [FH_EXP_SW.martCoolerCoupon, "우리마트 음료 코너 1+1 쿠폰"],
+    [FH_EXP_SW.martBackroomStock, "우리마트 후방 창고 스파클러 박스 정리"],
     [FH_EXP_SW.riverElderMet, "강변 산책 어르신 첫 대화"],
     [FH_EXP_SW.timeCapsuleClue1, "타임캡슐 암호 단서 1번째 자리 [1]"],
     [FH_EXP_SW.timeCapsuleClue2, "타임캡슐 암호 단서 2번째 자리 [0]"],
@@ -346,21 +363,46 @@ export function registerExplorationState(project: Project): void {
     [FH_EXP_SW.timeCapsuleClue4, "타임캡슐 암호 단서 4번째 자리 [7]"],
     [FH_EXP_SW.timeCapsuleLockTry, "타임캡슐 4자리 다이얼 잠금 해제 시도"],
     [FH_EXP_SW.timeCapsuleOpened, "한빛고 2019 비밀 타임캡슐 사물함 개방"],
-    [FH_EXP_SW.clawGaugeOk, "번화가 인형 뽑기 크레인 타이밍 성공"],
-    [FH_EXP_SW.clawWonFirst, "번화가 인형 뽑기 첫 성공 보너스"],
+    [FH_EXP_SW.clawGaugeOk, "오락실 인형 뽑기 크레인 타이밍 성공"],
+    [FH_EXP_SW.clawWonFirst, "오락실 인형 뽑기 첫 성공 보너스"],
     [FH_EXP_SW.gachaBoostOk, "4열 캡슐 뽑기 황금 레버 타이밍 성공"],
-    [FH_EXP_SW.parcelPickedUp, "번화가 무인 택배 보관함 축제 소품 수령"],
+    [FH_EXP_SW.parcelPickedUp, "한빛아파트 1층 무인 택배함 축제 소품 수령"],
     [FH_EXP_SW.campusFountainToday, "교정 중앙 분수대 일일 행운 확인"],
     [FH_EXP_SW.campusLotusSeen, "교정 생태 수련연못 영감 발견"],
-    [FH_EXP_SW.vendingBonusToday, "교정 자판기 오늘의 보너스 캔 당첨"],
+    [FH_EXP_SW.vendingBonusToday, "별관 자판기 오늘의 보너스 캔 당첨"],
     [FH_EXP_SW.koiGaugeOk, "강변 비단잉어 연못 먹이 던지기 성공"],
     [FH_EXP_SW.koiFedToday, "강변 비단잉어 오늘의 행운 축복 수령"],
     [FH_EXP_SW.rooftopPanoramaDone, "옥상 한빛시 4곳 파노라마 탐색 완료"],
     [FH_EXP_SW.rooftopPanoramaReward, "옥상 파노라마 탐색 첫 보상 수령"],
-    [FH_EXP_SW.rooftopPin1, "옥상 전망 핀 1 · 교정 환영 아치"],
-    [FH_EXP_SW.rooftopPin2, "옥상 전망 핀 2 · 번화가 광장"],
-    [FH_EXP_SW.rooftopPin3, "옥상 전망 핀 3 · 커피공방 지붕"],
-    [FH_EXP_SW.rooftopPin4, "옥상 전망 핀 4 · 강변 불꽃 발사대"],
+    [FH_EXP_SW.rooftopPin1, "옥상 파노라마 핀 1 · 한빛고 교정 아치·체육관"],
+    [FH_EXP_SW.rooftopPin2, "옥상 파노라마 핀 2 · 번화가·한빛아파트"],
+    [FH_EXP_SW.rooftopPin3, "옥상 파노라마 핀 3 · 커피공방 지붕"],
+    [FH_EXP_SW.rooftopPin4, "옥상 파노라마 핀 4 · 강변 불꽃 발사대"],
+    [FH_EXP_SW.gymSoundChecked, "실내체육관 축제 스페어 음향 점검 완료"],
+    [FH_EXP_SW.gymHoopGaugeOk, "실내체육관 농구 자유투 타이밍 판정"],
+    [FH_EXP_SW.gymHoopWon, "실내체육관 농구 자유투 첫 성공"],
+    [FH_EXP_SW.gymCostumeChecked, "실내체육관 공연팀 분장 대기실 점검"],
+    [FH_EXP_SW.gymStorageCanopy, "실내체육관 창고 축제 캐노피 천막 확인"],
+    [FH_EXP_SW.aptMailboxSeen, "한빛아파트 101동 세대별 우편함 확인"],
+    [FH_EXP_SW.aptNeighborSikhye, "한빛아파트 101호 부녀회 응원 용돈"],
+    [FH_EXP_SW.aptMinjaeMemo, "한빛아파트 102호 강민재네 작전 메모 발견"],
+    [FH_EXP_SW.homeMomEnvelope, "301호 시우네 거실 어머니 응원 손편지"],
+    [FH_EXP_SW.homeFridgeSnack, "301호 시우네 냉장고 간식 획득"],
+    [FH_EXP_SW.homeDeskDiary, "301호 시우의 방 책상 일기·체크리스트 점검"],
+    [FH_EXP_SW.homeLaundryCoin, "301호 시우네 세탁실 주머니 동전 발견"],
+    [FH_EXP_SW.arcadeDanceGaugeOk, "오락실 댄스 리듬 스테이지 판정"],
+    [FH_EXP_SW.arcadeDanceWon, "오락실 댄스 리듬 스테이지 첫 클리어"],
+    [FH_EXP_SW.arcadeKaraokeSung, "코인노래방 앙코르 곡 보컬 연습"],
+    [FH_EXP_SW.arcadeMangaRead, "만화카페 고백 명장면 연구 완료"],
+    [FH_EXP_SW.pharmFirstAidKit, "한빛약국 축제 부스 비상 구급함 후원"],
+    [FH_EXP_SW.pharmBandAid, "한빛약국 목공용 밴드 챙기기"],
+    [FH_EXP_SW.statSoraPalette, "한빛문구화방 소라의 수채화 색상표 발견"],
+    [FH_EXP_SW.statFoamBoard, "한빛문구화방 축제 안내판 우드락 지원"],
+    [FH_EXP_SW.bunsikWallNote, "한빛분식 포스트잇 응원 벽 확인"],
+    [FH_EXP_SW.bunsikOdenTreat, "한빛분식 이모 어묵 서비스"],
+    [FH_EXP_SW.stationLockerCoin, "한빛역 코인락커 행운 발견"],
+    [FH_EXP_SW.stationTrainSchedule, "한빛역 역무실 불꽃축제 임시열차 확인"],
+    [FH_EXP_SW.stationPlatformMemory, "한빛역 승강장 전학 첫날 회상"],
   ];
   for (const [id, name] of extraSwitches) {
     if (!project.switches.some((s) => s.id === id)) {
@@ -385,22 +427,22 @@ function buildMapContext(project: Project, mapId: string, anchor: GridPoint): { 
   const map = project.maps[mapId]!;
   const reach = reachablePassableSet(project, map, anchor);
   const used = new Set<string>(map.events.map((e) => `${e.x},${e.y}`));
-  // Keep doorway corridors and transfer neighbors open
   for (const e of map.events) {
     if (e.id.includes("_tr_") || e.id.includes("_enter_") || e.id.includes("_exit_")) {
       used.add(`${e.x},${e.y - 1}`);
       used.add(`${e.x},${e.y + 1}`);
+      used.add(`${e.x - 1},${e.y}`);
+      used.add(`${e.x + 1},${e.y}`);
     }
   }
   return { map, reach, used };
 }
 
 export function installFestivalHeartExploration(project: Project, hooks: ExplorationHooks): void {
-  // ── 1. 한빛고 본관 (`fh_classroom` 30×17) ──────────────────────────────────
+  // ── 1. 한빛고 본관 (`fh_classroom` 30×17: 교실 · 복도 · 학생회실) ─────────────
   {
     const { map, reach, used } = buildMapContext(project, FH_MAP.classroom, { x: 14, y: 15 });
 
-    // 단서 1/8: 본관 복도 신발장 (`mc-ogv2-in-sc-shoe-locker` @(8,13))
     placePropOnObject(project, map, reach, used, "fh_exp_shoe_locker", "본관 신발장", { x: 8, y: 13 }, [
       textAtBottom(),
       ifCond(
@@ -412,24 +454,16 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
           ...gainMoney(hooks, 1000, "신발장 행운의 간식비"),
           ...hooks.addStat("empathy", 1),
         ],
-        [
-          ifCond(
-            stageIs(hooks.vars.slot, 0),
-            hooks.narrate("아침 햇살이 비치는 본관 신발장이다. 실내화로 갈아 신는 학생들의 웃음소리가 들리는 듯하다."),
-            hooks.narrate("해 질 녘 고요한 신발장이다. 아까 발견한 익명 응원 쪽지를 주머니에 고이 넣어 두었다."),
-          ),
-        ],
+        hooks.narrate("햇살이 비치는 본관 신발장이다. 아까 발견한 익명 응원 쪽지를 주머니에 고이 넣어 두었다."),
       ),
     ]);
 
-    // 본관 복도 식수대 (`mc-c-campus-in-fountain` @(1,13))
     placePropOnObject(project, map, reach, used, "fh_exp_water_fountain", "복도 식수대", { x: 1, y: 13 }, [
       textAtBottom(),
       playSe(hooks.audio.seChime),
       ...hooks.narrate("시원한 물을 한 모금 마시니 축제 준비로 뻐근하던 머리가 상쾌하게 맑아졌다!"),
     ], false);
 
-    // 학생회실 서기 선배 NPC (`ModernCity1[6]`)
     placeAmbientNpc(project, map, reach, used, {
       id: "fh_amb_council_senior",
       name: "학생회 서기 지은",
@@ -439,7 +473,7 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       facing: "down",
       commands: [
         textAtBottom(),
-        ...ambientSay(hooks, "학생회 서기 지은", "어, 2학년 3반 전학생 시우 맞지? 유나 도와줘서 진짜 고마워. 옥상 올라가려면 이 복도 동쪽 끝 계단으로 올라가면 돼!"),
+        ...ambientSay(hooks, "학생회 서기 지은", "어, 2학년 3반 전학생 시우 맞지? 옥상은 이 복도 동쪽 끝 계단으로 올라가고, 체육관이랑 한빛역 지하철·한빛아파트까지 동네 건물들은 전부 다 들어가 볼 수 있어!"),
         choices([
           {
             text: "작년 축제 때 무슨 일이 있었어요?",
@@ -448,9 +482,9 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
             ],
           },
           {
-            text: "학교랑 동네에서 놓치면 아쉬운 곳 있나요?",
+            text: "추억 단서는 누구에게 보여 주면 되나요?",
             then: [
-              ...ambientSay(hooks, "학생회 서기 지은", "한빛역 지하철 입구 앞에 지역지 '이 기자'님이 나와 계셔! 학교·동네 곳곳의 '추억 단서 8개'를 모아 보여 드리면 푸짐한 취재 사례금을 주신대!"),
+              ...ambientSay(hooks, "학생회 서기 지은", "번화가 남쪽 한빛역 지하철 1번 출구 계단으로 내려가면 대합실에 지역지 '이 기자'님이 나와 계셔! '추억 단서 8개'를 모아 보여 드리면 푸짐한 취재 사례금을 주신대!"),
             ],
           },
           { text: "알려 주셔서 감사해요!", then: [] },
@@ -458,7 +492,6 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ],
     });
 
-    // 학생회실 트로피 진열장 (`mc-c-campus-trophy-shelf` @(16,3)) + 타임캡슐 1번째 자리 단서 [1]
     placePropOnObject(project, map, reach, used, "fh_exp_council_trophy", "학생회실 트로피 진열장", { x: 16, y: 3 }, [
       textAtBottom(),
       setSw(FH_EXP_SW.timeCapsuleClue1, true),
@@ -476,7 +509,6 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ),
     ]);
 
-    // 학생회실 복사기 (`mc-ogv2-in-sc-copy-machine` @(24,3)) — 인쇄 시 실제 부실 코르크 보드에 포스터가 붙는 changeTile 연출!
     placePropOnObject(project, map, reach, used, "fh_exp_council_copier", "학생회실 복사기", { x: 24, y: 3 }, [
       textAtBottom(),
       ifCond(
@@ -493,7 +525,7 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
             y: c.y,
             tile: c.tile,
           }) as Command),
-          ...hooks.narrate("윙— 탁탁탁! 축제 부스 안내 전단지 100장과 컬러 포스터를 깔끔하게 출력해 별관 기획부실 게시판에도 붙여 두었다!"),
+          ...hooks.narrate("윙— 탁탁탁! 축제 부스 안내 전단지 100장과 컬러 포스터를 깔끔하게 출력해 별관 기획부실 코르크 게시판에도 붙여 두었다!"),
           hooks.toastMsg("축제 포스터 100장 출력 & 게시!", "별관 부실 벽면이 축제 포스터로 채워졌다!", "unlock"),
           ...hooks.addStat("sense", 1),
           ...hooks.addPrep(5),
@@ -502,7 +534,7 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ),
     ]);
 
-    // 5프레임 애니메이션 인터랙티브 프롭 #1: 본관 복도 동쪽 벽면 『한빛고 2019 비밀 타임캡슐 사물함』(`iprop:modern-lockers` @(25,13) — 학생회실 문(19..20) 완전 개방!)
+    // 본관 복도 『한빛고 2019 비밀 타임캡슐 사물함』 — D-DAY 스포일러 CG 대신 복도 사물함 전용 `timecapsule2019` CG 연출!
     placeInteractiveProp(map, used, {
       id: "fh_iprop_secret_locker",
       name: "비밀 타임캡슐 사물함",
@@ -512,7 +544,7 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       openedSwitchId: FH_EXP_SW.timeCapsuleOpened,
       commands: [
         textAtBottom(),
-        ...hooks.narrate("【한빛고 2019 비밀 타임캡슐 사물함】\n4자리 숫자 다이얼 자물쇠가 걸려 있다. 학교와 동네 곳곳의 메모 4개를 모으면 암호를 알 수 있다!"),
+        ...hooks.narrate("【한빛고 2019 비밀 타임캡슐 사물함】\n4자리 숫자 다이얼 자물쇠가 걸려 있다. 학교와 동네 4곳의 메모를 모으면 암호를 알 수 있다!"),
         ifCond(
           swOn(FH_EXP_SW.timeCapsuleClue1),
           hooks.narrate("• 1번째 단서 (학생회실 트로피): [ 1 ]"),
@@ -554,9 +586,9 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
                   setSw(FH_EXP_SW.timeCapsuleOpened, true),
                   playSe(hooks.audio.seChime),
                   flash("white", 280),
-                  ...hooks.showGalleryCg(FH_CG_IDS.group),
-                  ...hooks.narrate("철컥—!! 묵직한 4자리 자물쇠가 풀리며 사물함 문이 활짝 열렸다!!"),
-                  ...hooks.narrate("안에는 선배들이 남긴 2019 한빛 불꽃축제 기념 단체 사진과 미사용 축제 지원금 3,000원, 특제 스파클러가 고스란히 들어 있었다!\n『우리의 불꽃을 다음 준비위원들에게 물려줍니다 — 2019 축제위원 일동』"),
+                  ...hooks.showGalleryCg(FH_CG_IDS.timecapsule2019),
+                  ...hooks.narrate("철컥—!! 묵직한 황동 4자리 자물쇠가 풀리며 햇살 비치는 복도 사물함 문이 활짝 열렸다!!"),
+                  ...hooks.narrate("틴케이스 안에는 2019년 축제 선배들이 찍은 스파클러 폴라로이드 사진과 리본 편지, 미사용 축제 지원금 3,000원, 손불꽃 스파클러 세트가 고스란히 들어 있었다!\n『우리의 가을을 다음 준비위원들에게 물려줍니다 — 2019 축제위원 일동』"),
                   ...hooks.hideGalleryCg(),
                   ...gainItem(hooks, FH_ITEM.sparkler, "손불꽃 스파클러", "2019 타임캡슐 비밀 보상!"),
                   ...gainMoney(hooks, 3000, "2019 타임캡슐 축제 지원금!"),
@@ -578,16 +610,17 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ],
       openedCommands: [
         textAtBottom(),
-        ...hooks.narrate("활짝 열린 2019 비밀 타임캡슐 사물함이다. 선배들이 남긴 축제 사진과 따뜻한 응원 문구가 아직도 가슴을 울린다."),
+        ...hooks.showGalleryCg(FH_CG_IDS.timecapsule2019),
+        ...hooks.narrate("활짝 열린 2019 비밀 타임캡슐 사물함이다. 선배들이 남긴 스파클러 폴라로이드 사진과 편지가 따스한 가을 햇살을 머금고 있다."),
+        ...hooks.hideGalleryCg(),
       ],
     });
   }
 
-  // ── 2. 한빛고 별관 (`fh_clubroom` 32×15) ───────────────────────────────────
+  // ── 2. 한빛고 별관 (`fh_clubroom` 32×15: 기획부실 · 화장실 · 급식실매점 · 복도) ──
   {
     const { map, reach, used } = buildMapContext(project, FH_MAP.clubroom, { x: 17, y: 13 });
 
-    // 단서 2/8: 별관 급식실·매점 이모 (`ModernCity5[5]`) + 오늘의 간식 퀴즈!
     placeAmbientNpc(project, map, reach, used, {
       id: "fh_amb_cafeteria_auntie",
       name: "별관 매점 이모",
@@ -601,7 +634,7 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
         ifCond(
           swOff(FH_EXP_SW.disc2Cafeteria),
           [
-            ...ambientSay(hooks, "별관 매점 이모", "어이구, 2학년 3반 전학생 왔구나! 축제 준비하느라 고생이 많지? 이모가 내는 한빛고 상식 퀴즈 맞히면 특별 간식 하나 공짜로 챙겨 줄게!"),
+            ...ambientSay(hooks, "별관 매점 이모", "어이구, 2학년 3반 전학생 왔구나! 이모가 내는 한빛고 상식 퀴즈 맞히면 특별 간식 하나 공짜로 챙겨 줄게!"),
             ...ambientSay(hooks, "별관 매점 이모", "문제! 우리 학교 밴드부 서도현 선배가 목 풀 때 제일 자주 찾는 가을 음료는 뭘까?"),
             choices([
               {
@@ -614,60 +647,248 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
               },
               {
                 text: "매운 떡볶이 국물",
-                then: [
-                  ...ambientSay(hooks, "별관 매점 이모", "하하, 그건 노래 부르기 전에 먹으면 큰일 나지~ 힌트는 달콤하고 따뜻한 과일차란다! 다시 도전해 봐!"),
-                ],
+                then: [...ambientSay(hooks, "별관 매점 이모", "하하, 그건 노래 부르기 전에 먹으면 큰일 나지~ 따뜻한 과일차를 떠올려 봐!")],
               },
               {
                 text: "탄산 에너지 드링크",
-                then: [
-                  ...ambientSay(hooks, "별관 매점 이모", "아깝다! 도현이는 목 상한다고 탄산은 피하더라구. 따뜻한 과일차를 떠올려 봐!"),
-                ],
+                then: [...ambientSay(hooks, "별관 매점 이모", "아깝다! 도현이는 목 상한다고 탄산은 피하더라구. 다시 도전해 봐!")],
               },
             ]),
           ],
-          [
-            ...ambientSay(hooks, "별관 매점 이모", "축제 준비 잘 되고 있지? 배고플 땐 언제든 별관 매점 들러! 소라는 참치마요, 유나는 딸기 샌드위치 좋아하니까 참고하고~"),
-          ],
+          ambientSay(hooks, "별관 매점 이모", "매점 안쪽 냉장고 옆에 음료 자판기도 새로 들여놨으니 갈증 나면 언제든 뽑아 마셔~"),
         ),
       ],
     });
 
-    // 별관 복도 트로피 진열장 (`mc-c-campus-trophy-shelf` @(29,12))
+    // 별관 화장실(`toilet` 9..12, 1..8) 세면대 거울 — 모든 호실 100% 상호작용!
+    placePropOnObject(project, map, reach, used, "fh_exp_annex_mirror", "별관 세면대 거울", { x: 10, y: 3 }, [
+      textAtBottom(),
+      ifCond(
+        swOff(FH_EXP_SW.annexMirror),
+        [
+          setSw(FH_EXP_SW.annexMirror, true),
+          playSe(hooks.audio.seChime),
+          ...hooks.narrate("세면대 거울을 보며 삐뚤어진 넥타이와 바람에 헝클어진 앞머리를 단정하게 정돈했다! 기분까지 산뜻해진다."),
+          ...hooks.addStat("sense", 1),
+        ],
+        hooks.narrate("반짝반짝 닦여 있는 별관 화장실 세면대 거울이다. 오늘 교복 핏이 꽤 괜찮다!"),
+      ),
+    ]);
+
     placePropOnObject(project, map, reach, used, "fh_exp_annex_trophy", "밴드부 우승 트로피", { x: 29, y: 12 }, [
       textAtBottom(),
       ifCond(
         swOff(FH_EXP_SW.annexTrophy),
         [
           setSw(FH_EXP_SW.annexTrophy, true),
-          ...hooks.narrate("『제14회 청소년 록 페스티벌 최우수 기타상 — 한빛고 서도현』"),
-          ...hooks.narrate("반짝이는 트로피 뒤에 끼워진 공연 티켓을 보니, 도현 선배가 얼마나 음악을 사랑하는지 전해진다."),
+          ...hooks.narrate("『제14회 청소년 록 페스티벌 최우수 기타상 — 한빛고 서도현』\n반짝이는 트로피 뒤에 끼워진 공연 티켓에서 도현 선배의 열정이 전해진다."),
           ...hooks.addStat("courage", 1),
         ],
         hooks.narrate("한빛고 밴드부의 빛나는 우승 트로피가 별관 복도 진열장 안에 놓여 있다."),
       ),
     ]);
 
-    // 기획부실 소파 (`mc-c-campus-lounge-sofa` @(1,3))
     placePropOnObject(project, map, reach, used, "fh_exp_club_sofa", "부실 소파 위 스케치 노트", { x: 1, y: 3 }, [
       textAtBottom(),
       ifCond(
         swOff(FH_EXP_SW.clubSofaCroquis),
         [
           setSw(FH_EXP_SW.clubSofaCroquis, true),
-          ...hooks.narrate("부실 소파 옆에 채소라가 그린 축제 포스터 배색 테스트 종이가 놓여 있다. 구석에 조그맣게 '강변 불꽃은 주황+금빛'이라고 적혀 있다."),
+          ...hooks.narrate("파란 부실 소파 옆에 채소라가 그린 축제 포스터 배색 테스트 종이가 놓여 있다. 구석에 조그맣게 '강변 불꽃은 남색+주황빛'이라고 적혀 있다."),
           ...hooks.addStat("sense", 1),
         ],
-        hooks.narrate("동아리 선배들이 쓰던 푹신한 소파다. 10분만 누워 있어도 잠들 것 같다."),
+        hooks.narrate("기획부원들이 쉬어 가는 푹신한 파란 2인용 소파다. 햇살이 따뜻하게 들어온다."),
       ),
     ], false);
+
+    // 야외 벽돌 마당에 뜬금없이 서 있던 학교 음료 자판기를 별관 매점 안쪽 북벽 냉장고 옆(`(27,3)`, footprint 2×2)으로 정위치 배치!
+    placeInteractiveProp(map, used, {
+      id: "fh_iprop_campus_vending",
+      name: "별관 매점 음료 자판기",
+      propId: "modern-vending",
+      at: { x: 27, y: 3 },
+      footprint: { width: 2, height: 2 },
+      commands: [
+        textAtBottom(),
+        ...hooks.narrate("【별관 매점 앞 행운의 음료 자판기】 500원으로 따뜻한 유자꿀차나 아이스 아메리카노를 바로 뽑을 수 있다!"),
+        choices([
+          {
+            text: "500원 · 『따뜻한 유자꿀차』 뽑기 (도현 최애)",
+            then: [
+              ifCond(
+                stageAtLeast(hooks.vars.money, 500),
+                [
+                  { kind: "changeGold", op: "-=", amount: 500 } as Command,
+                  setVar(hooks.vars.money, "-=", 500),
+                  { kind: "showAnimation", target: { eventId: "fh_iprop_campus_vending" }, animationId: propFxId("modern-vending"), wait: true } as Command,
+                  ...gainItem(hooks, FH_ITEM.guitarPick, "따뜻한 유자꿀차", "별관 자판기에서 방금 뽑은 음료!"),
+                  ifCond(swOff(FH_EXP_SW.vendingBonusToday), [
+                    setSw(FH_EXP_SW.vendingBonusToday, true),
+                    flash("white", 180),
+                    playSe(hooks.audio.seChime),
+                    ...hooks.narrate("띠리링—!! 「777 당첨! 500원 행운 페이백!」 반환구에서 동전이 쏟아졌다!!"),
+                    ...gainMoney(hooks, 500, "자판기 777 당첨 페이백!"),
+                  ]),
+                ],
+                hooks.narrate("500원이 모자란다!"),
+              ),
+            ],
+          },
+          {
+            text: "500원 · 『아이스 아메리카노』 뽑기",
+            then: [
+              ifCond(
+                stageAtLeast(hooks.vars.money, 500),
+                [
+                  { kind: "changeGold", op: "-=", amount: 500 } as Command,
+                  setVar(hooks.vars.money, "-=", 500),
+                  { kind: "showAnimation", target: { eventId: "fh_iprop_campus_vending" }, animationId: propFxId("modern-vending"), wait: true } as Command,
+                  ...gainItem(hooks, FH_ITEM.americano, "아이스 아메리카노", "별관 자판기에서 방금 뽑은 커피!"),
+                ],
+                hooks.narrate("500원이 모자란다!"),
+              ),
+            ],
+          },
+          { text: "다음에 마신다", then: [] },
+        ]),
+      ],
+    });
   }
 
-  // ── 3. 한빛고 교정 광장 (`fh_campus_plaza` 48×36) ──────────────────────────
+  // ── 3. 한빛고 실내체육관 (`fh_gym` 46×34: 로비 · 농구코트 · 남·여 라커룸 · 기구창고 5실 전부!) ──
+  {
+    const { map, reach, used } = buildMapContext(project, FH_MAP.gym, { x: 29, y: 31 });
+
+    // (1) 체육관 로비 (`gym-lobby` 23..35, 23..32): 우승 트로피 진열장
+    placePropOnObject(project, map, reach, used, "fh_exp_gym_trophy", "체육관 우승 트로피 진열장", { x: 24, y: 25 }, [
+      textAtBottom(),
+      ...hooks.narrate("【한빛고 체육관 명예의 전당】\n도내 고교 농구대회 준우승 트로피와 역대 한빛고 가을 체육제·축제 기념 페넌트가 진열되어 있다!"),
+    ]);
+
+    // (2) 농구 코트 본부석 (`gym-court` 중앙 21..24, 18): 축제 대형 PA 스피커 점검 + 신규 `gymStageCheck` CG!
+    placePropOnObject(project, map, reach, used, "fh_exp_gym_pa_desk", "축제 예비 음향·스피커 콘솔", { x: 22, y: 18 }, [
+      textAtBottom(),
+      ifCond(
+        swOff(FH_EXP_SW.gymSoundChecked),
+        [
+          setSw(FH_EXP_SW.gymSoundChecked, true),
+          playSe(hooks.audio.seChime),
+          flash("white", 220),
+          ...hooks.showGalleryCg(FH_CG_IDS.gymStageCheck),
+          ...hooks.narrate("실내체육관 코트 한쪽에 쌓여 있던 축제 본무대용 대형 PA 스피커와 예비 마이크 케이블을 민재와 함께 꼼꼼히 테스트했다!"),
+          ...hooks.narrate("강민재: \"오케이, 출력 빵빵하다! 도현이 형 강변 앙코르 무대에 이 스페어 우퍼 가져가면 사운드 찢어 놓겠는데?!\""),
+          ...hooks.hideGalleryCg(),
+          ...hooks.addPrep(10),
+          ...hooks.addAffection("dohyun", 4),
+          ...hooks.addStat("sense", 1),
+          hooks.toastMsg("체육관 예비 음향 장비 점검 완료!", "축제 준비도 +10% · 서도현 호감도 +4", "unlock"),
+        ],
+        [
+          ...hooks.showGalleryCg(FH_CG_IDS.gymStageCheck),
+          ...hooks.narrate("점검을 마친 축제 예비 PA 스피커와 조명 케이스가 언제든 강변공원으로 옮길 수 있게 세팅되어 있다."),
+          ...hooks.hideGalleryCg(),
+        ],
+      ),
+    ]);
+
+    // (3) 농구 코트 주장 태호 NPC — 자유투 클러치 슛 미니게임(`actionGauge`)!
+    placeAmbientNpc(project, map, reach, used, {
+      id: "fh_amb_basketball_capt",
+      name: "농구부 주장 태호",
+      hint: { x: 10, y: 12 },
+      textureKey: "tex_oprn_charset_modern_city1",
+      characterIndex: 2,
+      facing: "left",
+      sparkle: true,
+      commands: [
+        textAtBottom(),
+        ...ambientSay(hooks, "농구부 주장 태호", "오, 2학년 3반 축제 준비위원! 실내체육관 코트 밟은 김에 3점 클러치 슛 한 번 던져 볼래? 깔끔하게 림 통과시키면 우리 농구부가 부스 천막 나르는 거 도와줄게!"),
+        choices([
+          {
+            text: "좋아, 3점 클러치 슛 도전! (시간 소모 없음)",
+            then: [
+              hooks.clearBust(),
+              {
+                kind: "actionGauge",
+                label: "점프 정점에서 손목 스냅 릴리즈!!",
+                durationMs: 1550,
+                style: "cast",
+                allowCancel: false,
+                resultSwitchId: FH_EXP_SW.gymHoopGaugeOk,
+              } as Command,
+              ifCond(
+                swOn(FH_EXP_SW.gymHoopGaugeOk),
+                [
+                  playSe(hooks.audio.seChime),
+                  flash("white", 200),
+                  ifCond(
+                    swOff(FH_EXP_SW.gymHoopWon),
+                    [
+                      setSw(FH_EXP_SW.gymHoopWon, true),
+                      ...ambientSay(hooks, "농구부 주장 태호", "찰싹—!! 클린 샷!! 폼 완전 예술인데?! 약속대로 농구부 애들이 금요일 강변 천막 설치 도와줄게! 시원한 이온음료 값도 받아 가!"),
+                      ...hooks.addStat("courage", 1),
+                      ...hooks.addPrep(7),
+                      ...gainMoney(hooks, 1500, "농구부 3점슛 내기 승리!"),
+                    ],
+                    ambientSay(hooks, "농구부 주장 태호", "또 그물만 흔들었어! 손끝 감각 진짜 최고다!"),
+                  ),
+                ],
+                [
+                  playSe(hooks.audio.seShock),
+                  ...ambientSay(hooks, "농구부 주장 태호", "아깝다, 림 맞고 튀었네! 언제든 다시 던져 봐!"),
+                ],
+              ),
+            ],
+          },
+          { text: "다음에 던져 볼게!", then: [] },
+        ]),
+      ],
+    });
+
+    // (4) 남자 라커룸 (`gym-locker-m` 1..10, 23..32): 전자 체중계·작전 보드
+    placePropOnObject(project, map, reach, used, "fh_exp_gym_locker_m", "남자 라커룸 체중계", { x: 8, y: 31 }, [
+      textAtBottom(),
+      playSe(hooks.audio.seChime),
+      ...hooks.narrate("체육관 라커룸 정밀 체중계 위에 올라서 봤다. 일주일 내내 학교와 동네를 뛰어다닌 덕분에 체력이 한층 탄탄해진 느낌이다!"),
+    ], false);
+
+    // (5) 여자·공연팀 분장 대기 라커룸 (`gym-locker-w` 12..21, 23..32): 축제 무대 의상 행거
+    placePropOnObject(project, map, reach, used, "fh_exp_gym_locker_w", "축제 공연팀 대기 라커", { x: 18, y: 25 }, [
+      textAtBottom(),
+      ifCond(
+        swOff(FH_EXP_SW.gymCostumeChecked),
+        [
+          setSw(FH_EXP_SW.gymCostumeChecked, true),
+          ...hooks.narrate("축제 당일 댄스부와 밴드부가 대기실로 쓸 라커룸이다. 이름표가 떨어진 행거 라벨을 깔끔하게 다시 붙여 두었다!"),
+          ...hooks.addStat("empathy", 1),
+          ...hooks.addPrep(5),
+        ],
+        hooks.narrate("축제 공연팀 이름표가 반듯하게 정리된 대기 라커룸이다."),
+      ),
+    ]);
+
+    // (6) 기구 창고 (`gym-storage` 37..44, 23..30): 접이식 부스 캐노피 천막
+    placePropOnObject(project, map, reach, used, "fh_exp_gym_storage", "축제 부스용 캐노피 천막 선반", { x: 38, y: 25 }, [
+      textAtBottom(),
+      ifCond(
+        swOff(FH_EXP_SW.gymStorageCanopy),
+        [
+          setSw(FH_EXP_SW.gymStorageCanopy, true),
+          playSe(hooks.audio.seChime),
+          ...hooks.narrate("체육관 기구 창고 안쪽 선반에서 학생 부스용 접이식 천막 4동과 모래주머니 세트가 멀쩡히 보관된 걸 확인해 유나에게 사진으로 공유했다!"),
+          ...hooks.addPrep(6),
+          ...hooks.addAffection("yuna", 3),
+          hooks.toastMsg("창고 부스 천막 수량 확인 완료!", "축제 준비도 +6% · 한유나 호감도 +3", "unlock"),
+        ],
+        hooks.narrate("체육 매트와 축제 부스용 접이식 캐노피 천막이 가지런히 보관된 기구 창고다."),
+      ),
+    ]);
+  }
+
+  // ── 4. 한빛고 교정 광장 (`fh_campus_plaza` 48×36) ──────────────────────────
   {
     const { map, reach, used } = buildMapContext(project, FH_MAP.campusPlaza, { x: 13, y: 26 });
 
-    // 단서 3/8: 교정 교훈석 (`mc-c-campus-school-stone` @(8,28))
     placePropOnObject(project, map, reach, used, "fh_exp_school_stone", "한빛고 교훈석", { x: 8, y: 28 }, [
       textAtBottom(),
       ifCond(
@@ -678,11 +899,10 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
           ...gainMoney(hooks, 1000, "은행잎 아래 행운의 1,000원"),
           ...hooks.addStat("sense", 1),
         ],
-        hooks.narrate("가을 햇살을 머금은 한빛고 교훈석이다. 왠지 이번 축제가 꼭 잘 풀릴 것 같은 기분이 든다."),
+        hooks.narrate("가을 햇살을 머금은 한빛고 교훈석이다. 황금빛 은행나무 가로수길과 잘 어우러진다."),
       ),
     ]);
 
-    // 운동장 축구부 친구 재훈 (`ModernCity1[1]`) — 즉석 승부차기 미니게임(`actionGauge`)!
     placeAmbientNpc(project, map, reach, used, {
       id: "fh_amb_soccer_friend",
       name: "축구부 재훈",
@@ -693,7 +913,7 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       sparkle: true,
       commands: [
         textAtBottom(),
-        ...ambientSay(hooks, "축구부 재훈", "오, 2학년 3반 전학생! 축제 준비하느라 뻐근하지? 나랑 승부차기 한 판 차고 갈래? 골 넣으면 우리 축구부 애들이 축제 부스 홍보 쫙 돌려 줄게!"),
+        ...ambientSay(hooks, "축구부 재훈", "오, 2학년 3반 전학생! 나랑 승부차기 한 판 차고 갈래? 저 위 실내체육관 문도 활짝 열려 있으니까 농구부 애들도 보러 가 봐!"),
         choices([
           {
             text: "좋아, 승부차기 슛 도전! (시간 소모 없음)",
@@ -717,34 +937,31 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
                     swOff(FH_EXP_SW.pkWon),
                     [
                       setSw(FH_EXP_SW.pkWon, true),
-                      ...ambientSay(hooks, "축구부 재훈", "와아아—!! 구석에 완벽하게 꽂혔어!! 약속대로 축구부 단톡방에 축제 부스 홍보 쫙 올릴게! 시원한 음료수 사 먹으라고 용돈도 챙겨 가!"),
+                      ...ambientSay(hooks, "축구부 재훈", "와아아—!! 구석에 완벽하게 꽂혔어!! 약속대로 축구부 단톡방에 축제 부스 홍보 쫙 올릴게!"),
                       ...hooks.addStat("courage", 1),
                       ...hooks.addPrep(8),
                       ...gainMoney(hooks, 1500, "축구부 승부차기 승리 내기"),
                     ],
-                    [
-                      ...ambientSay(hooks, "축구부 재훈", "나이스 골!! 진짜 킥 감각 죽이는데? 축제 끝나면 축구부 한 번 놀러 와!"),
-                    ],
+                    ambientSay(hooks, "축구부 재훈", "나이스 골!! 진짜 킥 감각 죽이는데?"),
                   ),
                 ],
                 [
                   playSe(hooks.audio.seShock),
                   shake(180),
-                  ...ambientSay(hooks, "축구부 재훈", "아깝다, 골대 살짝 빗나갔어! 시간 안 깎이니까 감 잡힐 때까지 얼마든지 다시 차 봐!"),
+                  ...ambientSay(hooks, "축구부 재훈", "아깝다, 살짝 빗나갔어! 시간 안 깎이니까 다시 차 봐!"),
                 ],
               ),
             ],
           },
-          { text: "다음에 차 볼게!", then: [...ambientSay(hooks, "축구부 재훈", "오케이, 축제 준비 파이팅!")] },
+          { text: "다음에 차 볼게!", then: [] },
         ]),
       ],
     });
 
-    // 캠퍼스 명물 삼색 고양이 「치즈」 (`Animal[1]` · 교정 잔디를 천천히 거니는 살아 있는 펫!)
     placeAmbientNpc(project, map, reach, used, {
       id: "fh_amb_campus_cat",
       name: "고양이 치즈",
-      hint: { x: 8, y: 21 },
+      hint: { x: 7, y: 22 },
       textureKey: "tex_easyrpg_charset_animal",
       characterIndex: 1,
       facing: "down",
@@ -753,16 +970,13 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       commands: [
         textAtBottom(),
         playSe(hooks.audio.seHeart),
-        ...hooks.narrate("【고양이 치즈】 야옹~♪\n은행나무 벤치 아래서 햇볕을 쬐고 있는 한빛고 명물 삼색 고양이다."),
+        ...hooks.narrate("【고양이 치즈】 야옹~♪\n은행나무 가로수 벤치 아래서 햇볕을 쬐고 있는 한빛고 명물 삼색 고양이다."),
         choices([
           {
             text: "턱 밑을 살살 쓰다듬어 준다",
             then: [
-              ...hooks.narrate("【고양이 치즈】 그르릉… 그르릉…\n치즈가 기분 좋게 눈을 감고 손등에 머리를 비볐다!"),
-              ifCond(swOff(FH_EXP_SW.catPetted), [
-                setSw(FH_EXP_SW.catPetted, true),
-                ...hooks.addStat("empathy", 1),
-              ]),
+              ...hooks.narrate("【고양이 치즈】 그르릉… 치즈가 기분 좋게 눈을 감고 손등에 머리를 비볐다!"),
+              ifCond(swOff(FH_EXP_SW.catPetted), [setSw(FH_EXP_SW.catPetted, true), ...hooks.addStat("empathy", 1)]),
             ],
           },
           {
@@ -773,23 +987,18 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
                 condition: { kind: "item", itemId: FH_ITEM.tunaOnigiri, present: true },
                 then: [
                   { kind: "changeItem", itemId: FH_ITEM.tunaOnigiri, op: "-=", amount: 1 } as Command,
-                  ...hooks.narrate("【고양이 치즈】 냐아앙!!\n치즈가 참치마요를 맛있게 먹더니, 화단 구석에서 반짝이는 물건을 물어와 발 앞에 내려놓았다!"),
+                  ...hooks.narrate("【고양이 치즈】 냐아앙!! 치즈가 맛있게 먹더니 화단 구석에서 반짝이는 물건을 물어왔다!"),
                   ifCond(
                     swOff(FH_EXP_SW.catGifted),
                     [
                       setSw(FH_EXP_SW.catGifted, true),
                       ...gainItem(hooks, FH_ITEM.sparkler, "손불꽃 스파클러", "고양이 치즈의 보답!"),
                       ...gainMoney(hooks, 1000, "화단에서 치즈가 물어온 동전"),
-                      ...hooks.addStat("empathy", 1),
                     ],
-                    [
-                      ...gainMoney(hooks, 500, "치즈가 물어온 반짝이는 500원 동전"),
-                    ],
+                    gainMoney(hooks, 500, "치즈가 물어온 500원 동전"),
                   ),
                 ],
-                else: [
-                  ...hooks.narrate("가방에 『참치마요 삼각김밥』이 없다. 번화가 '우리마트'에서 사 오면 치즈가 아주 좋아할 것 같다!"),
-                ],
+                else: hooks.narrate("가방에 『참치마요 삼각김밥』이 없다. 번화가 '우리마트'나 '한빛분식'에서 사 올 수 있다!"),
               } as Command,
             ],
           },
@@ -798,7 +1007,6 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ],
     });
 
-    // 교문 경비 아저씨 (`ModernCity5[3]`)
     placeAmbientNpc(project, map, reach, used, {
       id: "fh_amb_guard",
       name: "교문 경비 아저씨",
@@ -808,25 +1016,10 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       facing: "left",
       commands: [
         textAtBottom(),
-        ifCond(
-          stageIs(hooks.vars.slot, 2),
-          ambientSay(hooks, "교문 경비 아저씨", "밤공기가 제법 쌀쌀해졌구나. 번화가 '우리마트'나 강변공원 갈 때 차 조심하고, 너무 늦지 않게 들어가거라!"),
-          ambientSay(hooks, "교문 경비 아저씨", "올가을 불꽃축제 준비한다면서? 정문 건너 횡단보도만 지나면 바로 한빛역 앞 번화가랑 강변공원이니 동선 챙기기 딱 좋지!"),
-        ),
+        ...ambientSay(hooks, "교문 경비 아저씨", "본관·별관·실내체육관 문 전부 열어 뒀고, 정문 건너 번화가로 나가면 너희 사는 한빛아파트 101동부터 오락실·약국·문구점·분식집·지하철역까지 다 이어진단다!"),
       ],
     });
 
-    // 실내체육관 정문 (`mc-bld-gym-green` 정면 @(36,13))
-    placePropOnObject(project, map, reach, used, "fh_exp_gym_door", "실내체육관", { x: 36, y: 13 }, [
-      textAtBottom(),
-      ifCond(
-        stageIs(hooks.vars.slot, 0),
-        hooks.narrate("실내체육관 안에서 농구공 튀기는 소리와 응원 구호가 힘차게 울려 퍼진다."),
-        hooks.narrate("체육관 창문 너머로 축제 당일 쓸 접이식 테이블과 조명 스탠드가 쌓여 있는 모습이 보인다."),
-      ),
-    ], false);
-
-    // 살아 움직이는 교정 중앙 분수대 (`mc-fountain-anim` 3×3 @(20..22, 17..19))
     placePropOnObject(project, map, reach, used, "fh_exp_campus_fountain", "교정 중앙 분수대", { x: 21, y: 19 }, [
       textAtBottom(),
       playSe(hooks.audio.seChime),
@@ -834,15 +1027,14 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
         swOff(FH_EXP_SW.campusFountainToday),
         [
           setSw(FH_EXP_SW.campusFountainToday, true),
-          ...hooks.narrate("시원하게 솟아오르는 교정 분수대 물보라를 바라보다가, 돌턱 틈에서 반짝이는 행운의 500원 동전을 주웠다!"),
+          ...hooks.narrate("시원하게 솟아오르는 교정 분수대 돌턱 틈에서 반짝이는 행운의 500원 동전을 주웠다!"),
           ...gainMoney(hooks, 500, "교정 분수대 돌턱의 행운 동전"),
           ...hooks.addStat("empathy", 1),
         ],
-        hooks.narrate("가을 햇살을 받아 찰랑이는 한빛고 중앙 분수대다. 물소리를 들으니 마음이 차분해진다."),
+        hooks.narrate("가을 햇살을 받아 찰랑이는 한빛고 중앙 분수대다."),
       ),
-    ], true);
+    ]);
 
-    // 살아 움직이는 교정 서쪽 잔디 생태 수련연못 (`mc-w04-water-eco-lotus-pond` 4×3 @(2..5, 16..18))
     placePropOnObject(project, map, reach, used, "fh_exp_campus_lotus", "교정 생태 수련연못", { x: 3, y: 18 }, [
       textAtBottom(),
       ifCond(
@@ -853,105 +1045,33 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
           ...hooks.narrate("분홍 수련꽃 위로 잔물결이 동그랗게 퍼진다! 스마트폰으로 예쁜 색감을 찍어 채소라에게 포스터 참고용으로 보내 주었다."),
           ...hooks.addStat("sense", 1),
           ...hooks.addAffection("sora", 3),
-          hooks.toastMsg("수련연못 스케치 영감 공유!", "감성 +1 · 채소라 호감도 +3", "unlock"),
+          hooks.toastMsg("수련연못 스케치 영감 공유!", "센스 +1 · 채소라 호감도 +3", "unlock"),
         ],
-        hooks.narrate("수련 잎 사이로 잔잔한 물결이 계속 번지는 한빛고 동쪽 생태 연못이다."),
+        hooks.narrate("수련 잎 사이로 잔잔한 물결이 번지는 한빛고 서쪽 생태 연못이다."),
       ),
-    ], true);
-
-    // 5프레임 애니메이션 인터랙티브 프롭 #2: 교정 『행운의 음료 자판기』(`iprop:modern-vending` @(29, 16))
-    placeInteractiveProp(map, used, {
-      id: "fh_iprop_campus_vending",
-      name: "교정 행운의 자판기",
-      propId: "modern-vending",
-      at: { x: 29, y: 16 },
-      footprint: { width: 2, height: 3 },
-      commands: [
-        textAtBottom(),
-        ...hooks.narrate("【교정 행운의 음료 자판기】 500원으로 시원·따뜻한 인기 음료를 바로 뽑을 수 있다! 가끔 '당첨! 한 캔 더' 행운 보너스도 터진다."),
-        choices([
-          {
-            text: "500원 · 『따뜻한 유자꿀차』 뽑기 (도현 최애)",
-            then: [
-              ifCond(
-                stageAtLeast(hooks.vars.money, 500),
-                [
-                  { kind: "changeGold", op: "-=", amount: 500 } as Command,
-                  setVar(hooks.vars.money, "-=", 500),
-                  { kind: "showAnimation", target: { eventId: "fh_iprop_campus_vending" }, animationId: propFxId("modern-vending"), wait: true } as Command,
-                  ...gainItem(hooks, FH_ITEM.guitarPick, "따뜻한 유자꿀차", "교정 자판기에서 방금 뽑은 음료!"),
-                  ifCond(
-                    swOff(FH_EXP_SW.vendingBonusToday),
-                    [
-                      setSw(FH_EXP_SW.vendingBonusToday, true),
-                      flash("white", 180),
-                      playSe(hooks.audio.seChime),
-                      ...hooks.narrate("띠리링—!! 「777 당첨! 500원 행운 페이백!」 자판기 반환구에서 동전이 쏟아졌다!!"),
-                      ...gainMoney(hooks, 500, "자판기 777 당첨 페이백!"),
-                      ...hooks.addStat("sense", 1),
-                    ],
-                    [],
-                  ),
-                ],
-                hooks.narrate("500원이 모자란다!"),
-              ),
-            ],
-          },
-          {
-            text: "500원 · 『아이스 아메리카노』 뽑기",
-            then: [
-              ifCond(
-                stageAtLeast(hooks.vars.money, 500),
-                [
-                  { kind: "changeGold", op: "-=", amount: 500 } as Command,
-                  setVar(hooks.vars.money, "-=", 500),
-                  { kind: "showAnimation", target: { eventId: "fh_iprop_campus_vending" }, animationId: propFxId("modern-vending"), wait: true } as Command,
-                  ...gainItem(hooks, FH_ITEM.americano, "아이스 아메리카노", "교정 자판기에서 방금 뽑은 커피!"),
-                  ifCond(
-                    swOff(FH_EXP_SW.vendingBonusToday),
-                    [
-                      setSw(FH_EXP_SW.vendingBonusToday, true),
-                      flash("white", 180),
-                      playSe(hooks.audio.seChime),
-                      ...hooks.narrate("띠리링—!! 「777 당첨! 500원 행운 페이백!」 자판기 반환구에서 동전이 쏟아졌다!!"),
-                      ...gainMoney(hooks, 500, "자판기 777 당첨 페이백!"),
-                      ...hooks.addStat("sense", 1),
-                    ],
-                    [],
-                  ),
-                ],
-                hooks.narrate("500원이 모자란다!"),
-              ),
-            ],
-          },
-          { text: "다음에 마신다", then: [] },
-        ]),
-      ],
-    });
+    ]);
   }
 
-  // ── 4. 한빛고 옥상 (`fh_rooftop` 28×20) ────────────────────────────────────
+  // ── 5. 한빛고 옥상 (`fh_rooftop` 28×20) ────────────────────────────────────
   {
     const { map, reach, used } = buildMapContext(project, FH_MAP.rooftop, { x: 14, y: 12 });
 
-    // 단서 4/8: 옥상 물탱크 (`mc-roof-water-tank` @(5,6))
     placePropOnObject(project, map, reach, used, "fh_exp_rooftop_tank", "옥상 물탱크 뒤편", { x: 5, y: 6 }, [
       textAtBottom(),
       ifCond(
         swOff(FH_EXP_SW.disc4Pick),
         [
-          ...hooks.narrate("물탱크 그늘 아래 낡은 틴케이스가 놓여 있다. 열어 보니 닳아 버린 붉은 기타 피크와 악보 초안, 그리고 카페 쿠폰이 들어 있다!"),
+          ...hooks.narrate("물탱크 그늘 아래 낡은 틴케이스가 놓여 있다. 열어 보니 닳아 버린 붉은 기타 피크와 악보 초안, 카페 쿠폰이 들어 있다!"),
           ...hooks.narrate("『강변 불꽃 아래서 부를 마지막 앙코르 — 포기하기 전에 한 번만 더 쳐 보자. S.D.H』"),
           ...recordDiscovery(hooks, FH_EXP_SW.disc4Pick, "물탱크 뒤 도현의 기타 피크"),
           ...hooks.addStat("courage", 1),
           ...hooks.addAffection("dohyun", 5),
           ...gainMoney(hooks, 1500, "틴케이스 속 카페 음료 쿠폰 환급"),
         ],
-        hooks.narrate("시원한 바람이 스치는 옥상 물탱크 뒤편이다. 도현 선배가 홀로 기타를 치며 고민했을 흔적이 남아 있다."),
+        hooks.narrate("시원한 바람이 스치는 옥상 물탱크 뒤편이다."),
       ),
     ]);
 
-    // 낡은 낙서 벤치 (`mc-roof-bench-weathered` @(5,11)) + 타임캡슐 2번째 자리 단서 [0]
     placePropOnObject(project, map, reach, used, "fh_exp_rooftop_bench", "낙서 가득한 옥상 벤치", { x: 5, y: 11 }, [
       textAtBottom(),
       ifCond(
@@ -959,26 +1079,24 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
         [
           setSw(FH_EXP_SW.timeCapsuleClue2, true),
           playSe(hooks.audio.seChime),
-          ...hooks.narrate("벤치 나무판에 졸업생들이 새겨 둔 낙서가 가득하다.\n『2019 가을 축제 여기서 고백 성공!!』『불꽃 터질 때 손 잡으면 평생 간대』"),
-          ...hooks.narrate("【타임캡슐 암호 단서 2/4】 벤치 모서리에 또렷이 동그라미 친 숫자: 본관 비밀 사물함 2번째 자리는 [ 0 ] !"),
+          ...hooks.narrate("벤치 나무판에 졸업생들의 낙서가 가득하다.\n【타임캡슐 암호 단서 2/4】 본관 비밀 사물함 2번째 자리는 [ 0 ] !"),
           hooks.toastMsg("타임캡슐 암호 단서 2/4 획득!", "2번째 자리: [ 0 ] (본관 복도 사물함)", "quest"),
         ],
         hooks.narrate("졸업생들의 추억이 새겨진 옥상 벤치다.\n【메모】 타임캡슐 사물함 암호 2번째 숫자: [ 0 ]"),
       ),
-    ], true);
+    ]);
   }
 
-  // ── 5. 한빛역 앞 번화가 (`fh_downtown` 48×36) ──────────────────────────────
+  // ── 6. 한빛역 앞 번화가 (`fh_downtown` 48×36) ──────────────────────────────
   {
     const { map, reach, used } = buildMapContext(project, FH_MAP.downtown, { x: 20, y: 18 });
 
-    // 단서 5/8 + 반복 소원 빌기: 번화가 공원 분수대 (`mc-ogv2-prop-fountain-a` @(9,29))
     placePropOnObject(project, map, reach, used, "fh_exp_dt_fountain", "번화가 소원의 분수", { x: 9, y: 29 }, [
       textAtBottom(),
       ifCond(
         swOff(FH_EXP_SW.disc5Fountain),
         [
-          ...hooks.narrate("물보라가 반짝이는 번화가 광장 분수대다! 벤치 옆 틈새에서 떨어져 있던 1,000원 지폐와 '소원의 분수' 안내 문구를 발견했다."),
+          ...hooks.narrate("물보라가 12프레임으로 살아 숨 쉬는 번화가 광장 분수대다! 벤치 옆 틈새에서 떨어져 있던 1,000원 지폐와 '소원의 분수' 안내 문구를 발견했다."),
           ...recordDiscovery(hooks, FH_EXP_SW.disc5Fountain, "번화가 소원의 분수"),
           ...gainMoney(hooks, 1000, "분수대 벤치 옆 행운의 1,000원"),
         ],
@@ -1002,7 +1120,7 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
                     ...hooks.narrate("퐁당—! 반짝이는 물결 위로 한유나의 웃는 얼굴이 스쳐 지나갔다."),
                     ...hooks.addAffection("yuna", 4),
                   ],
-                  hooks.narrate("동전이 모자란다! (500원 필요)"),
+                  hooks.narrate("동전이 모자란다!"),
                 ),
               ],
             },
@@ -1018,7 +1136,7 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
                     ...hooks.narrate("퐁당—! 강변 무대에서 울려 퍼질 기타 선율이 귀에 맴도는 듯하다."),
                     ...hooks.addAffection("dohyun", 4),
                   ],
-                  hooks.narrate("동전이 모자란다! (500원 필요)"),
+                  hooks.narrate("동전이 모자란다!"),
                 ),
               ],
             },
@@ -1034,7 +1152,7 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
                     ...hooks.narrate("퐁당—! 노을빛 수채화처럼 따뜻한 색이 물결 위에 번졌다."),
                     ...hooks.addAffection("sora", 4),
                   ],
-                  hooks.narrate("동전이 모자란다! (500원 필요)"),
+                  hooks.narrate("동전이 모자란다!"),
                 ),
               ],
             },
@@ -1044,69 +1162,12 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ),
     ]);
 
-    // 행운의 500원 캡슐 뽑기 머신 (`mo2k-c13-gacha-row-4` @(17..19, 20..22) 중앙 본체 `(18,22)`) — 황금 레버 타이밍 미니게임 탑재!
     placePropOnObject(project, map, reach, used, "fh_exp_dt_gacha", "행운의 500원 캡슐 뽑기", { x: 18, y: 22 }, [
       textAtBottom(),
-      ...hooks.narrate("【번화가 명물 · 행운의 500원 캡슐 뽑기!】\n500원을 넣고 레버를 돌리면 인기 선물 캡슐이 나온다! 황금 레버 타이밍에 도전하면 추가 보너스 동전까지! (시간 소모 없음)"),
+      ...hooks.narrate("【아케이드 앞 명물 · 행운의 500원 캡슐 뽑기!】\n500원으로 인기 간식 교환권 캡슐을 뽑거나 황금 레버 스냅 타이밍에 도전할 수 있다! (더 큰 인형뽑기 크레인은 바로 위 '한빛 아케이드' 실내에 있다!)"),
       choices([
         {
-          text: "500원 넣고 레버를 돌린다! (일반 뽑기)",
-          then: [
-            ifCond(
-              stageAtLeast(hooks.vars.money, 500),
-              [
-                { kind: "changeGold", op: "-=", amount: 500 } as Command,
-                setVar(hooks.vars.money, "-=", 500),
-                setVar(FH_EXP_VAR.gachaCount, "+=", 1),
-                playSe(hooks.audio.seChime),
-                ifCond(
-                  stageIs(FH_EXP_VAR.gachaCount, 1),
-                  [
-                    ...hooks.narrate("데구르르— 초록 캡슐 당첨!! 『참치마요 삼각김밥』 교환권이 나왔다!"),
-                    ...gainItem(hooks, FH_ITEM.tunaOnigiri, "참치마요 삼각김밥", "500원 캡슐 뽑기 대박!"),
-                  ],
-                  [
-                    ifCond(
-                      stageIs(FH_EXP_VAR.gachaCount, 2),
-                      [
-                        ...hooks.narrate("데구르르— 노란 캡슐 당첨!! 『따뜻한 유자꿀차』 교환권이 나왔다!"),
-                        ...gainItem(hooks, FH_ITEM.guitarPick, "따뜻한 유자꿀차", "500원 캡슐 뽑기 대박!"),
-                      ],
-                      [
-                        ifCond(
-                          stageIs(FH_EXP_VAR.gachaCount, 3),
-                          [
-                            flash("white", 220),
-                            ...hooks.narrate("데구르르— 황금 캡슐 초대박!! 한정 『딸기 생크림 샌드위치』 교환권이 나왔다!!"),
-                            ...gainItem(hooks, FH_ITEM.strawberrySando, "딸기 생크림 샌드위치", "황금 캡슐 레어 당첨!!"),
-                          ],
-                          [
-                            ifCond(
-                              stageIs(FH_EXP_VAR.gachaCount, 4),
-                              [
-                                flash("white", 220),
-                                ...hooks.narrate("데구르르— 별빛 캡슐 당첨!! 『손불꽃 스파클러』 세트가 나왔다!!"),
-                                ...gainItem(hooks, FH_ITEM.sparkler, "손불꽃 스파클러", "별빛 캡슐 레어 당첨!"),
-                              ],
-                              [
-                                setVar(FH_EXP_VAR.gachaCount, "=", 0),
-                                ...hooks.narrate("데구르르— 깔끔한 커피 캡슐! 『아이스 아메리카노』 교환권이 나왔다!"),
-                                ...gainItem(hooks, FH_ITEM.americano, "아이스 아메리카노", "500원 캡슐 뽑기 당첨!"),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ],
-              hooks.narrate("500원이 모자란다! 카페 '커피공방'에서 실습을 돕거나 동네를 탐색해 동전을 모아 보자."),
-            ),
-          ],
-        },
-        {
-          text: "500원 · 황금 레버 타이밍 도전! (성공 시 레어 캡슐 + 500원 보너스!)",
+          text: "500원 · 황금 레버 타이밍 도전! (성공 시 딸기 산도 + 500원 페이백!)",
           then: [
             ifCond(
               stageAtLeast(hooks.vars.money, 500),
@@ -1127,13 +1188,13 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
                   [
                     flash("white", 220),
                     playSe(hooks.audio.seChime),
-                    ...hooks.narrate("찰칵— 완벽한 손맛!! 황금 캡슐과 행운의 500원 페이백이 동시에 떨어졌다!!"),
+                    ...hooks.narrate("찰칵— 완벽한 손맛!! 황금 캡슐과 500원 페이백이 동시에 떨어졌다!!"),
                     ...gainItem(hooks, FH_ITEM.strawberrySando, "딸기 생크림 샌드위치", "황금 레버 대성공!"),
                     ...gainMoney(hooks, 500, "황금 레버 페이백 보너스!"),
                   ],
                   [
                     playSe(hooks.audio.seItem),
-                    ...hooks.narrate("아깝다, 살짝 빗나갔지만 기본 캡슐은 챙겼다! 『아이스 아메리카노』 교환권을 받았다."),
+                    ...hooks.narrate("기본 캡슐에서 『아이스 아메리카노』 교환권이 나왔다!"),
                     ...gainItem(hooks, FH_ITEM.americano, "아이스 아메리카노", "캡슐 뽑기 기본 상품"),
                   ],
                 ),
@@ -1146,108 +1207,6 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ]),
     ]);
 
-    // 5프레임 애니메이션 인터랙티브 프롭 #3: 번화가 『인형 뽑기 크레인』(`iprop:modern-claw-machine` @(33, 22))
-    placeInteractiveProp(map, used, {
-      id: "fh_iprop_claw_machine",
-      name: "번화가 인형 뽑기 크레인",
-      propId: "modern-claw-machine",
-      at: { x: 33, y: 22 },
-      footprint: { width: 2, height: 2 },
-      commands: [
-        textAtBottom(),
-        ...hooks.narrate("【번화가 아케이드 · 인형 뽑기 크레인!】\n500원을 넣고 타이밍에 맞춰 집게를 내리면 귀여운 인형과 축제 인기 선물을 한 번에 낚아 올릴 수 있다! (시간 소모 없음)"),
-        choices([
-          {
-            text: "500원 넣고 크레인 집게 낙하 도전!",
-            then: [
-              ifCond(
-                stageAtLeast(hooks.vars.money, 500),
-                [
-                  { kind: "changeGold", op: "-=", amount: 500 } as Command,
-                  setVar(hooks.vars.money, "-=", 500),
-                  hooks.clearBust(),
-                  {
-                    kind: "actionGauge",
-                    label: "인형 머리 위로 집게 낙하!!",
-                    durationMs: 1600,
-                    style: "gather",
-                    allowCancel: false,
-                    resultSwitchId: FH_EXP_SW.clawGaugeOk,
-                  } as Command,
-                  { kind: "showAnimation", target: { eventId: "fh_iprop_claw_machine" }, animationId: propFxId("modern-claw-machine"), wait: true } as Command,
-                  ifCond(
-                    swOn(FH_EXP_SW.clawGaugeOk),
-                    [
-                      flash("white", 240),
-                      playSe(hooks.audio.seChime),
-                      setVar(FH_EXP_VAR.clawWins, "+=", 1),
-                      ifCond(
-                        swOff(FH_EXP_SW.clawWonFirst),
-                        [
-                          setSw(FH_EXP_SW.clawWonFirst, true),
-                          ...hooks.narrate("우와아—!! 집게가 귀여운 곰인형과 『손불꽃 스파클러』 세트를 단번에 낚아 올렸다!! 주변 행인들이 박수를 보낸다!"),
-                          ...gainItem(hooks, FH_ITEM.sparkler, "손불꽃 스파클러", "인형 뽑기 첫 성공 대박!"),
-                          ...gainMoney(hooks, 1000, "인형 뽑기 첫 성공 행운 보너스"),
-                          ...hooks.addStat("courage", 1),
-                        ],
-                        [
-                          ...hooks.narrate("나이스 캐치!! 집게가 한정 『딸기 생크림 샌드위치』 교환 쿠폰 인형을 뽑아 올렸다!"),
-                          ...gainItem(hooks, FH_ITEM.strawberrySando, "딸기 생크림 샌드위치", "인형 뽑기 성공 보상!"),
-                        ],
-                      ),
-                    ],
-                    [
-                      playSe(hooks.audio.seShock),
-                      shake(140),
-                      ...hooks.narrate("으악, 출구 바로 앞에서 인형이 살짝 미끄러졌다! 대신 위로상 200원 할인 동전이 나왔다."),
-                      ...gainMoney(hooks, 200, "인형 뽑기 아차상 위로 동전"),
-                    ],
-                  ),
-                ],
-                hooks.narrate("500원이 모자란다!"),
-              ),
-            ],
-          },
-          { text: "유리창 너머 인형만 구경한다", then: [] },
-        ]),
-      ],
-    });
-
-    // 5프레임 애니메이션 인터랙티브 프롭 #4: 번화가 『축제 소품 무인 택배 보관함』(`iprop:modern-parcel-locker` @(37, 22))
-    placeInteractiveProp(map, used, {
-      id: "fh_iprop_parcel_locker",
-      name: "축제 소품 무인 택배 보관함",
-      propId: "modern-parcel-locker",
-      at: { x: 37, y: 22 },
-      footprint: { width: 2, height: 2 },
-      openedSwitchId: FH_EXP_SW.parcelPickedUp,
-      commands: [
-        textAtBottom(),
-        ...hooks.narrate("【한빛역 앞 무인 택배 보관함】 화면에 『한빛고 축제 준비위원회 — 한유나 외 1인』 앞으로 도착한 LED 가랜드 택배 알림이 떠 있다!"),
-        choices([
-          {
-            text: "수령 번호를 입력해 축제 소품 택배를 꺼낸다!",
-            then: [
-              { kind: "showAnimation", target: { eventId: "fh_iprop_parcel_locker" }, animationId: propFxId("modern-parcel-locker"), wait: true } as Command,
-              setSw(FH_EXP_SW.parcelPickedUp, true),
-              playSe(hooks.audio.seChime),
-              flash("white", 220),
-              ...hooks.narrate("딸깍—! 보관함 문이 활짝 열리며 반짝이는 축제용 LED 가랜드와 유나의 감사 메모가 들어 있는 상자를 찾았다!\n『시우야, 대신 찾아 줘서 진짜 고마워!! 간식비 챙겨 뒀어 — 유나』"),
-              ...hooks.addPrep(10),
-              ...hooks.addAffection("yuna", 4),
-              ...gainMoney(hooks, 1500, "유나가 택배 안에 넣어 둔 간식비!"),
-              hooks.toastMsg("축제 LED 가랜드 택배 수령!", "축제 준비도 +10 · 한유나 호감도 +4", "unlock"),
-            ],
-          },
-          { text: "나중에 찾으러 온다", then: [] },
-        ]),
-      ],
-      openedCommands: [
-        textAtBottom(),
-        ...hooks.narrate("이미 유나의 축제 LED 가랜드 택배를 찾아 둔 무인 택배 보관함이다. 문이 깔끔하게 열려 있다."),
-      ],
-    });
-
     placeAmbientNpc(project, map, reach, used, {
       id: "fh_amb_gacha_kid",
       name: "뽑기 소년 민수",
@@ -1257,70 +1216,10 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       facing: "right",
       commands: [
         textAtBottom(),
-        ...ambientSay(hooks, "뽑기 소년 민수", "우와 형! 저 500원 뽑기 기계 혜자야!! 세 번째엔 꼭 황금 캡슐에서 딸기 샌드위치 나오고, 네 번째엔 불꽃 스파클러가 나온다니까?!"),
+        ...ambientSay(hooks, "뽑기 소년 민수", "형! 바로 위 '한빛 아케이드' 안에 들어가면 진짜 대형 인형뽑기 크레인이랑 댄스 리듬게임, 코인노래방까지 다 있어!!"),
       ],
     });
 
-    // 추억 단서 8종 수집 보상 NPC: 한빛시 지역지 사진기자 이 기자 (`ModernCity4[6]`)
-    placeAmbientNpc(project, map, reach, used, {
-      id: "fh_amb_reporter",
-      name: "지역지 이 기자",
-      hint: { x: 14, y: 31 },
-      textureKey: "tex_oprn_charset_modern_city4",
-      characterIndex: 6,
-      facing: "up",
-      sparkle: true,
-      commands: [
-        textAtBottom(),
-        ...ambientSay(hooks, "지역지 이 기자", "안녕, 한빛고 축제 준비위원 학생! 난 한빛시 지역지 사진기자야. 학교랑 동네 8곳에 숨겨진 『축제 추억 단서』를 모으고 있거든!"),
-        ifCond(
-          stageAtLeast(FH_EXP_VAR.discoveries, 8),
-          [
-            ifCond(
-              swOff(FH_EXP_SW.discReward8),
-              [
-                setSw(FH_EXP_SW.discReward8, true),
-                flash("white", 280),
-                ...ambientSay(hooks, "지역지 이 기자", "세상에, 8곳 추억 단서를 전부 찾아오다니!! 이번 한빛고 불꽃축제 특집 기사는 완전 대박이야! 여기 특별 취재 보너스 전부 챙겨 가!!"),
-                ...hooks.addAffection("yuna", 8),
-                ...hooks.addAffection("dohyun", 8),
-                ...hooks.addAffection("sora", 8),
-                ...hooks.addPrep(15),
-                ...gainMoney(hooks, 5000, "8/8 완벽 탐험 특집 기사 사례금"),
-                hooks.toastMsg("칭호 해금: 한빛고 완벽 탐험가!", "8개 맵 추억 단서 100% 수집 완료!", "unlock"),
-              ],
-              ambientSay(hooks, "지역지 이 기자", "8곳 단서를 전부 모아 줘서 정말 고마워! D-DAY 불꽃놀이 밤에 멋진 사진 찍어 줄게!"),
-            ),
-          ],
-          [
-            ifCond(
-              stageAtLeast(FH_EXP_VAR.discoveries, 4),
-              [
-                ifCond(
-                  swOff(FH_EXP_SW.discReward4),
-                  [
-                    setSw(FH_EXP_SW.discReward4, true),
-                    flash("white", 240),
-                    ...ambientSay(hooks, "지역지 이 기자", "오! 벌써 추억 단서를 4개 이상 모았네?! 중간 취재 사례금으로 5,000원이랑 스파클러, 그리고 자신감 듬뿍 챙겨 줄게! 8개 다 모으면 더 큰 선물이 기다려!"),
-                    ...gainMoney(hooks, 5000, "추억 단서 4개 달성 취재 사례금"),
-                    ...gainItem(hooks, FH_ITEM.sparkler, "손불꽃 스파클러", "이 기자의 중간 보상!"),
-                    ...hooks.addStat("sense", 1),
-                    ...hooks.addStat("empathy", 1),
-                    ...hooks.addStat("courage", 1),
-                  ],
-                  ambientSay(hooks, "지역지 이 기자", "절반 넘게 모았네! 남은 장소는 본관 신발장 · 별관 매점 · 교정 교훈석 · 옥상 물탱크 · 번화가 분수 · 커피공방 방명록 · 우리마트 잡지대 · 강변 분수대 중 안 가 본 곳을 둘러봐!"),
-                ),
-              ],
-              [
-                ...ambientSay(hooks, "지역지 이 기자", "8개 맵마다 하나씩 숨겨진 반짝이는 단서를 찾아 봐! (본관 신발장 · 별관 매점 · 교정 교훈석 · 옥상 물탱크 · 번화가 분수 · 커피공방 방명록 · 우리마트 잡지대 · 강변 분수대)\n4개만 모아 와도 5,000원 + 스파클러 + 매력 올스탯을 챙겨 줄게!"),
-              ],
-            ),
-          ],
-        ),
-      ],
-    });
-
-    // 번화가 산책 코기 「콩이」 (`Animal[0]` · 공원을 종종거리며 산책!)
     placeAmbientNpc(project, map, reach, used, {
       id: "fh_amb_downtown_dog",
       name: "강아지 콩이",
@@ -1332,7 +1231,7 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       commands: [
         textAtBottom(),
         playSe(hooks.audio.seHeart),
-        ...hooks.narrate("【강아지 콩이】 멍멍! 왈!\n짧은 다리로 꼬리를 세차게 흔드는 동네 마스코트 코기다!"),
+        ...hooks.narrate("【강아지 콩이】 멍멍! 왈!\n짧은 다리로 꼬리를 세차게 흔드는 한빛아파트 마스코트 코기다!"),
         ifCond(swOff(FH_EXP_SW.dogPetted), [
           setSw(FH_EXP_SW.dogPetted, true),
           ...hooks.narrate("콩이를 쓰다듬어 주자 발치에 굴러다니던 500원 동전이 반짝 빛났다!"),
@@ -1341,27 +1240,257 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ],
     });
 
-    // 거리 산책 회사원 (`ModernCity2[4]` · 번화가 보도를 산책!)
     placeAmbientNpc(project, map, reach, used, {
       id: "fh_amb_downtown_walker",
-      name: "퇴근길 직장인",
-      hint: { x: 32, y: 12 },
+      name: "한빛아파트 주민",
+      hint: { x: 38, y: 14 },
       textureKey: "tex_oprn_charset_modern_city2",
       characterIndex: 4,
       facing: "down",
       roam: true,
       commands: [
         textAtBottom(),
-        ...ambientSay(hooks, "퇴근길 직장인", "아, 금요일 밤 한빛 강변 불꽃축제 때문에 온 동네가 들떠 있네. 동쪽 길로 쭉 걸어가면 바로 강변공원이라 퇴근하고 보러 가기 딱 좋지."),
+        ...ambientSay(hooks, "한빛아파트 주민", "북동쪽이 우리 한빛아파트 101동이고, 옆에 한빛약국, 남쪽엔 문구·화방이랑 떡볶이 맛있는 한빛분식이 나란히 있어서 살기 참 좋지. 남서쪽 계단으로 내려가면 바로 한빛역 지하철 대합실이야!"),
       ],
     });
   }
 
-  // ── 6. 카페 '커피공방' (`fh_cafe` 16×11) ───────────────────────────────────
+  // ── 7. 한빛 아파트 101동 (`fh_apartment` 35×21: 1층 복도 · 계단홀 · 101호 사랑방 · 102호 민재네) ──
+  {
+    const { map, reach, used } = buildMapContext(project, FH_MAP.apartment, { x: 22, y: 19 });
+
+    // (1) 1층 공동현관 복도 북벽 『무인 택배 보관함』 (`iprop:modern-parcel-locker` — 한국 아파트 현관 제자리 U-1 벽면 밀착!)
+    placeInteractiveProp(map, used, {
+      id: "fh_iprop_parcel_locker",
+      name: "한빛아파트 무인 택배함",
+      propId: "modern-parcel-locker",
+      at: { x: 21, y: 13 },
+      footprint: { width: 2, height: 2 },
+      openedSwitchId: FH_EXP_SW.parcelPickedUp,
+      commands: [
+        textAtBottom(),
+        ...hooks.narrate("【한빛아파트 101동 1층 무인 택배 보관함】\n화면에 『301호 한시우 (한빛고 축제 준비위 — 한유나 발송)』 앞으로 도착한 LED 가랜드 택배 알림이 떠 있다!"),
+        choices([
+          {
+            text: "301호 수령 비밀번호를 눌러 택배를 꺼낸다!",
+            then: [
+              { kind: "showAnimation", target: { eventId: "fh_iprop_parcel_locker" }, animationId: propFxId("modern-parcel-locker"), wait: true } as Command,
+              setSw(FH_EXP_SW.parcelPickedUp, true),
+              playSe(hooks.audio.seChime),
+              flash("white", 220),
+              ...hooks.narrate("딸깍—! 아파트 무인 택배함 문이 열리며 반짝이는 축제용 LED 가랜드 상자와 유나의 손글씨 메모가 나왔다!\n『시우야, 우리 같은 101동 라인이더라?! 대신 받아 줘서 고마워, 간식비도 챙겨 뒀어 — 504호 유나』"),
+              ...hooks.addPrep(10),
+              ...hooks.addAffection("yuna", 4),
+              ...gainMoney(hooks, 1500, "유나가 택배에 동봉한 간식비!"),
+              hooks.toastMsg("아파트 무인택배함 LED 가랜드 수령!", "축제 준비도 +10% · 한유나 호감도 +4", "unlock"),
+            ],
+          },
+          { text: "나중에 찾는다", then: [] },
+        ]),
+      ],
+      openedCommands: [
+        textAtBottom(),
+        ...hooks.narrate("504호 유나가 보낸 축제 LED 가랜드 택배를 이미 수령한 한빛아파트 무인 택배 보관함이다."),
+      ],
+    });
+
+    // (2) 1층 복도 세대별 우편함 (`oa-corridor` 북벽 우편함 @(12,13))
+    placePropOnObject(project, map, reach, used, "fh_exp_apt_mailboxes", "101동 세대별 우편함", { x: 13, y: 13 }, [
+      textAtBottom(),
+      ifCond(
+        swOff(FH_EXP_SW.aptMailboxSeen),
+        [
+          setSw(FH_EXP_SW.aptMailboxSeen, true),
+          playSe(hooks.audio.seHeart),
+          ...hooks.narrate("【한빛아파트 101동 세대 우편함】\n• 101호: 자치회 사랑방 · 102호: 강민재네 · **301호: 한시우네(우리 집 — 오른쪽 돌계단 위로!)** · **504호: 한유나네**\n전학 와서 바빠 미처 몰랐는데, 유나도 같은 101동 위층에 살고 있었다!"),
+          ...hooks.addAffection("yuna", 3),
+        ],
+        hooks.narrate("102호 민재네, 301호 우리 집, 그리고 504호 유나네 명패가 나란히 붙어 있는 101동 우편함이다. 오른쪽 계단으로 올라가면 301호 우리 집이다!"),
+      ),
+    ]);
+
+    // (3) 1층 복도 경비 아저씨 NPC
+    placeAmbientNpc(project, map, reach, used, {
+      id: "fh_amb_apt_guard",
+      name: "아파트 경비 아저씨",
+      hint: { x: 23, y: 15 },
+      textureKey: "tex_oprn_charset_modern_city5",
+      characterIndex: 3,
+      facing: "down",
+      commands: [
+        textAtBottom(),
+        ...ambientSay(hooks, "아파트 경비 아저씨", "오, 301호 새로 이사 온 시우 학생이구나! 오른쪽 위 돌계단으로 올라가면 바로 301호 네 집이고, 1층 왼쪽 문들은 101호 사랑방이랑 102호 민재네 집이란다. 택배함에도 네 앞으로 상자 하나 왔더구나!"),
+      ],
+    });
+
+    // (4) 서쪽 계단홀 (`oa-stair` 1..10, 11..17): 단지 공지 게시판
+    placePropOnObject(project, map, reach, used, "fh_exp_apt_notice", "한빛아파트 주민 게시판", { x: 4, y: 12 }, [
+      textAtBottom(),
+      ...hooks.narrate("【한빛아파트 101동 관리사무소 공고】\n금요일 저녁 20:00 한빛 강변 불꽃축제로 강변 방향 베란다에서 불꽃이 잘 보입니다. 한빛고 학생 부스에도 주민 여러분의 많은 응원 바랍니다!"),
+    ], false);
+
+    // (5) 101호 주민사랑방 (`oa-room-a` 1..9, 1..9) — 부녀회장 아주머니 NPC
+    placeAmbientNpc(project, map, reach, used, {
+      id: "fh_amb_apt_auntie",
+      name: "101호 부녀회장 아주머니",
+      hint: { x: 4, y: 5 },
+      textureKey: "tex_oprn_charset_modern_city5",
+      characterIndex: 5,
+      facing: "down",
+      sparkle: true,
+      commands: [
+        textAtBottom(),
+        ifCond(
+          swOff(FH_EXP_SW.aptNeighborSikhye),
+          [
+            setSw(FH_EXP_SW.aptNeighborSikhye, true),
+            ...ambientSay(hooks, "101호 부녀회장 아주머니", "어머, 301호 이사 온 시우지? 어머니한테 얘기 많이 들었어~ 한빛고 축제 준비위원 맡았다며? 기특해라, 사탕이랑 간식 사 먹으라고 용돈 챙겨 줄게!"),
+            ...gainMoney(hooks, 1500, "101호 부녀회장님의 응원 용돈!"),
+            ...hooks.addStat("empathy", 1),
+          ],
+          ambientSay(hooks, "101호 부녀회장 아주머니", "504호 유나도 어릴 때부터 인사성 밝고 야무졌단다. 둘이 같은 반 준비위원이라니 아주 든든하네!"),
+        ),
+      ],
+    });
+
+    // (6) 102호 단짝 강민재네 집 (`oa-room-b` 11..19, 2..9) — 민재 어머님 NPC + 민재의 극비 작전 메모!
+    placeAmbientNpc(project, map, reach, used, {
+      id: "fh_amb_minjae_mom",
+      name: "102호 민재 어머님",
+      hint: { x: 14, y: 6 },
+      textureKey: "tex_oprn_charset_modern_city4",
+      characterIndex: 5,
+      facing: "down",
+      commands: [
+        textAtBottom(),
+        ...ambientSay(hooks, "102호 민재 어머님", "어머, 301호 시우 왔구나! 우리 민재가 집에서도 '시우 이번 축제 때 꼭 좋은 인연 만들어 줘야 한다'고 작전표까지 쓰더구나~ 편하게 구경하다 가렴!"),
+      ],
+    });
+
+    placePropOnObject(project, map, reach, used, "fh_exp_minjae_table", "민재네 코타츠 위 노트", { x: 16, y: 6 }, [
+      textAtBottom(),
+      ifCond(
+        swOff(FH_EXP_SW.aptMinjaeMemo),
+        [
+          setSw(FH_EXP_SW.aptMinjaeMemo, true),
+          playSe(hooks.audio.seChime),
+          ...hooks.narrate("민재네 탁자 위에 『절친 한시우 D-DAY 고백 성공 윙맨 작전계획서』가 펼쳐져 있다!\n『핵심 조건: 호감도 70 이상 + 유나(배려 2) / 도현 형(용기 2) / 소라(센스 2)! 내가 끝까지 밀어 준다!』"),
+          ...hooks.addStat("courage", 1),
+          hooks.toastMsg("강민재의 트루엔딩 공략 비법 발견!", "용기 +1 · 트루엔딩 조건 힌트 확인!", "unlock"),
+        ],
+        hooks.narrate("민재가 정성껏 적어 둔 트루엔딩 조건 메모다. (호감도 70 이상 + 유나:배려2 / 도현:용기2 / 소라:센스2)"),
+      ),
+    ]);
+  }
+
+  // ── 8. 한빛 아파트 301호 · 한시우네 집 (`fh_siwoo_home` 26×20: 7개 전 호실 100% 상호작용!) ──
+  {
+    const { map, reach, used } = buildMapContext(project, FH_MAP.siwooHome, { x: 22, y: 18 });
+
+    // (1) 현관 (`house-genkan` 21..24, 11..18): 신발장
+    placePropOnObject(project, map, reach, used, "fh_exp_home_shoes", "우리 집 현관 신발장", { x: 21, y: 13 }, [
+      textAtBottom(),
+      ...hooks.narrate("【301호 우리 집 현관】 어머니의 구두 옆에 9월 전학 첫날 신었던 내 운동화가 나란히 놓여 있다. '다녀왔습니다' 하고 들어서니 마음이 포근해진다."),
+    ], false);
+
+    // (2) 거실 (`house-living` 1..10, 11..17): 소파 테이블 위 어머니 손편지 & 비상 용돈!
+    placePropOnObject(project, map, reach, used, "fh_exp_home_living_note", "거실 탁자 위 어머니 메모", { x: 7, y: 15 }, [
+      textAtBottom(),
+      ifCond(
+        swOff(FH_EXP_SW.homeMomEnvelope),
+        [
+          setSw(FH_EXP_SW.homeMomEnvelope, true),
+          playSe(hooks.audio.seHeart),
+          ...hooks.narrate("거실 테이블 위에 어머니가 출근 전 남겨 두신 손편지와 흰 봉투가 놓여 있다!\n『시우야, 새 학교 축제 준비위원 맡느라 바쁘지? 친구들이랑 맛있는 간식 사 먹으렴. 냉장고에 샌드위치도 넣어 뒀어! — 엄마가』"),
+          ...gainMoney(hooks, 2500, "어머니가 챙겨 주신 축제 응원 용돈!"),
+          ...hooks.addStat("empathy", 1),
+        ],
+        hooks.narrate("거실 TV에서 주말 기상 예보가 나오고 있다. '금요일 밤 한빛 강변은 구름 한 점 없이 불꽃놀이 보기 완벽한 가을 밤이 되겠습니다!'"),
+      ),
+    ]);
+
+    // (3) 주방·식당 (`house-kitchen` 12..19, 11..16): 가정용 대형 냉장고 간식!
+    placePropOnObject(project, map, reach, used, "fh_exp_home_fridge", "우리 집 주방 냉장고", { x: 18, y: 13 }, [
+      textAtBottom(),
+      ifCond(
+        swOff(FH_EXP_SW.homeFridgeSnack),
+        [
+          setSw(FH_EXP_SW.homeFridgeSnack, true),
+          ...hooks.narrate("냉장고 문을 열자 어머니가 예쁘게 포장해 두신 신선한 『딸기 생크림 샌드위치』와 보리차 병이 들어 있다!"),
+          ...gainItem(hooks, FH_ITEM.strawberrySando, "딸기 생크림 샌드위치", "우리 집 냉장고 어머니표 간식!"),
+        ],
+        hooks.narrate("시원한 보리차와 반찬통이 깔끔하게 정리된 우리 집 주방 냉장고다."),
+      ),
+    ]);
+
+    // (4) 한시우의 방 (`house-kidroom` 10..14, 1..9): 노트북 책상 (`siwooHomeMorning` 신규 CG!) + 침대 휴식/취침!
+    placePropOnObject(project, map, reach, used, "fh_exp_siwoo_desk", "한시우의 노트북 책상", { x: 13, y: 8 }, [
+      textAtBottom(),
+      ...hooks.showGalleryCg(FH_CG_IDS.siwooHomeMorning),
+      ifCond(
+        swOff(FH_EXP_SW.homeDeskDiary),
+        [
+          setSw(FH_EXP_SW.homeDeskDiary, true),
+          ...hooks.narrate("햇살이 쏟아지는 내 방 창가 책상에 앉아 노트북과 D-7 축제 준비 체크리스트를 펼쳤다.\n창밖으로 한빛아파트 단지의 노란 은행나무들이 가을 바람에 반짝인다."),
+          ...hooks.narrate("『낯설기만 하던 전학 첫 달이 지나고, 이제는 함께 웃고 싶은 사람들이 생겼다. 이번 금요일 밤엔 꼭 내 마음을 전하자!』"),
+          ...hooks.hideGalleryCg(),
+          ...hooks.addStat("sense", 1),
+          ...hooks.addStat("empathy", 1),
+          hooks.toastMsg("내 방 축제 체크리스트 점검!", "센스 +1 · 배려 +1", "unlock"),
+        ],
+        [
+          ...hooks.narrate("창가 햇살이 포근한 내 공부 책상이다. 노트북 옆 달력에 '금요일 한빛 강변 불꽃축제 D-DAY'가 동그라미 쳐져 있다."),
+          ...hooks.hideGalleryCg(),
+        ],
+      ),
+    ]);
+
+    placePropOnObject(project, map, reach, used, "fh_exp_siwoo_bed", "한시우의 침대", { x: 10, y: 4 }, [
+      textAtBottom(),
+      ...hooks.narrate("【내 방 싱글 침대】 깨끗하게 정돈된 이불에서 햇볕 냄새가 난다. 잠깐 쉬거나 다음 시간대로 넘길 수 있다."),
+      choices([
+        {
+          text: "침대에 누워 다음 시간대까지 푹 쉰다 (1슬롯 진행)",
+          then: [
+            ...hooks.narrate("푹신한 내 방 침대에 누워 눈을 감았다. 창밖 은행나무 바람 소리를 들으며 기운을 충전했다!"),
+            ...hooks.advanceOneSlot(),
+          ],
+        },
+        { text: "아직 돌아다닐 곳이 남았다!", then: [] },
+      ]),
+    ]);
+
+    // (5) 부모님 안방 (`house-bedroom` 3..8, 1..9): 가족 사진 액자
+    placePropOnObject(project, map, reach, used, "fh_exp_home_parents", "안방 가족 사진과 서랍장", { x: 5, y: 4 }, [
+      textAtBottom(),
+      ...hooks.narrate("부모님 안방 협탁 위에 한빛시로 이사 오던 날 세 식구가 활짝 웃으며 찍은 가족 사진이 놓여 있다."),
+    ], false);
+
+    // (6) 욕실·세탁실 (`house-bath` 16..20, 1..9): 세탁기 주머니 용돈 발견!
+    placePropOnObject(project, map, reach, used, "fh_exp_home_bath", "욕실 세탁기와 세면대", { x: 19, y: 3 }, [
+      textAtBottom(),
+      ifCond(
+        swOff(FH_EXP_SW.homeLaundryCoin),
+        [
+          setSw(FH_EXP_SW.homeLaundryCoin, true),
+          ...hooks.narrate("세탁기 옆 빨래 바구니에 넣어 둔 여벌 교복 셔츠 주머니에서 잊고 있던 1,000원 지폐를 발견했다!! 소소한 횡재다!"),
+          ...gainMoney(hooks, 1000, "세탁 전 교복 주머니 속 1,000원!"),
+        ],
+        hooks.narrate("향긋한 섬유유연제 냄새가 나는 우리 집 욕실 겸 세탁실이다."),
+      ),
+    ]);
+
+    // (7) 북동 복도 홀 (`house-stairhall` 22..24, 1..9): 가을 달력 & 화분
+    placePropOnObject(project, map, reach, used, "fh_exp_home_hall_plant", "복도 홀 몬스테라 화분", { x: 24, y: 9 }, [
+      textAtBottom(),
+      ...hooks.narrate("어머니가 정성껏 키우시는 초록 몬스테라 화분이다. 잎사귀가 싱그럽게 윤이 난다."),
+    ], false);
+  }
+
+  // ── 9. 카페 '커피공방' (`fh_cafe` 16×11) ───────────────────────────────────
   {
     const { map, reach, used } = buildMapContext(project, FH_MAP.cafe, { x: 7, y: 9 });
 
-    // 커피공방 사장님 (도현 사촌 형 · 서준, `ModernCity4[2]`)
     placeAmbientNpc(project, map, reach, used, {
       id: "fh_amb_cafe_owner",
       name: "사장님 형 서준",
@@ -1371,11 +1500,10 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       facing: "down",
       commands: [
         textAtBottom(),
-        ...ambientSay(hooks, "사장님 형 서준", "어서 와, 시우! 도현이가 요즘 네 얘기 엄청 하더라. 방과후마다 저쪽 구석 자리에서 가사 쓰면서 웃는 거 오랜만에 봐. 카운터 실습 도우면 수고비 두둑이 챙겨 줄게!"),
+        ...ambientSay(hooks, "사장님 형 서준", "어서 와, 시우! 도현이가 방과후마다 저쪽 햇살 드는 창가 자리에서 가사 쓰면서 네 얘기 엄청 하더라. 카운터 실습 도우면 수고비 두둑이 챙겨 줄게!"),
       ],
     });
 
-    // 단서 6/8 + 타임캡슐 3번째 자리 단서 [2]: 카페 창가 손님 방명록 (`mc-ogv2-in-mci-cafe-table` @(2,8))
     placePropOnObject(project, map, reach, used, "fh_exp_cafe_guestbook", "창가 테이블 손님 방명록", { x: 2, y: 8 }, [
       textAtBottom(),
       setSw(FH_EXP_SW.timeCapsuleClue3, true),
@@ -1394,27 +1522,25 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
     ]);
   }
 
-  // ── 7. 우리마트 (`fh_konbini` 22×13) ───────────────────────────────────────
+  // ── 10. 우리마트 (`fh_konbini` 22×13: 매장 · 후방 물류 창고 2실 전부!) ───────
   {
     const { map, reach, used } = buildMapContext(project, FH_MAP.konbini, { x: 8, y: 11 });
 
-    // 단서 7/8: 우리마트 잡지·만화 코너 (`mc-c-magazine` @(7,3))
     placePropOnObject(project, map, reach, used, "fh_exp_mart_magazine", "우리마트 잡지 코너", { x: 7, y: 3 }, [
       textAtBottom(),
       ifCond(
         swOff(FH_EXP_SW.disc7Magazine),
         [
           ...hooks.narrate("『월간 한빛 타운 — 가을 불꽃축제 특집호』를 펼치자 마트 1,500원 할인 쿠폰이 툭 떨어졌다!"),
-          ...hooks.narrate("책갈피 메모: 유나=딸기 샌드위치 · 도현=따뜻한 유자꿀차 · 소라=참치마요 삼각김밥이 각자 최고의 취향 저격 간식이다!"),
+          ...hooks.narrate("책갈피 메모: 유나=딸기 샌드위치 · 도현=따뜻한 유자꿀차 · 소라=참치마요 삼각김밥!"),
           ...recordDiscovery(hooks, FH_EXP_SW.disc7Magazine, "우리마트 축제 특집호"),
           ...gainMoney(hooks, 1500, "특집호 속 마트 할인 쿠폰"),
           ...hooks.addStat("sense", 1),
         ],
-        hooks.narrate("한빛시 가을 불꽃축제 특집호가 진열되어 있다. 올해 불꽃 발사 규모가 역대 최대라고 적혀 있다."),
+        hooks.narrate("한빛시 가을 불꽃축제 특집호가 진열되어 있다."),
       ),
     ]);
 
-    // 음료 쇼케이스 1+1 행사 쿠폰 (`mc-in-mci-cooler` @(3,3))
     placePropOnObject(project, map, reach, used, "fh_exp_mart_cooler", "음료 냉장 쇼케이스", { x: 3, y: 3 }, [
       textAtBottom(),
       ifCond(
@@ -1424,11 +1550,10 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
           ...hooks.narrate("음료 코너에 붙은 1+1 이벤트 엽서를 챙겨 계산대에서 바로 환급받았다!"),
           ...gainMoney(hooks, 1000, "음료 쇼케이스 1+1 행사 환급"),
         ],
-        hooks.narrate("시원한 탄산음료와 따뜻한 유자꿀차 보온고가 가지런히 채워져 있다."),
+        hooks.narrate("시원한 음료와 따뜻한 유자꿀차 보온고가 가지런히 채워져 있다."),
       ),
     ], false);
 
-    // 우리마트 알바 선배 수진 (`ModernCity4[1]`) — 계산대(`(12..14, 9..10)`) 바로 뒤 `(13,8)`에서 손님을 맞는다.
     placeAmbientNpc(project, map, reach, used, {
       id: "fh_amb_mart_clerk",
       name: "마트 알바 수진",
@@ -1438,16 +1563,531 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       facing: "down",
       commands: [
         textAtBottom(),
-        ...ambientSay(hooks, "마트 알바 수진", "소라 친구지? 소라가 말은 무뚝뚝해도 저녁마다 이모 일손 도와주면서 한 번도 투정 안 부려. 참치마요 하나 사다 주면 속으로 엄청 좋아할걸?"),
+        ...ambientSay(hooks, "마트 알바 수진", "소라 친구지? 오른쪽 옆문으로 들어가면 물류 창고인데, 소라가 축제 주간이라고 스파클러 재고 상자에 귀여운 불꽃 그림까지 그려 놨더라~"),
+      ],
+    });
+
+    // 후방 물류 창고 (`backroom` 17..20, 4..8): 재고 선반 상호작용!
+    placePropOnObject(project, map, reach, used, "fh_exp_mart_backroom", "우리마트 창고 스파클러 재고함", { x: 18, y: 6 }, [
+      textAtBottom(),
+      ifCond(
+        swOff(FH_EXP_SW.martBackroomStock),
+        [
+          setSw(FH_EXP_SW.martBackroomStock, true),
+          playSe(hooks.audio.seHeart),
+          ...hooks.narrate("물류 창고 선반에 채소라가 매직으로 조그만 고양이와 불꽃 일러스트를 그려 분류해 둔 재고 상자가 쌓여 있다. 무거운 음료 박스 하나를 아래 칸으로 정리해 주자 알바 누나가 고맙다며 간식비를 챙겨 줬다!"),
+          ...hooks.addAffection("sora", 3),
+          ...gainMoney(hooks, 1000, "우리마트 창고 정리 일손 보너스"),
+        ],
+        hooks.narrate("소라의 귀여운 손그림 라벨이 붙어 있는 우리마트 후방 물류 창고 선반이다."),
+      ),
+    ]);
+  }
+
+  // ── 11. 한빛 아케이드 · 코인노래방 (`fh_arcade` 40×28: 5개 전 구역 100% 상호작용!) ──
+  {
+    const { map, reach, used } = buildMapContext(project, FH_MAP.arcade, { x: 12, y: 26 });
+
+    // (1) 크레인 존 (`game-crane` 3..13, 1..12): 실내 기기열 옆 제자리에 배치된 5프레임 『인형 뽑기 크레인』 + 신규 `arcadeClawWin` CG!
+    placeInteractiveProp(map, used, {
+      id: "fh_iprop_claw_machine",
+      name: "아케이드 인형 뽑기 크레인",
+      propId: "modern-claw-machine",
+      at: { x: 7, y: 5 },
+      footprint: { width: 2, height: 2 },
+      commands: [
+        textAtBottom(),
+        ...hooks.narrate("【한빛 아케이드 크레인 존 · 스타 베어 인형 뽑기!】\n500원을 넣고 집게를 정확히 내리면 별 리본 곰인형과 축제 경품 세트를 뽑을 수 있다! (시간 소모 없음)"),
+        choices([
+          {
+            text: "500원 넣고 크레인 집게 낙하 도전!",
+            then: [
+              ifCond(
+                stageAtLeast(hooks.vars.money, 500),
+                [
+                  { kind: "changeGold", op: "-=", amount: 500 } as Command,
+                  setVar(hooks.vars.money, "-=", 500),
+                  hooks.clearBust(),
+                  {
+                    kind: "actionGauge",
+                    label: "별 리본 곰인형 위로 집게 낙하!!",
+                    durationMs: 1600,
+                    style: "gather",
+                    allowCancel: false,
+                    resultSwitchId: FH_EXP_SW.clawGaugeOk,
+                  } as Command,
+                  { kind: "showAnimation", target: { eventId: "fh_iprop_claw_machine" }, animationId: propFxId("modern-claw-machine"), wait: true } as Command,
+                  ifCond(
+                    swOn(FH_EXP_SW.clawGaugeOk),
+                    [
+                      flash("white", 240),
+                      playSe(hooks.audio.seChime),
+                      setVar(FH_EXP_VAR.clawWins, "+=", 1),
+                      ...hooks.showGalleryCg(FH_CG_IDS.arcadeClawWin),
+                      ifCond(
+                        swOff(FH_EXP_SW.clawWonFirst),
+                        [
+                          setSw(FH_EXP_SW.clawWonFirst, true),
+                          ...hooks.narrate("우와아—!! 3발 집게가 귀여운 별 리본 곰인형과 『손불꽃 스파클러』 경품 쿠폰을 단번에 들어 올려 경품구로 골인시켰다!!"),
+                          ...hooks.hideGalleryCg(),
+                          ...gainItem(hooks, FH_ITEM.sparkler, "손불꽃 스파클러", "오락실 인형 뽑기 첫 성공 대박!"),
+                          ...gainMoney(hooks, 1000, "인형 뽑기 첫 클리어 잭팟 보너스"),
+                          ...hooks.addStat("courage", 1),
+                        ],
+                        [
+                          ...hooks.narrate("나이스 캐치!! 별 리본 곰인형과 함께 『딸기 생크림 샌드위치』 교환 쿠폰을 뽑아 올렸다!"),
+                          ...hooks.hideGalleryCg(),
+                          ...gainItem(hooks, FH_ITEM.strawberrySando, "딸기 생크림 샌드위치", "오락실 크레인 경품 교환!"),
+                        ],
+                      ),
+                    ],
+                    [
+                      playSe(hooks.audio.seShock),
+                      shake(140),
+                      ...hooks.narrate("으악, 출구 바로 앞에서 인형이 살짝 미끄러졌다! 대신 위로상 200원 메달 환급을 받았다."),
+                      ...gainMoney(hooks, 200, "인형 뽑기 아차상 환급"),
+                    ],
+                  ),
+                ],
+                hooks.narrate("500원이 모자란다!"),
+              ),
+            ],
+          },
+          { text: "유리창 너머 인형만 구경한다", then: [] },
+        ]),
+      ],
+    });
+
+    // (2) 아케이드 메인 홀 (`game-floor` 1..24, 14..26): 댄스 리듬 스테이지 `actionGauge` + 매니저 NPC
+    placePropOnObject(project, map, reach, used, "fh_exp_arcade_dance", "댄스 리듬 스테이지 기기", { x: 4, y: 16 }, [
+      textAtBottom(),
+      ...hooks.narrate("【펌프 리듬 스테이지 DX】 현란한 네온 발판이 반짝이는 한빛 아케이드 인기 리듬게임 기기다!"),
+      choices([
+        {
+          text: "신나는 축제 비트로 풀콤보 도전! (무료 프리플레이)",
+          then: [
+            hooks.clearBust(),
+            {
+              kind: "actionGauge",
+              label: "하이라이트 더블 스텝 퍼펙트 타이밍!!",
+              durationMs: 1500,
+              style: "cast",
+              allowCancel: false,
+              resultSwitchId: FH_EXP_SW.arcadeDanceGaugeOk,
+            } as Command,
+            ifCond(
+              swOn(FH_EXP_SW.arcadeDanceGaugeOk),
+              [
+                playSe(hooks.audio.seChime),
+                flash("white", 200),
+                ifCond(
+                  swOff(FH_EXP_SW.arcadeDanceWon),
+                  [
+                    setSw(FH_EXP_SW.arcadeDanceWon, true),
+                    ...hooks.narrate("PERFECT FULL COMBO—!! 랭킹 1위 『H.S.W』 이니셜을 새기며 경품 티켓 보너스를 획득했다!!"),
+                    ...hooks.addStat("sense", 1),
+                    ...gainMoney(hooks, 1000, "리듬게임 랭킹 1위 메달 보너스!"),
+                  ],
+                  hooks.narrate("경쾌한 스텝으로 또 한 번 올 퍼펙트를 달성했다!"),
+                ),
+              ],
+              hooks.narrate("마지막 연타 스텝에서 한 박자 삐끗했다! 다시 도전해 보자."),
+            ),
+          ],
+        },
+        { text: "다른 기기도 둘러본다", then: [] },
+      ]),
+    ]);
+
+    placeAmbientNpc(project, map, reach, used, {
+      id: "fh_amb_arcade_staff",
+      name: "아케이드 매니저 현우",
+      hint: { x: 12, y: 18 },
+      textureKey: "tex_oprn_charset_modern_city2",
+      characterIndex: 1,
+      facing: "down",
+      commands: [
+        textAtBottom(),
+        ...ambientSay(hooks, "아케이드 매니저 현우", "어서 와! 왼쪽 위는 인형뽑기·스티커사진 크레인 존, 가운데 위는 코인노래방 부스, 오른쪽 위는 악보·북코너, 오른쪽 아래는 만화카페 라운지야! 다 열려 있으니 마음껏 놀다 가!"),
+      ],
+    });
+
+    // (3) 코인노래방 부스 (`karaoke-room` 15..25, 1..12)
+    placePropOnObject(project, map, reach, used, "fh_exp_arcade_karaoke", "코인노래방 반주기 모니터", { x: 19, y: 2 }, [
+      textAtBottom(),
+      ifCond(
+        swOff(FH_EXP_SW.arcadeKaraokeSung),
+        [
+          setSw(FH_EXP_SW.arcadeKaraokeSung, true),
+          playSe(hooks.audio.seChime),
+          ...hooks.narrate("코인노래방 인기 예약 목록에 한빛고 밴드부 추천 록 발라드가 올라와 있다! 마이크를 잡고 한 곡 시원하게 열창하니 고백할 용기가 솟아난다! (점수: 98점 팡파르!!)"),
+          ...hooks.addStat("courage", 1),
+          ...hooks.addAffection("dohyun", 3),
+        ],
+        hooks.narrate("방음이 잘 된 아늑한 코인노래방 부스다. 도현 선배도 가끔 여기서 보컬 멜로디를 점검한다고 한다."),
+      ),
+    ]);
+
+    // (4) 북·음반 코너 (`book-floor` 27..38, 1..12)
+    placePropOnObject(project, map, reach, used, "fh_exp_arcade_books", "인디 밴드 악보 & 화집 코너", { x: 29, y: 3 }, [
+      textAtBottom(),
+      ...hooks.narrate("서브컬처 서적 코너에 가을 어쿠스틱 기타 코드집과 일본 애니메이션 배경 수채화 화집이 나란히 진열되어 있다. 도현 선배와 소라가 좋아할 만한 책들이다."),
+    ], false);
+
+    // (5) 만화카페 라운지 (`manga-cafe` 26..38, 14..24)
+    placePropOnObject(project, map, reach, used, "fh_exp_arcade_manga", "만화카페 순정만화 베스트 책장", { x: 28, y: 16 }, [
+      textAtBottom(),
+      ifCond(
+        swOff(FH_EXP_SW.arcadeMangaRead),
+        [
+          setSw(FH_EXP_SW.arcadeMangaRead, true),
+          playSe(hooks.audio.seHeart),
+          ...hooks.narrate("『불꽃놀이 밤의 7초 법칙』이라는 인기 청춘 만화책을 펼쳐 보았다.\n『첫 불꽃이 터지고 밤하늘이 가장 밝아지는 순간, 망설이지 말고 이름을 부를 것!』 꽤 쓸 만한 조언이다!"),
+          ...hooks.addStat("sense", 1),
+        ],
+        hooks.narrate("따뜻한 나무 향과 커피 향이 감도는 만화카페 열람석이다."),
+      ),
+    ]);
+  }
+
+  // ── 12. 한빛 약국 (`fh_pharmacy` 31×20: 매장 · 조제상담실 · 비품보관실 3실 전부!) ──
+  {
+    const { map, reach, used } = buildMapContext(project, FH_MAP.pharmacy, { x: 8, y: 18 });
+
+    // (1) 약국 매장 (`ph-shop` 1..16, 9..18): 목케어 유자꿀차 & 밴드 매대
+    placePropOnObject(project, map, reach, used, "fh_exp_pharm_counter", "한빛약국 목케어·비타민 매대", { x: 12, y: 16 }, [
+      textAtBottom(),
+      ...hooks.narrate("【한빛 약국 · 가을 환절기 목케어 코너】\n보컬·발표 전 목을 보호해 주는 따뜻한 유자·프로폴리스 차와 구급 용품을 판매 중이다."),
+      choices([
+        {
+          text: "목케어 유자꿀차 & 피로회복 음료 구매하기",
+          then: [
+            {
+              kind: "shop",
+              title: "한빛 약국 건강 코너",
+              itemIds: [FH_ITEM.guitarPick, FH_ITEM.americano],
+              allowSell: false,
+              shopUiPreset: "story",
+            } as Command,
+          ],
+        },
+        {
+          text: "무료 시식용 비타민C 한 알 챙겨 먹기",
+          then: [
+            ifCond(
+              swOff(FH_EXP_SW.pharmBandAid),
+              [
+                setSw(FH_EXP_SW.pharmBandAid, true),
+                playSe(hooks.audio.seChime),
+                ...hooks.narrate("상큼한 레몬 비타민C와 함께 부스 나무 작업 중 손 베이기 쉬운 유나를 위해 방수 밴드 몇 장을 챙겼다!"),
+                ...hooks.addStat("empathy", 1),
+                ...hooks.addAffection("yuna", 3),
+              ],
+              hooks.narrate("새콤달콤한 비타민C 덕분에 피로가 싹 가신다!"),
+            ),
+          ],
+        },
+        { text: "그만 보기", then: [] },
+      ]),
+    ]);
+
+    // (2) 조제·상담실 (`ph-dispense` 18..29, 9..16): 한빛 약사 선생님 NPC
+    placeAmbientNpc(project, map, reach, used, {
+      id: "fh_amb_pharmacist",
+      name: "한빛 약사 선생님",
+      hint: { x: 24, y: 12 },
+      textureKey: "tex_oprn_charset_modern_city3",
+      characterIndex: 2,
+      facing: "down",
+      commands: [
+        textAtBottom(),
+        ...ambientSay(hooks, "한빛 약사 선생님", "한빛고 축제 준비위원 학생이구나! 밴드부 도현 학생도 공연 전엔 늘 여기서 목캔디랑 따뜻한 유자차를 챙겨 간단다. 뒤쪽 비품실에 학교 축제 부스 후원용 구급상자도 준비해 뒀으니 챙겨 가렴!"),
+      ],
+    });
+
+    // (3) 약국 비품 보관실 (`ph-stock` 20..29, 1..7): 축제 부스 비상 구급함 후원 수령!
+    placePropOnObject(project, map, reach, used, "fh_exp_pharm_stock", "축제 후원 비상 구급상자", { x: 24, y: 3 }, [
+      textAtBottom(),
+      ifCond(
+        swOff(FH_EXP_SW.pharmFirstAidKit),
+        [
+          setSw(FH_EXP_SW.pharmFirstAidKit, true),
+          playSe(hooks.audio.seChime),
+          flash("white", 180),
+          ...hooks.narrate("『한빛고 가을 축제 학생 부스 안전 후원품 — 한빛약국』\n소독약, 밴드, 파스가 알차게 들어 있는 비상 구급함을 수령해 기획부 부스 안전 비품으로 등록했다!"),
+          ...hooks.addPrep(8),
+          ...hooks.addStat("empathy", 1),
+          hooks.toastMsg("축제 부스 비상 구급함 확보!", "축제 준비도 +8% · 배려 +1", "unlock"),
+        ],
+        hooks.narrate("깔끔하게 라벨링된 의약품과 밴드 박스가 정돈된 약국 비품 보관실이다."),
+      ),
+    ]);
+  }
+
+  // ── 13. 한빛 문구 · 화방 (`fh_stationery` 31×20: 문구화방 홀 · 선물코너 · 화구창고 3실 전부!) ──
+  {
+    const { map, reach, used } = buildMapContext(project, FH_MAP.stationery, { x: 9, y: 18 });
+
+    // (1) 문구·화방 메인 홀 (`st-floor` 1..18, 9..18)
+    placeAmbientNpc(project, map, reach, used, {
+      id: "fh_amb_stationery_owner",
+      name: "화방 사장님",
+      hint: { x: 13, y: 15 },
+      textureKey: "tex_oprn_charset_modern_city4",
+      characterIndex: 4,
+      facing: "left",
+      commands: [
+        textAtBottom(),
+        ...ambientSay(hooks, "화방 사장님", "어, 한빛고 학생! 미술부 채소라 학생 단골 화방이 바로 여기야. 오른쪽 선물 코너에선 불꽃 스파클러도 팔고, 왼쪽 위 재고실엔 학생회 지원용 우드락 자투리도 모아 뒀으니 가져가서 써!"),
+      ],
+    });
+
+    placePropOnObject(project, map, reach, used, "fh_exp_stat_watercolor", "전문가용 수채화 물감 진열대", { x: 6, y: 13 }, [
+      textAtBottom(),
+      ifCond(
+        swOff(FH_EXP_SW.statSoraPalette),
+        [
+          setSw(FH_EXP_SW.statSoraPalette, true),
+          playSe(hooks.audio.seHeart),
+          ...hooks.narrate("수채화 시필 종이에 채소라의 익숙한 필체로 『울트라마린 딥 + 카드뮴 오렌지 = 강변 밤하늘 불꽃색!』이라고 테스트 흔적이 남아 있다. 소라가 이 포스터에 얼마나 진심인지 느껴진다!"),
+          ...hooks.addAffection("sora", 4),
+          ...hooks.addStat("sense", 1),
+        ],
+        hooks.narrate("형형색색의 수채화 물감과 포스터 마카, 스케치북이 빼곡히 진열된 화방 매대다."),
+      ),
+    ]);
+
+    // (2) 선물·스파클러 포장 코너 (`st-gift` 20..29, 9..16)
+    placePropOnObject(project, map, reach, used, "fh_exp_stat_gift", "선물 포장 & 스파클러 코너", { x: 24, y: 13 }, [
+      textAtBottom(),
+      ...hooks.narrate("【한빛 문구 · 축제 스파클러 & 선물 리본 코너】\n불꽃축제 밤에 둘이서 함께 불을 붙이기 좋은 손불꽃 스파클러 세트를 판매 중이다!"),
+      {
+        kind: "shop",
+        title: "한빛 문구 · 선물 코너",
+        itemIds: [FH_ITEM.sparkler],
+        allowSell: false,
+        shopUiPreset: "story",
+      } as Command,
+    ]);
+
+    // (3) 화구 재고실 (`st-back` 1..8, 1..7)
+    placePropOnObject(project, map, reach, used, "fh_exp_stat_back", "축제 현수막용 우드락 보관대", { x: 4, y: 3 }, [
+      textAtBottom(),
+      ifCond(
+        swOff(FH_EXP_SW.statFoamBoard),
+        [
+          setSw(FH_EXP_SW.statFoamBoard, true),
+          playSe(hooks.audio.seChime),
+          ...hooks.narrate("화방 사장님이 한빛고 축제 부스 표지판에 쓰라고 모아 두신 빳빳한 컬러 우드락 보드 묶음을 챙겨 기획부 부스로 보냈다!"),
+          ...hooks.addPrep(6),
+          hooks.toastMsg("부스 안내판용 컬러 우드락 확보!", "축제 준비도 +6%", "unlock"),
+        ],
+        hooks.narrate("캔버스 틀과 대형 우드락 보드가 차곡차곡 쌓인 화방 재고 보관실이다."),
+      ),
+    ]);
+  }
+
+  // ── 14. 학교앞 '한빛분식' (`fh_bunsik` 31×21: 주문홀 · 식당홀 · 오픈주방 3실 전부!) ──
+  {
+    const { map, reach, used } = buildMapContext(project, FH_MAP.bunsik, { x: 7, y: 19 });
+
+    // (1) 주문 홀 (`bs-front` 1..14, 10..19): 무인 키오스크 간식 포장 숍
+    placePropOnObject(project, map, reach, used, "fh_exp_bunsik_kiosk", "한빛분식 무인 주문 키오스크", { x: 12, y: 15 }, [
+      textAtBottom(),
+      ...hooks.narrate("【학교앞 20년 전통 '한빛분식' 테이크아웃 키오스크】\n갓 말아낸 따끈한 참치마요 김밥과 달콤한 디저트 샌드위치를 바로 포장할 수 있다!"),
+      {
+        kind: "shop",
+        title: "학교앞 '한빛분식'",
+        itemIds: [FH_ITEM.tunaOnigiri, FH_ITEM.strawberrySando],
+        allowSell: false,
+        shopUiPreset: "story",
+      } as Command,
+    ]);
+
+    // (2) 오픈 김밥·떡볶이 주방 (`bs-kitchen` 1..12, 1..8): 분식집 이모 NPC
+    placeAmbientNpc(project, map, reach, used, {
+      id: "fh_amb_bunsik_auntie",
+      name: "한빛분식 이모",
+      hint: { x: 5, y: 4 },
+      textureKey: "tex_oprn_charset_modern_city5",
+      characterIndex: 5,
+      facing: "down",
+      sparkle: true,
+      commands: [
+        textAtBottom(),
+        ifCond(
+          swOff(FH_EXP_SW.bunsikOdenTreat),
+          [
+            setSw(FH_EXP_SW.bunsikOdenTreat, true),
+            playSe(hooks.audio.seItem),
+            ...ambientSay(hooks, "한빛분식 이모", "어머, 민재 단짝 전학생이구나! 유나랑 민재가 시험 끝날 때마다 여기서 모둠떡볶이 시켜 먹는 단골이야~ 자, 따끈한 어묵 국물 한 컵 마시고 참치마요 하나 서비스로 들고 가!"),
+            ...gainItem(hooks, FH_ITEM.tunaOnigiri, "참치마요 삼각김밥", "한빛분식 이모의 전학생 환영 서비스!"),
+          ],
+          ambientSay(hooks, "한빛분식 이모", "축제 준비하느라 출출할 땐 언제든 들러! 어묵 국물은 늘 무한 리필이야~"),
+        ),
+      ],
+    });
+
+    // (3) 식당 홀 (`bs-dining` 16..29, 10..17): 한빛고 포스트잇 낙서 벽 & 하굣길 학생 NPC
+    placePropOnObject(project, map, reach, used, "fh_exp_bunsik_wall", "한빛고 학생 포스트잇 응원 벽", { x: 20, y: 11 }, [
+      textAtBottom(),
+      ifCond(
+        swOff(FH_EXP_SW.bunsikWallNote),
+        [
+          setSw(FH_EXP_SW.bunsikWallNote, true),
+          playSe(hooks.audio.seChime),
+          ...hooks.narrate("분식집 벽면을 가득 채운 알록달록한 포스트잇 메모들 사이에 『올가을 한빛 불꽃축제 학생 부스 대박 나자!! -2학년 한유나·강민재』 메모가 붙어 있다. 그 옆에 내 이름도 나란히 적어 붙였다!"),
+          ...hooks.addStat("courage", 1),
+        ],
+        hooks.narrate("수많은 한빛고 선후배들의 우정과 첫사랑 낙서가 빼곡히 붙어 있는 분식집 추억의 벽이다."),
+      ),
+    ]);
+
+    placeAmbientNpc(project, map, reach, used, {
+      id: "fh_amb_bunsik_student",
+      name: "떡볶이 먹는 1학년생",
+      hint: { x: 22, y: 15 },
+      textureKey: "tex_oprn_charset_modern_city1",
+      characterIndex: 5,
+      facing: "up",
+      commands: [
+        textAtBottom(),
+        ...ambientSay(hooks, "떡볶이 먹는 1학년생", "선배님 축제 기획부시죠?! 금요일 강변 무대 서도현 선배 공연이랑 채소라 선배가 그린 불꽃 포스터 벌써 1학년 단톡방에서 난리 났어요!"),
       ],
     });
   }
 
-  // ── 8. 한빛 강변 불꽃공원 (`fh_riverpark` 36×24) ───────────────────────────
+  // ── 15. 한빛역 지하철 (`fh_station` 46×32: 중앙대합실 · 역내매점 · 역무실 · 승강장 4실 전부!) ──
+  {
+    const { map, reach, used } = buildMapContext(project, FH_MAP.station, { x: 22, y: 30 });
+
+    // (1) 중앙 대합실 (`subway-concourse` 9..36, 15..30): 지역지 사진기자 『이 기자』(추억 단서 8종 보상 허브!) + 코인락커!
+    placeAmbientNpc(project, map, reach, used, {
+      id: "fh_amb_reporter",
+      name: "지역지 이 기자",
+      hint: { x: 18, y: 24 },
+      textureKey: "tex_oprn_charset_modern_city4",
+      characterIndex: 6,
+      facing: "down",
+      sparkle: true,
+      commands: [
+        textAtBottom(),
+        ...ambientSay(hooks, "지역지 이 기자", "안녕, 한빛고 축제 준비위원 학생! 한빛역 대합실에서 축제 특집 취재 중인 지역지 사진기자야. 학교랑 동네 8곳의 『축제 추억 단서』를 모으고 있거든!"),
+        ifCond(
+          stageAtLeast(FH_EXP_VAR.discoveries, 8),
+          [
+            ifCond(
+              swOff(FH_EXP_SW.discReward8),
+              [
+                setSw(FH_EXP_SW.discReward8, true),
+                flash("white", 280),
+                ...ambientSay(hooks, "지역지 이 기자", "세상에, 8곳 추억 단서를 전부 찾아오다니!! 이번 한빛고 불꽃축제 특집 기사는 완전 대박이야! 여기 특별 취재 보너스 전부 챙겨 가!!"),
+                ...hooks.addAffection("yuna", 8),
+                ...hooks.addAffection("dohyun", 8),
+                ...hooks.addAffection("sora", 8),
+                ...hooks.addPrep(15),
+                ...gainMoney(hooks, 5000, "8/8 완벽 탐험 특집 기사 사례금"),
+                hooks.toastMsg("칭호 해금: 한빛시 완벽 탐험가!", "추억 단서 8종 100% 수집 완료!", "unlock"),
+              ],
+              ambientSay(hooks, "지역지 이 기자", "8곳 단서를 전부 모아 줘서 정말 고마워! D-DAY 불꽃놀이 밤에 멋진 사진 찍어 줄게!"),
+            ),
+          ],
+          [
+            ifCond(
+              stageAtLeast(FH_EXP_VAR.discoveries, 4),
+              [
+                ifCond(
+                  swOff(FH_EXP_SW.discReward4),
+                  [
+                    setSw(FH_EXP_SW.discReward4, true),
+                    flash("white", 240),
+                    ...ambientSay(hooks, "지역지 이 기자", "오! 벌써 추억 단서를 4개 이상 모았네?! 중간 취재 사례금으로 5,000원이랑 스파클러, 매력 올스탯을 챙겨 줄게! 8개 다 모으면 더 큰 선물이 기다려!"),
+                    ...gainMoney(hooks, 5000, "추억 단서 4개 달성 취재 사례금"),
+                    ...gainItem(hooks, FH_ITEM.sparkler, "손불꽃 스파클러", "이 기자의 중간 보상!"),
+                    ...hooks.addStat("sense", 1),
+                    ...hooks.addStat("empathy", 1),
+                    ...hooks.addStat("courage", 1),
+                  ],
+                  ambientSay(hooks, "지역지 이 기자", "남은 단서는 (본관 신발장 · 별관 매점 · 교정 교훈석 · 옥상 물탱크 · 번화가 분수 · 커피공방 방명록 · 우리마트 잡지대 · 강변 분수대) 중에 있어!"),
+                ),
+              ],
+              ambientSay(hooks, "지역지 이 기자", "학교·동네 8곳(본관 신발장 · 별관 매점 · 교정 교훈석 · 옥상 물탱크 · 번화가 분수 · 커피공방 방명록 · 우리마트 잡지대 · 강변 분수대)에서 단서를 4개만 모아 와도 5,000원 + 스파클러 + 올스탯을 줄게!"),
+            ),
+          ],
+        ),
+      ],
+    });
+
+    placePropOnObject(project, map, reach, used, "fh_exp_station_lockers", "한빛역 대합실 코인락커", { x: 33, y: 17 }, [
+      textAtBottom(),
+      ifCond(
+        swOff(FH_EXP_SW.stationLockerCoin),
+        [
+          setSw(FH_EXP_SW.stationLockerCoin, true),
+          ...hooks.narrate("대합실 물품보관함 동전 반환구들을 살펴보다가 미처 찾아가지 않은 500원 동전 두 개를 발견했다!"),
+          ...gainMoney(hooks, 1000, "한빛역 코인락커 반환구의 행운 동전"),
+        ],
+        hooks.narrate("불꽃축제 관광객들을 위해 비워 둔 한빛역 대합실 코인락커다."),
+      ),
+    ]);
+
+    // (2) 역내 매점 (`subway-kiosk` 38..44, 15..27)
+    placePropOnObject(project, map, reach, used, "fh_exp_station_kiosk", "한빛역 구내 스낵 매점", { x: 40, y: 25 }, [
+      textAtBottom(),
+      ...hooks.narrate("【한빛역 익스프레스 매점】 통학·통근 승객을 위한 삼각김밥과 시원한 커피를 판매하고 있다."),
+      {
+        kind: "shop",
+        title: "한빛역 구내 매점",
+        itemIds: [FH_ITEM.americano, FH_ITEM.tunaOnigiri],
+        allowSell: false,
+        shopUiPreset: "story",
+      } as Command,
+    ]);
+
+    // (3) 역무실 (`subway-office` 1..7, 15..27)
+    placeAmbientNpc(project, map, reach, used, {
+      id: "fh_amb_station_master",
+      name: "한빛역 역무원",
+      hint: { x: 4, y: 19 },
+      textureKey: "tex_oprn_charset_modern_city3",
+      characterIndex: 0,
+      facing: "down",
+      commands: [
+        textAtBottom(),
+        ifCond(
+          swOff(FH_EXP_SW.stationTrainSchedule),
+          [
+            setSw(FH_EXP_SW.stationTrainSchedule, true),
+            playSe(hooks.audio.seChime),
+            ...ambientSay(hooks, "한빛역 역무원", "한빛고 축제 준비위원이군요! 금요일 밤 강변 불꽃축제 관람객 귀가를 위해 막차를 자정까지 임시 증편했습니다. 학생 부스 안내문에도 막차 시각을 적어 두세요!"),
+            ...hooks.addPrep(5),
+            hooks.toastMsg("불꽃축제 막차 증편 정보 반영!", "축제 준비도 +5%", "unlock"),
+          ],
+          ambientSay(hooks, "한빛역 역무원", "위쪽 개찰구를 지나면 바로 한빛역 전동차 승강장도 둘러볼 수 있습니다!"),
+        ),
+      ],
+    });
+
+    // (4) 스크린도어 승강장 (`subway-platform` 1..44, 1..13)
+    placePropOnObject(project, map, reach, used, "fh_exp_station_psd", "한빛역 스크린도어 & 노선도", { x: 22, y: 5 }, [
+      textAtBottom(),
+      ifCond(
+        swOff(FH_EXP_SW.stationPlatformMemory),
+        [
+          setSw(FH_EXP_SW.stationPlatformMemory, true),
+          playSe(hooks.audio.seHeart),
+          ...hooks.narrate("전동차가 스쳐 지나가는 스크린도어 앞에 서니, 9월 초 전학 첫날 낯선 교복을 입고 이 승강장에 처음 내렸던 아침이 떠오른다.\n그땐 아는 사람 하나 없던 동네였는데 — 지금은 소중한 사람들의 얼굴이 하나둘 떠오른다!"),
+          ...hooks.addStat("empathy", 1),
+        ],
+        hooks.narrate("『이번 역은 한빛, 한빛역입니다. 강변 불꽃공원과 한빛고등학교로 가실 승객께서는 1번 출구로 나가시기 바랍니다.』"),
+      ),
+    ]);
+  }
+
+  // ── 16. 한빛 강변 불꽃공원 (`fh_riverpark` 36×24) ───────────────────────────
   {
     const { map, reach, used } = buildMapContext(project, FH_MAP.riverpark, { x: 18, y: 14 });
 
-    // 단서 8/8: 강변 분수대 행운의 스파클러 묶음 (`mc-ogv2-prop-fountain-a` @(17,20))
     placePropOnObject(project, map, reach, used, "fh_exp_river_fountain", "강변 공원 분수대", { x: 17, y: 20 }, [
       textAtBottom(),
       ifCond(
@@ -1458,11 +2098,10 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
           ...gainItem(hooks, FH_ITEM.sparkler, "손불꽃 스파클러", "강변 분수대 스태프 나눔!"),
           ...hooks.addPrep(6),
         ],
-        hooks.narrate("강바람에 물보라가 흩날리는 강변 분수대다. D-DAY 밤이면 이 위로 불꽃이 반사되어 장관을 이룰 것이다."),
+        hooks.narrate("강바람에 물보라가 흩날리는 12프레임 애니메이션 강변 분수대다."),
       ),
     ]);
 
-    // 강변 산책 어르신 (`ModernCity5[6]` · 강변 잔디를 여유롭게 산책!)
     placeAmbientNpc(project, map, reach, used, {
       id: "fh_amb_river_elder",
       name: "강변 산책 어르신",
@@ -1485,7 +2124,6 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ],
     });
 
-    // 살아 움직이는 강변 비단잉어 수경 연못 (`mc-ul-water-park-koi-pond` 3×2 @(28..30, 16..17)) — 먹이 던지기 미니게임!
     placePropOnObject(project, map, reach, used, "fh_exp_river_koi", "황금 비단잉어 연못", { x: 29, y: 17 }, [
       textAtBottom(),
       ...hooks.narrate("【한빛 강변 황금 비단잉어 연못】 붉고 금빛인 비단잉어들이 맑은 물결 속을 유유히 헤엄치고 있다!"),
@@ -1511,7 +2149,7 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
                   swOff(FH_EXP_SW.koiFedToday),
                   [
                     setSw(FH_EXP_SW.koiFedToday, true),
-                    ...hooks.narrate("첨벙—!! 황금 비단잉어가 힘차게 뛰어올라 먹이를 받아먹으며 금빛 물보라를 일으켰다! 행운이 찾아온 기분이다!"),
+                    ...hooks.narrate("첨벙—!! 황금 비단잉어가 힘차게 뛰어올라 먹이를 받아먹으며 금빛 물보라를 일으켰다!"),
                     ...gainMoney(hooks, 1000, "황금 비단잉어 행운 동전 발견!"),
                     ...hooks.addStat("empathy", 1),
                     choices([
@@ -1520,21 +2158,17 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
                       { text: "채소라의 작품 완성을 기원한다 (+3)", then: [...hooks.addAffection("sora", 3)] },
                     ]),
                   ],
-                  hooks.narrate("첨벙—! 비단잉어들이 기분 좋게 꼬리를 흔들며 먹이를 받아먹었다. (오늘의 행운 보너스는 이미 받았다!)"),
+                  hooks.narrate("첨벙—! 비단잉어들이 기분 좋게 꼬리를 흔들며 먹이를 받아먹었다."),
                 ),
               ],
-              [
-                playSe(hooks.audio.seShock),
-                ...hooks.narrate("먹이가 살짝 옆으로 떨어졌다! 시간 안 깎이니 천천히 다시 던져 보자."),
-              ],
+              hooks.narrate("먹이가 살짝 옆으로 떨어졌다! 시간 안 깎이니 천천히 다시 던져 보자."),
             ),
           ],
         },
         { text: "헤엄치는 잉어만 구경한다", then: [] },
       ]),
-    ], true);
+    ]);
 
-    // 강변 불꽃 명당 안내판 (`mc-ogv2-prop-board-b-c` @(24,22)) + 타임캡슐 4번째 자리 단서 [7]
     placePropOnObject(project, map, reach, used, "fh_exp_river_board", "강변 불꽃 명당 안내판", { x: 24, y: 22 }, [
       textAtBottom(),
       ifCond(
@@ -1542,12 +2176,11 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
         [
           setSw(FH_EXP_SW.timeCapsuleClue4, true),
           playSe(hooks.audio.seChime),
-          ...hooks.narrate("【한빛시 가을 불꽃축제 관람 안내】\n• 발사 시각: 10월 마지막 금요일(D-DAY) 20:00 정각\n• 추천 명당: 강변 본무대 중앙 산책로 · 한빛고 옥상 난간 · 비단잉어 연못"),
-          ...hooks.narrate("【타임캡슐 암호 단서 4/4】 안내판 구석 포스트잇: 'D-7 카운트다운의 마지막 숫자' — 본관 사물함 4번째 자리: [ 7 ] !"),
+          ...hooks.narrate("【한빛시 가을 불꽃축제 관람 안내】\n• 발사 시각: 10월 마지막 금요일(D-DAY) 20:00 정각\n【타임캡슐 암호 단서 4/4】 안내판 구석 포스트잇: 'D-7 카운트다운의 마지막 숫자' — 본관 사물함 4번째 자리: [ 7 ] !"),
           hooks.toastMsg("타임캡슐 암호 단서 4/4 획득!", "4번째 자리: [ 7 ] (본관 복도 사물함)", "quest"),
         ],
         hooks.narrate("【한빛시 가을 불꽃축제 관람 안내】\n• 발사 시각: D-DAY 20:00 정각 · 본관 타임캡슐 4번째 암호 숫자: [ 7 ]"),
       ),
-    ], true);
+    ]);
   }
 }

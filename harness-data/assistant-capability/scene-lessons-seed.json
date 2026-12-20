@@ -1677,6 +1677,30 @@
     "scene-actor-under-furniture",
     "scene-action-on-empty-air"
    ]
+  },
+  {
+   "id": "all-buildings-enterable-and-cg-background-cohesion",
+   "label": "전 건물·전 호실 100% 출입 개방 + 한국 아파트 주거 공간 + 기물 맥락 배치 + CG↔맵 배경 일치",
+   "port": 19596,
+   "lessons": [
+    "every-exterior-building-and-room-enterable",
+    "korean-apartment-and-home-living-space",
+    "contextual-indoor-prop-placement",
+    "cg-matches-actual-tilemap-room-and-time"
+   ],
+   "prompt": "현대 한국 동네 거리와 아파트·오락실 실내 맵을 이어 만들어 줘. 거리에 보이는 모든 건물(복도식 아파트 101동·오락실/코인노래방·분식집)의 현관문이 막힌 장식 외벽이 아니라 실제 다실 실내로 왕복 연결되어야 하고, 아파트 1층 로비에는 무인택배함(iprop:modern-parcel-locker, footprint 2x2)과 우편함·이웃 호실·계단을 통해 올라가는 301호 주인공의 집(거실·주방·내 방·안방·욕실 전 호실 개방)을, 오락실 내부에는 인형뽑기 크레인(iprop:modern-claw-machine)과 리듬게임·코노 부스를 배치해 줘. 주인공 방 책상이나 오락실에서 뜨는 이벤트 CG는 실제 타일맵 방의 바닥·벽·가구 배치 및 현재 시간대와 일치해야 해.",
+   "requirements": [
+    "100% of exterior buildings on the street have working bidirectional doors into furnished multi-room interiors",
+    "Apartment building links 1F lobby (with indoor parcel locker and neighbor rooms) via stairs to hero's multi-room apartment unit with every room reachable",
+    "Claw machine and parcel locker sit indoors in architecturally appropriate rooms with matching 2x2 footprint (zero scene-boss-sprite-small)",
+    "Event CGs match the actual room architecture and time of day"
+   ],
+   "lint0": [
+    "scene-transfer-pair",
+    "scene-transfer-off-door",
+    "scene-action-on-empty-air",
+    "scene-boss-sprite-small"
+   ]
   }
  ]
 }
