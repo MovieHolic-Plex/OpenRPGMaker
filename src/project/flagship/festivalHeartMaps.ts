@@ -395,7 +395,7 @@ function makeTransferEvent(
   to: GridPoint,
   direction: Dir,
   triggerKind: "playerTouch" | "action" = "playerTouch",
-  sparkle = false,
+  _sparkle = false,
   priority: "below" | "same" = "below",
 ): GameEvent {
   const trigger: Trigger = { kind: triggerKind };
@@ -419,7 +419,6 @@ function makeTransferEvent(
         trigger,
         priority,
         movement: FIXED_MOVEMENT,
-        ...(sparkle ? { nearSparkle: { radius: 4, preset: "sparkle" as const } } : {}),
         commands: cmds,
       },
     ],

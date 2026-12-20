@@ -514,6 +514,7 @@ function configureSystemAndTitle(project: Project): void {
   project.system.dialogueStyle = "cinematic-bust-veil";
   project.system.portraitStyle = "smooth";
   project.system.dialogueKeepActorsVisible = true;
+  project.system.fieldGuides = "off";
   project.system.autoLocationBanner = true;
   // 선물은 각 NPC 대화창 내 presentItem(5표정 흉상 + 맞춤 대사)으로 단일 통합 — 이중 선물 팝업 제거!
   project.system.giftSystem = false;
@@ -1067,7 +1068,7 @@ function npcEvent(config: {
   };
 }
 
-function propHotspotEvent(id: string, name: string, at: GridPoint, commands: Command[], glow = true): GameEvent {
+function propHotspotEvent(id: string, name: string, at: GridPoint, commands: Command[], _glow = false): GameEvent {
   return {
     id,
     name,
@@ -1084,7 +1085,6 @@ function propHotspotEvent(id: string, name: string, at: GridPoint, commands: Com
         trigger: ACTION_TRIGGER,
         priority: "same",
         movement: FIXED_MOVEMENT,
-        ...(glow ? { nearSparkle: { radius: 3, preset: "sparkle" as const } } : {}),
         commands,
       },
     ],

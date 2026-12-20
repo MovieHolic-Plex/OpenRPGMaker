@@ -162,6 +162,11 @@ export function applyRomanceDefaults(project: Project, options: { readonly force
     system.dialogueKeepActorsVisible = true;
     applied.push("dialogueKeepActorsVisible");
   }
+  // 연애·일상 탐색 게임은 승강기·가구·NPC 머리 위 노란 ▼ 표식과 길 안내 화살표를 기본으로 끈다(정면에 섰을 때 하단 Z 안내 알약만 유지).
+  if (system.fieldGuides === undefined) {
+    system.fieldGuides = "off";
+    applied.push("fieldGuides");
+  }
   // 대사창 읽기 보조(백로그·오토·스킵·숨기기): 저작이 없을 때만 연애 기본 구성을 명시 저작으로 심는다(2026-10-17). 저작자가 정한 값은 건드리지 않는다.
   if (!project.meta.oprnDialogueSystem) {
     project.meta.oprnDialogueSystem = romanceDialogueSystem();

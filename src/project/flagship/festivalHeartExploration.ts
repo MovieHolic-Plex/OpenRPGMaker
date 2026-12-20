@@ -197,7 +197,7 @@ function placePropOnObject(
   name: string,
   objectHint: GridPoint,
   commands: Command[],
-  sparkle = true,
+  _sparkle = false,
 ): void {
   const at = nearestBlockedObject(project, map, reach, objectHint, { reserved: used });
   used.add(`${at.x},${at.y}`);
@@ -217,7 +217,6 @@ function placePropOnObject(
         trigger: ACTION_TRIGGER,
         priority: "same",
         movement: FIXED_MOVEMENT,
-        ...(sparkle ? { nearSparkle: { radius: 4, preset: "sparkle" as const } } : {}),
         commands,
       },
     ],
@@ -264,7 +263,6 @@ function placeInteractiveProp(
       movement: FIXED_MOVEMENT,
       footprint: opts.footprint,
       interaction: { kind: "container", propId: opts.propId, searched: false },
-      ...(opts.sparkle !== false ? { nearSparkle: { radius: 4, preset: "sparkle" as const } } : {}),
       commands: opts.commands,
     },
   ];
@@ -329,7 +327,6 @@ function placeAmbientNpc(
         trigger: ACTION_TRIGGER,
         priority: "same",
         movement: opts.roam ? GENTLE_ROAM_MOVEMENT : FIXED_MOVEMENT,
-        ...(opts.sparkle ? { nearSparkle: { radius: 4, preset: "sparkle" as const } } : {}),
         commands: opts.commands,
       },
     ],
@@ -1351,7 +1348,7 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ],
     });
 
-    placePropOnObject(project, map, reach, used, "fh_exp_guard_cctv", "단지 CCTV 상황 데스크", { x: 4, y: 6 }, [
+    placePropOnObject(project, map, reach, used, "fh_exp_guard_cctv", "CCTV 상황판", { x: 4, y: 6 }, [
       textAtBottom(),
       ifCond(
         swOff(FH_EXP_SW.guardParcelLog),
@@ -1364,7 +1361,7 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ),
     ]);
 
-    placePropOnObject(project, map, reach, used, "fh_exp_guard_storage", "보관 택배·분실물 선반", { x: 11, y: 3 }, [
+    placePropOnObject(project, map, reach, used, "fh_exp_guard_storage", "보관 택배 선반", { x: 11, y: 3 }, [
       textAtBottom(),
       ...hooks.narrate("부재중 대형 택배와 어린이 놀이터 분실물(축구공, 우산)이 호수별 이름표와 함께 가지런히 정리되어 있다."),
     ], false);
@@ -1427,7 +1424,7 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
     // (3) 101동 로비 부녀회장 아주머니 NPC
     placeAmbientNpc(project, map, reach, used, {
       id: "fh_amb_apt_auntie",
-      name: "101동 동대표 아주머니",
+      name: "동대표 아주머니",
       hint: { x: 4, y: 8 },
       textureKey: "tex_oprn_charset_modern_city5",
       characterIndex: 5,
@@ -1466,7 +1463,7 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
     ], false);
 
     // (2) 오크 마루 거실 (`x=1..15, y=10..17`): 거실 소파 테이블 위 어머니 손편지 & 비상 용돈!
-    placePropOnObject(project, map, reach, used, "fh_exp_home_living_note", "거실 탁자 위 어머니 메모", { x: 9, y: 14 }, [
+    placePropOnObject(project, map, reach, used, "fh_exp_home_living_note", "거실 티테이블", { x: 9, y: 14 }, [
       textAtBottom(),
       ifCond(
         swOff(FH_EXP_SW.homeMomEnvelope),
@@ -1562,7 +1559,7 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
     ]);
 
     // (6) 부모님 안방 (`x=1..9, y=1..8`): 가족 사진 액자
-    placePropOnObject(project, map, reach, used, "fh_exp_home_parents", "안방 가족 사진과 서랍장", { x: 8, y: 3 }, [
+    placePropOnObject(project, map, reach, used, "fh_exp_home_parents", "안방 가족 사진", { x: 8, y: 3 }, [
       textAtBottom(),
       ...hooks.narrate("부모님 안방 장식장 위에 한빛 그린빌 아파트 301호로 이사 오던 날 세 식구가 활짝 웃으며 찍은 가족 사진이 놓여 있다."),
     ], false);
@@ -1591,7 +1588,7 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ],
     });
 
-    placePropOnObject(project, map, reach, used, "fh_exp_minjae_table", "강민재의 책상 위 작전 노트", { x: 9, y: 3 }, [
+    placePropOnObject(project, map, reach, used, "fh_exp_minjae_table", "민재의 작전 노트", { x: 9, y: 3 }, [
       textAtBottom(),
       ifCond(
         swOff(FH_EXP_SW.aptMinjaeMemo),
@@ -1623,7 +1620,7 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
   {
     const { map, reach, used } = buildMapContext(project, FH_MAP.dohyunHome, { x: 19, y: 20 });
 
-    placePropOnObject(project, map, reach, used, "fh_exp_dohyun_turntable", "서도현의 LP 턴테이블과 악보", { x: 2, y: 3 }, [
+    placePropOnObject(project, map, reach, used, "fh_exp_dohyun_turntable", "LP 턴테이블", { x: 2, y: 3 }, [
       textAtBottom(),
       ifCond(
         swOff(FH_EXP_SW.dohyunStudioDemo),
@@ -1639,7 +1636,7 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ),
     ]);
 
-    placePropOnObject(project, map, reach, used, "fh_exp_dohyun_living", "402호 거실 테이블 메모", { x: 10, y: 13 }, [
+    placePropOnObject(project, map, reach, used, "fh_exp_dohyun_living", "거실 티테이블", { x: 10, y: 13 }, [
       textAtBottom(),
       ...hooks.narrate("차분한 월넛 톤 마루가 깔린 402호 거실 탁자 위에 『시우 놀러 오면 냉장고 탄산수 꺼내 마셔 — 도현』 메모가 놓여 있다."),
     ], false);
@@ -1669,7 +1666,7 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ],
     });
 
-    placePropOnObject(project, map, reach, used, "fh_exp_yuna_binder", "한유나의 축제 기획 바인더", { x: 9, y: 3 }, [
+    placePropOnObject(project, map, reach, used, "fh_exp_yuna_binder", "축제 기획 바인더", { x: 9, y: 3 }, [
       textAtBottom(),
       ifCond(
         swOff(FH_EXP_SW.yunaRoomBinder),
@@ -1685,7 +1682,7 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ),
     ]);
 
-    placePropOnObject(project, map, reach, used, "fh_exp_yuna_veranda", "504호 강변 전망 베란다", { x: 9, y: 20 }, [
+    placePropOnObject(project, map, reach, used, "fh_exp_yuna_veranda", "강변 전망 베란다", { x: 9, y: 20 }, [
       textAtBottom(),
       ...hooks.narrate("201동 504호 남향 통베란다 창문 너머로 동쪽 한빛 강변 불꽃공원 무대까지 시원하게 트여 보인다!"),
     ], false);

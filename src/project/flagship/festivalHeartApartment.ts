@@ -70,7 +70,7 @@ function makeAptTransferEvent(
   to: AptGridPoint,
   direction: Dir,
   triggerKind: "playerTouch" | "action" = "playerTouch",
-  sparkle = false,
+  _sparkle = false,
   priority: "below" | "same" = "below",
   seId = "easyrpg-sound-move",
 ): GameEvent {
@@ -95,7 +95,6 @@ function makeAptTransferEvent(
         trigger,
         priority,
         movement: FIXED_MOVEMENT,
-        ...(sparkle ? { nearSparkle: { radius: 4, preset: "sparkle" as const } } : {}),
         commands: cmds,
       },
     ],

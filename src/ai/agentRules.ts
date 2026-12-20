@@ -29,7 +29,7 @@ export const DEFINE_ENDING_DESCRIPTION =
 // 새 지침 셋 — 2026-11-06 B+ 판정에서 남은 격차가 «안내 마무리»(입구·조사 지점·새 플레이어 도달)였다.
 
 export const MARK_ENTRANCES_RULE =
-  "Put the door or stairs event ON the drawn entrance tile, and make the entrance readable before the player walks into it: the drawn door/stairs picture itself, or a sign next to it, or the entrance event with a nearSparkle. Never stand a door or story event on bare floor beside the drawn entrance — a new player clicks the picture, nothing happens, and they stop.";
+  "Put the door, stairs, or elevator event ON the drawn entrance tile, and make the entrance readable before the player walks into it through the drawn door/stairs/elevator picture itself or a sign/mat next to it (never attach nearSparkle or floating ▼ arrow markers to doors, elevators, stairs, or visible furniture). Never stand a door or story event on bare floor beside the drawn entrance — a new player clicks the picture, nothing happens, and they stop.";
 
 export const EXAMINE_FEEDBACK_RULE =
   "Every point a player can investigate must answer: a line of dialogue, an item, a switch, a hint at minimum. Decoration the player can click (sign, well, chest, bookshelf, statue, sparkle) with no text reads as a broken game. If a cell is only scenery, leave it without an event.";

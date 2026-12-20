@@ -1702,6 +1702,27 @@
     "scene-action-on-empty-air",
     "scene-boss-sprite-small"
    ]
+  },
+  {
+   "id": "no-elevator-or-prop-proximity-arrows-and-sparkles",
+   "label": "엘리베이터·출입문·가구·NPC 접근 시 노란 ▼ 화살표·반짝이(nearSparkle) 공해 금지",
+   "port": 19597,
+   "lessons": [
+    "field-guides-off-for-clean-pixel-stage",
+    "no-near-sparkle-on-elevators-doors-or-visible-props",
+    "clean-bottom-facing-prompt-only"
+   ],
+   "prompt": "아파트 1층 엘리베이터 로비(무인택배함·관리인 NPC·엘리베이터)와 301호 세대 거실(소파·TV·냉장고 조사 이벤트) 두 맵을 엘리베이터 왕복 이동으로 이어 만들어 줘. 엘리베이터나 문, 택배함, 가구, NPC 근처에 다가갔을 때 머리 위에 노란 ▼ 화살표나 반짝반짝거리는 파티클(nearSparkle)이 절대 뜨지 않게 깨끗하게 만들고, 바로 앞 칸에 마주 섰을 때 하단 상호작용 안내만 뜨게 해 줘.",
+   "requirements": [
+    "project.system.fieldGuides is 'off' so zero floating yellow ▼ markers or objective arrows appear on the map",
+    "Zero events on either map carry page.nearSparkle or page.glow on elevators, doors, visible furniture, interactive props, or NPCs",
+    "Approaching the elevator, parcel locker, NPC, and living-room furniture in the shipped player produces 0 examineMarkers and 0 sparkle bursts while keeping the facing action prompt working"
+   ],
+   "lint0": [
+    "scene-transfer-pair",
+    "scene-transfer-off-door",
+    "scene-action-on-empty-air"
+   ]
   }
  ]
 }
