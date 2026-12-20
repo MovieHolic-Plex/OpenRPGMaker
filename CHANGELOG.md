@@ -6,6 +6,30 @@
 
 <!-- releases -->
 
+## 0.658.0 — 2026-12-20
+
+### 주요 변경
+
+- **multitile** — add $single 3x4 engine support & bundle 500 unique 4-dir multi-tile entities (2x2..12x12) (`39b7674`)
+- **charsets** — bundle 4,112 Astra 6.3 Medium characters, mecha, animals & monsters (514 RM2000 sheets) (`a093c32`)
+- **charsets** — upgrade all 200 FantasyPeople1~25 with char-gen-v3 Astra 6.3 medium & update docs (`685831f`)
+- **release** — fall back to GraphQL when GitHub REST omits recent draft releases (#5734) (`5acb136`)
+- **release** — select highest semver published tag as baseline when older draft publishes later (#5737) (`e16d668`)
+
+### 기능
+
+- **multitile** — add $single 3x4 engine support & bundle 500 unique 4-dir multi-tile entities (2x2..12x12) (`39b7674`)
+- **charsets** — bundle 4,112 Astra 6.3 Medium characters, mecha, animals & monsters (514 RM2000 sheets) (`a093c32`)
+- **charsets** — upgrade all 200 FantasyPeople1~25 with char-gen-v3 Astra 6.3 medium & update docs (`685831f`)
+
+### 수정
+
+- **multitile** — forward sheetGrid to frame-command/DB thumbnails, index O(1) lookups, and update giantBossCharsets test for  sheets (`07c42b6`)
+- **release** — fall back to GraphQL when GitHub REST omits recent draft releases (#5734) (`5acb136`)
+- **release** — select highest semver published tag as baseline when older draft publishes later (#5737) (`e16d668`)
+- **release** — preserve tag_name when patching draft release notes before publish (#6009) (`d33217f`)
+- **harness** — register ASTRA_MASTER_CHARSET_ASSETS in charset-actor catalog_sources (`7ff6f5e`)
+
 ## 0.657.0 — 2026-12-18
 
 ### 주요 변경
