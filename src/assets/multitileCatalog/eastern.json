@@ -1,0 +1,2748 @@
+{
+  "pillar": "eastern",
+  "label": "조선·무림·동양 신수·함선",
+  "entries": [
+    {
+      "id": "oprn-multitile-02-joseon-cavalry-3x2",
+      "textureKey": "tex_oprn_multitile_02_joseon_cavalry_3x2",
+      "fileName": "$JoseonGeneralCavalry_3x2.png",
+      "path": "assets/generated/boss-charsets/$JoseonGeneralCavalry_3x2.png",
+      "label": "조선 철갑 기마장군",
+      "desc": "3×2 4방향(48×32) — 조선 철갑 기마장군",
+      "genre": "eastern",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "조선 철갑 기마장군",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "조선",
+        "장군",
+        "기병",
+        "월도",
+        "joseon"
+      ],
+      "sha256": "610b345b20c35633359491f1dbb8d7a7a4114570905aee300389542a0aef573a"
+    },
+    {
+      "id": "oprn-multitile-e01-mountain-tiger-3x2",
+      "textureKey": "tex_oprn_multitile_e01_mountain_tiger_3x2",
+      "fileName": "$SangunTiger_3x2.png",
+      "path": "assets/generated/boss-charsets/$SangunTiger_3x2.png",
+      "label": "산군 백두 호랑이",
+      "desc": "3×2 4방향(48×32) — 산군 백두 호랑이",
+      "genre": "eastern",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "산군 백두 호랑이",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "호랑이",
+        "산군",
+        "조선",
+        "tiger",
+        "eastern"
+      ],
+      "sha256": "d2a8cc5468acb0a5b4a83d641fe3990e9b2c0f3ab29251c0e67a162f0b093926"
+    },
+    {
+      "id": "oprn-multitile-e02-white-tiger-3x2",
+      "textureKey": "tex_oprn_multitile_e02_white_tiger_3x2",
+      "fileName": "$BaekhoSpirit_3x2.png",
+      "path": "assets/generated/boss-charsets/$BaekhoSpirit_3x2.png",
+      "label": "서방 신수 백호",
+      "desc": "3×2 4방향(48×32) — 서방 신수 백호",
+      "genre": "eastern",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "서방 신수 백호",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "백호",
+        "사방신",
+        "신수",
+        "baekho",
+        "eastern"
+      ],
+      "sha256": "7cfd235e9eb3a4f4ffbebf95dd4d0c6503c296d4712528296f3814440a9303c2"
+    },
+    {
+      "id": "oprn-multitile-e03-haetae-3x3",
+      "textureKey": "tex_oprn_multitile_e03_haetae_3x3",
+      "fileName": "$PalaceHaetae_3x3.png",
+      "path": "assets/generated/boss-charsets/$PalaceHaetae_3x3.png",
+      "label": "궁궐 수호 해태",
+      "desc": "3×3 4방향(48×48) — 궁궐 수호 해태",
+      "genre": "eastern",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "궁궐 수호 해태",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "해태",
+        "해치",
+        "신수",
+        "조선",
+        "haetae",
+        "eastern"
+      ],
+      "sha256": "bf47e92120a6ff05c527089b21bcf79f886b02707fb15073206a46fa77f57d4e"
+    },
+    {
+      "id": "oprn-multitile-e04-ox-cart-4x2",
+      "textureKey": "tex_oprn_multitile_e04_ox_cart_4x2",
+      "fileName": "$JoseonOxCart_4x2.png",
+      "path": "assets/generated/boss-charsets/$JoseonOxCart_4x2.png",
+      "label": "조선 달구지 우마차",
+      "desc": "4×2 4방향(64×32) — 조선 달구지 우마차",
+      "genre": "eastern",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "조선 달구지 우마차",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "우마차",
+        "달구지",
+        "조선",
+        "oxcart",
+        "eastern"
+      ],
+      "sha256": "50b25cfb431e83ca6af86a9e221e2875160ab441a5ed079e363e3b8d305d1099"
+    },
+    {
+      "id": "oprn-multitile-e05-royal-palanquin-4x3",
+      "textureKey": "tex_oprn_multitile_e05_royal_palanquin_4x3",
+      "fileName": "$RoyalGamaPalanquin_4x3.png",
+      "path": "assets/generated/boss-charsets/$RoyalGamaPalanquin_4x3.png",
+      "label": "왕실 꽃가마",
+      "desc": "4×3 4방향(64×48) — 왕실 꽃가마",
+      "genre": "eastern",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "왕실 꽃가마",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "가마",
+        "꽃가마",
+        "조선",
+        "palanquin",
+        "eastern"
+      ],
+      "sha256": "70b923a39bbf20b704d487e0b9c4738b7d7e470d3843b5a0e16423822fe9900d"
+    },
+    {
+      "id": "oprn-multitile-e06-dokkaebi-king-3x4",
+      "textureKey": "tex_oprn_multitile_e06_dokkaebi_king_3x4",
+      "fileName": "$DokkaebiWarlord_3x4.png",
+      "path": "assets/generated/boss-charsets/$DokkaebiWarlord_3x4.png",
+      "label": "도깨비 대왕",
+      "desc": "3×4 4방향(48×64) — 도깨비 대왕",
+      "genre": "eastern",
+      "role": "3×4 4방향 멀티타일(48×64)",
+      "cellWidth": 48,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 4
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "도깨비 대왕",
+        "3×4",
+        "4방향",
+        "multitile",
+        "single",
+        "도깨비",
+        "요괴",
+        "조선",
+        "보스",
+        "dokkaebi",
+        "eastern"
+      ],
+      "sha256": "511564b25a91308b16090160c86d0a55ca02967babe4e0cfc271f56699b04bc1"
+    },
+    {
+      "id": "oprn-multitile-e07-gumiho-avatar-4x4",
+      "textureKey": "tex_oprn_multitile_e07_gumiho_avatar_4x4",
+      "fileName": "$NineTailGumiho_4x4.png",
+      "path": "assets/generated/boss-charsets/$NineTailGumiho_4x4.png",
+      "label": "구미호 천년 화신",
+      "desc": "4×4 4방향(64×64) — 구미호 천년 화신",
+      "genre": "eastern",
+      "role": "4×4 4방향 멀티타일(64×64)",
+      "cellWidth": 64,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "구미호 천년 화신",
+        "4×4",
+        "4방향",
+        "multitile",
+        "single",
+        "구미호",
+        "여우요괴",
+        "동양",
+        "보스",
+        "gumiho",
+        "eastern"
+      ],
+      "sha256": "07323fbadf9b33823db59999a713ba8f7d8176e9b2b147bf262fd593f0113e74"
+    },
+    {
+      "id": "oprn-multitile-e08-jiangshi-giant-3x4",
+      "textureKey": "tex_oprn_multitile_e08_jiangshi_giant_3x4",
+      "fileName": "$MurimGiantJiangshi_3x4.png",
+      "path": "assets/generated/boss-charsets/$MurimGiantJiangshi_3x4.png",
+      "label": "무림 거대 강시왕",
+      "desc": "3×4 4방향(48×64) — 무림 거대 강시왕",
+      "genre": "eastern",
+      "role": "3×4 4방향 멀티타일(48×64)",
+      "cellWidth": 48,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 4
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "무림 거대 강시왕",
+        "3×4",
+        "4방향",
+        "multitile",
+        "single",
+        "강시",
+        "무림",
+        "요괴",
+        "jiangshi",
+        "eastern"
+      ],
+      "sha256": "240c54199b625edac794b629b1a6f7a92fe69a7329609c74a8eef47f7803de14"
+    },
+    {
+      "id": "oprn-multitile-e09-imugi-serpent-5x4",
+      "textureKey": "tex_oprn_multitile_e09_imugi_serpent_5x4",
+      "fileName": "$SacredImugi_5x4.png",
+      "path": "assets/generated/boss-charsets/$SacredImugi_5x4.png",
+      "label": "승천 대이무기",
+      "desc": "5×4 4방향(80×64) — 승천 대이무기",
+      "genre": "eastern",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "승천 대이무기",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "이무기",
+        "대사",
+        "조선",
+        "보스",
+        "imugi",
+        "eastern"
+      ],
+      "sha256": "5eb0843f46ec3c8b8ac55599a3981ac42c832b858179229e4ec5a70ed81d996a"
+    },
+    {
+      "id": "oprn-multitile-e10-genbu-tortoise-5x4",
+      "textureKey": "tex_oprn_multitile_e10_genbu_tortoise_5x4",
+      "fileName": "$BlackTortoiseGenbu_5x4.png",
+      "path": "assets/generated/boss-charsets/$BlackTortoiseGenbu_5x4.png",
+      "label": "북방 신수 현무",
+      "desc": "5×4 4방향(80×64) — 북방 신수 현무",
+      "genre": "eastern",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "북방 신수 현무",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "현무",
+        "사방신",
+        "신수",
+        "genbu",
+        "eastern"
+      ],
+      "sha256": "542449c6a34c6f67ebeacbe670be46b48bf082fd24b058a25fb77dd4716e3b83"
+    },
+    {
+      "id": "oprn-multitile-e11-suzaku-vermilion-6x5",
+      "textureKey": "tex_oprn_multitile_e11_suzaku_vermilion_6x5",
+      "fileName": "$VermilionBirdJujak_6x5.png",
+      "path": "assets/generated/boss-charsets/$VermilionBirdJujak_6x5.png",
+      "label": "남방 신수 주작",
+      "desc": "6×5 4방향(96×80) — 남방 신수 주작",
+      "genre": "eastern",
+      "role": "6×5 4방향 멀티타일(96×80)",
+      "cellWidth": 96,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "남방 신수 주작",
+        "6×5",
+        "4방향",
+        "multitile",
+        "single",
+        "주작",
+        "사방신",
+        "신수",
+        "suzaku",
+        "eastern"
+      ],
+      "sha256": "17cf992f9403e06deeecbb8b1a3f0a4499ffaa6768ff34c2fbf311442a4b3235"
+    },
+    {
+      "id": "oprn-multitile-e12-azure-dragon-7x5",
+      "textureKey": "tex_oprn_multitile_e12_azure_dragon_7x5",
+      "fileName": "$AzureDragonCheongryong_7x5.png",
+      "path": "assets/generated/boss-charsets/$AzureDragonCheongryong_7x5.png",
+      "label": "동방 신수 청룡",
+      "desc": "7×5 4방향(112×80) — 동방 신수 청룡",
+      "genre": "eastern",
+      "role": "7×5 4방향 멀티타일(112×80)",
+      "cellWidth": 112,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "동방 신수 청룡",
+        "7×5",
+        "4방향",
+        "multitile",
+        "single",
+        "청룡",
+        "사방신",
+        "동양용",
+        "신수",
+        "dragon",
+        "eastern"
+      ],
+      "sha256": "ee4c55ed4309898c19c6673a74b3f63862169c0f2a529e47df8483fab5706276"
+    },
+    {
+      "id": "oprn-multitile-e13-panokseon-7x4",
+      "textureKey": "tex_oprn_multitile_e13_panokseon_7x4",
+      "fileName": "$JoseonPanokseon_7x4.png",
+      "path": "assets/generated/boss-charsets/$JoseonPanokseon_7x4.png",
+      "label": "조선 수군 판옥선",
+      "desc": "7×4 4방향(112×64) — 조선 수군 판옥선",
+      "genre": "eastern",
+      "role": "7×4 4방향 멀티타일(112×64)",
+      "cellWidth": 112,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "조선 수군 판옥선",
+        "7×4",
+        "4방향",
+        "multitile",
+        "single",
+        "판옥선",
+        "조선수군",
+        "전함",
+        "배",
+        "panokseon",
+        "eastern"
+      ],
+      "sha256": "aa3a3ccae4b2ea0a57dd1fb7d3bc0b3bebfa4c181e9ba4c144667c75ddf55488"
+    },
+    {
+      "id": "oprn-multitile-e14-geobukseon-7x4",
+      "textureKey": "tex_oprn_multitile_e14_geobukseon_7x4",
+      "fileName": "$JoseonTurtleShip_7x4.png",
+      "path": "assets/generated/boss-charsets/$JoseonTurtleShip_7x4.png",
+      "label": "충무공 거북선",
+      "desc": "7×4 4방향(112×64) — 충무공 거북선",
+      "genre": "eastern",
+      "role": "7×4 4방향 멀티타일(112×64)",
+      "cellWidth": 112,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "충무공 거북선",
+        "7×4",
+        "4방향",
+        "multitile",
+        "single",
+        "거북선",
+        "이순신",
+        "조선수군",
+        "전함",
+        "turtleship",
+        "eastern"
+      ],
+      "sha256": "8c426465f8d812755333bda0fc905767c3a3337d79d012fffae6b1405cfd6e6e"
+    },
+    {
+      "id": "oprn-multitile-p2-e15-joseon-archer-cav-3x2",
+      "textureKey": "tex_oprn_multitile_e15_joseon_archer_cav_3x2",
+      "fileName": "$JoseonHorseArcher_3x2.png",
+      "path": "assets/generated/boss-charsets/$JoseonHorseArcher_3x2.png",
+      "label": "조선 국궁 기마병",
+      "desc": "3×2 4방향(48×32) — 조선 국궁 기마병",
+      "genre": "eastern",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "조선 국궁 기마병",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "조선",
+        "궁기병",
+        "기병",
+        "joseon"
+      ],
+      "sha256": "ede2ae6206129f5dfda76c7ee6ff22df4b1645e31098bb6f6c45b6ea98805c2f"
+    },
+    {
+      "id": "oprn-multitile-p2-e16-goguryeo-gaema-3x2",
+      "textureKey": "tex_oprn_multitile_e16_goguryeo_gaema_3x2",
+      "fileName": "$GoguryeoGaemamusa_3x2.png",
+      "path": "assets/generated/boss-charsets/$GoguryeoGaemamusa_3x2.png",
+      "label": "고구려 개마무사 중기병",
+      "desc": "3×2 4방향(48×32) — 고구려 개마무사 중기병",
+      "genre": "eastern",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "고구려 개마무사 중기병",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "고구려",
+        "개마무사",
+        "중기병",
+        "goguryeo"
+      ],
+      "sha256": "bae37dc5299b686cba41e1e6a8954d5e78208f3cac134b631d85036d266ecfb5"
+    },
+    {
+      "id": "oprn-multitile-p2-e17-samurai-cav-3x2",
+      "textureKey": "tex_oprn_multitile_e17_samurai_cav_3x2",
+      "fileName": "$SamuraiShogunCav_3x2.png",
+      "path": "assets/generated/boss-charsets/$SamuraiShogunCav_3x2.png",
+      "label": "적갑 사무라이 기마무장",
+      "desc": "3×2 4방향(48×32) — 적갑 사무라이 기마무장",
+      "genre": "eastern",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "적갑 사무라이 기마무장",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "사무라이",
+        "기병",
+        "동양",
+        "samurai"
+      ],
+      "sha256": "9c11a347988a3f564f938bf10c32fe87fe55a69f1e155254390811ecd9f2b2aa"
+    },
+    {
+      "id": "oprn-multitile-p2-e18-murim-swordsman-cav-3x2",
+      "textureKey": "tex_oprn_multitile_e18_murim_swordsman_cav_3x2",
+      "fileName": "$MurimWhiteHorse_3x2.png",
+      "path": "assets/generated/boss-charsets/$MurimWhiteHorse_3x2.png",
+      "label": "무림 백마 협객",
+      "desc": "3×2 4방향(48×32) — 무림 백마 협객",
+      "genre": "eastern",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "무림 백마 협객",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "무림",
+        "협객",
+        "기병",
+        "murim"
+      ],
+      "sha256": "ed17b232a791846b71c60083f1e92e6ae5487094b3f043ad0e504e5379ac4420"
+    },
+    {
+      "id": "oprn-multitile-p2-e19-king-palanquin-5x3",
+      "textureKey": "tex_oprn_multitile_e19_king_palanquin_5x3",
+      "fileName": "$JoseonRoyalEoyeon_5x3.png",
+      "path": "assets/generated/boss-charsets/$JoseonRoyalEoyeon_5x3.png",
+      "label": "조선 임금 어연 가마",
+      "desc": "5×3 4방향(80×48) — 조선 임금 어연 가마",
+      "genre": "eastern",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "조선 임금 어연 가마",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "어연",
+        "가마",
+        "조선",
+        "왕실",
+        "palanquin"
+      ],
+      "sha256": "2a39618ab40f3c36e7fed579975702845f32376804d60e312685fbe11c8df35e"
+    },
+    {
+      "id": "oprn-multitile-p2-e20-noble-carriage-4x3",
+      "textureKey": "tex_oprn_multitile_e20_noble_carriage_4x3",
+      "fileName": "$EasternSilkCarriage_4x3.png",
+      "path": "assets/generated/boss-charsets/$EasternSilkCarriage_4x3.png",
+      "label": "동양 비단 귀족수레",
+      "desc": "4×3 4방향(64×48) — 동양 비단 귀족수레",
+      "genre": "eastern",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "동양 비단 귀족수레",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "수레",
+        "마차",
+        "동양",
+        "carriage"
+      ],
+      "sha256": "0248d5e26e7ee52670b0b6254ae964f3c69d3d1c6cefe99811aa833e2881f371"
+    },
+    {
+      "id": "oprn-multitile-p2-e21-hwacha-cart-3x3",
+      "textureKey": "tex_oprn_multitile_e21_hwacha_cart_3x3",
+      "fileName": "$JoseonHwacha_3x3.png",
+      "path": "assets/generated/boss-charsets/$JoseonHwacha_3x3.png",
+      "label": "조선 신기전 화차",
+      "desc": "3×3 4방향(48×48) — 조선 신기전 화차",
+      "genre": "eastern",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "조선 신기전 화차",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "화차",
+        "신기전",
+        "조선",
+        "공성",
+        "hwacha"
+      ],
+      "sha256": "f992e27490976800b697a622a3284d5fe9e8ef159fd8c53f8a01c4f1530bc449"
+    },
+    {
+      "id": "oprn-multitile-p2-e22-tiger-rider-3x2",
+      "textureKey": "tex_oprn_multitile_e22_tiger_rider_3x2",
+      "fileName": "$MurimTigerRider_3x2.png",
+      "path": "assets/generated/boss-charsets/$MurimTigerRider_3x2.png",
+      "label": "무림 호랑이 기수",
+      "desc": "3×2 4방향(48×32) — 무림 호랑이 기수",
+      "genre": "eastern",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "무림 호랑이 기수",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "호랑이기수",
+        "무림",
+        "기병",
+        "tiger"
+      ],
+      "sha256": "dbd25072fa9e12db3e9c91a78999881e3bdd674daca2bc8773635bb97228e908"
+    },
+    {
+      "id": "oprn-multitile-p2-e23-crane-rider-4x3",
+      "textureKey": "tex_oprn_multitile_e23_crane_rider_4x3",
+      "fileName": "$TaoistCraneRider_4x3.png",
+      "path": "assets/generated/boss-charsets/$TaoistCraneRider_4x3.png",
+      "label": "도사 백학 기수",
+      "desc": "4×3 4방향(64×48) — 도사 백학 기수",
+      "genre": "eastern",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "도사 백학 기수",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "선인",
+        "도사",
+        "학",
+        "동양",
+        "crane"
+      ],
+      "sha256": "b0d932a82cded97026078367bfd6ea56ca4df9ab1c310d8c488ecde6d6c3fb0f"
+    },
+    {
+      "id": "oprn-multitile-p2-e24-qilin-rider-3x3",
+      "textureKey": "tex_oprn_multitile_e24_qilin_rider_3x3",
+      "fileName": "$ImperialQilinRider_3x3.png",
+      "path": "assets/generated/boss-charsets/$ImperialQilinRider_3x3.png",
+      "label": "황실 기린 기수",
+      "desc": "3×3 4방향(48×48) — 황실 기린 기수",
+      "genre": "eastern",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "황실 기린 기수",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "기린기수",
+        "동양",
+        "신수",
+        "qilin"
+      ],
+      "sha256": "bc3deb47fb8b9f50ef1056f39bc89bdd45a7381980d94b880775b8dbcf0c2842"
+    },
+    {
+      "id": "oprn-multitile-p2-e25-shilla-hwarang-cav-3x2",
+      "textureKey": "tex_oprn_multitile_e25_shilla_hwarang_cav_3x2",
+      "fileName": "$HwarangCavalry_3x2.png",
+      "path": "assets/generated/boss-charsets/$HwarangCavalry_3x2.png",
+      "label": "신라 화랑 기병",
+      "desc": "3×2 4방향(48×32) — 신라 화랑 기병",
+      "genre": "eastern",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "신라 화랑 기병",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "화랑",
+        "신라",
+        "기병",
+        "hwarang"
+      ],
+      "sha256": "c94ad26c870be2b693f085e7b120a2a2ca18019d36aceb3e844df0732162cb88"
+    },
+    {
+      "id": "oprn-multitile-p2-e26-monk-ox-rider-3x2",
+      "textureKey": "tex_oprn_multitile_e26_monk_ox_rider_3x2",
+      "fileName": "$ZenMonkOxRider_3x2.png",
+      "path": "assets/generated/boss-charsets/$ZenMonkOxRider_3x2.png",
+      "label": "무림 선승 청우 기수",
+      "desc": "3×2 4방향(48×32) — 무림 선승 청우 기수",
+      "genre": "eastern",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "무림 선승 청우 기수",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "선승",
+        "무림",
+        "소",
+        "monk"
+      ],
+      "sha256": "915ad270fb0e2f9a1919053185f7092cbecd407f2ad9b12c05442fbb2d2caea9"
+    },
+    {
+      "id": "oprn-multitile-p2-e27-lion-dance-4x2",
+      "textureKey": "tex_oprn_multitile_e27_lion_dance_4x2",
+      "fileName": "$FestivalLionDance_4x2.png",
+      "path": "assets/generated/boss-charsets/$FestivalLionDance_4x2.png",
+      "label": "동양 축제 사자탈 행렬",
+      "desc": "4×2 4방향(64×32) — 동양 축제 사자탈 행렬",
+      "genre": "eastern",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "동양 축제 사자탈 행렬",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "사자탈",
+        "축제",
+        "동양",
+        "liondance"
+      ],
+      "sha256": "851429cf312a952ffe6ed7df0c5bbd98c803f081a6436cc9bc8558dee438e597"
+    },
+    {
+      "id": "oprn-multitile-p2-e28-merchant-pack-ox-3x2",
+      "textureKey": "tex_oprn_multitile_e28_merchant_pack_ox_3x2",
+      "fileName": "$BobusangPackOx_3x2.png",
+      "path": "assets/generated/boss-charsets/$BobusangPackOx_3x2.png",
+      "label": "보부상 짐실은 황소",
+      "desc": "3×2 4방향(48×32) — 보부상 짐실은 황소",
+      "genre": "eastern",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "보부상 짐실은 황소",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "보부상",
+        "황소",
+        "조선",
+        "ox"
+      ],
+      "sha256": "ab37e2180b1cf9a23948e2113472173fd8fe2766c1e0a4166a2454a4887cf5d1"
+    },
+    {
+      "id": "oprn-multitile-p2-e29-bulgasari-4x3",
+      "textureKey": "tex_oprn_multitile_e29_bulgasari_4x3",
+      "fileName": "$IronBulgasari_4x3.png",
+      "path": "assets/generated/boss-charsets/$IronBulgasari_4x3.png",
+      "label": "쇠먹는 괴수 불가사리",
+      "desc": "4×3 4방향(64×48) — 쇠먹는 괴수 불가사리",
+      "genre": "eastern",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "쇠먹는 괴수 불가사리",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "불가사리",
+        "요괴",
+        "조선",
+        "bulgasari"
+      ],
+      "sha256": "527eee8ecfb194fcddb442628f3e3143d62b9e0852ff8c0d47a378a66489c506"
+    },
+    {
+      "id": "oprn-multitile-p2-e30-jangsanbeom-4x3",
+      "textureKey": "tex_oprn_multitile_e30_jangsanbeom_4x3",
+      "fileName": "$Jangsanbeom_4x3.png",
+      "path": "assets/generated/boss-charsets/$Jangsanbeom_4x3.png",
+      "label": "백모 괴수 장산범",
+      "desc": "4×3 4방향(64×48) — 백모 괴수 장산범",
+      "genre": "eastern",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "백모 괴수 장산범",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "장산범",
+        "요괴",
+        "한국",
+        "jangsanbeom"
+      ],
+      "sha256": "080310c669fba7e8d692a0d459d1ca04a293dced69c64fc8b5c39f53692bf8d0"
+    },
+    {
+      "id": "oprn-multitile-p2-e31-eoduksini-4x5",
+      "textureKey": "tex_oprn_multitile_e31_eoduksini_4x5",
+      "fileName": "$ShadowEoduksini_4x5.png",
+      "path": "assets/generated/boss-charsets/$ShadowEoduksini_4x5.png",
+      "label": "어둠의 거인 어둑시니",
+      "desc": "4×5 4방향(64×80) — 어둠의 거인 어둑시니",
+      "genre": "eastern",
+      "role": "4×5 4방향 멀티타일(64×80)",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "어둠의 거인 어둑시니",
+        "4×5",
+        "4방향",
+        "multitile",
+        "single",
+        "어둑시니",
+        "요괴",
+        "조선",
+        "eoduksini"
+      ],
+      "sha256": "f0dda29f578b2014c3fc6aa502c756ac8c52558c7430921a7776a07822bf8f1c"
+    },
+    {
+      "id": "oprn-multitile-p2-e32-giant-centipede-6x3",
+      "textureKey": "tex_oprn_multitile_e32_giant_centipede_6x3",
+      "fileName": "$JineCentipede_6x3.png",
+      "path": "assets/generated/boss-charsets/$JineCentipede_6x3.png",
+      "label": "천년 지네 괴수",
+      "desc": "6×3 4방향(96×48) — 천년 지네 괴수",
+      "genre": "eastern",
+      "role": "6×3 4방향 멀티타일(96×48)",
+      "cellWidth": 96,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "천년 지네 괴수",
+        "6×3",
+        "4방향",
+        "multitile",
+        "single",
+        "지네",
+        "요괴",
+        "동양",
+        "centipede"
+      ],
+      "sha256": "82769d39c18a664f6b5c93297f6a054392e42b96463088539229fde8867aad99"
+    },
+    {
+      "id": "oprn-multitile-p2-e33-oni-warlord-3x4",
+      "textureKey": "tex_oprn_multitile_e33_oni_warlord_3x4",
+      "fileName": "$CrimsonOniWarlord_3x4.png",
+      "path": "assets/generated/boss-charsets/$CrimsonOniWarlord_3x4.png",
+      "label": "홍염 오니 대장군",
+      "desc": "3×4 4방향(48×64) — 홍염 오니 대장군",
+      "genre": "eastern",
+      "role": "3×4 4방향 멀티타일(48×64)",
+      "cellWidth": 48,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 4
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "홍염 오니 대장군",
+        "3×4",
+        "4방향",
+        "multitile",
+        "single",
+        "오니",
+        "요괴",
+        "동양",
+        "보스",
+        "oni"
+      ],
+      "sha256": "a70efedec0069a69f0d5a01fc4ac01eb441abdf9e99374684cc3157b3820f52c"
+    },
+    {
+      "id": "oprn-multitile-p2-e34-tengu-lord-3x4",
+      "textureKey": "tex_oprn_multitile_e34_tengu_lord_3x4",
+      "fileName": "$DaitenguLord_3x4.png",
+      "path": "assets/generated/boss-charsets/$DaitenguLord_3x4.png",
+      "label": "천구 대텐구 군주",
+      "desc": "3×4 4방향(48×64) — 천구 대텐구 군주",
+      "genre": "eastern",
+      "role": "3×4 4방향 멀티타일(48×64)",
+      "cellWidth": 48,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 4
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "천구 대텐구 군주",
+        "3×4",
+        "4방향",
+        "multitile",
+        "single",
+        "텐구",
+        "요괴",
+        "동양",
+        "tengu"
+      ],
+      "sha256": "c8a6a8e5bc52f285b291d43b9cd628e068cb832b5ee2cb5e06af31ad03ffe949"
+    },
+    {
+      "id": "oprn-multitile-p2-e35-orochi-serpent-7x6",
+      "textureKey": "tex_oprn_multitile_e35_orochi_serpent_7x6",
+      "fileName": "$YamataOrochi_7x6.png",
+      "path": "assets/generated/boss-charsets/$YamataOrochi_7x6.png",
+      "label": "팔두 대사 야마타노오로치",
+      "desc": "7×6 4방향(112×96) — 팔두 대사 야마타노오로치",
+      "genre": "eastern",
+      "role": "7×6 4방향 멀티타일(112×96)",
+      "cellWidth": 112,
+      "cellHeight": 96,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 6
+      },
+      "passRows": 3,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "팔두 대사 야마타노오로치",
+        "7×6",
+        "4방향",
+        "multitile",
+        "single",
+        "오로치",
+        "대사",
+        "요괴",
+        "보스",
+        "orochi"
+      ],
+      "sha256": "a08324b25b2dd49a0b63fbcc32335b75175dafec01383ffa17b81d8bcc68b796"
+    },
+    {
+      "id": "oprn-multitile-p2-e36-kasha-wheel-3x3",
+      "textureKey": "tex_oprn_multitile_e36_kasha_wheel_3x3",
+      "fileName": "$WanyudoFireWheel_3x3.png",
+      "path": "assets/generated/boss-charsets/$WanyudoFireWheel_3x3.png",
+      "label": "화륜 요괴 와뉴도",
+      "desc": "3×3 4방향(48×48) — 화륜 요괴 와뉴도",
+      "genre": "eastern",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "화륜 요괴 와뉴도",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "화륜",
+        "요괴",
+        "동양",
+        "yokai"
+      ],
+      "sha256": "c0839ebab2269ca068e8f660e8da51a6f3ad1d7695ca3c140a1265afd84b1b72"
+    },
+    {
+      "id": "oprn-multitile-p2-e37-gashadokuro-6x7",
+      "textureKey": "tex_oprn_multitile_e37_gashadokuro_6x7",
+      "fileName": "$GiantGashadokuro_6x7.png",
+      "path": "assets/generated/boss-charsets/$GiantGashadokuro_6x7.png",
+      "label": "거대 해골요괴 가샤도쿠로",
+      "desc": "6×7 4방향(96×112) — 거대 해골요괴 가샤도쿠로",
+      "genre": "eastern",
+      "role": "6×7 4방향 멀티타일(96×112)",
+      "cellWidth": 96,
+      "cellHeight": 112,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 7
+      },
+      "passRows": 3,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "거대 해골요괴 가샤도쿠로",
+        "6×7",
+        "4방향",
+        "multitile",
+        "single",
+        "가샤도쿠로",
+        "해골",
+        "요괴",
+        "보스",
+        "yokai"
+      ],
+      "sha256": "c7ee95ef64d475917bf5f18224eaccffab734fca94ff1a39310bc6cd6dff95ab"
+    },
+    {
+      "id": "oprn-multitile-p2-e38-murim-iron-bear-4x4",
+      "textureKey": "tex_oprn_multitile_e38_murim_iron_bear_4x4",
+      "fileName": "$MurimBlackBear_4x4.png",
+      "path": "assets/generated/boss-charsets/$MurimBlackBear_4x4.png",
+      "label": "무림 철갑 흑웅마수",
+      "desc": "4×4 4방향(64×64) — 무림 철갑 흑웅마수",
+      "genre": "eastern",
+      "role": "4×4 4방향 멀티타일(64×64)",
+      "cellWidth": 64,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "무림 철갑 흑웅마수",
+        "4×4",
+        "4방향",
+        "multitile",
+        "single",
+        "흑곰",
+        "무림",
+        "마수",
+        "bear"
+      ],
+      "sha256": "9ab6d8bc79fc0bd473be0b9c1db2ed481dc980a7b5b8605f7b803850257cd36f"
+    },
+    {
+      "id": "oprn-multitile-p2-e39-murim-blood-ape-4x4",
+      "textureKey": "tex_oprn_multitile_e39_murim_blood_ape_4x4",
+      "fileName": "$CrimsonSpiritApe_4x4.png",
+      "path": "assets/generated/boss-charsets/$CrimsonSpiritApe_4x4.png",
+      "label": "무림 적염 영원",
+      "desc": "4×4 4방향(64×64) — 무림 적염 영원",
+      "genre": "eastern",
+      "role": "4×4 4방향 멀티타일(64×64)",
+      "cellWidth": 64,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "무림 적염 영원",
+        "4×4",
+        "4방향",
+        "multitile",
+        "single",
+        "원숭이",
+        "영원",
+        "무림",
+        "ape"
+      ],
+      "sha256": "04d0cd08e46ea44799b9466214334b91b32220b8bf30598c35c32b311062a1eb"
+    },
+    {
+      "id": "oprn-multitile-p2-e40-bamboo-golem-3x5",
+      "textureKey": "tex_oprn_multitile_e40_bamboo_golem_3x5",
+      "fileName": "$BambooTempleGuardian_3x5.png",
+      "path": "assets/generated/boss-charsets/$BambooTempleGuardian_3x5.png",
+      "label": "죽림 대나무 수호거인",
+      "desc": "3×5 4방향(48×80) — 죽림 대나무 수호거인",
+      "genre": "eastern",
+      "role": "3×5 4방향 멀티타일(48×80)",
+      "cellWidth": 48,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "죽림 대나무 수호거인",
+        "3×5",
+        "4방향",
+        "multitile",
+        "single",
+        "대나무",
+        "골렘",
+        "무림",
+        "bamboo"
+      ],
+      "sha256": "a0efb32e43be12626878940bbd501f1c7452aed3b9b89e7693e58c682201fcd2"
+    },
+    {
+      "id": "oprn-multitile-p2-e41-stone-jangseung-3x5",
+      "textureKey": "tex_oprn_multitile_e41_stone_jangseung_3x5",
+      "fileName": "$LivingJangseung_3x5.png",
+      "path": "assets/generated/boss-charsets/$LivingJangseung_3x5.png",
+      "label": "수호신 거대 장승",
+      "desc": "3×5 4방향(48×80) — 수호신 거대 장승",
+      "genre": "eastern",
+      "role": "3×5 4방향 멀티타일(48×80)",
+      "cellWidth": 48,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "수호신 거대 장승",
+        "3×5",
+        "4방향",
+        "multitile",
+        "single",
+        "장승",
+        "조선",
+        "수호신",
+        "jangseung"
+      ],
+      "sha256": "204e4f5cab4c071d0dae97984de1b63f0c1ce53c851e4c5c33f42ee5749daa72"
+    },
+    {
+      "id": "oprn-multitile-p2-e42-paper-lantern-ghost-3x4",
+      "textureKey": "tex_oprn_multitile_e42_paper_lantern_ghost_3x4",
+      "fileName": "$LanternYokaiBoss_3x4.png",
+      "path": "assets/generated/boss-charsets/$LanternYokaiBoss_3x4.png",
+      "label": "거대 청사초롱 요괴",
+      "desc": "3×4 4방향(48×64) — 거대 청사초롱 요괴",
+      "genre": "eastern",
+      "role": "3×4 4방향 멀티타일(48×64)",
+      "cellWidth": 48,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 4
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "거대 청사초롱 요괴",
+        "3×4",
+        "4방향",
+        "multitile",
+        "single",
+        "청사초롱",
+        "요괴",
+        "조선",
+        "lantern"
+      ],
+      "sha256": "5e4d17a7b5add5eaea8fa89f16df0c3a009632bfe58b1eb741dce300ef40b614"
+    },
+    {
+      "id": "oprn-multitile-p2-e43-bronze-lion-3x3",
+      "textureKey": "tex_oprn_multitile_e43_bronze_lion_3x3",
+      "fileName": "$TempleBronzeLion_3x3.png",
+      "path": "assets/generated/boss-charsets/$TempleBronzeLion_3x3.png",
+      "label": "사찰 청동 사자상",
+      "desc": "3×3 4방향(48×48) — 사찰 청동 사자상",
+      "genre": "eastern",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "사찰 청동 사자상",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "사자상",
+        "사찰",
+        "동양",
+        "lion"
+      ],
+      "sha256": "fbb89af7eab939c66580115f1c7dffca8e18b55976aeeaf4f70c48675054836d"
+    },
+    {
+      "id": "oprn-multitile-p2-e44-jade-toad-boss-4x3",
+      "textureKey": "tex_oprn_multitile_e44_jade_toad_boss_4x3",
+      "fileName": "$ThreeLegJadeToad_4x3.png",
+      "path": "assets/generated/boss-charsets/$ThreeLegJadeToad_4x3.png",
+      "label": "삼족 비취 금섬",
+      "desc": "4×3 4방향(64×48) — 삼족 비취 금섬",
+      "genre": "eastern",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "삼족 비취 금섬",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "금섬",
+        "두꺼비",
+        "동양",
+        "보스",
+        "toad"
+      ],
+      "sha256": "c229cd46567d4e4907b25e5e1529ecde31c1208315708288f348fff9b8a6429d"
+    },
+    {
+      "id": "oprn-multitile-p2-e45-demon-ox-king-5x5",
+      "textureKey": "tex_oprn_multitile_e45_demon_ox_king_5x5",
+      "fileName": "$BullDemonKing_5x5.png",
+      "path": "assets/generated/boss-charsets/$BullDemonKing_5x5.png",
+      "label": "우마왕 대괴수",
+      "desc": "5×5 4방향(80×80) — 우마왕 대괴수",
+      "genre": "eastern",
+      "role": "5×5 4방향 멀티타일(80×80)",
+      "cellWidth": 80,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "우마왕 대괴수",
+        "5×5",
+        "4방향",
+        "multitile",
+        "single",
+        "우마왕",
+        "무림",
+        "동양",
+        "보스",
+        "oxking"
+      ],
+      "sha256": "7608e1bd08375bd63a8489281c6868d4448fb1416465b77412f38b3e4eec25d3"
+    },
+    {
+      "id": "oprn-multitile-p2-e46-celestial-lion-4x4",
+      "textureKey": "tex_oprn_multitile_e46_celestial_lion_4x4",
+      "fileName": "$FooDogGuardian_4x4.png",
+      "path": "assets/generated/boss-charsets/$FooDogGuardian_4x4.png",
+      "label": "황궁 수호 사자왕",
+      "desc": "4×4 4방향(64×64) — 황궁 수호 사자왕",
+      "genre": "eastern",
+      "role": "4×4 4방향 멀티타일(64×64)",
+      "cellWidth": 64,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "황궁 수호 사자왕",
+        "4×4",
+        "4방향",
+        "multitile",
+        "single",
+        "수호사자",
+        "동양",
+        "신수",
+        "lion"
+      ],
+      "sha256": "884cdec4cf9dfb0ce3f7cbecc6c5d9439fc9667cbaffa1100d728a7d1cc19e8f"
+    },
+    {
+      "id": "oprn-multitile-p2-e47-qilin-beast-3x3",
+      "textureKey": "tex_oprn_multitile_e47_qilin_beast_3x3",
+      "fileName": "$SacredQilin_3x3.png",
+      "path": "assets/generated/boss-charsets/$SacredQilin_3x3.png",
+      "label": "태평성대 신수 기린",
+      "desc": "3×3 4방향(48×48) — 태평성대 신수 기린",
+      "genre": "eastern",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "태평성대 신수 기린",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "기린",
+        "신수",
+        "동양",
+        "qilin"
+      ],
+      "sha256": "7d5688b8b1744f08327a408a3fa2675c9d3b8a76bbb54a3f075d1f41120c1930"
+    },
+    {
+      "id": "oprn-multitile-p2-e48-samjoko-crow-5x4",
+      "textureKey": "tex_oprn_multitile_e48_samjoko_crow_5x4",
+      "fileName": "$ThreeLegSamjoko_5x4.png",
+      "path": "assets/generated/boss-charsets/$ThreeLegSamjoko_5x4.png",
+      "label": "고구려 태양신조 삼족오",
+      "desc": "5×4 4방향(80×64) — 고구려 태양신조 삼족오",
+      "genre": "eastern",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "고구려 태양신조 삼족오",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "삼족오",
+        "고구려",
+        "신수",
+        "samjoko"
+      ],
+      "sha256": "a2ec34facdfa65a4c482bc841539b5b4509d46030425ec08458e1adb552ca8ed"
+    },
+    {
+      "id": "oprn-multitile-p2-e49-bonghwang-king-7x5",
+      "textureKey": "tex_oprn_multitile_e49_bonghwang_king_7x5",
+      "fileName": "$RoyalBonghwang_7x5.png",
+      "path": "assets/generated/boss-charsets/$RoyalBonghwang_7x5.png",
+      "label": "황실 오색 봉황",
+      "desc": "7×5 4방향(112×80) — 황실 오색 봉황",
+      "genre": "eastern",
+      "role": "7×5 4방향 멀티타일(112×80)",
+      "cellWidth": 112,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "황실 오색 봉황",
+        "7×5",
+        "4방향",
+        "multitile",
+        "single",
+        "봉황",
+        "신수",
+        "조선",
+        "bonghwang"
+      ],
+      "sha256": "652d8a1617adb25ef9e6c0406a4e5362e8677b87693a919c659ecc873cfd901f"
+    },
+    {
+      "id": "oprn-multitile-p2-e50-yellow-dragon-8x6",
+      "textureKey": "tex_oprn_multitile_e50_yellow_dragon_8x6",
+      "fileName": "$ImperialHwangryong_8x6.png",
+      "path": "assets/generated/boss-charsets/$ImperialHwangryong_8x6.png",
+      "label": "중앙 신수 황룡",
+      "desc": "8×6 4방향(128×96) — 중앙 신수 황룡",
+      "genre": "eastern",
+      "role": "8×6 4방향 멀티타일(128×96)",
+      "cellWidth": 128,
+      "cellHeight": 96,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 8,
+        "height": 6
+      },
+      "passRows": 3,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "중앙 신수 황룡",
+        "8×6",
+        "4방향",
+        "multitile",
+        "single",
+        "황룡",
+        "용",
+        "신수",
+        "월드보스",
+        "dragon"
+      ],
+      "sha256": "288df4ace297e734f8b0355c0a148a2181979a04ed30e7662e783c054c4ff7ea"
+    },
+    {
+      "id": "oprn-multitile-p2-e51-black-dragon-7x5",
+      "textureKey": "tex_oprn_multitile_e51_black_dragon_7x5",
+      "fileName": "$AbyssHeukryong_7x5.png",
+      "path": "assets/generated/boss-charsets/$AbyssHeukryong_7x5.png",
+      "label": "심연 흑룡",
+      "desc": "7×5 4방향(112×80) — 심연 흑룡",
+      "genre": "eastern",
+      "role": "7×5 4방향 멀티타일(112×80)",
+      "cellWidth": 112,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "심연 흑룡",
+        "7×5",
+        "4방향",
+        "multitile",
+        "single",
+        "흑룡",
+        "용",
+        "신수",
+        "동양",
+        "dragon"
+      ],
+      "sha256": "f05a5a807d5818f8440cd4c805645c7d8d4b6a64bde3d4b508f4ade5832e3ab7"
+    },
+    {
+      "id": "oprn-multitile-p2-e52-white-dragon-7x5",
+      "textureKey": "tex_oprn_multitile_e52_white_dragon_7x5",
+      "fileName": "$MistBaekryong_7x5.png",
+      "path": "assets/generated/boss-charsets/$MistBaekryong_7x5.png",
+      "label": "운해 백룡",
+      "desc": "7×5 4방향(112×80) — 운해 백룡",
+      "genre": "eastern",
+      "role": "7×5 4방향 멀티타일(112×80)",
+      "cellWidth": 112,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "운해 백룡",
+        "7×5",
+        "4방향",
+        "multitile",
+        "single",
+        "백룡",
+        "용",
+        "신수",
+        "동양",
+        "dragon"
+      ],
+      "sha256": "58e326319ab82ed4faffaa9126c3f05671ee98f00802b7b64388de305ec09b2c"
+    },
+    {
+      "id": "oprn-multitile-p2-e53-taotie-beast-5x4",
+      "textureKey": "tex_oprn_multitile_e53_taotie_beast_5x4",
+      "fileName": "$FourPerilTaotie_5x4.png",
+      "path": "assets/generated/boss-charsets/$FourPerilTaotie_5x4.png",
+      "label": "사흉수 도철",
+      "desc": "5×4 4방향(80×64) — 사흉수 도철",
+      "genre": "eastern",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "사흉수 도철",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "도철",
+        "사흉",
+        "동양",
+        "보스",
+        "taotie"
+      ],
+      "sha256": "89f4f99f8a47a48b5eea251cfae2509286fdd2d8c5949e17081dee9dcfda4eb7"
+    },
+    {
+      "id": "oprn-multitile-p2-e54-qiongqi-beast-5x4",
+      "textureKey": "tex_oprn_multitile_e54_qiongqi_beast_5x4",
+      "fileName": "$WingedQiongqi_5x4.png",
+      "path": "assets/generated/boss-charsets/$WingedQiongqi_5x4.png",
+      "label": "사흉수 궁기",
+      "desc": "5×4 4방향(80×64) — 사흉수 궁기",
+      "genre": "eastern",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "사흉수 궁기",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "궁기",
+        "사흉",
+        "동양",
+        "보스",
+        "qiongqi"
+      ],
+      "sha256": "9b81e08a8db2b4d91a96766fd65fab666cb060d8b330491597c010e8aab8a30e"
+    },
+    {
+      "id": "oprn-multitile-p2-e55-hundun-spirit-4x4",
+      "textureKey": "tex_oprn_multitile_e55_hundun_spirit_4x4",
+      "fileName": "$FourPerilHundun_4x4.png",
+      "path": "assets/generated/boss-charsets/$FourPerilHundun_4x4.png",
+      "label": "사흉수 혼돈",
+      "desc": "4×4 4방향(64×64) — 사흉수 혼돈",
+      "genre": "eastern",
+      "role": "4×4 4방향 멀티타일(64×64)",
+      "cellWidth": 64,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "사흉수 혼돈",
+        "4×4",
+        "4방향",
+        "multitile",
+        "single",
+        "혼돈",
+        "사흉",
+        "동양",
+        "보스",
+        "hundun"
+      ],
+      "sha256": "60bcbeba3435f85a3eb0e2a31b7243ed69ef2ff8629b3591e8d790cd2d2061c9"
+    },
+    {
+      "id": "oprn-multitile-p2-e56-taowu-beast-5x4",
+      "textureKey": "tex_oprn_multitile_e56_taowu_beast_5x4",
+      "fileName": "$FourPerilTaowu_5x4.png",
+      "path": "assets/generated/boss-charsets/$FourPerilTaowu_5x4.png",
+      "label": "사흉수 도올",
+      "desc": "5×4 4방향(80×64) — 사흉수 도올",
+      "genre": "eastern",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "사흉수 도올",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "도올",
+        "사흉",
+        "동양",
+        "보스",
+        "taowu"
+      ],
+      "sha256": "bca33a77a477445dc754aec175d322576b0fb7b66ad8e44ac80618787a1eff99"
+    },
+    {
+      "id": "oprn-multitile-p2-e57-bixi-turtle-5x4",
+      "textureKey": "tex_oprn_multitile_e57_bixi_turtle_5x4",
+      "fileName": "$SteleDragonBixi_5x4.png",
+      "path": "assets/generated/boss-charsets/$SteleDragonBixi_5x4.png",
+      "label": "비석 용거북 비희",
+      "desc": "5×4 4방향(80×64) — 비석 용거북 비희",
+      "genre": "eastern",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "비석 용거북 비희",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "비희",
+        "용거북",
+        "조선",
+        "bixi"
+      ],
+      "sha256": "8d7c1076b7783d7a5e3d78fd1bb2ee0baa5b975deb8e690954db4a87c38384f7"
+    },
+    {
+      "id": "oprn-multitile-p2-e58-bai-ze-4x3",
+      "textureKey": "tex_oprn_multitile_e58_bai_ze_4x3",
+      "fileName": "$SageBeastBaize_4x3.png",
+      "path": "assets/generated/boss-charsets/$SageBeastBaize_4x3.png",
+      "label": "지혜의 신수 백택",
+      "desc": "4×3 4방향(64×48) — 지혜의 신수 백택",
+      "genre": "eastern",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "지혜의 신수 백택",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "백택",
+        "신수",
+        "동양",
+        "baize"
+      ],
+      "sha256": "f1b6b3fa200af0251ece7bfad4e508a8ae1335d954422c46ccab58fb6e0b3589"
+    },
+    {
+      "id": "oprn-multitile-p2-e59-pixiu-guardian-3x3",
+      "textureKey": "tex_oprn_multitile_e59_pixiu_guardian_3x3",
+      "fileName": "$JadePixiu_3x3.png",
+      "path": "assets/generated/boss-charsets/$JadePixiu_3x3.png",
+      "label": "재물 수호 신수 비휴",
+      "desc": "3×3 4방향(48×48) — 재물 수호 신수 비휴",
+      "genre": "eastern",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "재물 수호 신수 비휴",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "비휴",
+        "신수",
+        "동양",
+        "pixiu"
+      ],
+      "sha256": "1814b3b21e8ec16609213d1d002e61e671061bc2a3799ddab10fbd992d0c8ef8"
+    },
+    {
+      "id": "oprn-multitile-p2-e60-nine-tail-gold-5x4",
+      "textureKey": "tex_oprn_multitile_e60_nine_tail_gold_5x4",
+      "fileName": "$GoldenKitsune_5x4.png",
+      "path": "assets/generated/boss-charsets/$GoldenKitsune_5x4.png",
+      "label": "황금 천호 구미호왕",
+      "desc": "5×4 4방향(80×64) — 황금 천호 구미호왕",
+      "genre": "eastern",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "황금 천호 구미호왕",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "황금구미호",
+        "천호",
+        "신수",
+        "kitsune"
+      ],
+      "sha256": "d731ceb00d288a26e86cce6f0cad460b993b516c5a4f4b3dcdd8994887eb7923"
+    },
+    {
+      "id": "oprn-multitile-p2-e61-carp-dragon-5x4",
+      "textureKey": "tex_oprn_multitile_e61_carp_dragon_5x4",
+      "fileName": "$KoiDragonSpirit_5x4.png",
+      "path": "assets/generated/boss-charsets/$KoiDragonSpirit_5x4.png",
+      "label": "등용문 비단잉어룡",
+      "desc": "5×4 4방향(80×64) — 등용문 비단잉어룡",
+      "genre": "eastern",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "등용문 비단잉어룡",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "잉어룡",
+        "등용문",
+        "신수",
+        "koi"
+      ],
+      "sha256": "8e5e72c4ab5afe8958a34a2716e3edef7efc57cdfcf45293f6b8ba3f23156041"
+    },
+    {
+      "id": "oprn-multitile-p2-e62-jade-emperor-titan-6x8",
+      "textureKey": "tex_oprn_multitile_e62_jade_emperor_titan_6x8",
+      "fileName": "$JadeHeavenGuardian_6x8.png",
+      "path": "assets/generated/boss-charsets/$JadeHeavenGuardian_6x8.png",
+      "label": "천계 사천왕 거신",
+      "desc": "6×8 4방향(96×128) — 천계 사천왕 거신",
+      "genre": "eastern",
+      "role": "6×8 4방향 멀티타일(96×128)",
+      "cellWidth": 96,
+      "cellHeight": 128,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 8
+      },
+      "passRows": 3,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "천계 사천왕 거신",
+        "6×8",
+        "4방향",
+        "multitile",
+        "single",
+        "사천왕",
+        "천계",
+        "동양",
+        "월드보스",
+        "titan"
+      ],
+      "sha256": "0b3e3c1c3cc9f8c2bf711f07a0649061f24cc04be687154b0fad551f55733919"
+    },
+    {
+      "id": "oprn-multitile-p2-e63-bigeo-glider-5x4",
+      "textureKey": "tex_oprn_multitile_e63_bigeo_glider_5x4",
+      "fileName": "$JoseonBigeoGlider_5x4.png",
+      "path": "assets/generated/boss-charsets/$JoseonBigeoGlider_5x4.png",
+      "label": "조선 비행수레 비거",
+      "desc": "5×4 4방향(80×64) — 조선 비행수레 비거",
+      "genre": "eastern",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "조선 비행수레 비거",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "비거",
+        "조선",
+        "비행",
+        "bigeo"
+      ],
+      "sha256": "66148492b10b45b3d621004aefa7f527b5082cadfe75289e9579d69e79ccd6a5"
+    },
+    {
+      "id": "oprn-multitile-p2-e64-treasure-junk-8x5",
+      "textureKey": "tex_oprn_multitile_e64_treasure_junk_8x5",
+      "fileName": "$MingTreasureJunk_8x5.png",
+      "path": "assets/generated/boss-charsets/$MingTreasureJunk_8x5.png",
+      "label": "동양 보물 대정크선",
+      "desc": "8×5 4방향(128×80) — 동양 보물 대정크선",
+      "genre": "eastern",
+      "role": "8×5 4방향 멀티타일(128×80)",
+      "cellWidth": 128,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 8,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "동양 보물 대정크선",
+        "8×5",
+        "4방향",
+        "multitile",
+        "single",
+        "정크선",
+        "보물선",
+        "배",
+        "선박",
+        "junk"
+      ],
+      "sha256": "7e14bec78f33f7479b156bf331514487c8e1b62685400369671d51c9e80c41bd"
+    },
+    {
+      "id": "oprn-multitile-p2-e65-murim-river-boat-7x4",
+      "textureKey": "tex_oprn_multitile_e65_murim_river_boat_7x4",
+      "fileName": "$MurimPalaceBarge_7x4.png",
+      "path": "assets/generated/boss-charsets/$MurimPalaceBarge_7x4.png",
+      "label": "무림 강남 대형 누선",
+      "desc": "7×4 4방향(112×64) — 무림 강남 대형 누선",
+      "genre": "eastern",
+      "role": "7×4 4방향 멀티타일(112×64)",
+      "cellWidth": 112,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "무림 강남 대형 누선",
+        "7×4",
+        "4방향",
+        "multitile",
+        "single",
+        "누선",
+        "유람선",
+        "무림",
+        "배",
+        "barge"
+      ],
+      "sha256": "f617268cd149679f961970a177cc08ff6b74356d38b7892a1a007839200db3b6"
+    },
+    {
+      "id": "oprn-multitile-p2-e66-dragon-boat-6x3",
+      "textureKey": "tex_oprn_multitile_e66_dragon_boat_6x3",
+      "fileName": "$FestivalDragonBoat_6x3.png",
+      "path": "assets/generated/boss-charsets/$FestivalDragonBoat_6x3.png",
+      "label": "단오 축제 용선",
+      "desc": "6×3 4방향(96×48) — 단오 축제 용선",
+      "genre": "eastern",
+      "role": "6×3 4방향 멀티타일(96×48)",
+      "cellWidth": 96,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "단오 축제 용선",
+        "6×3",
+        "4방향",
+        "multitile",
+        "single",
+        "용선",
+        "배",
+        "축제",
+        "dragonboat"
+      ],
+      "sha256": "6807c707ce7e702a3397025490df70ca531d6a205af8eb99a436581da8b35883"
+    },
+    {
+      "id": "oprn-multitile-p2-e67-joseon-ferry-5x3",
+      "textureKey": "tex_oprn_multitile_e67_joseon_ferry_5x3",
+      "fileName": "$JoseonNaruFerry_5x3.png",
+      "path": "assets/generated/boss-charsets/$JoseonNaruFerry_5x3.png",
+      "label": "조선 나룻배 거룻배",
+      "desc": "5×3 4방향(80×48) — 조선 나룻배 거룻배",
+      "genre": "eastern",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "조선 나룻배 거룻배",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "나룻배",
+        "배",
+        "조선",
+        "ferry"
+      ],
+      "sha256": "7a9204cd4257f33e4c21115211409ac1488d79907c223289cb2f8cc55dbc834d"
+    },
+    {
+      "id": "oprn-multitile-p2-e68-atakebune-8x5",
+      "textureKey": "tex_oprn_multitile_e68_atakebune_8x5",
+      "fileName": "$SamuraiAtakebune_8x5.png",
+      "path": "assets/generated/boss-charsets/$SamuraiAtakebune_8x5.png",
+      "label": "동양 철갑 전함 아타케부네",
+      "desc": "8×5 4방향(128×80) — 동양 철갑 전함 아타케부네",
+      "genre": "eastern",
+      "role": "8×5 4방향 멀티타일(128×80)",
+      "cellWidth": 128,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 8,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "동양 철갑 전함 아타케부네",
+        "8×5",
+        "4방향",
+        "multitile",
+        "single",
+        "아타케부네",
+        "전함",
+        "동양",
+        "ship"
+      ],
+      "sha256": "8621e851671493bfb1cdd53a560df56ea30a2402047524e10d27dc07084b82de"
+    },
+    {
+      "id": "oprn-multitile-p2-e69-cloud-barge-7x4",
+      "textureKey": "tex_oprn_multitile_e69_cloud_barge_7x4",
+      "fileName": "$TaoistCloudShip_7x4.png",
+      "path": "assets/generated/boss-charsets/$TaoistCloudShip_7x4.png",
+      "label": "선계 구름 비선",
+      "desc": "7×4 4방향(112×64) — 선계 구름 비선",
+      "genre": "eastern",
+      "role": "7×4 4방향 멀티타일(112×64)",
+      "cellWidth": 112,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "선계 구름 비선",
+        "7×4",
+        "4방향",
+        "multitile",
+        "single",
+        "비선",
+        "선계",
+        "비공정",
+        "동양",
+        "airship"
+      ],
+      "sha256": "7e2a0a93fedb9b2a4386618a05d8e3aac76e939494f75c1a1429e131d51ffcaf"
+    },
+    {
+      "id": "oprn-multitile-p2-e70-rickshaw-3x2",
+      "textureKey": "tex_oprn_multitile_e70_rickshaw_3x2",
+      "fileName": "$VintageRickshaw_3x2.png",
+      "path": "assets/generated/boss-charsets/$VintageRickshaw_3x2.png",
+      "label": "개화기 인력거",
+      "desc": "3×2 4방향(48×32) — 개화기 인력거",
+      "genre": "eastern",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "개화기 인력거",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "인력거",
+        "개화기",
+        "조선",
+        "rickshaw"
+      ],
+      "sha256": "da8c35442cf139c9a55e8caaae690cfff2117610475b76785c0d26ecdebbce0b"
+    },
+    {
+      "id": "oprn-multitile-p2-e71-siege-fire-ox-4x3",
+      "textureKey": "tex_oprn_multitile_e71_siege_fire_ox_4x3",
+      "fileName": "$FireOxCart_4x3.png",
+      "path": "assets/generated/boss-charsets/$FireOxCart_4x3.png",
+      "label": "화우진 화염전차",
+      "desc": "4×3 4방향(64×48) — 화우진 화염전차",
+      "genre": "eastern",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "화우진 화염전차",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "화우진",
+        "공성",
+        "동양",
+        "eastern"
+      ],
+      "sha256": "f4f0ca86ecce67e082291030a8e00007f0815b2557906a3b44733a5ea9f847b2"
+    },
+    {
+      "id": "oprn-multitile-p2-e72-bamboo-raft-4x3",
+      "textureKey": "tex_oprn_multitile_e72_bamboo_raft_4x3",
+      "fileName": "$RiverBambooRaft_4x3.png",
+      "path": "assets/generated/boss-charsets/$RiverBambooRaft_4x3.png",
+      "label": "강변 대나무 뗏목",
+      "desc": "4×3 4방향(64×48) — 강변 대나무 뗏목",
+      "genre": "eastern",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "강변 대나무 뗏목",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "뗏목",
+        "대나무",
+        "강",
+        "raft"
+      ],
+      "sha256": "e5b82232f8833ba8179121d8ff9d67887a158f2cb56fa3cb4ef0b9770e964c31"
+    },
+    {
+      "id": "oprn-multitile-p2-e73-korean-wagon-4x3",
+      "textureKey": "tex_oprn_multitile_e73_korean_wagon_4x3",
+      "fileName": "$JoseonSupplyWagon_4x3.png",
+      "path": "assets/generated/boss-charsets/$JoseonSupplyWagon_4x3.png",
+      "label": "조선 군량 보급수레",
+      "desc": "4×3 4방향(64×48) — 조선 군량 보급수레",
+      "genre": "eastern",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "조선 군량 보급수레",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "보급수레",
+        "조선",
+        "수레",
+        "wagon"
+      ],
+      "sha256": "a80a1bf3301d1f70a263591546200b2ef3431a03d37c9d9edeed4739b0c4439e"
+    },
+    {
+      "id": "oprn-multitile-p2-e74-cloud-palace-ship-10x5",
+      "textureKey": "tex_oprn_multitile_e74_cloud_palace_ship_10x5",
+      "fileName": "$ImperialSkyPalace_10x5.png",
+      "path": "assets/generated/boss-charsets/$ImperialSkyPalace_10x5.png",
+      "label": "천제 옥경 비공전함",
+      "desc": "10×5 4방향(160×80) — 천제 옥경 비공전함",
+      "genre": "eastern",
+      "role": "10×5 4방향 멀티타일(160×80)",
+      "cellWidth": 160,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 10,
+        "height": 5
+      },
+      "passRows": 3,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "천제 옥경 비공전함",
+        "10×5",
+        "4방향",
+        "multitile",
+        "single",
+        "옥경전함",
+        "비공정",
+        "동양",
+        "월드보스",
+        "airship"
+      ],
+      "sha256": "c7351ac8bf09dcd6ac9aff1fadb525453e54fd20d0405ce95e0423df0f48c851"
+    }
+  ]
+}

@@ -1,0 +1,1461 @@
+{
+  "pillar": "steampunk",
+  "label": "스팀펑크·항해선·비공정·거신",
+  "entries": [
+    {
+      "id": "oprn-multitile-magitek-colossus-3x9",
+      "textureKey": "tex_oprn_multitile_magitek_colossus_3x9",
+      "fileName": "$MagitekColossus_3x9.png",
+      "path": "assets/generated/boss-charsets/$MagitekColossus_3x9.png",
+      "label": "고대 마도 거신병",
+      "desc": "3×9 4방향(48×144) — 고대 마도 거신병",
+      "genre": "fantasy",
+      "role": "3×9 4방향 멀티타일(48×144)",
+      "cellWidth": 48,
+      "cellHeight": 144,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 9
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "고대 마도 거신병",
+        "3×9",
+        "4방향",
+        "multitile",
+        "single",
+        "거신병",
+        "마도 거신병",
+        "colossus",
+        "magitek"
+      ],
+      "sha256": "dbfba0a6b074a279a9b60b877613892780ad9cbeda7df00a40b1b472e62143b6"
+    },
+    {
+      "id": "oprn-multitile-sky-galleon-airship-8x4",
+      "textureKey": "tex_oprn_multitile_sky_galleon_airship_8x4",
+      "fileName": "$SkyGalleonAirship_8x4.png",
+      "path": "assets/generated/boss-charsets/$SkyGalleonAirship_8x4.png",
+      "label": "천공 비공정 프라이빗호",
+      "desc": "8×4 4방향(128×64) — 천공 비공정 프라이빗호",
+      "genre": "steampunk",
+      "role": "8×4 4방향 멀티타일(128×64)",
+      "cellWidth": 128,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 8,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "천공 비공정 프라이빗호",
+        "8×4",
+        "4방향",
+        "multitile",
+        "single",
+        "비공정",
+        "비행선",
+        "airship",
+        "galleon"
+      ],
+      "sha256": "538d1d6033195353ee665603176c763b71323914bbec6717bafbbbf53a59e0fa"
+    },
+    {
+      "id": "oprn-multitile-03-steam-walker-3x4",
+      "textureKey": "tex_oprn_multitile_03_steam_walker_3x4",
+      "fileName": "$BrassSteamWalker_3x4.png",
+      "path": "assets/generated/boss-charsets/$BrassSteamWalker_3x4.png",
+      "label": "황동 증기 기갑병",
+      "desc": "3×4 4방향(48×64) — 황동 증기 기갑병",
+      "genre": "steampunk",
+      "role": "3×4 4방향 멀티타일(48×64)",
+      "cellWidth": 48,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 4
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "황동 증기 기갑병",
+        "3×4",
+        "4방향",
+        "multitile",
+        "single",
+        "증기",
+        "기갑병",
+        "메카",
+        "steampunk"
+      ],
+      "sha256": "1866d1e1411545b49caf0e9261e74543a5dc7a3aa6e3d189a89fab70e1ee3ecc"
+    },
+    {
+      "id": "oprn-multitile-05-pirate-galleon-6x4",
+      "textureKey": "tex_oprn_multitile_05_pirate_galleon_6x4",
+      "fileName": "$PirateGalleon_6x4.png",
+      "path": "assets/generated/boss-charsets/$PirateGalleon_6x4.png",
+      "label": "흑범선 해적 갤리온",
+      "desc": "6×4 4방향(96×64) — 흑범선 해적 갤리온",
+      "genre": "fantasy",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "흑범선 해적 갤리온",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "배",
+        "범선",
+        "해적선",
+        "갤리온",
+        "ship"
+      ],
+      "sha256": "258b4d612c9a77f2cd2847a96f2f73821844235e82657be1c532a60d48a9f0cf"
+    },
+    {
+      "id": "oprn-multitile-p01-viking-longship-6x3",
+      "textureKey": "tex_oprn_multitile_p01_viking_longship_6x3",
+      "fileName": "$VikingLongship_6x3.png",
+      "path": "assets/generated/boss-charsets/$VikingLongship_6x3.png",
+      "label": "바이킹 드래곤 롱쉽",
+      "desc": "6×3 4방향(96×48) — 바이킹 드래곤 롱쉽",
+      "genre": "fantasy",
+      "role": "6×3 4방향 멀티타일(96×48)",
+      "cellWidth": 96,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "바이킹 드래곤 롱쉽",
+        "6×3",
+        "4방향",
+        "multitile",
+        "single",
+        "바이킹",
+        "롱쉽",
+        "배",
+        "선박",
+        "longship",
+        "ship"
+      ],
+      "sha256": "af917e4696ee5a0295e0591360448bc31dda0512a5d69db6bd713507d863a9d2"
+    },
+    {
+      "id": "oprn-multitile-p02-royal-frigate-7x4",
+      "textureKey": "tex_oprn_multitile_p02_royal_frigate_7x4",
+      "fileName": "$RoyalNavyFrigate_7x4.png",
+      "path": "assets/generated/boss-charsets/$RoyalNavyFrigate_7x4.png",
+      "label": "왕립 해군 프리깃함",
+      "desc": "7×4 4방향(112×64) — 왕립 해군 프리깃함",
+      "genre": "fantasy",
+      "role": "7×4 4방향 멀티타일(112×64)",
+      "cellWidth": 112,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "왕립 해군 프리깃함",
+        "7×4",
+        "4방향",
+        "multitile",
+        "single",
+        "프리깃",
+        "군함",
+        "범선",
+        "배",
+        "frigate",
+        "ship"
+      ],
+      "sha256": "8e471b6fcf11a9cadf3cdf7254410fc095ceb2723d2944b43a896a253937a0a6"
+    },
+    {
+      "id": "oprn-multitile-p03-steam-drill-tank-5x3",
+      "textureKey": "tex_oprn_multitile_p03_steam_drill_tank_5x3",
+      "fileName": "$SteamDrillTank_5x3.png",
+      "path": "assets/generated/boss-charsets/$SteamDrillTank_5x3.png",
+      "label": "증기 드릴 굴착전차",
+      "desc": "5×3 4방향(80×48) — 증기 드릴 굴착전차",
+      "genre": "steampunk",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "증기 드릴 굴착전차",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "드릴전차",
+        "스팀펑크",
+        "전차",
+        "drilltank",
+        "steampunk"
+      ],
+      "sha256": "5758405ea424b49c10843d9ad126441c3ddf697c84d1bec4b4d1c12cc11ffb83"
+    },
+    {
+      "id": "oprn-multitile-p04-clockwork-colossus-4x6",
+      "textureKey": "tex_oprn_multitile_p04_clockwork_colossus_4x6",
+      "fileName": "$ClockworkTitan_4x6.png",
+      "path": "assets/generated/boss-charsets/$ClockworkTitan_4x6.png",
+      "label": "태엽 시계탑 거신",
+      "desc": "4×6 4방향(64×96) — 태엽 시계탑 거신",
+      "genre": "steampunk",
+      "role": "4×6 4방향 멀티타일(64×96)",
+      "cellWidth": 64,
+      "cellHeight": 96,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 6
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "태엽 시계탑 거신",
+        "4×6",
+        "4방향",
+        "multitile",
+        "single",
+        "태엽거신",
+        "시계탑",
+        "스팀펑크",
+        "보스",
+        "clockwork",
+        "steampunk"
+      ],
+      "sha256": "4698f1345797b97e8fc772966174f035ebbd439438e700f8ba5e3178e5ceaef7"
+    },
+    {
+      "id": "oprn-multitile-p05-nautilus-sub-7x3",
+      "textureKey": "tex_oprn_multitile_p05_nautilus_sub_7x3",
+      "fileName": "$NautilusSubmarine_7x3.png",
+      "path": "assets/generated/boss-charsets/$NautilusSubmarine_7x3.png",
+      "label": "심해 잠수함 노틸러스",
+      "desc": "7×3 4방향(112×48) — 심해 잠수함 노틸러스",
+      "genre": "steampunk",
+      "role": "7×3 4방향 멀티타일(112×48)",
+      "cellWidth": 112,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "심해 잠수함 노틸러스",
+        "7×3",
+        "4방향",
+        "multitile",
+        "single",
+        "잠수함",
+        "노틸러스",
+        "스팀펑크",
+        "선박",
+        "submarine",
+        "steampunk"
+      ],
+      "sha256": "eb5993f78b2a8b3d0cf72f59c98b5e6297c3cafccbfc9290c21ea30f4c79ee33"
+    },
+    {
+      "id": "oprn-multitile-p06-imperial-dreadnought-10x5",
+      "textureKey": "tex_oprn_multitile_p06_imperial_dreadnought_10x5",
+      "fileName": "$SkyDreadnought_10x5.png",
+      "path": "assets/generated/boss-charsets/$SkyDreadnought_10x5.png",
+      "label": "제국 천공 비행전함",
+      "desc": "10×5 4방향(160×80) — 제국 천공 비행전함",
+      "genre": "steampunk",
+      "role": "10×5 4방향 멀티타일(160×80)",
+      "cellWidth": 160,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 10,
+        "height": 5
+      },
+      "passRows": 3,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "제국 천공 비행전함",
+        "10×5",
+        "4방향",
+        "multitile",
+        "single",
+        "비행전함",
+        "비공정",
+        "전함",
+        "스팀펑크",
+        "dreadnought",
+        "airship"
+      ],
+      "sha256": "9f83ba7b4dc942f8c799b30d35c76f022b91a3eb177989e3273cd53239ba99da"
+    },
+    {
+      "id": "oprn-multitile-p2-p07-steam-carriage-4x2",
+      "textureKey": "tex_oprn_multitile_p07_steam_carriage_4x2",
+      "fileName": "$BrassSteamCarriage_4x2.png",
+      "path": "assets/generated/boss-charsets/$BrassSteamCarriage_4x2.png",
+      "label": "증기기관 자동 마차",
+      "desc": "4×2 4방향(64×32) — 증기기관 자동 마차",
+      "genre": "steampunk",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "증기기관 자동 마차",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "증기마차",
+        "스팀펑크",
+        "차량",
+        "steam"
+      ],
+      "sha256": "df3989897e51095ab443a226bb54cd880e31015d5bdc5bf32fcde66d7e271ad5"
+    },
+    {
+      "id": "oprn-multitile-p2-p08-steam-bus-6x3",
+      "textureKey": "tex_oprn_multitile_p08_steam_bus_6x3",
+      "fileName": "$VictorianSteamBus_6x3.png",
+      "path": "assets/generated/boss-charsets/$VictorianSteamBus_6x3.png",
+      "label": "빅토리아 증기 2층버스",
+      "desc": "6×3 4방향(96×48) — 빅토리아 증기 2층버스",
+      "genre": "steampunk",
+      "role": "6×3 4방향 멀티타일(96×48)",
+      "cellWidth": 96,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "빅토리아 증기 2층버스",
+        "6×3",
+        "4방향",
+        "multitile",
+        "single",
+        "증기버스",
+        "스팀펑크",
+        "버스",
+        "steam"
+      ],
+      "sha256": "96c80b171403a25945e352c6f22bd295324859acafbfb01f44f85a736863eb2d"
+    },
+    {
+      "id": "oprn-multitile-p2-p09-steam-spider-5x4",
+      "textureKey": "tex_oprn_multitile_p09_steam_spider_5x4",
+      "fileName": "$BrassSpiderWalker_5x4.png",
+      "path": "assets/generated/boss-charsets/$BrassSpiderWalker_5x4.png",
+      "label": "황동 증기 거미전차",
+      "desc": "5×4 4방향(80×64) — 황동 증기 거미전차",
+      "genre": "steampunk",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "황동 증기 거미전차",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "증기거미",
+        "스팀펑크",
+        "메카",
+        "steam"
+      ],
+      "sha256": "4560e036b2deae131983738ef3b579a429f6eb61749e8b419c802c9618d0d07d"
+    },
+    {
+      "id": "oprn-multitile-p2-p10-clockwork-knight-3x4",
+      "textureKey": "tex_oprn_multitile_p10_clockwork_knight_3x4",
+      "fileName": "$ClockworkAutomaton_3x4.png",
+      "path": "assets/generated/boss-charsets/$ClockworkAutomaton_3x4.png",
+      "label": "태엽 황동 자동인형 기사",
+      "desc": "3×4 4방향(48×64) — 태엽 황동 자동인형 기사",
+      "genre": "steampunk",
+      "role": "3×4 4방향 멀티타일(48×64)",
+      "cellWidth": 48,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 4
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "태엽 황동 자동인형 기사",
+        "3×4",
+        "4방향",
+        "multitile",
+        "single",
+        "자동인형",
+        "태엽",
+        "스팀펑크",
+        "clockwork"
+      ],
+      "sha256": "93dfe7d61a7e708acf92ec0597190b6744d3fd68cdb113441fb3c43615dd8788"
+    },
+    {
+      "id": "oprn-multitile-p2-p11-armored-boiler-tank-5x3",
+      "textureKey": "tex_oprn_multitile_p11_armored_boiler_tank_5x3",
+      "fileName": "$IroncladLandship_5x3.png",
+      "path": "assets/generated/boss-charsets/$IroncladLandship_5x3.png",
+      "label": "철갑 증기 랜드쉽 전차",
+      "desc": "5×3 4방향(80×48) — 철갑 증기 랜드쉽 전차",
+      "genre": "steampunk",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "철갑 증기 랜드쉽 전차",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "랜드쉽",
+        "증기전차",
+        "스팀펑크",
+        "tank"
+      ],
+      "sha256": "411a4dd913c3286188fd9bd3c7d8c2f78db2f472dc71837423ad5f1c7b082eaf"
+    },
+    {
+      "id": "oprn-multitile-p2-p12-monowheel-3x3",
+      "textureKey": "tex_oprn_multitile_p12_monowheel_3x3",
+      "fileName": "$SteamMonowheel_3x3.png",
+      "path": "assets/generated/boss-charsets/$SteamMonowheel_3x3.png",
+      "label": "스팀펑크 외발 기갑차",
+      "desc": "3×3 4방향(48×48) — 스팀펑크 외발 기갑차",
+      "genre": "steampunk",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "스팀펑크 외발 기갑차",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "외발차",
+        "모노휠",
+        "스팀펑크",
+        "monowheel"
+      ],
+      "sha256": "c2443566db397523627e830b09a6aabe6af84e99034a661b6292a91d648f2a61"
+    },
+    {
+      "id": "oprn-multitile-p2-p13-steam-crane-5x4",
+      "textureKey": "tex_oprn_multitile_p13_steam_crane_5x4",
+      "fileName": "$RailwaySteamCrane_5x4.png",
+      "path": "assets/generated/boss-charsets/$RailwaySteamCrane_5x4.png",
+      "label": "철도 증기 기중기",
+      "desc": "5×4 4방향(80×64) — 철도 증기 기중기",
+      "genre": "steampunk",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "철도 증기 기중기",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "증기크레인",
+        "스팀펑크",
+        "기차",
+        "crane"
+      ],
+      "sha256": "06283f7b3e284c337eef33b7c78512316785d338a8753873cdd36153b87f0138"
+    },
+    {
+      "id": "oprn-multitile-p2-p14-tesla-tank-5x4",
+      "textureKey": "tex_oprn_multitile_p14_tesla_tank_5x4",
+      "fileName": "$BrassTeslaCoilTank_5x4.png",
+      "path": "assets/generated/boss-charsets/$BrassTeslaCoilTank_5x4.png",
+      "label": "테슬라 코일 증기전차",
+      "desc": "5×4 4방향(80×64) — 테슬라 코일 증기전차",
+      "genre": "steampunk",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "테슬라 코일 증기전차",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "테슬라",
+        "전차",
+        "스팀펑크",
+        "tesla"
+      ],
+      "sha256": "bff887b6abf96b770ffabb37d395a62de75047e6b224bc0a957e121ce441aeb7"
+    },
+    {
+      "id": "oprn-multitile-p2-p15-steam-mech-heavy-4x5",
+      "textureKey": "tex_oprn_multitile_p15_steam_mech_heavy_4x5",
+      "fileName": "$IronBoilerDreadMech_4x5.png",
+      "path": "assets/generated/boss-charsets/$IronBoilerDreadMech_4x5.png",
+      "label": "중장갑 보일러 거대기갑",
+      "desc": "4×5 4방향(64×80) — 중장갑 보일러 거대기갑",
+      "genre": "steampunk",
+      "role": "4×5 4방향 멀티타일(64×80)",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "중장갑 보일러 거대기갑",
+        "4×5",
+        "4방향",
+        "multitile",
+        "single",
+        "증기메카",
+        "기갑병",
+        "스팀펑크",
+        "mecha"
+      ],
+      "sha256": "61fbbd1c35300b58d259e65221355f9fc1c2202df95c28a278247010309519b1"
+    },
+    {
+      "id": "oprn-multitile-p2-p16-ghost-express-7x4",
+      "textureKey": "tex_oprn_multitile_p16_ghost_express_7x4",
+      "fileName": "$PhantomSteamEngine_7x4.png",
+      "path": "assets/generated/boss-charsets/$PhantomSteamEngine_7x4.png",
+      "label": "유령 마도 증기기관차",
+      "desc": "7×4 4방향(112×64) — 유령 마도 증기기관차",
+      "genre": "fantasy",
+      "role": "7×4 4방향 멀티타일(112×64)",
+      "cellWidth": 112,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "유령 마도 증기기관차",
+        "7×4",
+        "4방향",
+        "multitile",
+        "single",
+        "유령열차",
+        "기관차",
+        "보스",
+        "train"
+      ],
+      "sha256": "82b2941ede19e37f40fe2e541231c4cc275aec98a033cf0fa0167ff14d8cbdf7"
+    },
+    {
+      "id": "oprn-multitile-p2-p17-caravel-5x4",
+      "textureKey": "tex_oprn_multitile_p17_caravel_5x4",
+      "fileName": "$ExplorerCaravel_5x4.png",
+      "path": "assets/generated/boss-charsets/$ExplorerCaravel_5x4.png",
+      "label": "대항해 탐험 캐러벨선",
+      "desc": "5×4 4방향(80×64) — 대항해 탐험 캐러벨선",
+      "genre": "fantasy",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "대항해 탐험 캐러벨선",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "캐러벨",
+        "범선",
+        "배",
+        "ship"
+      ],
+      "sha256": "655269bf49b18716a0cb6cf6187955cd4236eee011bcbb4311467e9ea819f20b"
+    },
+    {
+      "id": "oprn-multitile-p2-p18-ghost-galleon-7x5",
+      "textureKey": "tex_oprn_multitile_p18_ghost_galleon_7x5",
+      "fileName": "$CursedGhostShip_7x5.png",
+      "path": "assets/generated/boss-charsets/$CursedGhostShip_7x5.png",
+      "label": "저주받은 유령선",
+      "desc": "7×5 4방향(112×80) — 저주받은 유령선",
+      "genre": "fantasy",
+      "role": "7×5 4방향 멀티타일(112×80)",
+      "cellWidth": 112,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "저주받은 유령선",
+        "7×5",
+        "4방향",
+        "multitile",
+        "single",
+        "유령선",
+        "해적선",
+        "언데드",
+        "보스",
+        "ghostship"
+      ],
+      "sha256": "afacb7d21ce828c69fa3cc2f8517c4d4463ab8d899a25fbb3672e786f3dc4140"
+    },
+    {
+      "id": "oprn-multitile-p2-p19-paddle-steamer-7x4",
+      "textureKey": "tex_oprn_multitile_p19_paddle_steamer_7x4",
+      "fileName": "$RiverPaddleSteamer_7x4.png",
+      "path": "assets/generated/boss-charsets/$RiverPaddleSteamer_7x4.png",
+      "label": "미시시피 외륜 증기선",
+      "desc": "7×4 4방향(112×64) — 미시시피 외륜 증기선",
+      "genre": "steampunk",
+      "role": "7×4 4방향 멀티타일(112×64)",
+      "cellWidth": 112,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "미시시피 외륜 증기선",
+        "7×4",
+        "4방향",
+        "multitile",
+        "single",
+        "외륜선",
+        "증기선",
+        "배",
+        "steamboat"
+      ],
+      "sha256": "66186648e1bde0f4c70ebb2ee424c9f051304240cc42c484f4cf174576a4a00e"
+    },
+    {
+      "id": "oprn-multitile-p2-p20-ironclad-warship-7x3",
+      "textureKey": "tex_oprn_multitile_p20_ironclad_warship_7x3",
+      "fileName": "$SteamIroncladShip_7x3.png",
+      "path": "assets/generated/boss-charsets/$SteamIroncladShip_7x3.png",
+      "label": "증기 철갑 함선",
+      "desc": "7×3 4방향(112×48) — 증기 철갑 함선",
+      "genre": "steampunk",
+      "role": "7×3 4방향 멀티타일(112×48)",
+      "cellWidth": 112,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "증기 철갑 함선",
+        "7×3",
+        "4방향",
+        "multitile",
+        "single",
+        "철갑선",
+        "전함",
+        "스팀펑크",
+        "ironclad"
+      ],
+      "sha256": "e762a8c375e730a0747e2854dcb6be537bee2e2a51712a074c5bc1844d6027d1"
+    },
+    {
+      "id": "oprn-multitile-p2-p21-roman-trireme-7x3",
+      "textureKey": "tex_oprn_multitile_p21_roman_trireme_7x3",
+      "fileName": "$AncientTrireme_7x3.png",
+      "path": "assets/generated/boss-charsets/$AncientTrireme_7x3.png",
+      "label": "고대 로마 삼단노선",
+      "desc": "7×3 4방향(112×48) — 고대 로마 삼단노선",
+      "genre": "fantasy",
+      "role": "7×3 4방향 멀티타일(112×48)",
+      "cellWidth": 112,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "고대 로마 삼단노선",
+        "7×3",
+        "4방향",
+        "multitile",
+        "single",
+        "삼단노선",
+        "갤리선",
+        "고대",
+        "ship"
+      ],
+      "sha256": "28405fa119cdcb01cadddafc5f1081c255ebfc2515855d0e1bf81be105371f2f"
+    },
+    {
+      "id": "oprn-multitile-p2-p22-elven-swan-ship-7x4",
+      "textureKey": "tex_oprn_multitile_p22_elven_swan_ship_7x4",
+      "fileName": "$ElvenSwanVessel_7x4.png",
+      "path": "assets/generated/boss-charsets/$ElvenSwanVessel_7x4.png",
+      "label": "엘프 백조 범선",
+      "desc": "7×4 4방향(112×64) — 엘프 백조 범선",
+      "genre": "fantasy",
+      "role": "7×4 4방향 멀티타일(112×64)",
+      "cellWidth": 112,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "엘프 백조 범선",
+        "7×4",
+        "4방향",
+        "multitile",
+        "single",
+        "엘프선",
+        "범선",
+        "배",
+        "ship"
+      ],
+      "sha256": "8c65639573e41717e36bb63bb60aa8c5b0c190fbbac21143b3b7bcad4739b8a3"
+    },
+    {
+      "id": "oprn-multitile-p2-p23-dwarf-icebreaker-7x4",
+      "textureKey": "tex_oprn_multitile_p23_dwarf_icebreaker_7x4",
+      "fileName": "$DwarfIronIcebreaker_7x4.png",
+      "path": "assets/generated/boss-charsets/$DwarfIronIcebreaker_7x4.png",
+      "label": "드워프 강철 쇄빙선",
+      "desc": "7×4 4방향(112×64) — 드워프 강철 쇄빙선",
+      "genre": "steampunk",
+      "role": "7×4 4방향 멀티타일(112×64)",
+      "cellWidth": 112,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "드워프 강철 쇄빙선",
+        "7×4",
+        "4방향",
+        "multitile",
+        "single",
+        "쇄빙선",
+        "드워프",
+        "선박",
+        "ship"
+      ],
+      "sha256": "dfd2f07a42f96eb03109aade5ac90e089363864c90367ad7a28d42fa539badaa"
+    },
+    {
+      "id": "oprn-multitile-p2-p24-merchant-cog-5x4",
+      "textureKey": "tex_oprn_multitile_p24_merchant_cog_5x4",
+      "fileName": "$MedievalMerchantCog_5x4.png",
+      "path": "assets/generated/boss-charsets/$MedievalMerchantCog_5x4.png",
+      "label": "중세 상선 코그",
+      "desc": "5×4 4방향(80×64) — 중세 상선 코그",
+      "genre": "fantasy",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "중세 상선 코그",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "상선",
+        "범선",
+        "배",
+        "ship"
+      ],
+      "sha256": "09391ecfea8274708c850ac55ac7b749815f5bef2373a544274e56dc040388dd"
+    },
+    {
+      "id": "oprn-multitile-p2-p25-gondola-boat-4x2",
+      "textureKey": "tex_oprn_multitile_p25_gondola_boat_4x2",
+      "fileName": "$VenetianGondola_4x2.png",
+      "path": "assets/generated/boss-charsets/$VenetianGondola_4x2.png",
+      "label": "운하 베네치아 곤돌라",
+      "desc": "4×2 4방향(64×32) — 운하 베네치아 곤돌라",
+      "genre": "fantasy",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "운하 베네치아 곤돌라",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "곤돌라",
+        "보트",
+        "운하",
+        "gondola"
+      ],
+      "sha256": "78e6e50394be9f89d5d45a55c37585a85a4fb1fa83d903b01d3587460341403c"
+    },
+    {
+      "id": "oprn-multitile-p2-p26-whale-fishing-boat-5x3",
+      "textureKey": "tex_oprn_multitile_p26_whale_fishing_boat_5x3",
+      "fileName": "$WoodenRowboat_5x3.png",
+      "path": "assets/generated/boss-charsets/$WoodenRowboat_5x3.png",
+      "label": "목조 원양 포경선",
+      "desc": "5×3 4방향(80×48) — 목조 원양 포경선",
+      "genre": "fantasy",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "목조 원양 포경선",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "목선",
+        "보트",
+        "배",
+        "boat"
+      ],
+      "sha256": "812b4da224ff7e071713e2a32d73f10a8f09e25aa9eba43242bc5b67ed1446e4"
+    },
+    {
+      "id": "oprn-multitile-p2-p27-hot-air-balloon-4x6",
+      "textureKey": "tex_oprn_multitile_p27_hot_air_balloon_4x6",
+      "fileName": "$ExplorerBalloon_4x6.png",
+      "path": "assets/generated/boss-charsets/$ExplorerBalloon_4x6.png",
+      "label": "탐험 열기구",
+      "desc": "4×6 4방향(64×96) — 탐험 열기구",
+      "genre": "steampunk",
+      "role": "4×6 4방향 멀티타일(64×96)",
+      "cellWidth": 64,
+      "cellHeight": 96,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 6
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "탐험 열기구",
+        "4×6",
+        "4방향",
+        "multitile",
+        "single",
+        "열기구",
+        "비행",
+        "스팀펑크",
+        "balloon"
+      ],
+      "sha256": "640f3d4d4adcf1fe6313c514429e8a38fc54c55deaa2873ac6db75fd842d69a9"
+    },
+    {
+      "id": "oprn-multitile-p2-p28-ornithopter-5x4",
+      "textureKey": "tex_oprn_multitile_p28_ornithopter_5x4",
+      "fileName": "$DaVinciOrnithopter_5x4.png",
+      "path": "assets/generated/boss-charsets/$DaVinciOrnithopter_5x4.png",
+      "label": "태엽 날개 오니톱터",
+      "desc": "5×4 4방향(80×64) — 태엽 날개 오니톱터",
+      "genre": "steampunk",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "태엽 날개 오니톱터",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "오니톱터",
+        "비행기",
+        "스팀펑크",
+        "ornithopter"
+      ],
+      "sha256": "26493466e9b727254eecd349e8c839f6c94556b454445426f4b4f417f44aa1cf"
+    },
+    {
+      "id": "oprn-multitile-p2-p29-scout-blimp-6x4",
+      "textureKey": "tex_oprn_multitile_p29_scout_blimp_6x4",
+      "fileName": "$BrassScoutBlimp_6x4.png",
+      "path": "assets/generated/boss-charsets/$BrassScoutBlimp_6x4.png",
+      "label": "정찰용 황동 비행선",
+      "desc": "6×4 4방향(96×64) — 정찰용 황동 비행선",
+      "genre": "steampunk",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "정찰용 황동 비행선",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "비행선",
+        "비공정",
+        "스팀펑크",
+        "blimp"
+      ],
+      "sha256": "189d7a70e0a26e3e43245333a94a40d40f08ccb8e7f736fcd7624f022b6669e5"
+    },
+    {
+      "id": "oprn-multitile-p2-p30-pirate-airship-8x4",
+      "textureKey": "tex_oprn_multitile_p30_pirate_airship_8x4",
+      "fileName": "$SkyPirateBrig_8x4.png",
+      "path": "assets/generated/boss-charsets/$SkyPirateBrig_8x4.png",
+      "label": "공적단 해적 비공정",
+      "desc": "8×4 4방향(128×64) — 공적단 해적 비공정",
+      "genre": "steampunk",
+      "role": "8×4 4방향 멀티타일(128×64)",
+      "cellWidth": 128,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 8,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "공적단 해적 비공정",
+        "8×4",
+        "4방향",
+        "multitile",
+        "single",
+        "해적비공정",
+        "비공정",
+        "스팀펑크",
+        "airship"
+      ],
+      "sha256": "030ced665be0d8868c536f7e892373e2c9f3501aa8650b7924d48a4c77f48c75"
+    },
+    {
+      "id": "oprn-multitile-p2-p31-royal-sky-yacht-8x4",
+      "textureKey": "tex_oprn_multitile_p31_royal_sky_yacht_8x4",
+      "fileName": "$RoyalSkyYacht_8x4.png",
+      "path": "assets/generated/boss-charsets/$RoyalSkyYacht_8x4.png",
+      "label": "왕실 황금 쾌속 비공정",
+      "desc": "8×4 4방향(128×64) — 왕실 황금 쾌속 비공정",
+      "genre": "steampunk",
+      "role": "8×4 4방향 멀티타일(128×64)",
+      "cellWidth": 128,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 8,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "왕실 황금 쾌속 비공정",
+        "8×4",
+        "4방향",
+        "multitile",
+        "single",
+        "왕실비공정",
+        "비공정",
+        "판타지",
+        "airship"
+      ],
+      "sha256": "49101bab60ee64933a748e122501aff66d9fa9689cb24d0498775407d6d78029"
+    },
+    {
+      "id": "oprn-multitile-p2-p32-sky-carrier-12x6",
+      "textureKey": "tex_oprn_multitile_p32_sky_carrier_12x6",
+      "fileName": "$AetherSkyCarrier_12x6.png",
+      "path": "assets/generated/boss-charsets/$AetherSkyCarrier_12x6.png",
+      "label": "창공 초대형 항공비공모함",
+      "desc": "12×6 4방향(192×96) — 창공 초대형 항공비공모함",
+      "genre": "steampunk",
+      "role": "12×6 4방향 멀티타일(192×96)",
+      "cellWidth": 192,
+      "cellHeight": 96,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 12,
+        "height": 6
+      },
+      "passRows": 3,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "창공 초대형 항공비공모함",
+        "12×6",
+        "4방향",
+        "multitile",
+        "single",
+        "비공모함",
+        "초대형비공정",
+        "스팀펑크",
+        "airship"
+      ],
+      "sha256": "23dff05cd72a2e78baac1be8a74df0754693001ecfb8708d91aa062315619b57"
+    },
+    {
+      "id": "oprn-multitile-p2-p33-boiler-titan-5x7",
+      "textureKey": "tex_oprn_multitile_p33_boiler_titan_5x7",
+      "fileName": "$FurnaceTitan_5x7.png",
+      "path": "assets/generated/boss-charsets/$FurnaceTitan_5x7.png",
+      "label": "용광로 철갑 거신",
+      "desc": "5×7 4방향(80×112) — 용광로 철갑 거신",
+      "genre": "steampunk",
+      "role": "5×7 4방향 멀티타일(80×112)",
+      "cellWidth": 80,
+      "cellHeight": 112,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 7
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "용광로 철갑 거신",
+        "5×7",
+        "4방향",
+        "multitile",
+        "single",
+        "용광로거신",
+        "거신",
+        "스팀펑크",
+        "보스",
+        "titan"
+      ],
+      "sha256": "6b493b70eb60f6a7a7cb54b59ee54ff7ea1c37b99c75cd4f1a5836eb7e910a9d"
+    },
+    {
+      "id": "oprn-multitile-p2-p34-astro-colossus-5x7",
+      "textureKey": "tex_oprn_multitile_p34_astro_colossus_5x7",
+      "fileName": "$OrreryAstralTitan_5x7.png",
+      "path": "assets/generated/boss-charsets/$OrreryAstralTitan_5x7.png",
+      "label": "천체망원경 태엽 거신",
+      "desc": "5×7 4방향(80×112) — 천체망원경 태엽 거신",
+      "genre": "steampunk",
+      "role": "5×7 4방향 멀티타일(80×112)",
+      "cellWidth": 80,
+      "cellHeight": 112,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 7
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "천체망원경 태엽 거신",
+        "5×7",
+        "4방향",
+        "multitile",
+        "single",
+        "천체거신",
+        "태엽거신",
+        "스팀펑크",
+        "보스",
+        "titan"
+      ],
+      "sha256": "607959df15cfe38f5f68e471029e042832080220f6ae39790b1c06ee556f9f2e"
+    },
+    {
+      "id": "oprn-multitile-p2-p35-steam-kraken-7x6",
+      "textureKey": "tex_oprn_multitile_p35_steam_kraken_7x6",
+      "fileName": "$MechanicalKraken_7x6.png",
+      "path": "assets/generated/boss-charsets/$MechanicalKraken_7x6.png",
+      "label": "황동 기계 크라켄",
+      "desc": "7×6 4방향(112×96) — 황동 기계 크라켄",
+      "genre": "steampunk",
+      "role": "7×6 4방향 멀티타일(112×96)",
+      "cellWidth": 112,
+      "cellHeight": 96,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 6
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "황동 기계 크라켄",
+        "7×6",
+        "4방향",
+        "multitile",
+        "single",
+        "기계크라켄",
+        "스팀펑크",
+        "보스",
+        "kraken"
+      ],
+      "sha256": "58536b7b48a96b9f964da9860a2fb2e75460654d2bc19e50cdac75e3739995df"
+    },
+    {
+      "id": "oprn-multitile-p2-p36-citadel-golem-8x10",
+      "textureKey": "tex_oprn_multitile_p36_citadel_golem_8x10",
+      "fileName": "$WalkingCitadelGolem_8x10.png",
+      "path": "assets/generated/boss-charsets/$WalkingCitadelGolem_8x10.png",
+      "label": "움직이는 마도성 거신",
+      "desc": "8×10 4방향(128×160) — 움직이는 마도성 거신",
+      "genre": "fantasy",
+      "role": "8×10 4방향 멀티타일(128×160)",
+      "cellWidth": 128,
+      "cellHeight": 160,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 8,
+        "height": 10
+      },
+      "passRows": 4,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "움직이는 마도성 거신",
+        "8×10",
+        "4방향",
+        "multitile",
+        "single",
+        "마도성거신",
+        "거신",
+        "월드보스",
+        "colossus"
+      ],
+      "sha256": "48203904a687a14b2a7802d780784d3b6ea9bc4f3bf6bc8b299add7a1f903d91"
+    }
+  ]
+}

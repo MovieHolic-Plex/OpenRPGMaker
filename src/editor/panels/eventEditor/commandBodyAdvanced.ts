@@ -87,12 +87,14 @@ import { renderTransferPicker } from "./transferPlayerDialog";
 import {
   CHARSET_CHARACTER_COUNT,
   CHARSET_FRAME_COUNT,
+  CHARSET_FRAME_HEIGHT,
+  CHARSET_FRAME_WIDTH,
   charsetFrameIndex,
   decodeCharsetFrameIndex,
   type CharsetDirection,
 } from "@/assets/easyrpgRtp";
 import { projectCharsetAssets, type CharsetPickerAsset } from "@/assets/charsetCatalog";
-import { applyCharsetFrameCrop, charsetFrameCropPosition } from "@/assets/charsetFrameCrop";
+import { applyCharsetFrameCrop, charsetFrameCropPosition, type CharsetCellDimensions } from "@/assets/charsetFrameCrop";
 import {
   renderDirectionRadioGroup,
   renderGraphicResourceList,
@@ -1191,6 +1193,23 @@ function authoredGraphicForEvent(eventId: string): EventPageGraphic | undefined 
   return undefined;
 }
 
+function frameCommandAssetCellOptions(asset: CharsetPickerAsset): {
+  readonly cellSize?: CharsetCellDimensions;
+  readonly fit: number;
+} {
+  if (!asset.cellWidth && !asset.cellHeight && !asset.sheetGrid) return { fit: 1 };
+  const cellW = asset.cellWidth ?? CHARSET_FRAME_WIDTH;
+  const cellH = asset.cellHeight ?? CHARSET_FRAME_HEIGHT;
+  return {
+    cellSize: {
+      cellWidth: cellW,
+      cellHeight: cellH,
+      ...(asset.sheetGrid ? { sheetGrid: asset.sheetGrid } : {}),
+    },
+    fit: Math.min(1, CHARSET_FRAME_WIDTH / cellW, CHARSET_FRAME_HEIGHT / cellH),
+  };
+}
+
 function applyCharsetChipStyle(
   target: HTMLElement,
   asset: CharsetPickerAsset,
@@ -1199,11 +1218,12 @@ function applyCharsetChipStyle(
   walkPattern: number,
   scale: number
 ): void {
+  const { cellSize, fit } = frameCommandAssetCellOptions(asset);
   const selection = { characterIndex, direction, pattern: walkPattern };
   target.dataset.slot = String(characterIndex);
   target.dataset.direction = direction;
   target.dataset.pattern = String(walkPattern);
-  applyCharsetFrameCrop(target, asset.path, selection, scale);
+  applyCharsetFrameCrop(target, asset.path, selection, scale * fit, cellSize);
 }
 
 function applyWalkProbeStyle(
@@ -1213,11 +1233,12 @@ function applyWalkProbeStyle(
   direction: CharsetDirection,
   scale: number
 ): void {
+  const { cellSize, fit } = frameCommandAssetCellOptions(asset);
   applyCharsetChipStyle(target, asset, characterIndex, direction, 1, scale);
   for (const pattern of [0, 1, 2] as const) {
     target.style.setProperty(
       `--npc-walk-frame-${pattern}`,
-      charsetFrameCropPosition({ characterIndex, direction, pattern }, scale)
+      charsetFrameCropPosition({ characterIndex, direction, pattern }, scale * fit, cellSize)
     );
   }
 }

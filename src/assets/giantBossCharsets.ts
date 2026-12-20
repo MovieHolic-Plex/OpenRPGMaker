@@ -2,12 +2,13 @@
 // 셀 한 칸이 48×48px(= 16px 타일 3×3칸 1:1 도트 밀도)이며, RM2K3/EasyRPG CharSet 과 동일한 4열×2행 슬롯 × 3패턴 × 4방향(행 0 위 · 1 오른쪽 · 2 아래 · 3 왼쪽, 총 576×384px) 구조를 따른다.
 // 기존 24×32 칩을 3배 확대한 믹셀(mixel)과 달리 1px 윤곽·세부 묘사를 그대로 유지하며, 몸 사각(footprint 3×3, 통행 차단 하단 2행)과 배율 1(tileSize / 16)로 동작한다.
 import {
-  CHARSET_SHEET_COLUMNS,
   charsetFrameIndex,
   type CharsetFrameSelection,
   type CharsetFrameSource,
   type EasyRpgCharsetAsset,
 } from "@/assets/easyrpgRtp";
+import { resolveCharsetSheetCoords, type CharsetSheetGrid } from "@/assets/charsetFrameCrop";
+import { MULTITILE_SHARD_ASSETS, MULTITILE_SHARD_SEMANTICS } from "@/assets/multitileCatalog";
 import type { CharsetSemanticEntry } from "@/assets/charsetSemantics";
 import catalog from "@/assets/giantBossCharsets.json" with { type: "json" };
 
@@ -19,6 +20,7 @@ export const GIANT_BOSS_PASS_ROWS = 2 as const;
 export interface GiantBossCharsetAsset extends EasyRpgCharsetAsset {
   readonly cellWidth: number;
   readonly cellHeight: number;
+  readonly sheetGrid?: CharsetSheetGrid;
   readonly footprint: { readonly width: number; readonly height: number };
   readonly passRows: number;
   readonly occupiedSlots: readonly number[];
@@ -32,9 +34,11 @@ interface GiantBossSheetRecord {
   readonly path: string;
   readonly cellWidth: number;
   readonly cellHeight: number;
+  readonly sheetGrid?: CharsetSheetGrid;
   readonly footprint: { readonly width: number; readonly height: number };
   readonly passRows: number;
   readonly occupiedSlots: readonly number[];
+  readonly label?: string;
 }
 
 interface GiantBossCharacterRecord {
@@ -53,6 +57,11 @@ const CHARACTERS = (catalog as { readonly characters: readonly GiantBossCharacte
 
 function sheetDisplayTitle(s: GiantBossSheetRecord): string {
   const stem = s.fileName.replace(/\.png$/u, "");
+  if (s.label) return `${s.label} (${s.footprint.width}×${s.footprint.height} · ${s.cellWidth}×${s.cellHeight}) · OPRN`;
+  if (s.sheetGrid) {
+    const clean = stem.replace(/^\$/u, "");
+    return `${clean} (${s.footprint.width}×${s.footprint.height} · ${s.cellWidth}×${s.cellHeight}) · OPRN`;
+  }
   if (s.id.includes("tower")) return `${stem} · 초거대 타워 보스(3×5 · 48×80) · OPRN`;
   if (s.id.includes("wide")) return `${stem} · 거대 익룡·기마 보스(4×4 · 64×64) · OPRN`;
   if (s.id.includes("tall")) return `${stem} · 거대 직립 보스(3×4 · 48×64) · OPRN`;
@@ -60,7 +69,7 @@ function sheetDisplayTitle(s: GiantBossSheetRecord): string {
   return `${stem} · 거대 언데드 보스(3×3) · OPRN`;
 }
 
-export const GIANT_BOSS_CHARSET_ASSETS: readonly GiantBossCharsetAsset[] = SHEETS.map((s) => ({
+const LEGACY_GIANT_BOSS_CHARSET_ASSETS: readonly GiantBossCharsetAsset[] = SHEETS.map((s) => ({
   category: "charset",
   id: s.id,
   name: sheetDisplayTitle(s),
@@ -73,21 +82,33 @@ export const GIANT_BOSS_CHARSET_ASSETS: readonly GiantBossCharsetAsset[] = SHEET
   group: "GiantBoss",
   cellWidth: s.cellWidth,
   cellHeight: s.cellHeight,
+  ...(s.sheetGrid ? { sheetGrid: s.sheetGrid } : {}),
   footprint: s.footprint,
   passRows: s.passRows,
   occupiedSlots: s.occupiedSlots,
 }));
+
+const SHARD_ID_SET = new Set(MULTITILE_SHARD_ASSETS.map((a) => a.id));
+
+export const GIANT_BOSS_CHARSET_ASSETS: readonly GiantBossCharsetAsset[] = [
+  ...LEGACY_GIANT_BOSS_CHARSET_ASSETS.filter((a) => !SHARD_ID_SET.has(a.id)),
+  ...MULTITILE_SHARD_ASSETS,
+];
 
 export const GIANT_BOSS_CHARSET_RESOURCE_IDS: readonly string[] = GIANT_BOSS_CHARSET_ASSETS.flatMap((asset) => [
   asset.id,
   asset.textureKey,
 ]);
 
+const GIANT_BOSS_CHARSET_BY_KEY = new Map<string, GiantBossCharsetAsset>();
+for (const entry of GIANT_BOSS_CHARSET_ASSETS) {
+  GIANT_BOSS_CHARSET_BY_KEY.set(entry.id, entry);
+  GIANT_BOSS_CHARSET_BY_KEY.set(entry.textureKey, entry);
+}
+
 export function findGiantBossCharsetAsset(idOrTextureKey: string | undefined): GiantBossCharsetAsset | undefined {
   if (!idOrTextureKey) return undefined;
-  return GIANT_BOSS_CHARSET_ASSETS.find(
-    (entry) => entry.id === idOrTextureKey || entry.textureKey === idOrTextureKey,
-  );
+  return GIANT_BOSS_CHARSET_BY_KEY.get(idOrTextureKey);
 }
 
 export function isGiantBossCharsetTextureKey(idOrTextureKey: string | undefined): boolean {
@@ -107,10 +128,9 @@ export function giantBossFrameSource(
   selection: CharsetFrameSelection,
   cellWidth = GIANT_BOSS_CELL_WIDTH,
   cellHeight = GIANT_BOSS_CELL_HEIGHT,
+  sheetGrid?: CharsetSheetGrid,
 ): CharsetFrameSource {
-  const frameIndex = charsetFrameIndex(selection);
-  const column = frameIndex % CHARSET_SHEET_COLUMNS;
-  const row = Math.floor(frameIndex / CHARSET_SHEET_COLUMNS);
+  const { column, row } = resolveCharsetSheetCoords(selection, sheetGrid);
   return {
     x: column * cellWidth,
     y: row * cellHeight,
@@ -123,25 +143,33 @@ export function giantBossFrameSource(
  * 3×3 거대 보스 시맨틱 엔트리.
  * CHARSET_SEMANTICS(288×256 전용 전수 커버리지 게이트 대상)와 분리하여 charsetQuery·피커 라벨에서 합산한다.
  */
-export const GIANT_BOSS_CHARSET_SEMANTICS: readonly CharsetSemanticEntry[] = CHARACTERS.map((c) => {
-  const sheet = SHEETS.find((s) => s.sheet === c.sheet) ?? SHEETS[0]!;
-  return {
-    textureKey: sheet.textureKey,
-    characterIndex: c.index,
-    label: c.name,
-    gender: "none",
-    tags: [...new Set([c.name, c.genre, c.role, c.id, ...c.tags])],
-    appearance: c.desc,
-  };
-});
+const SHARD_TEX_SET = new Set(MULTITILE_SHARD_SEMANTICS.map((s) => s.textureKey));
+
+export const GIANT_BOSS_CHARSET_SEMANTICS: readonly CharsetSemanticEntry[] = [
+  ...CHARACTERS.map((c) => {
+    const sheet = SHEETS.find((s) => s.sheet === c.sheet) ?? SHEETS[0]!;
+    return {
+      textureKey: sheet.textureKey,
+      characterIndex: c.index,
+      label: c.name,
+      gender: "none" as const,
+      tags: [...new Set([c.name, c.genre, c.role, c.id, ...c.tags])],
+      appearance: c.desc,
+    };
+  }).filter((e) => !SHARD_TEX_SET.has(e.textureKey)),
+  ...MULTITILE_SHARD_SEMANTICS,
+];
+
+const GIANT_BOSS_SEMANTIC_BY_KEY = new Map<string, CharsetSemanticEntry>();
+for (const entry of GIANT_BOSS_CHARSET_SEMANTICS) {
+  GIANT_BOSS_SEMANTIC_BY_KEY.set(`${entry.textureKey}#${entry.characterIndex}`, entry);
+}
 
 export function findGiantBossCharsetSemantic(
   textureKey: string,
   characterIndex: number,
 ): CharsetSemanticEntry | undefined {
-  return GIANT_BOSS_CHARSET_SEMANTICS.find(
-    (entry) => entry.textureKey === textureKey && entry.characterIndex === characterIndex,
-  );
+  return GIANT_BOSS_SEMANTIC_BY_KEY.get(`${textureKey}#${characterIndex}`);
 }
 
 /** UndeadBoss1 슬롯 → 대응 가능한 전투 적 도트 슬러그(`generated-enemy-<slug>`). */

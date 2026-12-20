@@ -5,11 +5,13 @@
 
 import Phaser from "phaser";
 import { findCharsetAsset } from "@/assets/charsetCatalog";
+import { resolveCharsetSheetCoords, type CharsetSheetGrid } from "@/assets/charsetFrameCrop";
 import {
   CHARSET_FRAME_COUNT,
   CHARSET_FRAME_HEIGHT,
   CHARSET_FRAME_WIDTH,
   CHARSET_SHEET_COLUMNS,
+  decodeCharsetFrameIndex,
 } from "@/assets/easyrpgRtp";
 import { resolveAssetResourceUrl } from "@/assets/generatedAssetResourceResolver";
 import {
@@ -101,6 +103,7 @@ function registerColorKeyedCharsetFromRaw(
   targetTextureKey: string,
   cellW: number,
   cellH: number,
+  sheetGrid?: CharsetSheetGrid,
 ): void {
   if (phaserScene.textures.exists(targetTextureKey)) {
     if (phaserScene.textures.exists(rawKey)) phaserScene.textures.remove(rawKey);
@@ -125,10 +128,11 @@ function registerColorKeyedCharsetFromRaw(
   if (!tex) return;
   tex.setFilter(Phaser.Textures.FilterMode.NEAREST);
   for (let frameIndex = 0; frameIndex < CHARSET_FRAME_COUNT; frameIndex += 1) {
-    const col = frameIndex % CHARSET_SHEET_COLUMNS;
-    const row = Math.floor(frameIndex / CHARSET_SHEET_COLUMNS);
-    if ((col + 1) * cellW <= w && (row + 1) * cellH <= h) {
-      tex.add(frameIndex, 0, col * cellW, row * cellH, cellW, cellH);
+    const coords = sheetGrid
+      ? resolveCharsetSheetCoords(decodeCharsetFrameIndex(frameIndex), sheetGrid)
+      : { column: frameIndex % CHARSET_SHEET_COLUMNS, row: Math.floor(frameIndex / CHARSET_SHEET_COLUMNS) };
+    if ((coords.column + 1) * cellW <= w && (coords.row + 1) * cellH <= h) {
+      tex.add(frameIndex, 0, coords.column * cellW, coords.row * cellH, cellW, cellH);
     }
   }
   phaserScene.textures.remove(rawKey);
@@ -147,7 +151,7 @@ export async function ensureOrdinaryBattleTexturesLoaded(
   const phaserScene = scene as unknown as Phaser.Scene;
   if (!phaserScene.textures || !phaserScene.load) return;
 
-  const pendingCharsets: { rawKey: string; textureKey: string; url: string; cellW: number; cellH: number }[] = [];
+  const pendingCharsets: { rawKey: string; textureKey: string; url: string; cellW: number; cellH: number; sheetGrid?: CharsetSheetGrid }[] = [];
   const pendingDerivedSources: { srcKey: string; url: string }[] = [];
   const requestedCharsetIds = new Set<string>(charsetResourceIds.filter(Boolean));
 
@@ -192,6 +196,7 @@ export async function ensureOrdinaryBattleTexturesLoaded(
           url,
           cellW: giant.cellWidth ?? GIANT_BOSS_CELL_WIDTH,
           cellH: giant.cellHeight ?? GIANT_BOSS_CELL_HEIGHT,
+          ...(giant.sheetGrid ? { sheetGrid: giant.sheetGrid } : {}),
         });
       }
       continue;
@@ -234,7 +239,7 @@ export async function ensureOrdinaryBattleTexturesLoaded(
   }
 
   for (const item of pendingCharsets) {
-    registerColorKeyedCharsetFromRaw(phaserScene, item.rawKey, item.textureKey, item.cellW, item.cellH);
+    registerColorKeyedCharsetFromRaw(phaserScene, item.rawKey, item.textureKey, item.cellW, item.cellH, item.sheetGrid);
   }
 }
 

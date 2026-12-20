@@ -1,0 +1,3987 @@
+{
+  "pillar": "modern",
+  "label": "현대 차량·철도·항공·선박",
+  "entries": [
+    {
+      "id": "oprn-multitile-04-armored-train-6x3",
+      "textureKey": "tex_oprn_multitile_04_armored_train_6x3",
+      "fileName": "$ImperialLocomotive_6x3.png",
+      "path": "assets/generated/boss-charsets/$ImperialLocomotive_6x3.png",
+      "label": "제국 철갑 증기기관차",
+      "desc": "6×3 4방향(96×48) — 제국 철갑 증기기관차",
+      "genre": "steampunk",
+      "role": "6×3 4방향 멀티타일(96×48)",
+      "cellWidth": 96,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "제국 철갑 증기기관차",
+        "6×3",
+        "4방향",
+        "multitile",
+        "single",
+        "기차",
+        "기관차",
+        "증기기관차",
+        "train"
+      ],
+      "sha256": "a98dc12129128ccf89250bc32304bc1e919158e58a24240ca70bb7f5a4477d04"
+    },
+    {
+      "id": "oprn-multitile-m01-motorcycle-2x2",
+      "textureKey": "tex_oprn_multitile_m01_motorcycle_2x2",
+      "fileName": "$StreetBike_2x2.png",
+      "path": "assets/generated/boss-charsets/$StreetBike_2x2.png",
+      "label": "도심 스포츠 바이크",
+      "desc": "2×2 4방향(32×32) — 도심 스포츠 바이크",
+      "genre": "modern",
+      "role": "2×2 4방향 멀티타일(32×32)",
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 2,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "도심 스포츠 바이크",
+        "2×2",
+        "4방향",
+        "multitile",
+        "single",
+        "오토바이",
+        "바이크",
+        "차량",
+        "motorcycle",
+        "vehicle"
+      ],
+      "sha256": "05fe607970d8c86067049d9fd6f5d167a90bda26abf8da3757751e964e7780a1"
+    },
+    {
+      "id": "oprn-multitile-m02-sedan-3x2",
+      "textureKey": "tex_oprn_multitile_m02_sedan_3x2",
+      "fileName": "$CitySedan_3x2.png",
+      "path": "assets/generated/boss-charsets/$CitySedan_3x2.png",
+      "label": "도심 컴팩트 세단",
+      "desc": "3×2 4방향(48×32) — 도심 컴팩트 세단",
+      "genre": "modern",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "도심 컴팩트 세단",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "자동차",
+        "세단",
+        "승용차",
+        "car",
+        "sedan",
+        "vehicle"
+      ],
+      "sha256": "168a24af6361002a21b772a1954425a339216300268e23133589c169b057b3c5"
+    },
+    {
+      "id": "oprn-multitile-m03-taxi-3x2",
+      "textureKey": "tex_oprn_multitile_m03_taxi_3x2",
+      "fileName": "$SeoulTaxi_3x2.png",
+      "path": "assets/generated/boss-charsets/$SeoulTaxi_3x2.png",
+      "label": "도심 오렌지 택시",
+      "desc": "3×2 4방향(48×32) — 도심 오렌지 택시",
+      "genre": "modern",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "도심 오렌지 택시",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "택시",
+        "자동차",
+        "차량",
+        "taxi",
+        "vehicle"
+      ],
+      "sha256": "af99b7b7f81fc9c3a74fdc0095c6efc67c413060b2a05c5e175ce76b7209d7e8"
+    },
+    {
+      "id": "oprn-multitile-m04-police-3x2",
+      "textureKey": "tex_oprn_multitile_m04_police_3x2",
+      "fileName": "$PatrolCruiser_3x2.png",
+      "path": "assets/generated/boss-charsets/$PatrolCruiser_3x2.png",
+      "label": "경찰 순찰차",
+      "desc": "3×2 4방향(48×32) — 경찰 순찰차",
+      "genre": "modern",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "경찰 순찰차",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "경찰차",
+        "순찰차",
+        "차량",
+        "police",
+        "vehicle"
+      ],
+      "sha256": "1317446adabd20a513e524d130c14cf95fe7095b828d1b51a8470a06e18e223a"
+    },
+    {
+      "id": "oprn-multitile-m05-ambulance-4x2",
+      "textureKey": "tex_oprn_multitile_m05_ambulance_4x2",
+      "fileName": "$RescueAmbulance_4x2.png",
+      "path": "assets/generated/boss-charsets/$RescueAmbulance_4x2.png",
+      "label": "긴급 구급차",
+      "desc": "4×2 4방향(64×32) — 긴급 구급차",
+      "genre": "modern",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "긴급 구급차",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "구급차",
+        "앰뷸런스",
+        "차량",
+        "ambulance",
+        "vehicle"
+      ],
+      "sha256": "c106cb1d1767c14000efe0534cedbe685b9f43ab78e752b47ef87bc99438b27a"
+    },
+    {
+      "id": "oprn-multitile-m06-suv-4x2",
+      "textureKey": "tex_oprn_multitile_m06_suv_4x2",
+      "fileName": "$OffroadSUV_4x2.png",
+      "path": "assets/generated/boss-charsets/$OffroadSUV_4x2.png",
+      "label": "오프로드 전술 SUV",
+      "desc": "4×2 4방향(64×32) — 오프로드 전술 SUV",
+      "genre": "modern",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "오프로드 전술 SUV",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "SUV",
+        "지프",
+        "오프로드",
+        "suv",
+        "vehicle"
+      ],
+      "sha256": "a64584382f557307bdf81f0a623d646737a0af3d516dacf8c1093286cace6016"
+    },
+    {
+      "id": "oprn-multitile-m07-delivery-truck-4x3",
+      "textureKey": "tex_oprn_multitile_m07_delivery_truck_4x3",
+      "fileName": "$CargoBoxTruck_4x3.png",
+      "path": "assets/generated/boss-charsets/$CargoBoxTruck_4x3.png",
+      "label": "도심 택배 화물트럭",
+      "desc": "4×3 4방향(64×48) — 도심 택배 화물트럭",
+      "genre": "modern",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "도심 택배 화물트럭",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "트럭",
+        "화물차",
+        "택배차",
+        "truck",
+        "vehicle"
+      ],
+      "sha256": "7e45d10bc453083e458c1b51e8000a9f2d81b830e3ea8d87e8e9f10c8ae51a2f"
+    },
+    {
+      "id": "oprn-multitile-m08-city-bus-6x3",
+      "textureKey": "tex_oprn_multitile_m08_city_bus_6x3",
+      "fileName": "$MetroCityBus_6x3.png",
+      "path": "assets/generated/boss-charsets/$MetroCityBus_6x3.png",
+      "label": "도심 간선 시내버스",
+      "desc": "6×3 4방향(96×48) — 도심 간선 시내버스",
+      "genre": "modern",
+      "role": "6×3 4방향 멀티타일(96×48)",
+      "cellWidth": 96,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "도심 간선 시내버스",
+        "6×3",
+        "4방향",
+        "multitile",
+        "single",
+        "버스",
+        "시내버스",
+        "대중교통",
+        "bus",
+        "vehicle"
+      ],
+      "sha256": "9c49b5f0d91f61db0ac27186d0576f4a9a122ba15a87357e4cc275389fcac724"
+    },
+    {
+      "id": "oprn-multitile-m09-fire-engine-6x3",
+      "textureKey": "tex_oprn_multitile_m09_fire_engine_6x3",
+      "fileName": "$LadderFireTruck_6x3.png",
+      "path": "assets/generated/boss-charsets/$LadderFireTruck_6x3.png",
+      "label": "고속 사다리 소방차",
+      "desc": "6×3 4방향(96×48) — 고속 사다리 소방차",
+      "genre": "modern",
+      "role": "6×3 4방향 멀티타일(96×48)",
+      "cellWidth": 96,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "고속 사다리 소방차",
+        "6×3",
+        "4방향",
+        "multitile",
+        "single",
+        "소방차",
+        "긴급차량",
+        "firetruck",
+        "vehicle"
+      ],
+      "sha256": "e314a782c220408f39b4bd1899328317827dd0576b04ab8c6cbbb634c1a51233"
+    },
+    {
+      "id": "oprn-multitile-m10-dump-truck-5x3",
+      "textureKey": "tex_oprn_multitile_m10_dump_truck_5x3",
+      "fileName": "$QuarryDumpTruck_5x3.png",
+      "path": "assets/generated/boss-charsets/$QuarryDumpTruck_5x3.png",
+      "label": "공사장 대형 덤프트럭",
+      "desc": "5×3 4방향(80×48) — 공사장 대형 덤프트럭",
+      "genre": "modern",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "공사장 대형 덤프트럭",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "덤프트럭",
+        "중장비",
+        "건설",
+        "dumptruck",
+        "vehicle"
+      ],
+      "sha256": "a09af85cfefb0d07460bc40c170cded350c22255e66c23bc83bee3bf1e821fa8"
+    },
+    {
+      "id": "oprn-multitile-m11-excavator-4x3",
+      "textureKey": "tex_oprn_multitile_m11_excavator_4x3",
+      "fileName": "$TrackedExcavator_4x3.png",
+      "path": "assets/generated/boss-charsets/$TrackedExcavator_4x3.png",
+      "label": "무한궤도 굴착기",
+      "desc": "4×3 4방향(64×48) — 무한궤도 굴착기",
+      "genre": "modern",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "무한궤도 굴착기",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "굴착기",
+        "포크레인",
+        "중장비",
+        "excavator",
+        "vehicle"
+      ],
+      "sha256": "6ec210c1850c39daadc61d2a897231d3bb37e9b021476a5be31109e55cd77b66"
+    },
+    {
+      "id": "oprn-multitile-m12-apc-5x3",
+      "textureKey": "tex_oprn_multitile_m12_apc_5x3",
+      "fileName": "$TacticalAPC_5x3.png",
+      "path": "assets/generated/boss-charsets/$TacticalAPC_5x3.png",
+      "label": "8륜 장갑차",
+      "desc": "5×3 4방향(80×48) — 8륜 장갑차",
+      "genre": "modern",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "8륜 장갑차",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "장갑차",
+        "군용",
+        "전술차량",
+        "apc",
+        "military"
+      ],
+      "sha256": "845521360d86bd25a8b4f1e797f07a1e5bae0cccc6c3479842bdb817c130cbe1"
+    },
+    {
+      "id": "oprn-multitile-m13-main-tank-5x3",
+      "textureKey": "tex_oprn_multitile_m13_main_tank_5x3",
+      "fileName": "$MainBattleTank_5x3.png",
+      "path": "assets/generated/boss-charsets/$MainBattleTank_5x3.png",
+      "label": "주력 전차 탱크",
+      "desc": "5×3 4방향(80×48) — 주력 전차 탱크",
+      "genre": "modern",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "주력 전차 탱크",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "탱크",
+        "전차",
+        "군용",
+        "tank",
+        "military"
+      ],
+      "sha256": "b95c4156379b8231cf817523e105eca2a94fb125a499d2b09b00fd165dab59c2"
+    },
+    {
+      "id": "oprn-multitile-m14-bullet-train-8x3",
+      "textureKey": "tex_oprn_multitile_m14_bullet_train_8x3",
+      "fileName": "$HighSpeedTrain_8x3.png",
+      "path": "assets/generated/boss-charsets/$HighSpeedTrain_8x3.png",
+      "label": "고속철도 KTX 선두차",
+      "desc": "8×3 4방향(128×48) — 고속철도 KTX 선두차",
+      "genre": "modern",
+      "role": "8×3 4방향 멀티타일(128×48)",
+      "cellWidth": 128,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 8,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "고속철도 KTX 선두차",
+        "8×3",
+        "4방향",
+        "multitile",
+        "single",
+        "고속열차",
+        "KTX",
+        "기차",
+        "열차",
+        "train",
+        "modern"
+      ],
+      "sha256": "24125896d08e7b8107a7ee4827e910d76001dbcb55adaf22f3ba74cb899e0736"
+    },
+    {
+      "id": "oprn-multitile-m15-subway-car-7x3",
+      "textureKey": "tex_oprn_multitile_m15_subway_car_7x3",
+      "fileName": "$MetroSubwayCar_7x3.png",
+      "path": "assets/generated/boss-charsets/$MetroSubwayCar_7x3.png",
+      "label": "도시철도 전동차",
+      "desc": "7×3 4방향(112×48) — 도시철도 전동차",
+      "genre": "modern",
+      "role": "7×3 4방향 멀티타일(112×48)",
+      "cellWidth": 112,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "도시철도 전동차",
+        "7×3",
+        "4방향",
+        "multitile",
+        "single",
+        "지하철",
+        "전동차",
+        "열차",
+        "subway",
+        "train"
+      ],
+      "sha256": "ad0849a4afe5de30af30b66fc654f6c24de06dd8f07e8c23ccb16c32114d9f0a"
+    },
+    {
+      "id": "oprn-multitile-m16-rescue-heli-6x4",
+      "textureKey": "tex_oprn_multitile_m16_rescue_heli_6x4",
+      "fileName": "$RescueHelicopter_6x4.png",
+      "path": "assets/generated/boss-charsets/$RescueHelicopter_6x4.png",
+      "label": "해상 구조 헬리콥터",
+      "desc": "6×4 4방향(96×64) — 해상 구조 헬리콥터",
+      "genre": "modern",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "해상 구조 헬리콥터",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "헬기",
+        "헬리콥터",
+        "구조",
+        "helicopter",
+        "aircraft"
+      ],
+      "sha256": "634f410c10045840fc2e500cd9c4a400635299cb62cf49d279b6a1373e01b21b"
+    },
+    {
+      "id": "oprn-multitile-m17-attack-heli-7x4",
+      "textureKey": "tex_oprn_multitile_m17_attack_heli_7x4",
+      "fileName": "$GunshipHelicopter_7x4.png",
+      "path": "assets/generated/boss-charsets/$GunshipHelicopter_7x4.png",
+      "label": "전술 공격 헬기",
+      "desc": "7×4 4방향(112×64) — 전술 공격 헬기",
+      "genre": "modern",
+      "role": "7×4 4방향 멀티타일(112×64)",
+      "cellWidth": 112,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "전술 공격 헬기",
+        "7×4",
+        "4방향",
+        "multitile",
+        "single",
+        "공격헬기",
+        "헬기",
+        "군용",
+        "gunship",
+        "helicopter"
+      ],
+      "sha256": "f5b8e147b3862cd47dc000f1df405216d57b24f34e94d10e930c57a8952bee7f"
+    },
+    {
+      "id": "oprn-multitile-m18-fighter-jet-6x5",
+      "textureKey": "tex_oprn_multitile_m18_fighter_jet_6x5",
+      "fileName": "$StealthFighterJet_6x5.png",
+      "path": "assets/generated/boss-charsets/$StealthFighterJet_6x5.png",
+      "label": "스텔스 전투기",
+      "desc": "6×5 4방향(96×80) — 스텔스 전투기",
+      "genre": "modern",
+      "role": "6×5 4방향 멀티타일(96×80)",
+      "cellWidth": 96,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "스텔스 전투기",
+        "6×5",
+        "4방향",
+        "multitile",
+        "single",
+        "전투기",
+        "제트기",
+        "항공기",
+        "jet",
+        "fighter"
+      ],
+      "sha256": "dbae2f39b9d21ad0ba5a72df0743cb9139f27a2441689735720e8b28399b9b1a"
+    },
+    {
+      "id": "oprn-multitile-m19-harbor-ferry-8x4",
+      "textureKey": "tex_oprn_multitile_m19_harbor_ferry_8x4",
+      "fileName": "$HarborPassengerFerry_8x4.png",
+      "path": "assets/generated/boss-charsets/$HarborPassengerFerry_8x4.png",
+      "label": "연안 여객 페리선",
+      "desc": "8×4 4방향(128×64) — 연안 여객 페리선",
+      "genre": "modern",
+      "role": "8×4 4방향 멀티타일(128×64)",
+      "cellWidth": 128,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 8,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "연안 여객 페리선",
+        "8×4",
+        "4방향",
+        "multitile",
+        "single",
+        "여객선",
+        "페리",
+        "배",
+        "선박",
+        "ferry",
+        "ship"
+      ],
+      "sha256": "5cf96d9ffc6b5d981b382c69d37bdd234e12d6c7ceb0a793d94b1974c4bb6737"
+    },
+    {
+      "id": "oprn-multitile-p2-m20-scooter-2x2",
+      "textureKey": "tex_oprn_multitile_m20_scooter_2x2",
+      "fileName": "$DeliveryScooter_2x2.png",
+      "path": "assets/generated/boss-charsets/$DeliveryScooter_2x2.png",
+      "label": "도심 배달 스쿠터",
+      "desc": "2×2 4방향(32×32) — 도심 배달 스쿠터",
+      "genre": "modern",
+      "role": "2×2 4방향 멀티타일(32×32)",
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 2,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "도심 배달 스쿠터",
+        "2×2",
+        "4방향",
+        "multitile",
+        "single",
+        "스쿠터",
+        "오토바이",
+        "배달",
+        "scooter"
+      ],
+      "sha256": "e1d3c29d7eea9dcb8387c6fbf42171fb015ff901c0e8724fd611da2434766737"
+    },
+    {
+      "id": "oprn-multitile-p2-m21-hatchback-3x2",
+      "textureKey": "tex_oprn_multitile_m21_hatchback_3x2",
+      "fileName": "$CompactHatchback_3x2.png",
+      "path": "assets/generated/boss-charsets/$CompactHatchback_3x2.png",
+      "label": "도심 소형 해치백",
+      "desc": "3×2 4방향(48×32) — 도심 소형 해치백",
+      "genre": "modern",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "도심 소형 해치백",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "해치백",
+        "자동차",
+        "차량",
+        "car"
+      ],
+      "sha256": "3204352ec914c653caec4b79f2a3f703f54ef5bb58873767a16f6cc3bac66f35"
+    },
+    {
+      "id": "oprn-multitile-p2-m22-sports-car-4x2",
+      "textureKey": "tex_oprn_multitile_m22_sports_car_4x2",
+      "fileName": "$RedSportsCoupe_4x2.png",
+      "path": "assets/generated/boss-charsets/$RedSportsCoupe_4x2.png",
+      "label": "레드 스포츠 쿠페",
+      "desc": "4×2 4방향(64×32) — 레드 스포츠 쿠페",
+      "genre": "modern",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "레드 스포츠 쿠페",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "스포츠카",
+        "슈퍼카",
+        "자동차",
+        "sportscar"
+      ],
+      "sha256": "48d496187cb9b33ac9e8456db3ca61cc37301aed04c4fc98b1783627133e228a"
+    },
+    {
+      "id": "oprn-multitile-p2-m23-convertible-4x2",
+      "textureKey": "tex_oprn_multitile_m23_convertible_4x2",
+      "fileName": "$ClassicConvertible_4x2.png",
+      "path": "assets/generated/boss-charsets/$ClassicConvertible_4x2.png",
+      "label": "클래식 오픈카 로드스터",
+      "desc": "4×2 4방향(64×32) — 클래식 오픈카 로드스터",
+      "genre": "modern",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "클래식 오픈카 로드스터",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "오픈카",
+        "클래식카",
+        "자동차",
+        "convertible"
+      ],
+      "sha256": "f3f6e9eecea52be92d10ca34ee9194c68c1335ac4817c28498a98cb29e19f8b9"
+    },
+    {
+      "id": "oprn-multitile-p2-m24-vintage-sedan-4x2",
+      "textureKey": "tex_oprn_multitile_m24_vintage_sedan_4x2",
+      "fileName": "$RetroClassicSedan_4x2.png",
+      "path": "assets/generated/boss-charsets/$RetroClassicSedan_4x2.png",
+      "label": "빈티지 클래식 세단",
+      "desc": "4×2 4방향(64×32) — 빈티지 클래식 세단",
+      "genre": "modern",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "빈티지 클래식 세단",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "클래식카",
+        "올드카",
+        "자동차",
+        "vintage"
+      ],
+      "sha256": "59f3faed334e28e3f5bb9619b914d68b04dd3b44bc24a049c7ba02f2c88894d2"
+    },
+    {
+      "id": "oprn-multitile-p2-m25-limousine-6x2",
+      "textureKey": "tex_oprn_multitile_m25_limousine_6x2",
+      "fileName": "$StretchLimousine_6x2.png",
+      "path": "assets/generated/boss-charsets/$StretchLimousine_6x2.png",
+      "label": "VIP 블랙 리무진",
+      "desc": "6×2 4방향(96×32) — VIP 블랙 리무진",
+      "genre": "modern",
+      "role": "6×2 4방향 멀티타일(96×32)",
+      "cellWidth": 96,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "VIP 블랙 리무진",
+        "6×2",
+        "4방향",
+        "multitile",
+        "single",
+        "리무진",
+        "자동차",
+        "VIP",
+        "limousine"
+      ],
+      "sha256": "7ed453fe837f5064695c2d23b7e8e2ed0ca6b6415a00d1e9a412a8e35d23799b"
+    },
+    {
+      "id": "oprn-multitile-p2-m26-minivan-4x2",
+      "textureKey": "tex_oprn_multitile_m26_minivan_4x2",
+      "fileName": "$FamilyMinivan_4x2.png",
+      "path": "assets/generated/boss-charsets/$FamilyMinivan_4x2.png",
+      "label": "패밀리 미니밴",
+      "desc": "4×2 4방향(64×32) — 패밀리 미니밴",
+      "genre": "modern",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "패밀리 미니밴",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "미니밴",
+        "승합차",
+        "자동차",
+        "minivan"
+      ],
+      "sha256": "ce2354b01fc7c982ddccf8d33ffa89c0a710f92953b39d734133b7b0d63cc77c"
+    },
+    {
+      "id": "oprn-multitile-p2-m27-pickup-truck-4x2",
+      "textureKey": "tex_oprn_multitile_m27_pickup_truck_4x2",
+      "fileName": "$UtilityPickup_4x2.png",
+      "path": "assets/generated/boss-charsets/$UtilityPickup_4x2.png",
+      "label": "픽업 트럭",
+      "desc": "4×2 4방향(64×32) — 픽업 트럭",
+      "genre": "modern",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "픽업 트럭",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "픽업트럭",
+        "트럭",
+        "자동차",
+        "pickup"
+      ],
+      "sha256": "7cd12510c99e2cbd4a49bb49c2a21878f6255af135f2f225e76a58cf7993be90"
+    },
+    {
+      "id": "oprn-multitile-p2-m28-jeep-4x2",
+      "textureKey": "tex_oprn_multitile_m28_jeep_4x2",
+      "fileName": "$Classic4x4Jeep_4x2.png",
+      "path": "assets/generated/boss-charsets/$Classic4x4Jeep_4x2.png",
+      "label": "클래식 4x4 지프",
+      "desc": "4×2 4방향(64×32) — 클래식 4x4 지프",
+      "genre": "modern",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "클래식 4x4 지프",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "지프",
+        "오프로드",
+        "차량",
+        "jeep"
+      ],
+      "sha256": "1fcb8f93a7f2a8cf5cd9e358d36bcafe6f60dce3d489bbacda468c2174ddd27f"
+    },
+    {
+      "id": "oprn-multitile-p2-m29-camper-van-4x3",
+      "textureKey": "tex_oprn_multitile_m29_camper_van_4x3",
+      "fileName": "$RetroCamperVan_4x3.png",
+      "path": "assets/generated/boss-charsets/$RetroCamperVan_4x3.png",
+      "label": "레트로 캠핑카 밴",
+      "desc": "4×3 4방향(64×48) — 레트로 캠핑카 밴",
+      "genre": "modern",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "레트로 캠핑카 밴",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "캠핑카",
+        "밴",
+        "차량",
+        "camper"
+      ],
+      "sha256": "1a2fb5d7b886b206c176fdf0f90451b35415228b01bff66ca622b88039694b06"
+    },
+    {
+      "id": "oprn-multitile-p2-m30-rv-motorhome-6x3",
+      "textureKey": "tex_oprn_multitile_m30_rv_motorhome_6x3",
+      "fileName": "$TouringMotorhome_6x3.png",
+      "path": "assets/generated/boss-charsets/$TouringMotorhome_6x3.png",
+      "label": "대형 여행용 캠핑카 RV",
+      "desc": "6×3 4방향(96×48) — 대형 여행용 캠핑카 RV",
+      "genre": "modern",
+      "role": "6×3 4방향 멀티타일(96×48)",
+      "cellWidth": 96,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "대형 여행용 캠핑카 RV",
+        "6×3",
+        "4방향",
+        "multitile",
+        "single",
+        "캠핑카",
+        "RV",
+        "차량",
+        "rv"
+      ],
+      "sha256": "9d40187109a39e6dbbc676973f3c24031e7d42f748ffe46248bf5e7540dc5690"
+    },
+    {
+      "id": "oprn-multitile-p2-m31-keivan-3x2",
+      "textureKey": "tex_oprn_multitile_m31_keivan_3x2",
+      "fileName": "$MicroKeiVan_3x2.png",
+      "path": "assets/generated/boss-charsets/$MicroKeiVan_3x2.png",
+      "label": "경형 마이크로 밴",
+      "desc": "3×2 4방향(48×32) — 경형 마이크로 밴",
+      "genre": "modern",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "경형 마이크로 밴",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "경차",
+        "미니밴",
+        "차량",
+        "keivan"
+      ],
+      "sha256": "7ac760f360c0aae373e139dfcdbe7b9463f028a482fab733ac4ae7a69e300896"
+    },
+    {
+      "id": "oprn-multitile-p2-m32-golf-cart-2x2",
+      "textureKey": "tex_oprn_multitile_m32_golf_cart_2x2",
+      "fileName": "$ResortGolfCart_2x2.png",
+      "path": "assets/generated/boss-charsets/$ResortGolfCart_2x2.png",
+      "label": "리조트 골프 카트",
+      "desc": "2×2 4방향(32×32) — 리조트 골프 카트",
+      "genre": "modern",
+      "role": "2×2 4방향 멀티타일(32×32)",
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 2,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "리조트 골프 카트",
+        "2×2",
+        "4방향",
+        "multitile",
+        "single",
+        "골프카트",
+        "카트",
+        "차량",
+        "golfcart"
+      ],
+      "sha256": "376c36ce8f863d24e74840f5fd1258902ed2c5a15bf107bec566cf17e171c972"
+    },
+    {
+      "id": "oprn-multitile-p2-m33-race-f1-4x2",
+      "textureKey": "tex_oprn_multitile_m33_race_f1_4x2",
+      "fileName": "$FormulaRaceCar_4x2.png",
+      "path": "assets/generated/boss-charsets/$FormulaRaceCar_4x2.png",
+      "label": "포뮬러 레이싱카",
+      "desc": "4×2 4방향(64×32) — 포뮬러 레이싱카",
+      "genre": "modern",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "포뮬러 레이싱카",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "레이싱카",
+        "F1",
+        "자동차",
+        "racecar"
+      ],
+      "sha256": "6ac85eff05760cc3ca71c705c5111d0a165c56c234ee3fdd518e10075cb4120d"
+    },
+    {
+      "id": "oprn-multitile-p2-m34-drift-coupe-4x2",
+      "textureKey": "tex_oprn_multitile_m34_drift_coupe_4x2",
+      "fileName": "$StreetDriftCoupe_4x2.png",
+      "path": "assets/generated/boss-charsets/$StreetDriftCoupe_4x2.png",
+      "label": "스트리트 튜닝 쿠페",
+      "desc": "4×2 4방향(64×32) — 스트리트 튜닝 쿠페",
+      "genre": "modern",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "스트리트 튜닝 쿠페",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "튜닝카",
+        "스포츠카",
+        "자동차",
+        "coupe"
+      ],
+      "sha256": "74e5df360edf2243f8cc84d5be9ffd7b0762c6518f8125aa688b64c5e06bb330"
+    },
+    {
+      "id": "oprn-multitile-p2-m35-police-bike-2x2",
+      "textureKey": "tex_oprn_multitile_m35_police_bike_2x2",
+      "fileName": "$PoliceEscortBike_2x2.png",
+      "path": "assets/generated/boss-charsets/$PoliceEscortBike_2x2.png",
+      "label": "경찰 백차 사이드카",
+      "desc": "2×2 4방향(32×32) — 경찰 백차 사이드카",
+      "genre": "modern",
+      "role": "2×2 4방향 멀티타일(32×32)",
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 2,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "경찰 백차 사이드카",
+        "2×2",
+        "4방향",
+        "multitile",
+        "single",
+        "경찰오토바이",
+        "백차",
+        "차량",
+        "police"
+      ],
+      "sha256": "5fa9b6154f5dcb7dc4e355ae7e052a7c0b61a80678395022ac0a900e889da1ae"
+    },
+    {
+      "id": "oprn-multitile-p2-m36-electric-ev-3x2",
+      "textureKey": "tex_oprn_multitile_m36_electric_ev_3x2",
+      "fileName": "$ModernCompactEV_3x2.png",
+      "path": "assets/generated/boss-charsets/$ModernCompactEV_3x2.png",
+      "label": "미래형 도심 전기차",
+      "desc": "3×2 4방향(48×32) — 미래형 도심 전기차",
+      "genre": "modern",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "미래형 도심 전기차",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "전기차",
+        "자동차",
+        "EV",
+        "ev"
+      ],
+      "sha256": "18d403ab82bf11a1f8aad43826dd19db350bc22af5a6091968faa933a4b3fe12"
+    },
+    {
+      "id": "oprn-multitile-p2-m37-armored-van-4x3",
+      "textureKey": "tex_oprn_multitile_m37_armored_van_4x3",
+      "fileName": "$BankArmoredVan_4x3.png",
+      "path": "assets/generated/boss-charsets/$BankArmoredVan_4x3.png",
+      "label": "현금수송 장갑밴",
+      "desc": "4×3 4방향(64×48) — 현금수송 장갑밴",
+      "genre": "modern",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "현금수송 장갑밴",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "현금수송차",
+        "장갑밴",
+        "차량",
+        "armored"
+      ],
+      "sha256": "8925d3cac9e8ac057a6d9f3d33d4e065947b6f06ed614f3e058c0acb45991158"
+    },
+    {
+      "id": "oprn-multitile-p2-m38-food-truck-5x3",
+      "textureKey": "tex_oprn_multitile_m38_food_truck_5x3",
+      "fileName": "$TacoFoodTruck_5x3.png",
+      "path": "assets/generated/boss-charsets/$TacoFoodTruck_5x3.png",
+      "label": "스트리트 푸드트럭",
+      "desc": "5×3 4방향(80×48) — 스트리트 푸드트럭",
+      "genre": "modern",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "스트리트 푸드트럭",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "푸드트럭",
+        "트럭",
+        "상점",
+        "foodtruck"
+      ],
+      "sha256": "b8652265a70c6b1313fc61d85ddf530c3c63d07e856d6fb5ebbf39a782f1e4f2"
+    },
+    {
+      "id": "oprn-multitile-p2-m39-ice-cream-van-4x3",
+      "textureKey": "tex_oprn_multitile_m39_ice_cream_van_4x3",
+      "fileName": "$IceCreamTruck_4x3.png",
+      "path": "assets/generated/boss-charsets/$IceCreamTruck_4x3.png",
+      "label": "아이스크림 트럭",
+      "desc": "4×3 4방향(64×48) — 아이스크림 트럭",
+      "genre": "modern",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "아이스크림 트럭",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "아이스크림트럭",
+        "트럭",
+        "차량",
+        "icecream"
+      ],
+      "sha256": "51fb4ade50a581573c0961205acfb784a7ff494d4ecc290f1461d45de825b506"
+    },
+    {
+      "id": "oprn-multitile-p2-m40-postal-van-4x2",
+      "textureKey": "tex_oprn_multitile_m40_postal_van_4x2",
+      "fileName": "$PostalMailVan_4x2.png",
+      "path": "assets/generated/boss-charsets/$PostalMailVan_4x2.png",
+      "label": "우체국 집배 밴",
+      "desc": "4×2 4방향(64×32) — 우체국 집배 밴",
+      "genre": "modern",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "우체국 집배 밴",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "우체국",
+        "택배밴",
+        "차량",
+        "postal"
+      ],
+      "sha256": "d336722e942ba870dfda2277b45dce5ef25b9d0bccca8b4cdb04ac9972abb645"
+    },
+    {
+      "id": "oprn-multitile-p2-m41-tow-truck-5x3",
+      "textureKey": "tex_oprn_multitile_m41_tow_truck_5x3",
+      "fileName": "$FlatbedTowTruck_5x3.png",
+      "path": "assets/generated/boss-charsets/$FlatbedTowTruck_5x3.png",
+      "label": "견인 레커 트럭",
+      "desc": "5×3 4방향(80×48) — 견인 레커 트럭",
+      "genre": "modern",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "견인 레커 트럭",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "견인차",
+        "레커차",
+        "트럭",
+        "towtruck"
+      ],
+      "sha256": "e2a083eb616645f272834b339285eb7a4e7d534a75c9414034a73ec360fbc841"
+    },
+    {
+      "id": "oprn-multitile-p2-m42-garbage-truck-5x3",
+      "textureKey": "tex_oprn_multitile_m42_garbage_truck_5x3",
+      "fileName": "$CompactorGarbageTruck_5x3.png",
+      "path": "assets/generated/boss-charsets/$CompactorGarbageTruck_5x3.png",
+      "label": "환경미화 청소차",
+      "desc": "5×3 4방향(80×48) — 환경미화 청소차",
+      "genre": "modern",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "환경미화 청소차",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "청소차",
+        "쓰레기차",
+        "트럭",
+        "garbage"
+      ],
+      "sha256": "236bd696ce9bbd68b51fa4a84e2ec931dc413d51d94bf46ff6e6881ec9ebd790"
+    },
+    {
+      "id": "oprn-multitile-p2-m43-fuel-tanker-6x3",
+      "textureKey": "tex_oprn_multitile_m43_fuel_tanker_6x3",
+      "fileName": "$FuelTankerTruck_6x3.png",
+      "path": "assets/generated/boss-charsets/$FuelTankerTruck_6x3.png",
+      "label": "대형 유조차 탱크로리",
+      "desc": "6×3 4방향(96×48) — 대형 유조차 탱크로리",
+      "genre": "modern",
+      "role": "6×3 4방향 멀티타일(96×48)",
+      "cellWidth": 96,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "대형 유조차 탱크로리",
+        "6×3",
+        "4방향",
+        "multitile",
+        "single",
+        "유조차",
+        "탱크로리",
+        "트럭",
+        "tanker"
+      ],
+      "sha256": "2581c25a2b7e3ace3716c3f9197e4a67d149d79a6231e16fd8f370a093196c4f"
+    },
+    {
+      "id": "oprn-multitile-p2-m44-semi-trailer-8x3",
+      "textureKey": "tex_oprn_multitile_m44_semi_trailer_8x3",
+      "fileName": "$CargoSemiTrailer_8x3.png",
+      "path": "assets/generated/boss-charsets/$CargoSemiTrailer_8x3.png",
+      "label": "대형 컨테이너 트레일러",
+      "desc": "8×3 4방향(128×48) — 대형 컨테이너 트레일러",
+      "genre": "modern",
+      "role": "8×3 4방향 멀티타일(128×48)",
+      "cellWidth": 128,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 8,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "대형 컨테이너 트레일러",
+        "8×3",
+        "4방향",
+        "multitile",
+        "single",
+        "트레일러",
+        "컨테이너트럭",
+        "트럭",
+        "semi"
+      ],
+      "sha256": "4ea5895b8e89750c06c3033f4d547b69cffb2fc04986b83310cfb253f69ad367"
+    },
+    {
+      "id": "oprn-multitile-p2-m45-logging-truck-7x3",
+      "textureKey": "tex_oprn_multitile_m45_logging_truck_7x3",
+      "fileName": "$TimberLogTruck_7x3.png",
+      "path": "assets/generated/boss-charsets/$TimberLogTruck_7x3.png",
+      "label": "원목 운반 대형트럭",
+      "desc": "7×3 4방향(112×48) — 원목 운반 대형트럭",
+      "genre": "modern",
+      "role": "7×3 4방향 멀티타일(112×48)",
+      "cellWidth": 112,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "원목 운반 대형트럭",
+        "7×3",
+        "4방향",
+        "multitile",
+        "single",
+        "원목트럭",
+        "트럭",
+        "차량",
+        "truck"
+      ],
+      "sha256": "c54715d08bdcfd7ffbcbf76c2e6d255ebc4d007814d3f1bf47bd26bef82a79a0"
+    },
+    {
+      "id": "oprn-multitile-p2-m46-school-bus-6x3",
+      "textureKey": "tex_oprn_multitile_m46_school_bus_6x3",
+      "fileName": "$YellowSchoolBus_6x3.png",
+      "path": "assets/generated/boss-charsets/$YellowSchoolBus_6x3.png",
+      "label": "노란 스쿨버스",
+      "desc": "6×3 4방향(96×48) — 노란 스쿨버스",
+      "genre": "modern",
+      "role": "6×3 4방향 멀티타일(96×48)",
+      "cellWidth": 96,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "노란 스쿨버스",
+        "6×3",
+        "4방향",
+        "multitile",
+        "single",
+        "스쿨버스",
+        "버스",
+        "학교",
+        "schoolbus"
+      ],
+      "sha256": "2f543bfdda3d6cbc77bf05aec37fec0454e48fe95f021ff5a4c510c7bc6e2125"
+    },
+    {
+      "id": "oprn-multitile-p2-m47-double-bus-6x4",
+      "textureKey": "tex_oprn_multitile_m47_double_bus_6x4",
+      "fileName": "$DoubleDeckerBus_6x4.png",
+      "path": "assets/generated/boss-charsets/$DoubleDeckerBus_6x4.png",
+      "label": "런던 2층 빨간버스",
+      "desc": "6×4 4방향(96×64) — 런던 2층 빨간버스",
+      "genre": "modern",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "런던 2층 빨간버스",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "2층버스",
+        "버스",
+        "런던",
+        "bus"
+      ],
+      "sha256": "7d9e378fe9b0a0dfc26569c3a8b8bcbe4d7494289e43921ad1eb169c4c64db0a"
+    },
+    {
+      "id": "oprn-multitile-p2-m48-tour-coach-7x3",
+      "textureKey": "tex_oprn_multitile_m48_tour_coach_7x3",
+      "fileName": "$HighwayTourCoach_7x3.png",
+      "path": "assets/generated/boss-charsets/$HighwayTourCoach_7x3.png",
+      "label": "고속 관광 리무진버스",
+      "desc": "7×3 4방향(112×48) — 고속 관광 리무진버스",
+      "genre": "modern",
+      "role": "7×3 4방향 멀티타일(112×48)",
+      "cellWidth": 112,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "고속 관광 리무진버스",
+        "7×3",
+        "4방향",
+        "multitile",
+        "single",
+        "고속버스",
+        "관광버스",
+        "버스",
+        "coach"
+      ],
+      "sha256": "dd2bc3ff8605c54628628c996e8fbd1d1cbeecf14b3d13a3bc0da79b1ae26167"
+    },
+    {
+      "id": "oprn-multitile-p2-m49-trolley-bus-6x3",
+      "textureKey": "tex_oprn_multitile_m49_trolley_bus_6x3",
+      "fileName": "$RetroStreetcarBus_6x3.png",
+      "path": "assets/generated/boss-charsets/$RetroStreetcarBus_6x3.png",
+      "label": "복고풍 트롤리 버스",
+      "desc": "6×3 4방향(96×48) — 복고풍 트롤리 버스",
+      "genre": "modern",
+      "role": "6×3 4방향 멀티타일(96×48)",
+      "cellWidth": 96,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "복고풍 트롤리 버스",
+        "6×3",
+        "4방향",
+        "multitile",
+        "single",
+        "트롤리버스",
+        "버스",
+        "복고",
+        "trolley"
+      ],
+      "sha256": "4e3694176c7b8ecba9bd21c879af8969bbd7a8912911d30884d6589e5bc6b031"
+    },
+    {
+      "id": "oprn-multitile-p2-m50-swat-truck-5x3",
+      "textureKey": "tex_oprn_multitile_m50_swat_truck_5x3",
+      "fileName": "$SwatTacticalVan_5x3.png",
+      "path": "assets/generated/boss-charsets/$SwatTacticalVan_5x3.png",
+      "label": "특수기동대 전술트럭",
+      "desc": "5×3 4방향(80×48) — 특수기동대 전술트럭",
+      "genre": "modern",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "특수기동대 전술트럭",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "특수기동대",
+        "경찰",
+        "장갑차",
+        "swat"
+      ],
+      "sha256": "e2fbca21623d3d2d0bf61c2645dc1aa54a7618effac96d92473224b83396fc75"
+    },
+    {
+      "id": "oprn-multitile-p2-m51-water-cannon-6x3",
+      "textureKey": "tex_oprn_multitile_m51_water_cannon_6x3",
+      "fileName": "$AirportFireTender_6x3.png",
+      "path": "assets/generated/boss-charsets/$AirportFireTender_6x3.png",
+      "label": "공항 화학 소방차",
+      "desc": "6×3 4방향(96×48) — 공항 화학 소방차",
+      "genre": "modern",
+      "role": "6×3 4방향 멀티타일(96×48)",
+      "cellWidth": 96,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "공항 화학 소방차",
+        "6×3",
+        "4방향",
+        "multitile",
+        "single",
+        "공항소방차",
+        "소방차",
+        "차량",
+        "firetruck"
+      ],
+      "sha256": "31e1111ea53f4ffb806a890126587d353f72c5c55e7702e86f7ce6070352f173"
+    },
+    {
+      "id": "oprn-multitile-p2-m52-snowplow-5x3",
+      "textureKey": "tex_oprn_multitile_m52_snowplow_5x3",
+      "fileName": "$WinterSnowplow_5x3.png",
+      "path": "assets/generated/boss-charsets/$WinterSnowplow_5x3.png",
+      "label": "제설 트럭",
+      "desc": "5×3 4방향(80×48) — 제설 트럭",
+      "genre": "modern",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "제설 트럭",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "제설차",
+        "트럭",
+        "겨울",
+        "snowplow"
+      ],
+      "sha256": "8862a01b922d8373295ca431b3aee30395b38473c4c3f9bc4ca225153afce3a7"
+    },
+    {
+      "id": "oprn-multitile-p2-m53-street-sweeper-4x2",
+      "textureKey": "tex_oprn_multitile_m53_street_sweeper_4x2",
+      "fileName": "$RoadSweeper_4x2.png",
+      "path": "assets/generated/boss-charsets/$RoadSweeper_4x2.png",
+      "label": "도로 노면 청소차",
+      "desc": "4×2 4방향(64×32) — 도로 노면 청소차",
+      "genre": "modern",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "도로 노면 청소차",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "청소차",
+        "도로",
+        "차량",
+        "sweeper"
+      ],
+      "sha256": "4b2a84d45f7e76dfbeb8341f0401a2c367925804da50045054d67616d093f39d"
+    },
+    {
+      "id": "oprn-multitile-p2-m54-news-van-4x3",
+      "textureKey": "tex_oprn_multitile_m54_news_van_4x3",
+      "fileName": "$BroadcastNewsVan_4x3.png",
+      "path": "assets/generated/boss-charsets/$BroadcastNewsVan_4x3.png",
+      "label": "방송국 위성 중계차",
+      "desc": "4×3 4방향(64×48) — 방송국 위성 중계차",
+      "genre": "modern",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "방송국 위성 중계차",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "중계차",
+        "방송차",
+        "차량",
+        "newsvan"
+      ],
+      "sha256": "e32ca895564327a195f97561c594031883252c5f3db0b094cde73279b0af6566"
+    },
+    {
+      "id": "oprn-multitile-p2-m55-refrigerator-truck-5x3",
+      "textureKey": "tex_oprn_multitile_m55_refrigerator_truck_5x3",
+      "fileName": "$ColdChainTruck_5x3.png",
+      "path": "assets/generated/boss-charsets/$ColdChainTruck_5x3.png",
+      "label": "냉동 탑차",
+      "desc": "5×3 4방향(80×48) — 냉동 탑차",
+      "genre": "modern",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "냉동 탑차",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "냉동차",
+        "화물트럭",
+        "트럭",
+        "truck"
+      ],
+      "sha256": "c1ebb52c9a42fd787cb5801ad4b3e0975b8280ccab9c8c3062af2a1cf8eb54d4"
+    },
+    {
+      "id": "oprn-multitile-p2-m56-car-carrier-8x3",
+      "textureKey": "tex_oprn_multitile_m56_car_carrier_8x3",
+      "fileName": "$AutoCarrierTruck_8x3.png",
+      "path": "assets/generated/boss-charsets/$AutoCarrierTruck_8x3.png",
+      "label": "차량 운반 카캐리어",
+      "desc": "8×3 4방향(128×48) — 차량 운반 카캐리어",
+      "genre": "modern",
+      "role": "8×3 4방향 멀티타일(128×48)",
+      "cellWidth": 128,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 8,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "차량 운반 카캐리어",
+        "8×3",
+        "4방향",
+        "multitile",
+        "single",
+        "카캐리어",
+        "트럭",
+        "차량",
+        "carrier"
+      ],
+      "sha256": "83302c96556b2017b94f87b17b4bee308204223a7579d89f7522eb26cc65d0df"
+    },
+    {
+      "id": "oprn-multitile-p2-m57-airport-shuttle-6x3",
+      "textureKey": "tex_oprn_multitile_m57_airport_shuttle_6x3",
+      "fileName": "$AirportTarmacBus_6x3.png",
+      "path": "assets/generated/boss-charsets/$AirportTarmacBus_6x3.png",
+      "label": "공항 램프 셔틀버스",
+      "desc": "6×3 4방향(96×48) — 공항 램프 셔틀버스",
+      "genre": "modern",
+      "role": "6×3 4방향 멀티타일(96×48)",
+      "cellWidth": 96,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "공항 램프 셔틀버스",
+        "6×3",
+        "4방향",
+        "multitile",
+        "single",
+        "공항버스",
+        "셔틀",
+        "버스",
+        "shuttle"
+      ],
+      "sha256": "3c4c01850fac36ad01fd057da6bf441b9842cfad2347f29b693cdf362947310e"
+    },
+    {
+      "id": "oprn-multitile-p2-m58-bulldozer-4x3",
+      "textureKey": "tex_oprn_multitile_m58_bulldozer_4x3",
+      "fileName": "$HeavyBulldozer_4x3.png",
+      "path": "assets/generated/boss-charsets/$HeavyBulldozer_4x3.png",
+      "label": "무한궤도 불도저",
+      "desc": "4×3 4방향(64×48) — 무한궤도 불도저",
+      "genre": "modern",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "무한궤도 불도저",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "불도저",
+        "중장비",
+        "건설",
+        "bulldozer"
+      ],
+      "sha256": "b05d62488dde401c951d50f653a6640f36ed55cf60c75e9e5d74ab9c05407a1b"
+    },
+    {
+      "id": "oprn-multitile-p2-m59-concrete-mixer-5x3",
+      "textureKey": "tex_oprn_multitile_m59_concrete_mixer_5x3",
+      "fileName": "$ConcreteMixerTruck_5x3.png",
+      "path": "assets/generated/boss-charsets/$ConcreteMixerTruck_5x3.png",
+      "label": "레미콘 믹서 트럭",
+      "desc": "5×3 4방향(80×48) — 레미콘 믹서 트럭",
+      "genre": "modern",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "레미콘 믹서 트럭",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "레미콘",
+        "믹서트럭",
+        "건설",
+        "mixer"
+      ],
+      "sha256": "6244bf2e58d3d5e5126566af9da0513efe74fff4b724a78488d323278a559cc9"
+    },
+    {
+      "id": "oprn-multitile-p2-m60-mobile-crane-6x4",
+      "textureKey": "tex_oprn_multitile_m60_mobile_crane_6x4",
+      "fileName": "$MobileCraneTruck_6x4.png",
+      "path": "assets/generated/boss-charsets/$MobileCraneTruck_6x4.png",
+      "label": "이동식 대형 크레인",
+      "desc": "6×4 4방향(96×64) — 이동식 대형 크레인",
+      "genre": "modern",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "이동식 대형 크레인",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "크레인",
+        "중장비",
+        "건설",
+        "crane"
+      ],
+      "sha256": "7ae0e6f8a5643930c89a4dd4ecbb9e51af70429b3d26ef01d65b8148c68bc053"
+    },
+    {
+      "id": "oprn-multitile-p2-m61-road-roller-4x3",
+      "textureKey": "tex_oprn_multitile_m61_road_roller_4x3",
+      "fileName": "$AsphaltRoadRoller_4x3.png",
+      "path": "assets/generated/boss-charsets/$AsphaltRoadRoller_4x3.png",
+      "label": "아스팔트 로드롤러",
+      "desc": "4×3 4방향(64×48) — 아스팔트 로드롤러",
+      "genre": "modern",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "아스팔트 로드롤러",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "로드롤러",
+        "중장비",
+        "건설",
+        "roller"
+      ],
+      "sha256": "599dd2684c9e7d1df51cd7eb6f800c90510817f786ac2cb380adb1d3ed58b46d"
+    },
+    {
+      "id": "oprn-multitile-p2-m62-wheel-loader-5x3",
+      "textureKey": "tex_oprn_multitile_m62_wheel_loader_5x3",
+      "fileName": "$FrontWheelLoader_5x3.png",
+      "path": "assets/generated/boss-charsets/$FrontWheelLoader_5x3.png",
+      "label": "대형 휠 로더",
+      "desc": "5×3 4방향(80×48) — 대형 휠 로더",
+      "genre": "modern",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "대형 휠 로더",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "휠로더",
+        "중장비",
+        "건설",
+        "loader"
+      ],
+      "sha256": "7d637f95a747809d73042bcde589c2fbb1651d9767ad382fe4b2793be68e9054"
+    },
+    {
+      "id": "oprn-multitile-p2-m63-forklift-3x2",
+      "textureKey": "tex_oprn_multitile_m63_forklift_3x2",
+      "fileName": "$WarehouseForklift_3x2.png",
+      "path": "assets/generated/boss-charsets/$WarehouseForklift_3x2.png",
+      "label": "물류 창고 지게차",
+      "desc": "3×2 4방향(48×32) — 물류 창고 지게차",
+      "genre": "modern",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "물류 창고 지게차",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "지게차",
+        "창고",
+        "중장비",
+        "forklift"
+      ],
+      "sha256": "0739cfca19907a0529f1b01b8f3570d3a1ae18d7b71723ae1012f6d405473b73"
+    },
+    {
+      "id": "oprn-multitile-p2-m64-farm-tractor-4x3",
+      "textureKey": "tex_oprn_multitile_m64_farm_tractor_4x3",
+      "fileName": "$RedFarmTractor_4x3.png",
+      "path": "assets/generated/boss-charsets/$RedFarmTractor_4x3.png",
+      "label": "농장 대형 트랙터",
+      "desc": "4×3 4방향(64×48) — 농장 대형 트랙터",
+      "genre": "modern",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "농장 대형 트랙터",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "트랙터",
+        "농장",
+        "차량",
+        "tractor"
+      ],
+      "sha256": "8ad5cdb59d9427bccc9bdf6d814c3c7797417a4a34b9e74da673832775f4cb4c"
+    },
+    {
+      "id": "oprn-multitile-p2-m65-combine-harvester-6x4",
+      "textureKey": "tex_oprn_multitile_m65_combine_harvester_6x4",
+      "fileName": "$CombineHarvester_6x4.png",
+      "path": "assets/generated/boss-charsets/$CombineHarvester_6x4.png",
+      "label": "곡물 콤바인 수확기",
+      "desc": "6×4 4방향(96×64) — 곡물 콤바인 수확기",
+      "genre": "modern",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "곡물 콤바인 수확기",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "콤바인",
+        "농기계",
+        "농장",
+        "harvester"
+      ],
+      "sha256": "74f6a1b959841b6e743a20a8d3d90c7d9c064167af7071073b2a7f6349299a5f"
+    },
+    {
+      "id": "oprn-multitile-p2-m66-reach-stacker-6x4",
+      "textureKey": "tex_oprn_multitile_m66_reach_stacker_6x4",
+      "fileName": "$PortContainerCrane_6x4.png",
+      "path": "assets/generated/boss-charsets/$PortContainerCrane_6x4.png",
+      "label": "항만 컨테이너 리치스태커",
+      "desc": "6×4 4방향(96×64) — 항만 컨테이너 리치스태커",
+      "genre": "modern",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "항만 컨테이너 리치스태커",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "항만장비",
+        "크레인",
+        "물류",
+        "port"
+      ],
+      "sha256": "b24552b9a0e08b59450052f87217dea3de411f7fdcdef728a321425e6c6f1700"
+    },
+    {
+      "id": "oprn-multitile-p2-m67-mining-haul-6x4",
+      "textureKey": "tex_oprn_multitile_m67_mining_haul_6x4",
+      "fileName": "$GiantMiningTruck_6x4.png",
+      "path": "assets/generated/boss-charsets/$GiantMiningTruck_6x4.png",
+      "label": "광산 초대형 덤프카",
+      "desc": "6×4 4방향(96×64) — 광산 초대형 덤프카",
+      "genre": "modern",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "광산 초대형 덤프카",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "광산트럭",
+        "덤프",
+        "중장비",
+        "mining"
+      ],
+      "sha256": "857b36712c0919c17556f10225b693d0a6ddfabd0466988d0e1bc7418589a724"
+    },
+    {
+      "id": "oprn-multitile-p2-m68-cherry-picker-5x3",
+      "textureKey": "tex_oprn_multitile_m68_cherry_picker_5x3",
+      "fileName": "$AerialBucketTruck_5x3.png",
+      "path": "assets/generated/boss-charsets/$AerialBucketTruck_5x3.png",
+      "label": "고소작업 사다리차",
+      "desc": "5×3 4방향(80×48) — 고소작업 사다리차",
+      "genre": "modern",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "고소작업 사다리차",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "고소작업차",
+        "트럭",
+        "차량",
+        "bucket"
+      ],
+      "sha256": "cce4bd5b3727d81eae8a9f2912b80989b22524e8b67d4fc58ea81285f1324c9d"
+    },
+    {
+      "id": "oprn-multitile-p2-m69-flatbed-lumber-5x3",
+      "textureKey": "tex_oprn_multitile_m69_flatbed_lumber_5x3",
+      "fileName": "$SteelBeamFlatbed_5x3.png",
+      "path": "assets/generated/boss-charsets/$SteelBeamFlatbed_5x3.png",
+      "label": "철골 운반 평판트럭",
+      "desc": "5×3 4방향(80×48) — 철골 운반 평판트럭",
+      "genre": "modern",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "철골 운반 평판트럭",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "평판트럭",
+        "철골",
+        "트럭",
+        "flatbed"
+      ],
+      "sha256": "b56017581c4c111c4ed052804295d5556d819e2dd33df99190021d784fbe1fe5"
+    },
+    {
+      "id": "oprn-multitile-p2-m70-snowcat-4x3",
+      "textureKey": "tex_oprn_multitile_m70_snowcat_4x3",
+      "fileName": "$ArcticSnowcat_4x3.png",
+      "path": "assets/generated/boss-charsets/$ArcticSnowcat_4x3.png",
+      "label": "남극 설상차 스노우캣",
+      "desc": "4×3 4방향(64×48) — 남극 설상차 스노우캣",
+      "genre": "modern",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "남극 설상차 스노우캣",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "설상차",
+        "남극",
+        "스노우캣",
+        "snowcat"
+      ],
+      "sha256": "d5152e01626f5b9d809eee944b4418d4d76227a2fa8abc86cb993ac83a2fdab2"
+    },
+    {
+      "id": "oprn-multitile-p2-m71-tug-tractor-3x2",
+      "textureKey": "tex_oprn_multitile_m71_tug_tractor_3x2",
+      "fileName": "$AirportPushbackTug_3x2.png",
+      "path": "assets/generated/boss-charsets/$AirportPushbackTug_3x2.png",
+      "label": "공항 항공기 토잉카",
+      "desc": "3×2 4방향(48×32) — 공항 항공기 토잉카",
+      "genre": "modern",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "공항 항공기 토잉카",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "토잉카",
+        "공항",
+        "차량",
+        "tug"
+      ],
+      "sha256": "9e06bc1080272a7d808f8f2c4c52c9ba051e51560f3e8ca32d43e8f66b80a3d6"
+    },
+    {
+      "id": "oprn-multitile-p2-m72-telehandler-5x3",
+      "textureKey": "tex_oprn_multitile_m72_telehandler_5x3",
+      "fileName": "$BoomTelehandler_5x3.png",
+      "path": "assets/generated/boss-charsets/$BoomTelehandler_5x3.png",
+      "label": "건설 텔레스코픽 핸들러",
+      "desc": "5×3 4방향(80×48) — 건설 텔레스코픽 핸들러",
+      "genre": "modern",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "건설 텔레스코픽 핸들러",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "중장비",
+        "건설",
+        "핸들러",
+        "telehandler"
+      ],
+      "sha256": "5883e11974abdab222d3ea45d6703cffbbbdb4a616aab021751e87252a064cac"
+    },
+    {
+      "id": "oprn-multitile-p2-m73-rail-handcar-3x2",
+      "textureKey": "tex_oprn_multitile_m73_rail_handcar_3x2",
+      "fileName": "$MineRailCart_3x2.png",
+      "path": "assets/generated/boss-charsets/$MineRailCart_3x2.png",
+      "label": "광산 철도 핸드카",
+      "desc": "3×2 4방향(48×32) — 광산 철도 핸드카",
+      "genre": "modern",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "광산 철도 핸드카",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "광산수레",
+        "핸드카",
+        "철도",
+        "handcar"
+      ],
+      "sha256": "3850bcb6f2451423be6d53da0dc6d423e9cbe952bc1193862fd00ffdb787af4c"
+    },
+    {
+      "id": "oprn-multitile-p2-m74-humvee-4x2",
+      "textureKey": "tex_oprn_multitile_m74_humvee_4x2",
+      "fileName": "$TacticalHumvee_4x2.png",
+      "path": "assets/generated/boss-charsets/$TacticalHumvee_4x2.png",
+      "label": "군용 전술 지프 험비",
+      "desc": "4×2 4방향(64×32) — 군용 전술 지프 험비",
+      "genre": "modern",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "군용 전술 지프 험비",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "험비",
+        "군용차",
+        "전술",
+        "humvee"
+      ],
+      "sha256": "6a4e2d1dcf68373b6f16eedaf12993b7ffd131d9b9b9e83e3976d01b91a4c32e"
+    },
+    {
+      "id": "oprn-multitile-p2-m75-military-truck-5x3",
+      "textureKey": "tex_oprn_multitile_m75_military_truck_5x3",
+      "fileName": "$TroopCargoTruck_5x3.png",
+      "path": "assets/generated/boss-charsets/$TroopCargoTruck_5x3.png",
+      "label": "군용 6륜 병력수송트럭",
+      "desc": "5×3 4방향(80×48) — 군용 6륜 병력수송트럭",
+      "genre": "modern",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "군용 6륜 병력수송트럭",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "군용트럭",
+        "군용",
+        "트럭",
+        "military"
+      ],
+      "sha256": "84c648df9790eaaedf2d3d6f92000f8b42e6b7dae20cff5d9a61f1c36bd28c22"
+    },
+    {
+      "id": "oprn-multitile-p2-m76-howitzer-spg-6x3",
+      "textureKey": "tex_oprn_multitile_m76_howitzer_spg_6x3",
+      "fileName": "$SelfPropelledHowitzer_6x3.png",
+      "path": "assets/generated/boss-charsets/$SelfPropelledHowitzer_6x3.png",
+      "label": "자주포 K9 전차",
+      "desc": "6×3 4방향(96×48) — 자주포 K9 전차",
+      "genre": "modern",
+      "role": "6×3 4방향 멀티타일(96×48)",
+      "cellWidth": 96,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "자주포 K9 전차",
+        "6×3",
+        "4방향",
+        "multitile",
+        "single",
+        "자주포",
+        "포병",
+        "군용",
+        "artillery"
+      ],
+      "sha256": "7f0b2762140b49d3f0700013733af5855ad9d9dec4e5856c1f26aba573dcf6b9"
+    },
+    {
+      "id": "oprn-multitile-p2-m77-mlrs-launcher-5x3",
+      "textureKey": "tex_oprn_multitile_m77_mlrs_launcher_5x3",
+      "fileName": "$RocketLauncherMLRS_5x3.png",
+      "path": "assets/generated/boss-charsets/$RocketLauncherMLRS_5x3.png",
+      "label": "다연장 로켓 발사차",
+      "desc": "5×3 4방향(80×48) — 다연장 로켓 발사차",
+      "genre": "modern",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "다연장 로켓 발사차",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "다연장로켓",
+        "미사일",
+        "군용",
+        "mlrs"
+      ],
+      "sha256": "153b0ab7034182ac94c5c9ab77c1e21641c9bc891ea21a835b6d82bd9db99b02"
+    },
+    {
+      "id": "oprn-multitile-p2-m78-aa-tank-5x3",
+      "textureKey": "tex_oprn_multitile_m78_aa_tank_5x3",
+      "fileName": "$AntiAirTank_5x3.png",
+      "path": "assets/generated/boss-charsets/$AntiAirTank_5x3.png",
+      "label": "자주 대공포 전차",
+      "desc": "5×3 4방향(80×48) — 자주 대공포 전차",
+      "genre": "modern",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "자주 대공포 전차",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "대공전차",
+        "전차",
+        "군용",
+        "antiair"
+      ],
+      "sha256": "6dc0515268db3a91fa7421e3edcdbbec9790ab79fe478f876484f565d5f26f3f"
+    },
+    {
+      "id": "oprn-multitile-p2-m79-radar-truck-6x4",
+      "textureKey": "tex_oprn_multitile_m79_radar_truck_6x4",
+      "fileName": "$MobileRadarTruck_6x4.png",
+      "path": "assets/generated/boss-charsets/$MobileRadarTruck_6x4.png",
+      "label": "이동식 방공 레이더차",
+      "desc": "6×4 4방향(96×64) — 이동식 방공 레이더차",
+      "genre": "modern",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "이동식 방공 레이더차",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "레이더",
+        "군용",
+        "트럭",
+        "radar"
+      ],
+      "sha256": "9e7992bc53b38175210dc0a2b31a66748f3f0053068da2992acf9eb981e9cce4"
+    },
+    {
+      "id": "oprn-multitile-p2-m80-light-tank-4x3",
+      "textureKey": "tex_oprn_multitile_m80_light_tank_4x3",
+      "fileName": "$ReconLightTank_4x3.png",
+      "path": "assets/generated/boss-charsets/$ReconLightTank_4x3.png",
+      "label": "정찰형 경전차",
+      "desc": "4×3 4방향(64×48) — 정찰형 경전차",
+      "genre": "modern",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "정찰형 경전차",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "경전차",
+        "전차",
+        "군용",
+        "tank"
+      ],
+      "sha256": "66cf3ed4f387bc856073ada664f30709cce25d4a887532a6581a56f22f55a500"
+    },
+    {
+      "id": "oprn-multitile-p2-m81-ww2-tank-5x3",
+      "textureKey": "tex_oprn_multitile_m81_ww2_tank_5x3",
+      "fileName": "$ClassicWW2Tank_5x3.png",
+      "path": "assets/generated/boss-charsets/$ClassicWW2Tank_5x3.png",
+      "label": "클래식 중전차 타이거",
+      "desc": "5×3 4방향(80×48) — 클래식 중전차 타이거",
+      "genre": "modern",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "클래식 중전차 타이거",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "중전차",
+        "전차",
+        "클래식",
+        "tank"
+      ],
+      "sha256": "60d83aef2f5f0ad1089b105650b9f094dd5da3b3ef384e0b4af6155fdec408ba"
+    },
+    {
+      "id": "oprn-multitile-p2-m82-halftrack-4x2",
+      "textureKey": "tex_oprn_multitile_m82_halftrack_4x2",
+      "fileName": "$ArmoredHalftrack_4x2.png",
+      "path": "assets/generated/boss-charsets/$ArmoredHalftrack_4x2.png",
+      "label": "장갑 반궤도차 하프트랙",
+      "desc": "4×2 4방향(64×32) — 장갑 반궤도차 하프트랙",
+      "genre": "modern",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "장갑 반궤도차 하프트랙",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "하프트랙",
+        "장갑차",
+        "군용",
+        "halftrack"
+      ],
+      "sha256": "2bece49a624d55ae3de0f8d527a981178894823ac948dc6d298e18f563322663"
+    },
+    {
+      "id": "oprn-multitile-p2-m83-bridge-layer-6x3",
+      "textureKey": "tex_oprn_multitile_m83_bridge_layer_6x3",
+      "fileName": "$ArmoredBridgeTank_6x3.png",
+      "path": "assets/generated/boss-charsets/$ArmoredBridgeTank_6x3.png",
+      "label": "전술 교량전차",
+      "desc": "6×3 4방향(96×48) — 전술 교량전차",
+      "genre": "modern",
+      "role": "6×3 4방향 멀티타일(96×48)",
+      "cellWidth": 96,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "전술 교량전차",
+        "6×3",
+        "4방향",
+        "multitile",
+        "single",
+        "교량전차",
+        "공병",
+        "군용",
+        "bridge"
+      ],
+      "sha256": "9af8ab279e87b4c862a0dd6e6720b595cf35ba7a73552999ef2107add33b65a4"
+    },
+    {
+      "id": "oprn-multitile-p2-m84-amphibious-aav-5x3",
+      "textureKey": "tex_oprn_multitile_m84_amphibious_aav_5x3",
+      "fileName": "$AmphibiousAssault_5x3.png",
+      "path": "assets/generated/boss-charsets/$AmphibiousAssault_5x3.png",
+      "label": "상륙돌격장갑차",
+      "desc": "5×3 4방향(80×48) — 상륙돌격장갑차",
+      "genre": "modern",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "상륙돌격장갑차",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "상륙장갑차",
+        "해병대",
+        "군용",
+        "aav"
+      ],
+      "sha256": "e5853a0771f7fdb38f683c71ac736fa275e9e566ff1632b20ddf6d3e350fab79"
+    },
+    {
+      "id": "oprn-multitile-p2-m85-missile-truck-7x3",
+      "textureKey": "tex_oprn_multitile_m85_missile_truck_7x3",
+      "fileName": "$StrategicMissileTruck_7x3.png",
+      "path": "assets/generated/boss-charsets/$StrategicMissileTruck_7x3.png",
+      "label": "이동식 미사일 발사차량",
+      "desc": "7×3 4방향(112×48) — 이동식 미사일 발사차량",
+      "genre": "modern",
+      "role": "7×3 4방향 멀티타일(112×48)",
+      "cellWidth": 112,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "이동식 미사일 발사차량",
+        "7×3",
+        "4방향",
+        "multitile",
+        "single",
+        "미사일차량",
+        "군용",
+        "트럭",
+        "missile"
+      ],
+      "sha256": "ebff9c057ab4bfd5afdfd3b0c1eae796550ceea3d89bfb150a975c40bb002e77"
+    },
+    {
+      "id": "oprn-multitile-p2-m86-command-post-5x3",
+      "textureKey": "tex_oprn_multitile_m86_command_post_5x3",
+      "fileName": "$MobileCommandTruck_5x3.png",
+      "path": "assets/generated/boss-charsets/$MobileCommandTruck_5x3.png",
+      "label": "전술 지휘통제차",
+      "desc": "5×3 4방향(80×48) — 전술 지휘통제차",
+      "genre": "modern",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "전술 지휘통제차",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "지휘차",
+        "군용",
+        "통신",
+        "command"
+      ],
+      "sha256": "15ad6988f73bb5a16653f8e70fc6b00bf02bb23c690179917612800e773cd9d3"
+    },
+    {
+      "id": "oprn-multitile-p2-m87-mine-flail-5x3",
+      "textureKey": "tex_oprn_multitile_m87_mine_flail_5x3",
+      "fileName": "$MineClearingTank_5x3.png",
+      "path": "assets/generated/boss-charsets/$MineClearingTank_5x3.png",
+      "label": "지뢰제거 공병전차",
+      "desc": "5×3 4방향(80×48) — 지뢰제거 공병전차",
+      "genre": "modern",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "지뢰제거 공병전차",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "공병전차",
+        "전차",
+        "군용",
+        "tank"
+      ],
+      "sha256": "07d1894d7189c1099ac99d26075f8c96615331ea38aebc710d0fca05859ca700"
+    },
+    {
+      "id": "oprn-multitile-p2-m88-vintage-tram-6x3",
+      "textureKey": "tex_oprn_multitile_m88_vintage_tram_6x3",
+      "fileName": "$HeritageStreetTram_6x3.png",
+      "path": "assets/generated/boss-charsets/$HeritageStreetTram_6x3.png",
+      "label": "클래식 노면전차 트램",
+      "desc": "6×3 4방향(96×48) — 클래식 노면전차 트램",
+      "genre": "modern",
+      "role": "6×3 4방향 멀티타일(96×48)",
+      "cellWidth": 96,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "클래식 노면전차 트램",
+        "6×3",
+        "4방향",
+        "multitile",
+        "single",
+        "트램",
+        "노면전차",
+        "전철",
+        "tram"
+      ],
+      "sha256": "44a9227f687c28694add84dd1f2f17f0350872a303d2b5e2aa9cc9af7f8f49c5"
+    },
+    {
+      "id": "oprn-multitile-p2-m89-modern-tram-7x3",
+      "textureKey": "tex_oprn_multitile_m89_modern_tram_7x3",
+      "fileName": "$LowFloorLRTTram_7x3.png",
+      "path": "assets/generated/boss-charsets/$LowFloorLRTTram_7x3.png",
+      "label": "현대형 저상 노면전차",
+      "desc": "7×3 4방향(112×48) — 현대형 저상 노면전차",
+      "genre": "modern",
+      "role": "7×3 4방향 멀티타일(112×48)",
+      "cellWidth": 112,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "현대형 저상 노면전차",
+        "7×3",
+        "4방향",
+        "multitile",
+        "single",
+        "트램",
+        "경전철",
+        "전철",
+        "tram"
+      ],
+      "sha256": "d1e1af9e7ab8d6607622492851d4726cf0f21d1e80ae377c50aa8dcb6800f0f0"
+    },
+    {
+      "id": "oprn-multitile-p2-m90-diesel-loco-7x3",
+      "textureKey": "tex_oprn_multitile_m90_diesel_loco_7x3",
+      "fileName": "$FreightDieselLoco_7x3.png",
+      "path": "assets/generated/boss-charsets/$FreightDieselLoco_7x3.png",
+      "label": "디젤 화물 기관차",
+      "desc": "7×3 4방향(112×48) — 디젤 화물 기관차",
+      "genre": "modern",
+      "role": "7×3 4방향 멀티타일(112×48)",
+      "cellWidth": 112,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "디젤 화물 기관차",
+        "7×3",
+        "4방향",
+        "multitile",
+        "single",
+        "디젤기관차",
+        "기관차",
+        "기차",
+        "train"
+      ],
+      "sha256": "d065abc28887bfc93087ac744963552fb34b33a8205a37e31c94ff754cc4618f"
+    },
+    {
+      "id": "oprn-multitile-p2-m91-coal-tender-5x3",
+      "textureKey": "tex_oprn_multitile_m91_coal_tender_5x3",
+      "fileName": "$SteamCoalTender_5x3.png",
+      "path": "assets/generated/boss-charsets/$SteamCoalTender_5x3.png",
+      "label": "증기기관차 석탄차",
+      "desc": "5×3 4방향(80×48) — 증기기관차 석탄차",
+      "genre": "modern",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "증기기관차 석탄차",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "석탄차",
+        "화차",
+        "기차",
+        "train"
+      ],
+      "sha256": "9d734c5ad9ff52c62e116170a14a2b12041671c309a1da51bcebb44336f78d7c"
+    },
+    {
+      "id": "oprn-multitile-p2-m92-passenger-coach-7x3",
+      "textureKey": "tex_oprn_multitile_m92_passenger_coach_7x3",
+      "fileName": "$OrientPassengerCar_7x3.png",
+      "path": "assets/generated/boss-charsets/$OrientPassengerCar_7x3.png",
+      "label": "특급 침대 객차",
+      "desc": "7×3 4방향(112×48) — 특급 침대 객차",
+      "genre": "modern",
+      "role": "7×3 4방향 멀티타일(112×48)",
+      "cellWidth": 112,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "특급 침대 객차",
+        "7×3",
+        "4방향",
+        "multitile",
+        "single",
+        "객차",
+        "기차",
+        "열차",
+        "train"
+      ],
+      "sha256": "c36ee1dcacc51bc2b2bc19dd521424c311c65f53940ecbb556f685dc465b0a92"
+    },
+    {
+      "id": "oprn-multitile-p2-m93-freight-boxcar-6x3",
+      "textureKey": "tex_oprn_multitile_m93_freight_boxcar_6x3",
+      "fileName": "$RailFreightBoxcar_6x3.png",
+      "path": "assets/generated/boss-charsets/$RailFreightBoxcar_6x3.png",
+      "label": "철도 화물 유개화차",
+      "desc": "6×3 4방향(96×48) — 철도 화물 유개화차",
+      "genre": "modern",
+      "role": "6×3 4방향 멀티타일(96×48)",
+      "cellWidth": 96,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "철도 화물 유개화차",
+        "6×3",
+        "4방향",
+        "multitile",
+        "single",
+        "화물열차",
+        "화차",
+        "기차",
+        "boxcar"
+      ],
+      "sha256": "e04305d6a1bee22554c2675abaf185fa8998f676505c7ded815ca11d8ff43c46"
+    },
+    {
+      "id": "oprn-multitile-p2-m94-monorail-7x3",
+      "textureKey": "tex_oprn_multitile_m94_monorail_7x3",
+      "fileName": "$SkyMonorailCar_7x3.png",
+      "path": "assets/generated/boss-charsets/$SkyMonorailCar_7x3.png",
+      "label": "도심 공중 모노레일",
+      "desc": "7×3 4방향(112×48) — 도심 공중 모노레일",
+      "genre": "modern",
+      "role": "7×3 4방향 멀티타일(112×48)",
+      "cellWidth": 112,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "도심 공중 모노레일",
+        "7×3",
+        "4방향",
+        "multitile",
+        "single",
+        "모노레일",
+        "열차",
+        "현대",
+        "monorail"
+      ],
+      "sha256": "11bd051456f26234ea33e7f5472c70894fef502e2c658fa63c8a6d5318cac3b1"
+    },
+    {
+      "id": "oprn-multitile-p2-m95-cable-car-4x4",
+      "textureKey": "tex_oprn_multitile_m95_cable_car_4x4",
+      "fileName": "$MountainCableCar_4x4.png",
+      "path": "assets/generated/boss-charsets/$MountainCableCar_4x4.png",
+      "label": "산악 공중 케이블카",
+      "desc": "4×4 4방향(64×64) — 산악 공중 케이블카",
+      "genre": "modern",
+      "role": "4×4 4방향 멀티타일(64×64)",
+      "cellWidth": 64,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 4
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "산악 공중 케이블카",
+        "4×4",
+        "4방향",
+        "multitile",
+        "single",
+        "케이블카",
+        "곤돌라",
+        "현대",
+        "cablecar"
+      ],
+      "sha256": "cd75b2107f7200a6e09b69e96518cf253e6479febb572b18d9839baaff78cbaf"
+    },
+    {
+      "id": "oprn-multitile-p2-m96-double-train-8x4",
+      "textureKey": "tex_oprn_multitile_m96_double_train_8x4",
+      "fileName": "$DoubleDeckTrain_8x4.png",
+      "path": "assets/generated/boss-charsets/$DoubleDeckTrain_8x4.png",
+      "label": "2층 광역 특급열차",
+      "desc": "8×4 4방향(128×64) — 2층 광역 특급열차",
+      "genre": "modern",
+      "role": "8×4 4방향 멀티타일(128×64)",
+      "cellWidth": 128,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 8,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "2층 광역 특급열차",
+        "8×4",
+        "4방향",
+        "multitile",
+        "single",
+        "2층열차",
+        "열차",
+        "기차",
+        "train"
+      ],
+      "sha256": "9f59bd1178138a16cba431c6bf7ccd591d0cd3232c9305cb7626abe18f6bb028"
+    },
+    {
+      "id": "oprn-multitile-p2-m97-armored-railcar-7x3",
+      "textureKey": "tex_oprn_multitile_m97_armored_railcar_7x3",
+      "fileName": "$ArmoredWarTrain_7x3.png",
+      "path": "assets/generated/boss-charsets/$ArmoredWarTrain_7x3.png",
+      "label": "철갑 무장 군용열차",
+      "desc": "7×3 4방향(112×48) — 철갑 무장 군용열차",
+      "genre": "modern",
+      "role": "7×3 4방향 멀티타일(112×48)",
+      "cellWidth": 112,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "철갑 무장 군용열차",
+        "7×3",
+        "4방향",
+        "multitile",
+        "single",
+        "장갑열차",
+        "군용열차",
+        "기차",
+        "train"
+      ],
+      "sha256": "55858d3dfaeb92eac7f7b020bd9845e705a054b6843e23fdd50562ec3c96cab3"
+    },
+    {
+      "id": "oprn-multitile-p2-m98-biplane-5x4",
+      "textureKey": "tex_oprn_multitile_m98_biplane_5x4",
+      "fileName": "$ClassicRedBiplane_5x4.png",
+      "path": "assets/generated/boss-charsets/$ClassicRedBiplane_5x4.png",
+      "label": "클래식 복엽 비행기",
+      "desc": "5×4 4방향(80×64) — 클래식 복엽 비행기",
+      "genre": "modern",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "클래식 복엽 비행기",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "복엽기",
+        "비행기",
+        "항공기",
+        "biplane"
+      ],
+      "sha256": "613503c0297e4282e9390f0d639d1e0765ac308232149a833b9ae5ebd2efe9f8"
+    },
+    {
+      "id": "oprn-multitile-p2-m99-seaplane-6x4",
+      "textureKey": "tex_oprn_multitile_m99_seaplane_6x4",
+      "fileName": "$HarborFloatplane_6x4.png",
+      "path": "assets/generated/boss-charsets/$HarborFloatplane_6x4.png",
+      "label": "수상 경비행기",
+      "desc": "6×4 4방향(96×64) — 수상 경비행기",
+      "genre": "modern",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "수상 경비행기",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "수상비행기",
+        "비행기",
+        "항공기",
+        "seaplane"
+      ],
+      "sha256": "18bd76f02ad5721bc8ef0e6a45df0632fc44d6449156ea8163f443e76172add9"
+    },
+    {
+      "id": "oprn-multitile-p2-m100-airliner-9x6",
+      "textureKey": "tex_oprn_multitile_m100_airliner_9x6",
+      "fileName": "$CommercialJetliner_9x6.png",
+      "path": "assets/generated/boss-charsets/$CommercialJetliner_9x6.png",
+      "label": "대형 민간 여객기",
+      "desc": "9×6 4방향(144×96) — 대형 민간 여객기",
+      "genre": "modern",
+      "role": "9×6 4방향 멀티타일(144×96)",
+      "cellWidth": 144,
+      "cellHeight": 96,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 9,
+        "height": 6
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "대형 민간 여객기",
+        "9×6",
+        "4방향",
+        "multitile",
+        "single",
+        "여객기",
+        "비행기",
+        "항공기",
+        "airliner"
+      ],
+      "sha256": "e71b401654ca32ff1208902f9936a862f65dabf8bca94853aabf6aa4ab283c22"
+    },
+    {
+      "id": "oprn-multitile-p2-m101-cargo-plane-9x6",
+      "textureKey": "tex_oprn_multitile_m101_cargo_plane_9x6",
+      "fileName": "$TacticalCargoPlane_9x6.png",
+      "path": "assets/generated/boss-charsets/$TacticalCargoPlane_9x6.png",
+      "label": "대형 군용 수송기",
+      "desc": "9×6 4방향(144×96) — 대형 군용 수송기",
+      "genre": "modern",
+      "role": "9×6 4방향 멀티타일(144×96)",
+      "cellWidth": 144,
+      "cellHeight": 96,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 9,
+        "height": 6
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "대형 군용 수송기",
+        "9×6",
+        "4방향",
+        "multitile",
+        "single",
+        "수송기",
+        "비행기",
+        "군용",
+        "cargoplane"
+      ],
+      "sha256": "43521cf0414242c261b9b7e20b7a7784d04459782ec5f963984c6999a2d1d8e1"
+    },
+    {
+      "id": "oprn-multitile-p2-m102-chinook-heli-7x4",
+      "textureKey": "tex_oprn_multitile_m102_chinook_heli_7x4",
+      "fileName": "$TwinRotorChinook_7x4.png",
+      "path": "assets/generated/boss-charsets/$TwinRotorChinook_7x4.png",
+      "label": "쌍발 대형 수송헬기",
+      "desc": "7×4 4방향(112×64) — 쌍발 대형 수송헬기",
+      "genre": "modern",
+      "role": "7×4 4방향 멀티타일(112×64)",
+      "cellWidth": 112,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "쌍발 대형 수송헬기",
+        "7×4",
+        "4방향",
+        "multitile",
+        "single",
+        "수송헬기",
+        "치누크",
+        "헬기",
+        "helicopter"
+      ],
+      "sha256": "dfdd314db039ee6074bfed1632dcc9ec7ab92236157e5bc777f7e59c39e64241"
+    },
+    {
+      "id": "oprn-multitile-p2-m103-speedboat-4x2",
+      "textureKey": "tex_oprn_multitile_m103_speedboat_4x2",
+      "fileName": "$HarborSpeedboat_4x2.png",
+      "path": "assets/generated/boss-charsets/$HarborSpeedboat_4x2.png",
+      "label": "고속 모터보트",
+      "desc": "4×2 4방향(64×32) — 고속 모터보트",
+      "genre": "modern",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "고속 모터보트",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "보트",
+        "모터보트",
+        "선박",
+        "boat"
+      ],
+      "sha256": "489cf21065cfb8aea8b32e1bca49d996c2608a72a8408432ff9af597340184fa"
+    },
+    {
+      "id": "oprn-multitile-p2-m104-fishing-trawler-6x4",
+      "textureKey": "tex_oprn_multitile_m104_fishing_trawler_6x4",
+      "fileName": "$CoastalTrawler_6x4.png",
+      "path": "assets/generated/boss-charsets/$CoastalTrawler_6x4.png",
+      "label": "연안 원양 어선",
+      "desc": "6×4 4방향(96×64) — 연안 원양 어선",
+      "genre": "modern",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "연안 원양 어선",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "어선",
+        "배",
+        "선박",
+        "fishing"
+      ],
+      "sha256": "8de4c607668412763ba0820a11686a5de2710876689aaa4aa1eabe4c5ba027a8"
+    },
+    {
+      "id": "oprn-multitile-p2-m105-tugboat-5x3",
+      "textureKey": "tex_oprn_multitile_m105_tugboat_5x3",
+      "fileName": "$HarborTugboat_5x3.png",
+      "path": "assets/generated/boss-charsets/$HarborTugboat_5x3.png",
+      "label": "항만 예인선 터그보트",
+      "desc": "5×3 4방향(80×48) — 항만 예인선 터그보트",
+      "genre": "modern",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "항만 예인선 터그보트",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "예인선",
+        "터그보트",
+        "선박",
+        "tugboat"
+      ],
+      "sha256": "406f5f929902722341fbf987b5a63b23c965c526ed1ad5aa8a39c4e90d939d82"
+    },
+    {
+      "id": "oprn-multitile-p2-m106-luxury-yacht-7x3",
+      "textureKey": "tex_oprn_multitile_m106_luxury_yacht_7x3",
+      "fileName": "$WhiteLuxuryYacht_7x3.png",
+      "path": "assets/generated/boss-charsets/$WhiteLuxuryYacht_7x3.png",
+      "label": "호화 크루즈 요트",
+      "desc": "7×3 4방향(112×48) — 호화 크루즈 요트",
+      "genre": "modern",
+      "role": "7×3 4방향 멀티타일(112×48)",
+      "cellWidth": 112,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "호화 크루즈 요트",
+        "7×3",
+        "4방향",
+        "multitile",
+        "single",
+        "요트",
+        "선박",
+        "배",
+        "yacht"
+      ],
+      "sha256": "9d3687b44b8ce0742cd77875cbd90aca6330995e7dbee86abf20c2d195d2fac6"
+    },
+    {
+      "id": "oprn-multitile-p2-m107-coastguard-cutter-7x4",
+      "textureKey": "tex_oprn_multitile_m107_coastguard_cutter_7x4",
+      "fileName": "$PatrolCutterShip_7x4.png",
+      "path": "assets/generated/boss-charsets/$PatrolCutterShip_7x4.png",
+      "label": "해양경찰 경비정",
+      "desc": "7×4 4방향(112×64) — 해양경찰 경비정",
+      "genre": "modern",
+      "role": "7×4 4방향 멀티타일(112×64)",
+      "cellWidth": 112,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "해양경찰 경비정",
+        "7×4",
+        "4방향",
+        "multitile",
+        "single",
+        "경비정",
+        "해경",
+        "선박",
+        "patrol"
+      ],
+      "sha256": "2038a4cce7e1571333be0d050c4173b6f9bee52b430c18d11431acbb3b17adff"
+    },
+    {
+      "id": "oprn-multitile-p2-m108-container-ship-10x4",
+      "textureKey": "tex_oprn_multitile_m108_container_ship_10x4",
+      "fileName": "$CargoContainerShip_10x4.png",
+      "path": "assets/generated/boss-charsets/$CargoContainerShip_10x4.png",
+      "label": "초대형 컨테이너 화물선",
+      "desc": "10×4 4방향(160×64) — 초대형 컨테이너 화물선",
+      "genre": "modern",
+      "role": "10×4 4방향 멀티타일(160×64)",
+      "cellWidth": 160,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 10,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "초대형 컨테이너 화물선",
+        "10×4",
+        "4방향",
+        "multitile",
+        "single",
+        "컨테이너선",
+        "화물선",
+        "선박",
+        "ship"
+      ],
+      "sha256": "faf9f4efccd5e44c98a8bf814e38d4cb89fda7b3223d32255d8972b581b009d4"
+    },
+    {
+      "id": "oprn-multitile-p2-m109-modern-destroyer-10x4",
+      "textureKey": "tex_oprn_multitile_m109_modern_destroyer_10x4",
+      "fileName": "$AegisDestroyer_10x4.png",
+      "path": "assets/generated/boss-charsets/$AegisDestroyer_10x4.png",
+      "label": "이지스 구축함",
+      "desc": "10×4 4방향(160×64) — 이지스 구축함",
+      "genre": "modern",
+      "role": "10×4 4방향 멀티타일(160×64)",
+      "cellWidth": 160,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 10,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "이지스 구축함",
+        "10×4",
+        "4방향",
+        "multitile",
+        "single",
+        "구축함",
+        "군함",
+        "전함",
+        "destroyer"
+      ],
+      "sha256": "fae0572b621b0bbbffb048fd78f8e8df375786daf61d5160ba4e8efdfab75c96"
+    }
+  ]
+}

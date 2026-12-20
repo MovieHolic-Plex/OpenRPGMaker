@@ -4,6 +4,7 @@
 // 프로젝트 uploaded charset까지 포함하려면 projectCharsetAssets()를 사용한다.
 
 import { EASYRPG_CHARSET_ASSETS, type EasyRpgCharsetAsset } from "@/assets/easyrpgRtp";
+import type { CharsetSheetGrid } from "@/assets/charsetFrameCrop";
 import { FARMING_ANIMAL_CHARSET_ASSETS } from "@/assets/farmingSprites";
 import { HARNESS_MONSTER_CHARSET_ASSETS } from "@/assets/harnessMonsterArt";
 import { OPRN_MONSTER_CHARSET_ASSETS } from "@/assets/oprnMonsterCharsets";
@@ -62,6 +63,7 @@ export interface CharsetPickerAsset {
   readonly group: string;
   readonly cellWidth?: number;
   readonly cellHeight?: number;
+  readonly sheetGrid?: CharsetSheetGrid;
   readonly occupiedSlots?: readonly number[];
 }
 

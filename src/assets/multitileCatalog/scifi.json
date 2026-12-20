@@ -1,0 +1,2185 @@
+{
+  "pillar": "scifi",
+  "label": "SF 메카·드론·전함·외계수",
+  "entries": [
+    {
+      "id": "oprn-multitile-06-orbital-mecha-5x5",
+      "textureKey": "tex_oprn_multitile_06_orbital_mecha_5x5",
+      "fileName": "$OrbitalMechaAegis_5x5.png",
+      "path": "assets/generated/boss-charsets/$OrbitalMechaAegis_5x5.png",
+      "label": "궤도강하 전투메카 이지스",
+      "desc": "5×5 4방향(80×80) — 궤도강하 전투메카 이지스",
+      "genre": "scifi",
+      "role": "5×5 4방향 멀티타일(80×80)",
+      "cellWidth": 80,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "궤도강하 전투메카 이지스",
+        "5×5",
+        "4방향",
+        "multitile",
+        "single",
+        "메카",
+        "로봇",
+        "SF",
+        "mecha"
+      ],
+      "sha256": "89318a0857f9732be9b307596e23774842af0861811ec76f13f84b47f9399d25"
+    },
+    {
+      "id": "oprn-multitile-s01-hoverbike-3x2",
+      "textureKey": "tex_oprn_multitile_s01_hoverbike_3x2",
+      "fileName": "$CyberHoverbike_3x2.png",
+      "path": "assets/generated/boss-charsets/$CyberHoverbike_3x2.png",
+      "label": "사이버 호버바이크",
+      "desc": "3×2 4방향(48×32) — 사이버 호버바이크",
+      "genre": "scifi",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "사이버 호버바이크",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "호버바이크",
+        "사이버펑크",
+        "탈것",
+        "hoverbike",
+        "scifi"
+      ],
+      "sha256": "a5c01e716c90438624fd3bd9bce42b18dc7da75461a6ddceb6d3e6160e217665"
+    },
+    {
+      "id": "oprn-multitile-s02-powersuit-2x3",
+      "textureKey": "tex_oprn_multitile_s02_powersuit_2x3",
+      "fileName": "$ExoPowerSuit_2x3.png",
+      "path": "assets/generated/boss-charsets/$ExoPowerSuit_2x3.png",
+      "label": "중장갑 엑소 파워슈트",
+      "desc": "2×3 4방향(32×48) — 중장갑 엑소 파워슈트",
+      "genre": "scifi",
+      "role": "2×3 4방향 멀티타일(32×48)",
+      "cellWidth": 32,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 2,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "중장갑 엑소 파워슈트",
+        "2×3",
+        "4방향",
+        "multitile",
+        "single",
+        "파워슈트",
+        "엑소슈트",
+        "SF",
+        "powersuit",
+        "scifi"
+      ],
+      "sha256": "0e34f2e11fd2882e3d6f31c38a87ac0f2fb8930fe23f6b757296057191ab6732"
+    },
+    {
+      "id": "oprn-multitile-s03-security-droid-2x3",
+      "textureKey": "tex_oprn_multitile_s03_security_droid_2x3",
+      "fileName": "$SentinelDroid_2x3.png",
+      "path": "assets/generated/boss-charsets/$SentinelDroid_2x3.png",
+      "label": "보안 중무장 드로이드",
+      "desc": "2×3 4방향(32×48) — 보안 중무장 드로이드",
+      "genre": "scifi",
+      "role": "2×3 4방향 멀티타일(32×48)",
+      "cellWidth": 32,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 2,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "보안 중무장 드로이드",
+        "2×3",
+        "4방향",
+        "multitile",
+        "single",
+        "드로이드",
+        "로봇",
+        "경비로봇",
+        "droid",
+        "scifi"
+      ],
+      "sha256": "72e11bf2f85e5db179b38c72296eddae0a1c2dacc1a0133cd4b332201cec87fd"
+    },
+    {
+      "id": "oprn-multitile-s04-cyber-walker-3x4",
+      "textureKey": "tex_oprn_multitile_s04_cyber_walker_3x4",
+      "fileName": "$BipedalScoutMech_3x4.png",
+      "path": "assets/generated/boss-charsets/$BipedalScoutMech_3x4.png",
+      "label": "정찰형 이족보행 워커",
+      "desc": "3×4 4방향(48×64) — 정찰형 이족보행 워커",
+      "genre": "scifi",
+      "role": "3×4 4방향 멀티타일(48×64)",
+      "cellWidth": 48,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 4
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "정찰형 이족보행 워커",
+        "3×4",
+        "4방향",
+        "multitile",
+        "single",
+        "워커",
+        "로봇",
+        "메카",
+        "walker",
+        "scifi"
+      ],
+      "sha256": "117590e4590dc0f157d3d96a41a6507d1a9c4afc3ade33b7610655ee69ac4e1b"
+    },
+    {
+      "id": "oprn-multitile-s05-hover-tank-5x3",
+      "textureKey": "tex_oprn_multitile_s05_hover_tank_5x3",
+      "fileName": "$PlasmaHoverTank_5x3.png",
+      "path": "assets/generated/boss-charsets/$PlasmaHoverTank_5x3.png",
+      "label": "플라즈마 호버전차",
+      "desc": "5×3 4방향(80×48) — 플라즈마 호버전차",
+      "genre": "scifi",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "플라즈마 호버전차",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "호버탱크",
+        "전차",
+        "SF",
+        "hovertank",
+        "scifi"
+      ],
+      "sha256": "071f1de2c2f1725d05147ffbea376081dc69020ae4e6b03715d7e55180dc898f"
+    },
+    {
+      "id": "oprn-multitile-s06-spider-tank-5x4",
+      "textureKey": "tex_oprn_multitile_s06_spider_tank_5x4",
+      "fileName": "$TachikomaSpiderTank_5x4.png",
+      "path": "assets/generated/boss-charsets/$TachikomaSpiderTank_5x4.png",
+      "label": "다족 거미 보행전차",
+      "desc": "5×4 4방향(80×64) — 다족 거미 보행전차",
+      "genre": "scifi",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "다족 거미 보행전차",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "거미탱크",
+        "다족전차",
+        "메카",
+        "spidertank",
+        "scifi"
+      ],
+      "sha256": "aa2d2b307891a8d159f1b66458db159cf47754ea894ef83d58f9100a0a269398"
+    },
+    {
+      "id": "oprn-multitile-s07-heavy-mech-4x5",
+      "textureKey": "tex_oprn_multitile_s07_heavy_mech_4x5",
+      "fileName": "$SiegeHeavyMech_4x5.png",
+      "path": "assets/generated/boss-charsets/$SiegeHeavyMech_4x5.png",
+      "label": "중화기 화력지원 메카",
+      "desc": "4×5 4방향(64×80) — 중화기 화력지원 메카",
+      "genre": "scifi",
+      "role": "4×5 4방향 멀티타일(64×80)",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "중화기 화력지원 메카",
+        "4×5",
+        "4방향",
+        "multitile",
+        "single",
+        "중화기메카",
+        "로봇",
+        "보스",
+        "heavymech",
+        "scifi"
+      ],
+      "sha256": "8660d40a9354a73237130ab676e2b4cea1fdfebb7326d29292ef7c549b41b13f"
+    },
+    {
+      "id": "oprn-multitile-s08-starfighter-5x4",
+      "textureKey": "tex_oprn_multitile_s08_starfighter_5x4",
+      "fileName": "$ValkyrieStarfighter_5x4.png",
+      "path": "assets/generated/boss-charsets/$ValkyrieStarfighter_5x4.png",
+      "label": "성간 요격기 발키리",
+      "desc": "5×4 4방향(80×64) — 성간 요격기 발키리",
+      "genre": "scifi",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "성간 요격기 발키리",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "우주전투기",
+        "전투기",
+        "우주선",
+        "starfighter",
+        "scifi"
+      ],
+      "sha256": "4d44e4e5ecffcaeee4899aef5255c157e6f94bdba93b1ba057484ce12453171f"
+    },
+    {
+      "id": "oprn-multitile-s09-dropship-7x4",
+      "textureKey": "tex_oprn_multitile_s09_dropship_7x4",
+      "fileName": "$OrbitalDropship_7x4.png",
+      "path": "assets/generated/boss-charsets/$OrbitalDropship_7x4.png",
+      "label": "궤도 수송 드랍십",
+      "desc": "7×4 4방향(112×64) — 궤도 수송 드랍십",
+      "genre": "scifi",
+      "role": "7×4 4방향 멀티타일(112×64)",
+      "cellWidth": 112,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "궤도 수송 드랍십",
+        "7×4",
+        "4방향",
+        "multitile",
+        "single",
+        "드랍십",
+        "수송선",
+        "우주선",
+        "dropship",
+        "scifi"
+      ],
+      "sha256": "a0fc31012473efe28e23320b90dd97a5fde3292a057d509032dcf91d30a90316"
+    },
+    {
+      "id": "oprn-multitile-s10-space-cruiser-9x4",
+      "textureKey": "tex_oprn_multitile_s10_space_cruiser_9x4",
+      "fileName": "$FederationCruiser_9x4.png",
+      "path": "assets/generated/boss-charsets/$FederationCruiser_9x4.png",
+      "label": "연방 우주순양함",
+      "desc": "9×4 4방향(144×64) — 연방 우주순양함",
+      "genre": "scifi",
+      "role": "9×4 4방향 멀티타일(144×64)",
+      "cellWidth": 144,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 9,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "연방 우주순양함",
+        "9×4",
+        "4방향",
+        "multitile",
+        "single",
+        "순양함",
+        "우주전함",
+        "우주선",
+        "cruiser",
+        "scifi"
+      ],
+      "sha256": "d9a245fd6c6576aa7fa42d76a3eb35a62ed090a1213a71497b5a85b83cc56435"
+    },
+    {
+      "id": "oprn-multitile-s11-alien-queen-6x6",
+      "textureKey": "tex_oprn_multitile_s11_alien_queen_6x6",
+      "fileName": "$XenomorphHiveQueen_6x6.png",
+      "path": "assets/generated/boss-charsets/$XenomorphHiveQueen_6x6.png",
+      "label": "외계 군체 여왕",
+      "desc": "6×6 4방향(96×96) — 외계 군체 여왕",
+      "genre": "scifi",
+      "role": "6×6 4방향 멀티타일(96×96)",
+      "cellWidth": 96,
+      "cellHeight": 96,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 6
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "외계 군체 여왕",
+        "6×6",
+        "4방향",
+        "multitile",
+        "single",
+        "외계인",
+        "에일리언",
+        "보스",
+        "alien",
+        "boss",
+        "scifi"
+      ],
+      "sha256": "1f936a90795f4ca12cb71054f20e3bb682b8e8f0a398eec78ce55a71b445385e"
+    },
+    {
+      "id": "oprn-multitile-p2-s12-samurai-mech-4x5",
+      "textureKey": "tex_oprn_multitile_s12_samurai_mech_4x5",
+      "fileName": "$CyberSamuraiMech_4x5.png",
+      "path": "assets/generated/boss-charsets/$CyberSamuraiMech_4x5.png",
+      "label": "사이버 무사 메카 로닌",
+      "desc": "4×5 4방향(64×80) — 사이버 무사 메카 로닌",
+      "genre": "scifi",
+      "role": "4×5 4방향 멀티타일(64×80)",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "사이버 무사 메카 로닌",
+        "4×5",
+        "4방향",
+        "multitile",
+        "single",
+        "사무라이메카",
+        "메카",
+        "사이버펑크",
+        "mech"
+      ],
+      "sha256": "afec97bb94cf082831fc4928345032ddffd1f7eac7358d1faa4dff87ea525fa0"
+    },
+    {
+      "id": "oprn-multitile-p2-s13-stealth-mech-4x5",
+      "textureKey": "tex_oprn_multitile_s13_stealth_mech_4x5",
+      "fileName": "$GhostReconMech_4x5.png",
+      "path": "assets/generated/boss-charsets/$GhostReconMech_4x5.png",
+      "label": "스텔스 정찰 메카 팬텀",
+      "desc": "4×5 4방향(64×80) — 스텔스 정찰 메카 팬텀",
+      "genre": "scifi",
+      "role": "4×5 4방향 멀티타일(64×80)",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "스텔스 정찰 메카 팬텀",
+        "4×5",
+        "4방향",
+        "multitile",
+        "single",
+        "스텔스메카",
+        "메카",
+        "SF",
+        "mech"
+      ],
+      "sha256": "b96bc009f10a27385c3127c8f292616a7c4cbfab9fc6bea4ef2e9092f95f4968"
+    },
+    {
+      "id": "oprn-multitile-p2-s14-construction-loader-3x4",
+      "textureKey": "tex_oprn_multitile_s14_construction_loader_3x4",
+      "fileName": "$PowerLoaderMech_3x4.png",
+      "path": "assets/generated/boss-charsets/$PowerLoaderMech_3x4.png",
+      "label": "중장비 작업용 파워로더",
+      "desc": "3×4 4방향(48×64) — 중장비 작업용 파워로더",
+      "genre": "scifi",
+      "role": "3×4 4방향 멀티타일(48×64)",
+      "cellWidth": 48,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 4
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "중장비 작업용 파워로더",
+        "3×4",
+        "4방향",
+        "multitile",
+        "single",
+        "파워로더",
+        "로봇",
+        "SF",
+        "loader"
+      ],
+      "sha256": "09f07c4dd0f87e3c2c1d3e7110418076634237c3da0cb04dd834dfde35dd2314"
+    },
+    {
+      "id": "oprn-multitile-p2-s15-medical-bot-2x3",
+      "textureKey": "tex_oprn_multitile_s15_medical_bot_2x3",
+      "fileName": "$MedicSupportDroid_2x3.png",
+      "path": "assets/generated/boss-charsets/$MedicSupportDroid_2x3.png",
+      "label": "의료 지원 메딕 드로이드",
+      "desc": "2×3 4방향(32×48) — 의료 지원 메딕 드로이드",
+      "genre": "scifi",
+      "role": "2×3 4방향 멀티타일(32×48)",
+      "cellWidth": 32,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 2,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "의료 지원 메딕 드로이드",
+        "2×3",
+        "4방향",
+        "multitile",
+        "single",
+        "메딕로봇",
+        "드로이드",
+        "SF",
+        "droid"
+      ],
+      "sha256": "d4c64a7669537660edb175ec258ceeab0d399df14215e363eb718583cc4840ae"
+    },
+    {
+      "id": "oprn-multitile-p2-s16-riot-mech-3x4",
+      "textureKey": "tex_oprn_multitile_s16_riot_mech_3x4",
+      "fileName": "$CyberRiotEnforcer_3x4.png",
+      "path": "assets/generated/boss-charsets/$CyberRiotEnforcer_3x4.png",
+      "label": "사이버 진압 중장갑 메카",
+      "desc": "3×4 4방향(48×64) — 사이버 진압 중장갑 메카",
+      "genre": "scifi",
+      "role": "3×4 4방향 멀티타일(48×64)",
+      "cellWidth": 48,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 4
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "사이버 진압 중장갑 메카",
+        "3×4",
+        "4방향",
+        "multitile",
+        "single",
+        "진압메카",
+        "사이버펑크",
+        "메카",
+        "mech"
+      ],
+      "sha256": "57d0aacaabb3e4963c1b587a4c5e20aa7715a96b3f69280adf3c0bfbdd04b4e9"
+    },
+    {
+      "id": "oprn-multitile-p2-s17-quad-mech-5x4",
+      "textureKey": "tex_oprn_multitile_s17_quad_mech_5x4",
+      "fileName": "$QuadrupedArtilleryMech_5x4.png",
+      "path": "assets/generated/boss-charsets/$QuadrupedArtilleryMech_5x4.png",
+      "label": "사족 포격 메카 베히모스",
+      "desc": "5×4 4방향(80×64) — 사족 포격 메카 베히모스",
+      "genre": "scifi",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "사족 포격 메카 베히모스",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "사족메카",
+        "메카",
+        "SF",
+        "mech"
+      ],
+      "sha256": "2a9a1e13ec1207f60605235b25dc0180284863d31d960f288f0ddbebeb07bd73"
+    },
+    {
+      "id": "oprn-multitile-p2-s18-titan-gundam-6x7",
+      "textureKey": "tex_oprn_multitile_s18_titan_gundam_6x7",
+      "fileName": "$OmegaValkyrieTitan_6x7.png",
+      "path": "assets/generated/boss-charsets/$OmegaValkyrieTitan_6x7.png",
+      "label": "초거대 결전병기 오메가",
+      "desc": "6×7 4방향(96×112) — 초거대 결전병기 오메가",
+      "genre": "scifi",
+      "role": "6×7 4방향 멀티타일(96×112)",
+      "cellWidth": 96,
+      "cellHeight": 112,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 7
+      },
+      "passRows": 3,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "초거대 결전병기 오메가",
+        "6×7",
+        "4방향",
+        "multitile",
+        "single",
+        "결전병기",
+        "초거대메카",
+        "보스",
+        "SF",
+        "mech"
+      ],
+      "sha256": "7ec9ba7e17135089556581ce02b13686f2777e201bbdc6bedd07195163e56cdb"
+    },
+    {
+      "id": "oprn-multitile-p2-s19-mining-drill-mech-4x5",
+      "textureKey": "tex_oprn_multitile_s19_mining_drill_mech_4x5",
+      "fileName": "$DeepCoreDrillMech_4x5.png",
+      "path": "assets/generated/boss-charsets/$DeepCoreDrillMech_4x5.png",
+      "label": "심부 채굴 드릴 메카",
+      "desc": "4×5 4방향(64×80) — 심부 채굴 드릴 메카",
+      "genre": "scifi",
+      "role": "4×5 4방향 멀티타일(64×80)",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "심부 채굴 드릴 메카",
+        "4×5",
+        "4방향",
+        "multitile",
+        "single",
+        "드릴메카",
+        "채굴",
+        "메카",
+        "SF",
+        "mech"
+      ],
+      "sha256": "1929bdac7973e41fb241f85ce9a8d0cc3853e869fc2aaf416fbdfe27daadc645"
+    },
+    {
+      "id": "oprn-multitile-p2-s20-hover-valkyrie-4x5",
+      "textureKey": "tex_oprn_multitile_s20_hover_valkyrie_4x5",
+      "fileName": "$AeroJetMech_4x5.png",
+      "path": "assets/generated/boss-charsets/$AeroJetMech_4x5.png",
+      "label": "가변형 공중전투 메카",
+      "desc": "4×5 4방향(64×80) — 가변형 공중전투 메카",
+      "genre": "scifi",
+      "role": "4×5 4방향 멀티타일(64×80)",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "가변형 공중전투 메카",
+        "4×5",
+        "4방향",
+        "multitile",
+        "single",
+        "가변메카",
+        "메카",
+        "SF",
+        "mech"
+      ],
+      "sha256": "39de8e47aac8e7e095582d77fb71ec3d212584304b27de162587e2fea0694ca6"
+    },
+    {
+      "id": "oprn-multitile-p2-s21-junk-scrap-mech-4x5",
+      "textureKey": "tex_oprn_multitile_s21_junk_scrap_mech_4x5",
+      "fileName": "$WastelandScrapMech_4x5.png",
+      "path": "assets/generated/boss-charsets/$WastelandScrapMech_4x5.png",
+      "label": "황무지 고철 자작 메카",
+      "desc": "4×5 4방향(64×80) — 황무지 고철 자작 메카",
+      "genre": "scifi",
+      "role": "4×5 4방향 멀티타일(64×80)",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "황무지 고철 자작 메카",
+        "4×5",
+        "4방향",
+        "multitile",
+        "single",
+        "고철메카",
+        "포스트아포칼립스",
+        "메카",
+        "mech"
+      ],
+      "sha256": "303ceff8d4796dd54b8e3dbab07ec1045e5dc016e9eba67310beaed5d5a4c44a"
+    },
+    {
+      "id": "oprn-multitile-p2-s22-cyber-centaur-5x4",
+      "textureKey": "tex_oprn_multitile_s22_cyber_centaur_5x4",
+      "fileName": "$CyberCentaurMech_5x4.png",
+      "path": "assets/generated/boss-charsets/$CyberCentaurMech_5x4.png",
+      "label": "사이버 켄타우로스 병기",
+      "desc": "5×4 4방향(80×64) — 사이버 켄타우로스 병기",
+      "genre": "scifi",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "사이버 켄타우로스 병기",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "켄타우로스메카",
+        "메카",
+        "SF",
+        "mech"
+      ],
+      "sha256": "64efc5f6455d920fd5b0a9df516556848ee448c2e17f4a214533783414e39214"
+    },
+    {
+      "id": "oprn-multitile-p2-s23-flame-mech-4x5",
+      "textureKey": "tex_oprn_multitile_s23_flame_mech_4x5",
+      "fileName": "$PyroIncineratorMech_4x5.png",
+      "path": "assets/generated/boss-charsets/$PyroIncineratorMech_4x5.png",
+      "label": "화염방사 중장갑 메카",
+      "desc": "4×5 4방향(64×80) — 화염방사 중장갑 메카",
+      "genre": "scifi",
+      "role": "4×5 4방향 멀티타일(64×80)",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "화염방사 중장갑 메카",
+        "4×5",
+        "4방향",
+        "multitile",
+        "single",
+        "화염메카",
+        "메카",
+        "SF",
+        "mech"
+      ],
+      "sha256": "47ec5b23d5a8025f767e7b2e406a51805764ab886a2435a73094abb6dfffe9ff"
+    },
+    {
+      "id": "oprn-multitile-p2-s24-cryo-mech-4x5",
+      "textureKey": "tex_oprn_multitile_s24_cryo_mech_4x5",
+      "fileName": "$CryoHazardMech_4x5.png",
+      "path": "assets/generated/boss-charsets/$CryoHazardMech_4x5.png",
+      "label": "극저온 냉각 메카",
+      "desc": "4×5 4방향(64×80) — 극저온 냉각 메카",
+      "genre": "scifi",
+      "role": "4×5 4방향 멀티타일(64×80)",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "극저온 냉각 메카",
+        "4×5",
+        "4방향",
+        "multitile",
+        "single",
+        "냉각메카",
+        "메카",
+        "SF",
+        "mech"
+      ],
+      "sha256": "57be9ea973238fc10988853e66f4db5b38eb382a443fd2efa31f7331fdba2156"
+    },
+    {
+      "id": "oprn-multitile-p2-s25-stealth-spider-4x3",
+      "textureKey": "tex_oprn_multitile_s25_stealth_spider_4x3",
+      "fileName": "$CyberArachnidBot_4x3.png",
+      "path": "assets/generated/boss-charsets/$CyberArachnidBot_4x3.png",
+      "label": "사이버 정찰 거미봇",
+      "desc": "4×3 4방향(64×48) — 사이버 정찰 거미봇",
+      "genre": "scifi",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "사이버 정찰 거미봇",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "거미봇",
+        "드로이드",
+        "SF",
+        "spider"
+      ],
+      "sha256": "a14ea36755a8b19f633956a803403912042cae752614de1bbef1fd6e4a08124f"
+    },
+    {
+      "id": "oprn-multitile-p2-s26-cyber-car-4x2",
+      "textureKey": "tex_oprn_multitile_s26_cyber_car_4x2",
+      "fileName": "$CyberpunkSpinner_4x2.png",
+      "path": "assets/generated/boss-charsets/$CyberpunkSpinner_4x2.png",
+      "label": "사이버펑크 플라잉 스피너",
+      "desc": "4×2 4방향(64×32) — 사이버펑크 플라잉 스피너",
+      "genre": "scifi",
+      "role": "4×2 4방향 멀티타일(64×32)",
+      "cellWidth": 64,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "사이버펑크 플라잉 스피너",
+        "4×2",
+        "4방향",
+        "multitile",
+        "single",
+        "스피너",
+        "사이버카",
+        "사이버펑크",
+        "car"
+      ],
+      "sha256": "e141dd74eea9b9078217b2054e94d2be47d4977dcb5f29dea81d5a2bc14fb5ff"
+    },
+    {
+      "id": "oprn-multitile-p2-s27-cyber-truck-5x3",
+      "textureKey": "tex_oprn_multitile_s27_cyber_truck_5x3",
+      "fileName": "$NeonArmoredTruck_5x3.png",
+      "path": "assets/generated/boss-charsets/$NeonArmoredTruck_5x3.png",
+      "label": "사이버펑크 장갑 화물차",
+      "desc": "5×3 4방향(80×48) — 사이버펑크 장갑 화물차",
+      "genre": "scifi",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "사이버펑크 장갑 화물차",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "사이버트럭",
+        "트럭",
+        "사이버펑크",
+        "truck"
+      ],
+      "sha256": "69be69c4f2e5341bb7958bf7caefd87fe65eaf63c829432802a9851167f5ee13"
+    },
+    {
+      "id": "oprn-multitile-p2-s28-lunar-rover-4x3",
+      "textureKey": "tex_oprn_multitile_s28_lunar_rover_4x3",
+      "fileName": "$LunarExplorerRover_4x3.png",
+      "path": "assets/generated/boss-charsets/$LunarExplorerRover_4x3.png",
+      "label": "월면 탐사 로버",
+      "desc": "4×3 4방향(64×48) — 월면 탐사 로버",
+      "genre": "scifi",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "월면 탐사 로버",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "월면차",
+        "로버",
+        "우주",
+        "rover"
+      ],
+      "sha256": "d53d0979d0fffa6d623613d7a4c87f9c555406262d986e523c057ed17ffa1ad2"
+    },
+    {
+      "id": "oprn-multitile-p2-s29-mars-crawler-6x4",
+      "textureKey": "tex_oprn_multitile_s29_mars_crawler_6x4",
+      "fileName": "$MarsMobileBase_6x4.png",
+      "path": "assets/generated/boss-charsets/$MarsMobileBase_6x4.png",
+      "label": "화성 이동 탐사기지",
+      "desc": "6×4 4방향(96×64) — 화성 이동 탐사기지",
+      "genre": "scifi",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "화성 이동 탐사기지",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "이동탐사기지",
+        "화성",
+        "우주",
+        "crawler"
+      ],
+      "sha256": "91d1dae717c6c617abf650a932f428fa9e0d0c0377c55953eba088d16a7d93a1"
+    },
+    {
+      "id": "oprn-multitile-p2-s30-maglev-pod-6x3",
+      "textureKey": "tex_oprn_multitile_s30_maglev_pod_6x3",
+      "fileName": "$CyberMaglevTrain_6x3.png",
+      "path": "assets/generated/boss-charsets/$CyberMaglevTrain_6x3.png",
+      "label": "사이버 자기부상 열차",
+      "desc": "6×3 4방향(96×48) — 사이버 자기부상 열차",
+      "genre": "scifi",
+      "role": "6×3 4방향 멀티타일(96×48)",
+      "cellWidth": 96,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "사이버 자기부상 열차",
+        "6×3",
+        "4방향",
+        "multitile",
+        "single",
+        "자기부상열차",
+        "열차",
+        "SF",
+        "maglev"
+      ],
+      "sha256": "418300854a5ff7e40883ac9d58ade600a6885a985b39fbc69064ae9098aeec5e"
+    },
+    {
+      "id": "oprn-multitile-p2-s31-cyber-bus-6x3",
+      "textureKey": "tex_oprn_multitile_s31_cyber_bus_6x3",
+      "fileName": "$NeonMetroShuttle_6x3.png",
+      "path": "assets/generated/boss-charsets/$NeonMetroShuttle_6x3.png",
+      "label": "사이버 네온 셔틀버스",
+      "desc": "6×3 4방향(96×48) — 사이버 네온 셔틀버스",
+      "genre": "scifi",
+      "role": "6×3 4방향 멀티타일(96×48)",
+      "cellWidth": 96,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "사이버 네온 셔틀버스",
+        "6×3",
+        "4방향",
+        "multitile",
+        "single",
+        "사이버버스",
+        "셔틀",
+        "사이버펑크",
+        "bus"
+      ],
+      "sha256": "4c0653dd09caec5c93f951ad42c0b4e90814b56020d40874fdfec9ead8491423"
+    },
+    {
+      "id": "oprn-multitile-p2-s32-hover-ambulance-4x3",
+      "textureKey": "tex_oprn_multitile_s32_hover_ambulance_4x3",
+      "fileName": "$TraumaHoverMed_4x3.png",
+      "path": "assets/generated/boss-charsets/$TraumaHoverMed_4x3.png",
+      "label": "트라우마 호버 구급선",
+      "desc": "4×3 4방향(64×48) — 트라우마 호버 구급선",
+      "genre": "scifi",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "트라우마 호버 구급선",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "호버구급선",
+        "구급차",
+        "사이버펑크",
+        "ambulance"
+      ],
+      "sha256": "d9e89249d783f252901755ba520cf7a4bdee5c761b06e3d3837b9f4901e42f41"
+    },
+    {
+      "id": "oprn-multitile-p2-s33-laser-tank-6x3",
+      "textureKey": "tex_oprn_multitile_s33_laser_tank_6x3",
+      "fileName": "$PrismLaserTank_6x3.png",
+      "path": "assets/generated/boss-charsets/$PrismLaserTank_6x3.png",
+      "label": "프리즘 레이저 중전차",
+      "desc": "6×3 4방향(96×48) — 프리즘 레이저 중전차",
+      "genre": "scifi",
+      "role": "6×3 4방향 멀티타일(96×48)",
+      "cellWidth": 96,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "프리즘 레이저 중전차",
+        "6×3",
+        "4방향",
+        "multitile",
+        "single",
+        "레이저전차",
+        "전차",
+        "SF",
+        "tank"
+      ],
+      "sha256": "22cba57822a62f3c9ce7bad9b27f5ca349cd798fb5d60f7d25d5ed35fea427b7"
+    },
+    {
+      "id": "oprn-multitile-p2-s34-mecha-carrier-8x4",
+      "textureKey": "tex_oprn_multitile_s34_mecha_carrier_8x4",
+      "fileName": "$MobileMechCarrier_8x4.png",
+      "path": "assets/generated/boss-charsets/$MobileMechCarrier_8x4.png",
+      "label": "메카 수송 대형 트레일러",
+      "desc": "8×4 4방향(128×64) — 메카 수송 대형 트레일러",
+      "genre": "scifi",
+      "role": "8×4 4방향 멀티타일(128×64)",
+      "cellWidth": 128,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 8,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "메카 수송 대형 트레일러",
+        "8×4",
+        "4방향",
+        "multitile",
+        "single",
+        "수송차",
+        "메카",
+        "SF",
+        "carrier"
+      ],
+      "sha256": "d4cf61e28c1206ee97021ac870a517ed2b0f6bc41e07db181a676ed33e1a621a"
+    },
+    {
+      "id": "oprn-multitile-p2-s35-cyber-moto-3x2",
+      "textureKey": "tex_oprn_multitile_s35_cyber_moto_3x2",
+      "fileName": "$NeoAkiraBike_3x2.png",
+      "path": "assets/generated/boss-charsets/$NeoAkiraBike_3x2.png",
+      "label": "네오 사이버 레이싱 바이크",
+      "desc": "3×2 4방향(48×32) — 네오 사이버 레이싱 바이크",
+      "genre": "scifi",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "네오 사이버 레이싱 바이크",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "사이버바이크",
+        "오토바이",
+        "사이버펑크",
+        "bike"
+      ],
+      "sha256": "939d8b0f1aa6413d3f10c2e54c07d2c2af01d637e9a755e6bdbd427d7ce6fd7c"
+    },
+    {
+      "id": "oprn-multitile-p2-s36-recon-drone-2x2",
+      "textureKey": "tex_oprn_multitile_s36_recon_drone_2x2",
+      "fileName": "$QuadReconDrone_2x2.png",
+      "path": "assets/generated/boss-charsets/$QuadReconDrone_2x2.png",
+      "label": "전술 4익 정찰 드론",
+      "desc": "2×2 4방향(32×32) — 전술 4익 정찰 드론",
+      "genre": "scifi",
+      "role": "2×2 4방향 멀티타일(32×32)",
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 2,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "전술 4익 정찰 드론",
+        "2×2",
+        "4방향",
+        "multitile",
+        "single",
+        "드론",
+        "정찰",
+        "SF",
+        "drone"
+      ],
+      "sha256": "7b9d18884cb62520267054edf2b96439a010c415e1c5c0c3551741998418318e"
+    },
+    {
+      "id": "oprn-multitile-p2-s37-heavy-drone-3x3",
+      "textureKey": "tex_oprn_multitile_s37_heavy_drone_3x3",
+      "fileName": "$GunshipDrone_3x3.png",
+      "path": "assets/generated/boss-charsets/$GunshipDrone_3x3.png",
+      "label": "중무장 공격 드론",
+      "desc": "3×3 4방향(48×48) — 중무장 공격 드론",
+      "genre": "scifi",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "중무장 공격 드론",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "공격드론",
+        "드론",
+        "SF",
+        "drone"
+      ],
+      "sha256": "7a93042efa0fd9d4817aff8c9d65ff76d06ad49fa5339a79cf4224650729e0db"
+    },
+    {
+      "id": "oprn-multitile-p2-s38-shield-drone-3x3",
+      "textureKey": "tex_oprn_multitile_s38_shield_drone_3x3",
+      "fileName": "$AegisBarrierDrone_3x3.png",
+      "path": "assets/generated/boss-charsets/$AegisBarrierDrone_3x3.png",
+      "label": "방어막 전개 드론",
+      "desc": "3×3 4방향(48×48) — 방어막 전개 드론",
+      "genre": "scifi",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "방어막 전개 드론",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "방어드론",
+        "드론",
+        "SF",
+        "drone"
+      ],
+      "sha256": "dca02de81fac8befdaae744200bf2ccf6324f639ac80339c0dcc2ec18869ab10"
+    },
+    {
+      "id": "oprn-multitile-p2-s39-turret-pod-3x3",
+      "textureKey": "tex_oprn_multitile_s39_turret_pod_3x3",
+      "fileName": "$AutoPlasmaTurret_3x3.png",
+      "path": "assets/generated/boss-charsets/$AutoPlasmaTurret_3x3.png",
+      "label": "자동 플라즈마 포탑",
+      "desc": "3×3 4방향(48×48) — 자동 플라즈마 포탑",
+      "genre": "scifi",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "자동 플라즈마 포탑",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "포탑",
+        "터렛",
+        "SF",
+        "turret"
+      ],
+      "sha256": "7424b0fd911d23ad6020a80e1f4471d3fdda9f1f295146f6e73b267f099c34b2"
+    },
+    {
+      "id": "oprn-multitile-p2-s40-ai-core-5x5",
+      "textureKey": "tex_oprn_multitile_s40_ai_core_5x5",
+      "fileName": "$CentralAICore_5x5.png",
+      "path": "assets/generated/boss-charsets/$CentralAICore_5x5.png",
+      "label": "중앙 AI 코어 메인프레임",
+      "desc": "5×5 4방향(80×80) — 중앙 AI 코어 메인프레임",
+      "genre": "scifi",
+      "role": "5×5 4방향 멀티타일(80×80)",
+      "cellWidth": 80,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "중앙 AI 코어 메인프레임",
+        "5×5",
+        "4방향",
+        "multitile",
+        "single",
+        "AI코어",
+        "보스",
+        "SF",
+        "aicore"
+      ],
+      "sha256": "1abd2e5b40377b418626ded8967c89912571ed16aad7082c5e654daf8f8390de"
+    },
+    {
+      "id": "oprn-multitile-p2-s41-orbital-satellite-5x4",
+      "textureKey": "tex_oprn_multitile_s41_orbital_satellite_5x4",
+      "fileName": "$WeaponSatellite_5x4.png",
+      "path": "assets/generated/boss-charsets/$WeaponSatellite_5x4.png",
+      "label": "궤도 빔 위성",
+      "desc": "5×4 4방향(80×64) — 궤도 빔 위성",
+      "genre": "scifi",
+      "role": "5×4 4방향 멀티타일(80×64)",
+      "cellWidth": 80,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 4
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "궤도 빔 위성",
+        "5×4",
+        "4방향",
+        "multitile",
+        "single",
+        "위성",
+        "우주",
+        "SF",
+        "satellite"
+      ],
+      "sha256": "46c5e26acc09c1bced34285d8570ac8ac65d48ad3bec8fd22d07c2efb726536e"
+    },
+    {
+      "id": "oprn-multitile-p2-s42-cyber-hydra-5x5",
+      "textureKey": "tex_oprn_multitile_s42_cyber_hydra_5x5",
+      "fileName": "$CableHydraCore_5x5.png",
+      "path": "assets/generated/boss-charsets/$CableHydraCore_5x5.png",
+      "label": "케이블 사이버 히드라",
+      "desc": "5×5 4방향(80×80) — 케이블 사이버 히드라",
+      "genre": "scifi",
+      "role": "5×5 4방향 멀티타일(80×80)",
+      "cellWidth": 80,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "케이블 사이버 히드라",
+        "5×5",
+        "4방향",
+        "multitile",
+        "single",
+        "사이버히드라",
+        "보스",
+        "사이버펑크",
+        "hydra"
+      ],
+      "sha256": "78599694b46b49b05d4a2bf8091d4019157b389112fe54d29bc371f40c2790c6"
+    },
+    {
+      "id": "oprn-multitile-p2-s43-nanite-swarm-4x4",
+      "textureKey": "tex_oprn_multitile_s43_nanite_swarm_4x4",
+      "fileName": "$NaniteMonolith_4x4.png",
+      "path": "assets/generated/boss-charsets/$NaniteMonolith_4x4.png",
+      "label": "나노머신 군체 화신",
+      "desc": "4×4 4방향(64×64) — 나노머신 군체 화신",
+      "genre": "scifi",
+      "role": "4×4 4방향 멀티타일(64×64)",
+      "cellWidth": 64,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "나노머신 군체 화신",
+        "4×4",
+        "4방향",
+        "multitile",
+        "single",
+        "나노머신",
+        "보스",
+        "SF",
+        "nanite"
+      ],
+      "sha256": "982d5bda8be8282bd5a6880b96b92e309a163e460d0547a4a7e7d741376ff1a9"
+    },
+    {
+      "id": "oprn-multitile-p2-s44-mining-drone-4x3",
+      "textureKey": "tex_oprn_multitile_s44_mining_drone_4x3",
+      "fileName": "$AsteroidMinerDrone_4x3.png",
+      "path": "assets/generated/boss-charsets/$AsteroidMinerDrone_4x3.png",
+      "label": "소행성 채굴 드론",
+      "desc": "4×3 4방향(64×48) — 소행성 채굴 드론",
+      "genre": "scifi",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "소행성 채굴 드론",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "채굴드론",
+        "우주",
+        "SF",
+        "drone"
+      ],
+      "sha256": "91df42114708bddf8f01ee7a99059ffcfd76bd039736bfca2856e3d880c327a3"
+    },
+    {
+      "id": "oprn-multitile-p2-s45-cyber-hound-3x2",
+      "textureKey": "tex_oprn_multitile_s45_cyber_hound_3x2",
+      "fileName": "$RoboticWarHound_3x2.png",
+      "path": "assets/generated/boss-charsets/$RoboticWarHound_3x2.png",
+      "label": "군용 4족 로봇견",
+      "desc": "3×2 4방향(48×32) — 군용 4족 로봇견",
+      "genre": "scifi",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "군용 4족 로봇견",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "로봇견",
+        "사족보행",
+        "SF",
+        "robodog"
+      ],
+      "sha256": "e3fb2ba5e8651815aeb0f783c31d7a6bde46edbe75e222545b379466f39a0a63"
+    },
+    {
+      "id": "oprn-multitile-p2-s46-escape-pod-3x3",
+      "textureKey": "tex_oprn_multitile_s46_escape_pod_3x3",
+      "fileName": "$OrbitalEscapePod_3x3.png",
+      "path": "assets/generated/boss-charsets/$OrbitalEscapePod_3x3.png",
+      "label": "궤도 탈출 포드",
+      "desc": "3×3 4방향(48×48) — 궤도 탈출 포드",
+      "genre": "scifi",
+      "role": "3×3 4방향 멀티타일(48×48)",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "궤도 탈출 포드",
+        "3×3",
+        "4방향",
+        "multitile",
+        "single",
+        "탈출포드",
+        "우주선",
+        "SF",
+        "pod"
+      ],
+      "sha256": "79a6c802bd0afa045418328ac22a709b27ebe8cf20d01731e854ed1edf374ac8"
+    },
+    {
+      "id": "oprn-multitile-p2-s47-cargo-shuttle-5x3",
+      "textureKey": "tex_oprn_multitile_s47_cargo_shuttle_5x3",
+      "fileName": "$SpaceCargoShuttle_5x3.png",
+      "path": "assets/generated/boss-charsets/$SpaceCargoShuttle_5x3.png",
+      "label": "성간 화물 셔틀",
+      "desc": "5×3 4방향(80×48) — 성간 화물 셔틀",
+      "genre": "scifi",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "성간 화물 셔틀",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "셔틀",
+        "우주선",
+        "SF",
+        "shuttle"
+      ],
+      "sha256": "8ab19a12eee4f2f21f1c169862fb71e6b3dd894933c18c67f731921b12c8db4d"
+    },
+    {
+      "id": "oprn-multitile-p2-s48-pirate-raider-6x4",
+      "textureKey": "tex_oprn_multitile_s48_pirate_raider_6x4",
+      "fileName": "$SpacePirateCorvette_6x4.png",
+      "path": "assets/generated/boss-charsets/$SpacePirateCorvette_6x4.png",
+      "label": "우주 해적 코르벳함",
+      "desc": "6×4 4방향(96×64) — 우주 해적 코르벳함",
+      "genre": "scifi",
+      "role": "6×4 4방향 멀티타일(96×64)",
+      "cellWidth": 96,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "우주 해적 코르벳함",
+        "6×4",
+        "4방향",
+        "multitile",
+        "single",
+        "우주해적선",
+        "우주선",
+        "SF",
+        "starship"
+      ],
+      "sha256": "9fc36da4d3c709bf6a756e2e2b66bac03465fb6afdb5b503bf5afd56b1899480"
+    },
+    {
+      "id": "oprn-multitile-p2-s49-mining-barge-7x4",
+      "textureKey": "tex_oprn_multitile_s49_mining_barge_7x4",
+      "fileName": "$OrbitalOreBarge_7x4.png",
+      "path": "assets/generated/boss-charsets/$OrbitalOreBarge_7x4.png",
+      "label": "궤도 광물 채굴함",
+      "desc": "7×4 4방향(112×64) — 궤도 광물 채굴함",
+      "genre": "scifi",
+      "role": "7×4 4방향 멀티타일(112×64)",
+      "cellWidth": 112,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "궤도 광물 채굴함",
+        "7×4",
+        "4방향",
+        "multitile",
+        "single",
+        "채굴함",
+        "우주선",
+        "SF",
+        "starship"
+      ],
+      "sha256": "8352f971b08cc1eb825c31286a6c913b459a7eb179ad94592e521330fc82e23b"
+    },
+    {
+      "id": "oprn-multitile-p2-s50-stealth-frigate-7x4",
+      "textureKey": "tex_oprn_multitile_s50_stealth_frigate_7x4",
+      "fileName": "$StealthSpaceFrigate_7x4.png",
+      "path": "assets/generated/boss-charsets/$StealthSpaceFrigate_7x4.png",
+      "label": "스텔스 우주 프리깃",
+      "desc": "7×4 4방향(112×64) — 스텔스 우주 프리깃",
+      "genre": "scifi",
+      "role": "7×4 4방향 멀티타일(112×64)",
+      "cellWidth": 112,
+      "cellHeight": 64,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 4
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "스텔스 우주 프리깃",
+        "7×4",
+        "4방향",
+        "multitile",
+        "single",
+        "스텔스함",
+        "우주선",
+        "SF",
+        "starship"
+      ],
+      "sha256": "337b4740d08ae2360504fa317e906796944c63d4abdc19a71518fd25c367c478"
+    },
+    {
+      "id": "oprn-multitile-p2-s51-science-vessel-6x5",
+      "textureKey": "tex_oprn_multitile_s51_science_vessel_6x5",
+      "fileName": "$RingScienceVessel_6x5.png",
+      "path": "assets/generated/boss-charsets/$RingScienceVessel_6x5.png",
+      "label": "행성 탐사 과학함",
+      "desc": "6×5 4방향(96×80) — 행성 탐사 과학함",
+      "genre": "scifi",
+      "role": "6×5 4방향 멀티타일(96×80)",
+      "cellWidth": 96,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 6,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "행성 탐사 과학함",
+        "6×5",
+        "4방향",
+        "multitile",
+        "single",
+        "과학함",
+        "우주선",
+        "SF",
+        "starship"
+      ],
+      "sha256": "3fb6b962702876927c8c6626d1527e69ef312c1b1442530a52f2398532c31231"
+    },
+    {
+      "id": "oprn-multitile-p2-s52-carrier-ship-11x5",
+      "textureKey": "tex_oprn_multitile_s52_carrier_ship_11x5",
+      "fileName": "$FleetStarCarrier_11x5.png",
+      "path": "assets/generated/boss-charsets/$FleetStarCarrier_11x5.png",
+      "label": "성간 항공모함 기함",
+      "desc": "11×5 4방향(176×80) — 성간 항공모함 기함",
+      "genre": "scifi",
+      "role": "11×5 4방향 멀티타일(176×80)",
+      "cellWidth": 176,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 11,
+        "height": 5
+      },
+      "passRows": 3,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "성간 항공모함 기함",
+        "11×5",
+        "4방향",
+        "multitile",
+        "single",
+        "우주항모",
+        "기함",
+        "우주선",
+        "SF",
+        "carrier"
+      ],
+      "sha256": "f90a54cc40c0d6da6f5c4160f136c18a22938ee4b91fb15aac572f27b8dde56f"
+    },
+    {
+      "id": "oprn-multitile-p2-s53-ufo-saucer-5x3",
+      "textureKey": "tex_oprn_multitile_s53_ufo_saucer_5x3",
+      "fileName": "$ClassicAlienSaucer_5x3.png",
+      "path": "assets/generated/boss-charsets/$ClassicAlienSaucer_5x3.png",
+      "label": "외계 원반 비행접시 UFO",
+      "desc": "5×3 4방향(80×48) — 외계 원반 비행접시 UFO",
+      "genre": "scifi",
+      "role": "5×3 4방향 멀티타일(80×48)",
+      "cellWidth": 80,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 3
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "외계 원반 비행접시 UFO",
+        "5×3",
+        "4방향",
+        "multitile",
+        "single",
+        "UFO",
+        "비행접시",
+        "외계인",
+        "SF",
+        "ufo"
+      ],
+      "sha256": "3f4009d7f5f7bc715234ad0134b5bcd084c1669d1f5fc9ac059f75c192045410"
+    },
+    {
+      "id": "oprn-multitile-p2-s54-xeno-stalker-3x2",
+      "textureKey": "tex_oprn_multitile_s54_xeno_stalker_3x2",
+      "fileName": "$AlienStalker_3x2.png",
+      "path": "assets/generated/boss-charsets/$AlienStalker_3x2.png",
+      "label": "외계 포식자 스토커",
+      "desc": "3×2 4방향(48×32) — 외계 포식자 스토커",
+      "genre": "scifi",
+      "role": "3×2 4방향 멀티타일(48×32)",
+      "cellWidth": 48,
+      "cellHeight": 32,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 3,
+        "height": 2
+      },
+      "passRows": 1,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "외계 포식자 스토커",
+        "3×2",
+        "4방향",
+        "multitile",
+        "single",
+        "외계괴수",
+        "에일리언",
+        "SF",
+        "alien"
+      ],
+      "sha256": "bd7e2278baf16cf8108b40ed2fddfe1b95e0d4cad9c0d5d563d9c55dfbc2d51f"
+    },
+    {
+      "id": "oprn-multitile-p2-s55-bio-beetle-4x3",
+      "textureKey": "tex_oprn_multitile_s55_bio_beetle_4x3",
+      "fileName": "$PlasmaBioBeetle_4x3.png",
+      "path": "assets/generated/boss-charsets/$PlasmaBioBeetle_4x3.png",
+      "label": "외계 플라즈마 갑충",
+      "desc": "4×3 4방향(64×48) — 외계 플라즈마 갑충",
+      "genre": "scifi",
+      "role": "4×3 4방향 멀티타일(64×48)",
+      "cellWidth": 64,
+      "cellHeight": 48,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "외계 플라즈마 갑충",
+        "4×3",
+        "4방향",
+        "multitile",
+        "single",
+        "외계갑충",
+        "외계인",
+        "SF",
+        "alien"
+      ],
+      "sha256": "2e8983ceb5577b75f34a497c970582a13a7d7ad0a5c921e6bdd30517338891d9"
+    },
+    {
+      "id": "oprn-multitile-p2-s56-bio-leviathan-7x5",
+      "textureKey": "tex_oprn_multitile_s56_bio_leviathan_7x5",
+      "fileName": "$SpaceBioShip_7x5.png",
+      "path": "assets/generated/boss-charsets/$SpaceBioShip_7x5.png",
+      "label": "외계 생체 전함",
+      "desc": "7×5 4방향(112×80) — 외계 생체 전함",
+      "genre": "scifi",
+      "role": "7×5 4방향 멀티타일(112×80)",
+      "cellWidth": 112,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 7,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "외계 생체 전함",
+        "7×5",
+        "4방향",
+        "multitile",
+        "single",
+        "생체전함",
+        "외계인",
+        "보스",
+        "SF",
+        "bioship"
+      ],
+      "sha256": "6b464cd9a3b89b4b60728f0b49190ab6c643190bbbc1229908f375569ef67304"
+    },
+    {
+      "id": "oprn-multitile-p2-s57-crystal-entity-5x5",
+      "textureKey": "tex_oprn_multitile_s57_crystal_entity_5x5",
+      "fileName": "$SpaceCrystalEntity_5x5.png",
+      "path": "assets/generated/boss-charsets/$SpaceCrystalEntity_5x5.png",
+      "label": "우주 수정 생명체",
+      "desc": "5×5 4방향(80×80) — 우주 수정 생명체",
+      "genre": "scifi",
+      "role": "5×5 4방향 멀티타일(80×80)",
+      "cellWidth": 80,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 5,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "우주 수정 생명체",
+        "5×5",
+        "4방향",
+        "multitile",
+        "single",
+        "우주생명체",
+        "수정",
+        "보스",
+        "SF",
+        "alien"
+      ],
+      "sha256": "92fed241a389b0e9d5c83350e0f34c3da813e8cfc8e30a519365d8992ed1a81c"
+    },
+    {
+      "id": "oprn-multitile-p2-s58-cyber-mutant-4x5",
+      "textureKey": "tex_oprn_multitile_s58_cyber_mutant_4x5",
+      "fileName": "$BioCyberBrute_4x5.png",
+      "path": "assets/generated/boss-charsets/$BioCyberBrute_4x5.png",
+      "label": "생체개조 사이보그 거인",
+      "desc": "4×5 4방향(64×80) — 생체개조 사이보그 거인",
+      "genre": "scifi",
+      "role": "4×5 4방향 멀티타일(64×80)",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 4,
+        "height": 5
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "생체개조 사이보그 거인",
+        "4×5",
+        "4방향",
+        "multitile",
+        "single",
+        "사이보그",
+        "뮤턴트",
+        "보스",
+        "사이버펑크",
+        "mutant"
+      ],
+      "sha256": "e65cde01b58decd911b30d03f52bebcceea7d884b0001f29b1634e1a6b7d69bf"
+    },
+    {
+      "id": "oprn-multitile-p2-s59-void-mothership-9x6",
+      "textureKey": "tex_oprn_multitile_s59_void_mothership_9x6",
+      "fileName": "$AlienMothership_9x6.png",
+      "path": "assets/generated/boss-charsets/$AlienMothership_9x6.png",
+      "label": "외계 모선 드레드노트",
+      "desc": "9×6 4방향(144×96) — 외계 모선 드레드노트",
+      "genre": "scifi",
+      "role": "9×6 4방향 멀티타일(144×96)",
+      "cellWidth": 144,
+      "cellHeight": 96,
+      "sheetGrid": {
+        "columns": 3,
+        "rows": 4
+      },
+      "footprint": {
+        "width": 9,
+        "height": 6
+      },
+      "passRows": 3,
+      "occupiedSlots": [
+        0
+      ],
+      "tags": [
+        "외계 모선 드레드노트",
+        "9×6",
+        "4방향",
+        "multitile",
+        "single",
+        "외계모선",
+        "월드보스",
+        "SF",
+        "mothership"
+      ],
+      "sha256": "5911bf7ec6faadfc3fea9224d222cd0327b860a1f291f4c8b3fb9e5be84329b8"
+    }
+  ]
+}

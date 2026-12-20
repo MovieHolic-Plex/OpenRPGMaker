@@ -12,6 +12,7 @@ import {
   isHostilePersonRequest,
   matchGiantBossCharset,
 } from "@/assets/giantBossCharsets";
+import { MULTITILE_SHARD_ASSETS, MULTITILE_SHARD_SEMANTICS } from "@/assets/multitileCatalog";
 import { enlargeBoss } from "@/ai/v2/place/builders/dungeon";
 import { enemyArtFor } from "@/ai/v2/place/builders/dungeonFoes";
 import { buildPeople } from "@/ai/v2/place/people";
@@ -36,18 +37,59 @@ import { collectResourceIds } from "@/project/io/resourceReferenceValidation";
 import { collectWebExportAssets } from "@/project/webExportAssets";
 
 describe("3x3 Giant Boss Walking Charset (UndeadBoss1, 48x48 native 1:1)", () => {
-  it("ships RGBA giant boss sheets (48x48, 48x64, 64x64, 48x80) matching their declared cell dimensions", () => {
-    expect(GIANT_BOSS_CHARSET_ASSETS).toHaveLength(9);
+  it("ships RGBA giant boss & $single multi-tile sheets matching their declared cell dimensions and sheetGrid", () => {
+    const legacySheets = GIANT_BOSS_CHARSET_ASSETS.filter((sheet) => !sheet.sheetGrid);
+    const singleSheets = GIANT_BOSS_CHARSET_ASSETS.filter((sheet) => Boolean(sheet.sheetGrid));
+    expect(legacySheets).toHaveLength(9);
+    expect(singleSheets).toHaveLength(MULTITILE_SHARD_ASSETS.length);
+    expect(singleSheets.length).toBeGreaterThanOrEqual(500);
+
+    const PNG_SIG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
     for (const sheet of GIANT_BOSS_CHARSET_ASSETS) {
       const file = [resolve(sheet.path), resolve("public", sheet.path)].find(existsSync);
-      expect(file).toBeDefined();
-      const png = PNG.sync.read(readFileSync(file!));
-      expect(png.width).toBe(sheet.cellWidth * 12);
-      expect(png.height).toBe(sheet.cellHeight * 8);
-      expect(sheet.passRows).toBe(2);
+      expect(file, sheet.path).toBeDefined();
+      const raw = readFileSync(file!);
+      expect(raw.subarray(0, 8).equals(PNG_SIG), sheet.id).toBe(true);
+      let width: number;
+      let height: number;
+      if (sheet.sheetGrid) {
+        width = raw.readUInt32BE(16);
+        height = raw.readUInt32BE(20);
+      } else {
+        const png = PNG.sync.read(raw);
+        width = png.width;
+        height = png.height;
+      }
+      const cols = sheet.sheetGrid?.columns ?? 12;
+      const rows = sheet.sheetGrid?.rows ?? 8;
+      expect(width, sheet.id).toBe(sheet.cellWidth * cols);
+      expect(height, sheet.id).toBe(sheet.cellHeight * rows);
+      if (sheet.sheetGrid) {
+        expect(sheet.passRows, sheet.id).toBeGreaterThanOrEqual(1);
+        expect(sheet.passRows, sheet.id).toBeLessThanOrEqual(sheet.footprint.height);
+        expect(sheet.occupiedSlots, sheet.id).toEqual([0]);
+      } else {
+        expect(sheet.passRows, sheet.id).toBe(2);
+      }
     }
-    expect(GIANT_BOSS_CHARSET_SEMANTICS).toHaveLength(58);
-  });
+    expect(GIANT_BOSS_CHARSET_SEMANTICS).toHaveLength(58 + MULTITILE_SHARD_SEMANTICS.length);
+
+    // $single 3x4 multi-tile sheet frame cropping maps RM2000 directions directly onto rows 0..3, cols 0..2
+    const sampleSingle = singleSheets[0]!;
+    expect(
+      giantBossFrameSource(
+        { characterIndex: 0, direction: "down", pattern: 1 },
+        sampleSingle.cellWidth,
+        sampleSingle.cellHeight,
+        sampleSingle.sheetGrid,
+      ),
+    ).toEqual({
+      x: sampleSingle.cellWidth,
+      y: sampleSingle.cellHeight * 2,
+      width: sampleSingle.cellWidth,
+      height: sampleSingle.cellHeight,
+    });
+  }, 60_000);
 
   it("resolves all 8 undead & fantasy giant bosses by Korean & English semantic queries", () => {
     expect(pickNpcGraphic("리치 대군주")?.characterIndex).toBe(0);
