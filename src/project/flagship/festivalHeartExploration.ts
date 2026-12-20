@@ -106,6 +106,12 @@ export const FH_EXP_SW = {
   stationLockerCoin: "fh_sw_station_locker_coin",
   stationTrainSchedule: "fh_sw_station_train_schedule",
   stationPlatformMemory: "fh_sw_station_platform_memory",
+  aptRecycleHelped: "fh_sw_apt_recycle_helped",
+  aptPlaygroundSwing: "fh_sw_apt_playground_swing",
+  guardParcelLog: "fh_sw_guard_parcel_log",
+  homeVerandaView: "fh_sw_home_veranda_view",
+  dohyunStudioDemo: "fh_sw_dohyun_studio_demo",
+  yunaRoomBinder: "fh_sw_yuna_room_binder",
 } as const;
 
 export interface ExplorationHooks {
@@ -403,6 +409,12 @@ export function registerExplorationState(project: Project): void {
     [FH_EXP_SW.stationLockerCoin, "한빛역 코인락커 행운 발견"],
     [FH_EXP_SW.stationTrainSchedule, "한빛역 역무실 불꽃축제 임시열차 확인"],
     [FH_EXP_SW.stationPlatformMemory, "한빛역 승강장 전학 첫날 회상"],
+    [FH_EXP_SW.aptRecycleHelped, "한빛 그린빌 아파트 분리수거 정리"],
+    [FH_EXP_SW.aptPlaygroundSwing, "한빛 그린빌 단지 놀이터 그네 휴식"],
+    [FH_EXP_SW.guardParcelLog, "한빛아파트 관리사무소 상황판 확인"],
+    [FH_EXP_SW.homeVerandaView, "301호 남향 통베란다 단지 가을 조망"],
+    [FH_EXP_SW.dohyunStudioDemo, "102동 402호 서도현 홈스튜디오 악보 발견"],
+    [FH_EXP_SW.yunaRoomBinder, "201동 504호 한유나 방 D-DAY 바인더 발견"],
   ];
   for (const [id, name] of extraSwitches) {
     if (!project.switches.some((s) => s.id === id)) {
@@ -1255,34 +1267,137 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
     });
   }
 
-  // ── 7. 한빛 아파트 101동 (`fh_apartment` 35×21: 1층 복도 · 계단홀 · 101호 사랑방 · 102호 민재네) ──
+  // ── 7. 『한빛 그린빌 아파트 단지』 야외 단지 & 관리사무소 & 3개 동(101·102·201동) 전 세대 100% 탐색! ──
+  // 7-A. 야외 아파트 단지 (`fh_apt_complex` 42×34: 101동 · 102동 · 201동 · 관리사무소 · 경비초소 · 놀이터 · 분리수거장 · 택배탑차)
   {
-    const { map, reach, used } = buildMapContext(project, FH_MAP.apartment, { x: 22, y: 19 });
+    const { map, reach, used } = buildMapContext(project, FH_MAP.aptComplex, { x: 17, y: 31 });
 
-    // (1) 1층 공동현관 복도 북벽 『무인 택배 보관함』 (`iprop:modern-parcel-locker` — 한국 아파트 현관 제자리 U-1 벽면 밀착!)
+    placePropOnObject(project, map, reach, used, "fh_exp_cplx_guardbooth", "정문 경비초소 안내창", { x: 14, y: 29 }, [
+      textAtBottom(),
+      ...hooks.narrate("【한빛 그린빌 아파트 정문 초소】\n• **101동(북서)**: 102호 강민재네 · **301호 한시우네(우리 집)**\n• **102동(북동)**: 402호 서도현네\n• **201동(동쪽 타워)**: 504호 한유나네\n• **관리사무소(남서)**: CCTV 상황실 & 보관 택배/분실물 센터"),
+    ], false);
+
+    placeAmbientNpc(project, map, reach, used, {
+      id: "fh_amb_cplx_courier",
+      name: "택배 기사님",
+      hint: { x: 12, y: 17 },
+      textureKey: "tex_oprn_charset_modern_city4",
+      characterIndex: 4,
+      facing: "left",
+      commands: [
+        textAtBottom(),
+        ...ambientSay(hooks, "택배 기사님", "101동 301호 학생이지? 한빛고 축제 용품이라고 적힌 상자는 방금 101동 1층 로비 무인 택배함에 안전하게 넣어 뒀어! 수령 번호 누르고 찾아가렴!"),
+      ],
+    });
+
+    placeAmbientNpc(project, map, reach, used, {
+      id: "fh_amb_cplx_kid",
+      name: "단지 초등학생 지훈",
+      hint: { x: 20, y: 19 },
+      textureKey: "tex_oprn_charset_modern_city5",
+      characterIndex: 0,
+      facing: "down",
+      commands: [
+        textAtBottom(),
+        ...ambientSay(hooks, "단지 초등학생 지훈", "형도 한빛고 형이지?! 금요일 저녁에 엄마랑 강변 불꽃축제 놀러 갈 거야! 201동 유나 누나랑 도현이 형 밴드 공연 꼭 보러 갈게요!"),
+      ],
+    });
+
+    placePropOnObject(project, map, reach, used, "fh_exp_cplx_swing", "단지 놀이터 2인용 그네", { x: 24, y: 18 }, [
+      textAtBottom(),
+      ifCond(
+        swOff(FH_EXP_SW.aptPlaygroundSwing),
+        [
+          setSw(FH_EXP_SW.aptPlaygroundSwing, true),
+          playSe(hooks.audio.seHeart),
+          ...hooks.narrate("단지 중앙 어린이 놀이터의 2인용 그네에 잠깐 앉아 발을 굴렀다. 삐걱— 가을 바람과 함께 아파트 단지 은행잎이 노랗게 흩날려 마음이 차분해진다."),
+          ...hooks.addStat("courage", 1),
+          hooks.toastMsg("단지 놀이터에서 한숨 돌리기!", "용기 +1", "unlock"),
+        ],
+        hooks.narrate("푹신한 청록색 고무매트 위에 미끄럼틀과 2인용 그네, 시소가 놓인 정겨운 아파트 단지 중앙 놀이터다."),
+      ),
+    ]);
+
+    placePropOnObject(project, map, reach, used, "fh_exp_cplx_recycle", "단지 재활용 분리수거장", { x: 32, y: 21 }, [
+      textAtBottom(),
+      ifCond(
+        swOff(FH_EXP_SW.aptRecycleHelped),
+        [
+          setSw(FH_EXP_SW.aptRecycleHelped, true),
+          playSe(hooks.audio.seChime),
+          ...hooks.narrate("분리수거대 옆에 흩어진 골판지 상자들을 축제 부스 간판 제작용으로 깔끔하게 묶어 정리했더니, 지나가던 경비 아저씨가 고맙다며 시원한 음료수 값을 쥐여 주셨다!"),
+          ...hooks.addPrep(4),
+          ...gainMoney(hooks, 1000, "분리수거 정리 감사 용돈!"),
+        ],
+        hooks.narrate("캔·투명 페트병·유리·비닐 마대가 색깔별로 반듯하게 나뉜 한국 아파트 전용 분리수거장이다."),
+      ),
+    ]);
+  }
+
+  // 7-B. 한빛아파트 관리사무소 · 경비실 (`fh_guardhouse` 16×12)
+  {
+    const { map, reach, used } = buildMapContext(project, FH_MAP.guardhouse, { x: 5, y: 10 });
+
+    placeAmbientNpc(project, map, reach, used, {
+      id: "fh_amb_apt_guard",
+      name: "관리소 경비 반장님",
+      hint: { x: 6, y: 6 },
+      textureKey: "tex_oprn_charset_modern_city4",
+      characterIndex: 7,
+      facing: "down",
+      commands: [
+        textAtBottom(),
+        ...ambientSay(hooks, "관리소 경비 반장님", "어서 오렴, 101동 301호 시우 학생! 엘리베이터 점검도 다 끝났으니 101동 로비에서 승강기 타면 바로 301호 네 집 현관으로 올라간단다. 1층 오른쪽 방화문은 네 단짝 102호 민재네 집이고!"),
+      ],
+    });
+
+    placePropOnObject(project, map, reach, used, "fh_exp_guard_cctv", "단지 CCTV 상황 데스크", { x: 4, y: 6 }, [
+      textAtBottom(),
+      ifCond(
+        swOff(FH_EXP_SW.guardParcelLog),
+        [
+          setSw(FH_EXP_SW.guardParcelLog, true),
+          ...hooks.narrate("16분할 CCTV 모니터에 정문 차단기, 놀이터, 101·102·201동 공동현관이 선명하게 비치고 있다. 책상 옆 대장에서 『축제 현수막 분실물 없음 — 안전 이상 무』 기록을 확인했다!"),
+          ...hooks.addStat("empathy", 1),
+        ],
+        hooks.narrate("단지 곳곳을 24시간 든든하게 지켜 주는 관리사무소 상황 모니터와 안내방송 마이크다."),
+      ),
+    ]);
+
+    placePropOnObject(project, map, reach, used, "fh_exp_guard_storage", "보관 택배·분실물 선반", { x: 11, y: 3 }, [
+      textAtBottom(),
+      ...hooks.narrate("부재중 대형 택배와 어린이 놀이터 분실물(축구공, 우산)이 호수별 이름표와 함께 가지런히 정리되어 있다."),
+    ], false);
+  }
+
+  // 7-C. 한빛아파트 101동 1층 공동현관 · 엘리베이터 홀 (`fh_apartment` 22×15)
+  {
+    const { map, reach, used } = buildMapContext(project, FH_MAP.apartment, { x: 8, y: 13 });
+
+    // (1) 101동 1층 공동현관 북벽 『무인 택배 보관함』 (`iprop:modern-parcel-locker` @(6, 3) 2×2 밀착!)
     placeInteractiveProp(map, used, {
       id: "fh_iprop_parcel_locker",
-      name: "한빛아파트 무인 택배함",
+      name: "101동 무인 택배함",
       propId: "modern-parcel-locker",
-      at: { x: 21, y: 13 },
+      at: { x: 6, y: 3 },
       footprint: { width: 2, height: 2 },
       openedSwitchId: FH_EXP_SW.parcelPickedUp,
       commands: [
         textAtBottom(),
-        ...hooks.narrate("【한빛아파트 101동 1층 무인 택배 보관함】\n화면에 『301호 한시우 (한빛고 축제 준비위 — 한유나 발송)』 앞으로 도착한 LED 가랜드 택배 알림이 떠 있다!"),
+        ...hooks.narrate("【한빛아파트 101동 공동현관 무인 택배함】\n터치스크린에 『101동 301호 한시우 (발송인: 201동 504호 한유나)』 앞으로 도착한 축제 LED 가랜드 보관 알림이 떠 있다!"),
         choices([
           {
-            text: "301호 수령 비밀번호를 눌러 택배를 꺼낸다!",
+            text: "301호 인증번호를 눌러 무인 택배함을 연다!",
             then: [
               { kind: "showAnimation", target: { eventId: "fh_iprop_parcel_locker" }, animationId: propFxId("modern-parcel-locker"), wait: true } as Command,
               setSw(FH_EXP_SW.parcelPickedUp, true),
               playSe(hooks.audio.seChime),
               flash("white", 220),
-              ...hooks.narrate("딸깍—! 아파트 무인 택배함 문이 열리며 반짝이는 축제용 LED 가랜드 상자와 유나의 손글씨 메모가 나왔다!\n『시우야, 우리 같은 101동 라인이더라?! 대신 받아 줘서 고마워, 간식비도 챙겨 뒀어 — 504호 유나』"),
+              ...hooks.narrate("딸깍—! 무인 택배함 문이 열리며 반짝이는 축제용 LED 가랜드 상자와 유나의 손글씨 메모가 나왔다!\n『시우야, 우리 같은 한빛 그린빌 단지 이웃이더라! 먼저 받아 줘서 고마워, 간식비도 챙겨 뒀어 — 201동 504호 유나』"),
               ...hooks.addPrep(10),
               ...hooks.addAffection("yuna", 4),
               ...gainMoney(hooks, 1500, "유나가 택배에 동봉한 간식비!"),
-              hooks.toastMsg("아파트 무인택배함 LED 가랜드 수령!", "축제 준비도 +10% · 한유나 호감도 +4", "unlock"),
+              hooks.toastMsg("101동 무인택배함 LED 가랜드 수령!", "축제 준비도 +10% · 한유나 호감도 +4", "unlock"),
             ],
           },
           { text: "나중에 찾는다", then: [] },
@@ -1290,50 +1405,30 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ],
       openedCommands: [
         textAtBottom(),
-        ...hooks.narrate("504호 유나가 보낸 축제 LED 가랜드 택배를 이미 수령한 한빛아파트 무인 택배 보관함이다."),
+        ...hooks.narrate("201동 504호 유나가 보낸 축제 LED 가랜드 택배를 이미 수령한 101동 무인 택배 보관함이다."),
       ],
     });
 
-    // (2) 1층 복도 세대별 우편함 (`oa-corridor` 북벽 우편함 @(12,13))
-    placePropOnObject(project, map, reach, used, "fh_exp_apt_mailboxes", "101동 세대별 우편함", { x: 13, y: 13 }, [
+    // (2) 101동 세대별 우편함 (`mci-mailboxes` @(2..5, 3))
+    placePropOnObject(project, map, reach, used, "fh_exp_apt_mailboxes", "101동 세대별 우편함", { x: 3, y: 3 }, [
       textAtBottom(),
       ifCond(
         swOff(FH_EXP_SW.aptMailboxSeen),
         [
           setSw(FH_EXP_SW.aptMailboxSeen, true),
           playSe(hooks.audio.seHeart),
-          ...hooks.narrate("【한빛아파트 101동 세대 우편함】\n• 101호: 자치회 사랑방 · 102호: 강민재네 · **301호: 한시우네(우리 집 — 오른쪽 돌계단 위로!)** · **504호: 한유나네**\n전학 와서 바빠 미처 몰랐는데, 유나도 같은 101동 위층에 살고 있었다!"),
-          ...hooks.addAffection("yuna", 3),
+          ...hooks.narrate("【한빛아파트 101동 우편함】\n• 102호: 강민재네 (오른쪽 1층 현관문!) · **301호: 한시우네 (정면 엘리베이터 탑승!)**\n우편함 안에 관리비 고지서와 함께 한빛 강변 불꽃축제 주민 초대 리플릿이 꽂혀 있다!"),
+          ...hooks.addAffection("yuna", 2),
         ],
-        hooks.narrate("102호 민재네, 301호 우리 집, 그리고 504호 유나네 명패가 나란히 붙어 있는 101동 우편함이다. 오른쪽 계단으로 올라가면 301호 우리 집이다!"),
+        hooks.narrate("102호 강민재네와 301호 우리 집 우편함이 나란히 있는 101동 공동현관 우편함이다. 정면 엘리베이터를 타면 3층 301호 우리 집으로 올라간다."),
       ),
     ]);
 
-    // (3) 1층 복도 경비 아저씨 NPC
-    placeAmbientNpc(project, map, reach, used, {
-      id: "fh_amb_apt_guard",
-      name: "아파트 경비 아저씨",
-      hint: { x: 23, y: 15 },
-      textureKey: "tex_oprn_charset_modern_city5",
-      characterIndex: 3,
-      facing: "down",
-      commands: [
-        textAtBottom(),
-        ...ambientSay(hooks, "아파트 경비 아저씨", "오, 301호 새로 이사 온 시우 학생이구나! 오른쪽 위 돌계단으로 올라가면 바로 301호 네 집이고, 1층 왼쪽 문들은 101호 사랑방이랑 102호 민재네 집이란다. 택배함에도 네 앞으로 상자 하나 왔더구나!"),
-      ],
-    });
-
-    // (4) 서쪽 계단홀 (`oa-stair` 1..10, 11..17): 단지 공지 게시판
-    placePropOnObject(project, map, reach, used, "fh_exp_apt_notice", "한빛아파트 주민 게시판", { x: 4, y: 12 }, [
-      textAtBottom(),
-      ...hooks.narrate("【한빛아파트 101동 관리사무소 공고】\n금요일 저녁 20:00 한빛 강변 불꽃축제로 강변 방향 베란다에서 불꽃이 잘 보입니다. 한빛고 학생 부스에도 주민 여러분의 많은 응원 바랍니다!"),
-    ], false);
-
-    // (5) 101호 주민사랑방 (`oa-room-a` 1..9, 1..9) — 부녀회장 아주머니 NPC
+    // (3) 101동 로비 부녀회장 아주머니 NPC
     placeAmbientNpc(project, map, reach, used, {
       id: "fh_amb_apt_auntie",
-      name: "101호 부녀회장 아주머니",
-      hint: { x: 4, y: 5 },
+      name: "101동 동대표 아주머니",
+      hint: { x: 4, y: 8 },
       textureKey: "tex_oprn_charset_modern_city5",
       characterIndex: 5,
       facing: "down",
@@ -1344,94 +1439,100 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
           swOff(FH_EXP_SW.aptNeighborSikhye),
           [
             setSw(FH_EXP_SW.aptNeighborSikhye, true),
-            ...ambientSay(hooks, "101호 부녀회장 아주머니", "어머, 301호 이사 온 시우지? 어머니한테 얘기 많이 들었어~ 한빛고 축제 준비위원 맡았다며? 기특해라, 사탕이랑 간식 사 먹으라고 용돈 챙겨 줄게!"),
-            ...gainMoney(hooks, 1500, "101호 부녀회장님의 응원 용돈!"),
+            ...ambientSay(hooks, "101동 동대표 아주머니", "어머, 3층 301호 새로 이사 온 시우 학생이지? 어머니한테 자랑 많이 들었어~ 한빛고 축제 준비위원 맡았다며? 친구들이랑 간식 사 먹으라고 응원 용돈 챙겨 줄게!"),
+            ...gainMoney(hooks, 1500, "101동 동대표 아주머니의 응원 용돈!"),
             ...hooks.addStat("empathy", 1),
           ],
-          ambientSay(hooks, "101호 부녀회장 아주머니", "504호 유나도 어릴 때부터 인사성 밝고 야무졌단다. 둘이 같은 반 준비위원이라니 아주 든든하네!"),
+          ambientSay(hooks, "101동 동대표 아주머니", "옆 동 102동 402호엔 기타 잘 치는 도현이가 살고, 201동 504호엔 유나가 산단다. 한빛고 에이스들이 다 우리 단지에 모였네!"),
         ),
       ],
     });
 
-    // (6) 102호 단짝 강민재네 집 (`oa-room-b` 11..19, 2..9) — 민재 어머님 NPC + 민재의 극비 작전 메모!
-    placeAmbientNpc(project, map, reach, used, {
-      id: "fh_amb_minjae_mom",
-      name: "102호 민재 어머님",
-      hint: { x: 14, y: 6 },
-      textureKey: "tex_oprn_charset_modern_city4",
-      characterIndex: 5,
-      facing: "down",
-      commands: [
-        textAtBottom(),
-        ...ambientSay(hooks, "102호 민재 어머님", "어머, 301호 시우 왔구나! 우리 민재가 집에서도 '시우 이번 축제 때 꼭 좋은 인연 만들어 줘야 한다'고 작전표까지 쓰더구나~ 편하게 구경하다 가렴!"),
-      ],
-    });
-
-    placePropOnObject(project, map, reach, used, "fh_exp_minjae_table", "민재네 코타츠 위 노트", { x: 16, y: 6 }, [
+    // (4) 102호 현관 앞 새벽배송 보냉백
+    placePropOnObject(project, map, reach, used, "fh_exp_apt_dawn_bag", "102호 새벽배송 보냉백", { x: 16, y: 13 }, [
       textAtBottom(),
-      ifCond(
-        swOff(FH_EXP_SW.aptMinjaeMemo),
-        [
-          setSw(FH_EXP_SW.aptMinjaeMemo, true),
-          playSe(hooks.audio.seChime),
-          ...hooks.narrate("민재네 탁자 위에 『절친 한시우 D-DAY 고백 성공 윙맨 작전계획서』가 펼쳐져 있다!\n『핵심 조건: 호감도 70 이상 + 유나(배려 2) / 도현 형(용기 2) / 소라(센스 2)! 내가 끝까지 밀어 준다!』"),
-          ...hooks.addStat("courage", 1),
-          hooks.toastMsg("강민재의 트루엔딩 공략 비법 발견!", "용기 +1 · 트루엔딩 조건 힌트 확인!", "unlock"),
-        ],
-        hooks.narrate("민재가 정성껏 적어 둔 트루엔딩 조건 메모다. (호감도 70 이상 + 유나:배려2 / 도현:용기2 / 소라:센스2)"),
-      ),
-    ]);
+      ...hooks.narrate("102호 강민재네 방화문 옆에 새벽배송 보냉 가방이 놓여 있다. 단백질 보충제와 축구부 간식 상자인 모양이다!"),
+    ], false);
   }
 
-  // ── 8. 한빛 아파트 301호 · 한시우네 집 (`fh_siwoo_home` 26×20: 7개 전 호실 100% 상호작용!) ──
+  // ── 8. 한빛아파트 101동 301호 · 한시우네 집 (`fh_siwoo_home` 28×24 정통 한국 3-Bay + 남향 통베란다 7실!) ──
   {
-    const { map, reach, used } = buildMapContext(project, FH_MAP.siwooHome, { x: 22, y: 18 });
+    const { map, reach, used } = buildMapContext(project, FH_MAP.siwooHome, { x: 24, y: 22 });
 
-    // (1) 현관 (`house-genkan` 21..24, 11..18): 신발장
-    placePropOnObject(project, map, reach, used, "fh_exp_home_shoes", "우리 집 현관 신발장", { x: 21, y: 13 }, [
+    // (1) 301호 현관 & 3연동 중문 (`x=20..26, y=19..23`): 신발장
+    placePropOnObject(project, map, reach, used, "fh_exp_home_shoes", "우리 집 현관 신발장", { x: 21, y: 21 }, [
       textAtBottom(),
-      ...hooks.narrate("【301호 우리 집 현관】 어머니의 구두 옆에 9월 전학 첫날 신었던 내 운동화가 나란히 놓여 있다. '다녀왔습니다' 하고 들어서니 마음이 포근해진다."),
+      ...hooks.narrate("【101동 301호 우리 집 현관】 화강석 현관 타일 위에 가족 신발들이 단정히 놓여 있고, 3연동 유리 중문 너머로 따뜻한 오크 강마루 거실이 펼쳐진다."),
     ], false);
 
-    // (2) 거실 (`house-living` 1..10, 11..17): 소파 테이블 위 어머니 손편지 & 비상 용돈!
-    placePropOnObject(project, map, reach, used, "fh_exp_home_living_note", "거실 탁자 위 어머니 메모", { x: 7, y: 15 }, [
+    // (2) 오크 마루 거실 (`x=1..15, y=10..17`): 거실 소파 테이블 위 어머니 손편지 & 비상 용돈!
+    placePropOnObject(project, map, reach, used, "fh_exp_home_living_note", "거실 탁자 위 어머니 메모", { x: 9, y: 14 }, [
       textAtBottom(),
       ifCond(
         swOff(FH_EXP_SW.homeMomEnvelope),
         [
           setSw(FH_EXP_SW.homeMomEnvelope, true),
           playSe(hooks.audio.seHeart),
-          ...hooks.narrate("거실 테이블 위에 어머니가 출근 전 남겨 두신 손편지와 흰 봉투가 놓여 있다!\n『시우야, 새 학교 축제 준비위원 맡느라 바쁘지? 친구들이랑 맛있는 간식 사 먹으렴. 냉장고에 샌드위치도 넣어 뒀어! — 엄마가』"),
+          ...hooks.narrate("거실 소파 앞 티테이블 위에 어머니가 출근 전 남겨 두신 손편지와 흰 봉투가 놓여 있다!\n『시우야, 새 학교 축제 준비위원 맡느라 바쁘지? 친구들이랑 맛있는 간식 사 먹으렴. 주방 냉장고에 샌드위치도 넣어 뒀어! — 엄마가』"),
           ...gainMoney(hooks, 2500, "어머니가 챙겨 주신 축제 응원 용돈!"),
           ...hooks.addStat("empathy", 1),
         ],
-        hooks.narrate("거실 TV에서 주말 기상 예보가 나오고 있다. '금요일 밤 한빛 강변은 구름 한 점 없이 불꽃놀이 보기 완벽한 가을 밤이 되겠습니다!'"),
+        hooks.narrate("와이드 스마트 TV 화면에 금요일 저녁 한빛 강변 불꽃축제 맑음 기상 예보가 나오고 있다."),
       ),
     ]);
 
-    // (3) 주방·식당 (`house-kitchen` 12..19, 11..16): 가정용 대형 냉장고 간식!
-    placePropOnObject(project, map, reach, used, "fh_exp_home_fridge", "우리 집 주방 냉장고", { x: 18, y: 13 }, [
+    // (3) 남향 통베란다 & 다용도 세탁실 (`x=1..18, y=19..22`) — 한국 아파트 시그니처 공간!
+    placePropOnObject(project, map, reach, used, "fh_exp_home_veranda_cafe", "남향 베란다 티테이블", { x: 9, y: 22 }, [
+      textAtBottom(),
+      ifCond(
+        swOff(FH_EXP_SW.homeVerandaView),
+        [
+          setSw(FH_EXP_SW.homeVerandaView, true),
+          playSe(hooks.audio.seHeart),
+          ...hooks.narrate("슬라이딩 유리 분합문을 열고 남향 통베란다로 나오자 가을 햇살이 가득 쏟아진다!\n창밖으로 한빛 그린빌 아파트 단지 놀이터와 노란 은행나무 산책로, 멀리 201동 타워가 한눈에 내려다보인다."),
+          ...hooks.addStat("sense", 1),
+          hooks.toastMsg("301호 남향 통베란다 가을 조망!", "센스 +1", "unlock"),
+        ],
+        hooks.narrate("다육이·몬스테라 3단 선반과 원형 티테이블이 놓인 우리 집 301호 남향 통베란다다."),
+      ),
+    ]);
+
+    placePropOnObject(project, map, reach, used, "fh_exp_home_bath", "베란다 드럼세탁기", { x: 17, y: 21 }, [
+      textAtBottom(),
+      ifCond(
+        swOff(FH_EXP_SW.homeLaundryCoin),
+        [
+          setSw(FH_EXP_SW.homeLaundryCoin, true),
+          ...hooks.narrate("베란다 다용도실 드럼세탁기 옆 빨래 바구니 속 여벌 교복 셔츠 주머니에서 잊고 있던 1,000원 지폐를 발견했다! 소소한 횡재다!"),
+          ...gainMoney(hooks, 1000, "베란다 세탁실 교복 주머니 속 1,000원!"),
+        ],
+        hooks.narrate("햇볕이 잘 드는 베란다 끝 다용도실에 설치된 드럼세탁기다. 향긋한 섬유유연제 냄새가 난다."),
+      ),
+    ]);
+
+    // (4) 시스템 주방 · 식당 (`x=15..26, y=10..17`): 냉장고 어머니표 간식!
+    placePropOnObject(project, map, reach, used, "fh_exp_home_fridge", "우리 집 주방 냉장고", { x: 25, y: 12 }, [
       textAtBottom(),
       ifCond(
         swOff(FH_EXP_SW.homeFridgeSnack),
         [
           setSw(FH_EXP_SW.homeFridgeSnack, true),
-          ...hooks.narrate("냉장고 문을 열자 어머니가 예쁘게 포장해 두신 신선한 『딸기 생크림 샌드위치』와 보리차 병이 들어 있다!"),
+          ...hooks.narrate("주방 냉장고 문을 열자 어머니가 예쁘게 포장해 두신 신선한 『딸기 생크림 샌드위치』와 시원한 보리차 병이 들어 있다!"),
           ...gainItem(hooks, FH_ITEM.strawberrySando, "딸기 생크림 샌드위치", "우리 집 냉장고 어머니표 간식!"),
         ],
-        hooks.narrate("시원한 보리차와 반찬통이 깔끔하게 정리된 우리 집 주방 냉장고다."),
+        hooks.narrate("시원한 보리차와 집반찬 용기가 깔끔하게 정리된 우리 집 주방 냉장고다."),
       ),
     ]);
 
-    // (4) 한시우의 방 (`house-kidroom` 10..14, 1..9): 노트북 책상 (`siwooHomeMorning` 신규 CG!) + 침대 휴식/취침!
-    placePropOnObject(project, map, reach, used, "fh_exp_siwoo_desk", "한시우의 노트북 책상", { x: 13, y: 8 }, [
+    // (5) 한시우의 방 (`x=18..26, y=1..8`): 창가 노트북 책상 (`siwooHomeMorning` 배경 1:1 일치 CG!) + 원목 침대 휴식!
+    placePropOnObject(project, map, reach, used, "fh_exp_siwoo_desk", "한시우의 노트북 책상", { x: 25, y: 3 }, [
       textAtBottom(),
       ...hooks.showGalleryCg(FH_CG_IDS.siwooHomeMorning),
       ifCond(
         swOff(FH_EXP_SW.homeDeskDiary),
         [
           setSw(FH_EXP_SW.homeDeskDiary, true),
-          ...hooks.narrate("햇살이 쏟아지는 내 방 창가 책상에 앉아 노트북과 D-7 축제 준비 체크리스트를 펼쳤다.\n창밖으로 한빛아파트 단지의 노란 은행나무들이 가을 바람에 반짝인다."),
+          ...hooks.narrate("햇살이 쏟아지는 내 방 창가 책상에 앉아 노트북과 D-7 축제 준비 체크리스트를 펼쳤다.\n베란다 창밖으로 한빛 그린빌 아파트 단지의 다른 동들과 노란 은행나무들이 가을 바람에 반짝인다."),
           ...hooks.narrate("『낯설기만 하던 전학 첫 달이 지나고, 이제는 함께 웃고 싶은 사람들이 생겼다. 이번 금요일 밤엔 꼭 내 마음을 전하자!』"),
           ...hooks.hideGalleryCg(),
           ...hooks.addStat("sense", 1),
@@ -1445,14 +1546,14 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ),
     ]);
 
-    placePropOnObject(project, map, reach, used, "fh_exp_siwoo_bed", "한시우의 침대", { x: 10, y: 4 }, [
+    placePropOnObject(project, map, reach, used, "fh_exp_siwoo_bed", "한시우의 원목 침대", { x: 18, y: 6 }, [
       textAtBottom(),
-      ...hooks.narrate("【내 방 싱글 침대】 깨끗하게 정돈된 이불에서 햇볕 냄새가 난다. 잠깐 쉬거나 다음 시간대로 넘길 수 있다."),
+      ...hooks.narrate("【내 방 슈퍼싱글 침대】 깨끗하게 정돈된 침구에서 포근한 햇볕 냄새가 난다. 잠깐 쉬며 다음 시간대로 넘길 수 있다."),
       choices([
         {
           text: "침대에 누워 다음 시간대까지 푹 쉰다 (1슬롯 진행)",
           then: [
-            ...hooks.narrate("푹신한 내 방 침대에 누워 눈을 감았다. 창밖 은행나무 바람 소리를 들으며 기운을 충전했다!"),
+            ...hooks.narrate("푹신한 내 방 침대에 누워 눈을 감았다. 창밖 단지 은행나무 바람 소리를 들으며 기운을 충전했다!"),
             ...hooks.advanceOneSlot(),
           ],
         },
@@ -1460,30 +1561,133 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ]),
     ]);
 
-    // (5) 부모님 안방 (`house-bedroom` 3..8, 1..9): 가족 사진 액자
-    placePropOnObject(project, map, reach, used, "fh_exp_home_parents", "안방 가족 사진과 서랍장", { x: 5, y: 4 }, [
+    // (6) 부모님 안방 (`x=1..9, y=1..8`): 가족 사진 액자
+    placePropOnObject(project, map, reach, used, "fh_exp_home_parents", "안방 가족 사진과 서랍장", { x: 8, y: 3 }, [
       textAtBottom(),
-      ...hooks.narrate("부모님 안방 협탁 위에 한빛시로 이사 오던 날 세 식구가 활짝 웃으며 찍은 가족 사진이 놓여 있다."),
+      ...hooks.narrate("부모님 안방 장식장 위에 한빛 그린빌 아파트 301호로 이사 오던 날 세 식구가 활짝 웃으며 찍은 가족 사진이 놓여 있다."),
     ], false);
 
-    // (6) 욕실·세탁실 (`house-bath` 16..20, 1..9): 세탁기 주머니 용돈 발견!
-    placePropOnObject(project, map, reach, used, "fh_exp_home_bath", "욕실 세탁기와 세면대", { x: 19, y: 3 }, [
+    // (7) 가족 욕실 (`x=11..16, y=1..8`): 세면대·욕조
+    placePropOnObject(project, map, reach, used, "fh_exp_home_vanity", "가족 욕실 세면대", { x: 12, y: 3 }, [
+      textAtBottom(),
+      ...hooks.narrate("반짝이는 타일과 큰 거울이 달린 가족 욕실이다. 찬물로 세수를 하니 정신이 맑아진다."),
+    ], false);
+  }
+
+  // ── 8-B. 한빛아파트 101동 102호 · 강민재네 집 (`fh_minjae_home` 24×22) ────────
+  {
+    const { map, reach, used } = buildMapContext(project, FH_MAP.minjaeHome, { x: 19, y: 20 });
+
+    placeAmbientNpc(project, map, reach, used, {
+      id: "fh_amb_minjae_mom",
+      name: "102호 민재 어머님",
+      hint: { x: 15, y: 13 },
+      textureKey: "tex_oprn_charset_modern_city5",
+      characterIndex: 4,
+      facing: "down",
+      commands: [
+        textAtBottom(),
+        ...ambientSay(hooks, "102호 민재 어머님", "어머, 위층 301호 시우 왔구나! 우리 민재가 자기 방 책상에서 '시우 이번 축제 때 꼭 좋은 인연 만들어 줘야 한다'고 작전표까지 쓰더구나~ 편하게 구경하다 가렴!"),
+      ],
+    });
+
+    placePropOnObject(project, map, reach, used, "fh_exp_minjae_table", "강민재의 책상 위 작전 노트", { x: 9, y: 3 }, [
       textAtBottom(),
       ifCond(
-        swOff(FH_EXP_SW.homeLaundryCoin),
+        swOff(FH_EXP_SW.aptMinjaeMemo),
         [
-          setSw(FH_EXP_SW.homeLaundryCoin, true),
-          ...hooks.narrate("세탁기 옆 빨래 바구니에 넣어 둔 여벌 교복 셔츠 주머니에서 잊고 있던 1,000원 지폐를 발견했다!! 소소한 횡재다!"),
-          ...gainMoney(hooks, 1000, "세탁 전 교복 주머니 속 1,000원!"),
+          setSw(FH_EXP_SW.aptMinjaeMemo, true),
+          playSe(hooks.audio.seChime),
+          ...hooks.narrate("민재의 공부 책상 모니터 앞에 『절친 한시우 D-DAY 고백 성공 윙맨 작전계획서』가 펼쳐져 있다!\n『핵심 조건: 호감도 70 이상 + 유나(배려 2) / 도현 형(용기 2) / 소라(센스 2)! 내가 끝까지 밀어 준다!』"),
+          ...hooks.addStat("courage", 1),
+          hooks.toastMsg("강민재의 트루엔딩 공략 비법 발견!", "용기 +1 · 트루엔딩 조건 힌트 확인!", "unlock"),
         ],
-        hooks.narrate("향긋한 섬유유연제 냄새가 나는 우리 집 욕실 겸 세탁실이다."),
+        hooks.narrate("민재가 책상 위에 정성껏 적어 둔 트루엔딩 조건 노트다. (호감도 70 이상 + 유나:배려2 / 도현:용기2 / 소라:센스2)"),
       ),
     ]);
 
-    // (7) 북동 복도 홀 (`house-stairhall` 22..24, 1..9): 가을 달력 & 화분
-    placePropOnObject(project, map, reach, used, "fh_exp_home_hall_plant", "복도 홀 몬스테라 화분", { x: 24, y: 9 }, [
+    placePropOnObject(project, map, reach, used, "fh_exp_minjae_veranda", "102호 1층 정원 베란다", { x: 2, y: 20 }, [
       textAtBottom(),
-      ...hooks.narrate("어머니가 정성껏 키우시는 초록 몬스테라 화분이다. 잎사귀가 싱그럽게 윤이 난다."),
+      ...hooks.narrate("1층 세대 특유의 아늑한 화단 조망이 보이는 102호 남향 베란다다. 민재 어머님이 가꾸시는 허브 화분들이 싱그럽다."),
+    ], false);
+  }
+
+  // ── 8-C. 한빛아파트 102동 로비 (`fh_apt_102`) & 402호 서도현네 집 (`fh_dohyun_home`) ──
+  {
+    const { map, reach, used } = buildMapContext(project, FH_MAP.apt102, { x: 8, y: 10 });
+    placePropOnObject(project, map, reach, used, "fh_exp_apt102_mail", "102동 세대 우편함", { x: 3, y: 3 }, [
+      textAtBottom(),
+      ...hooks.narrate("【한빛아파트 102동 우편함】 402호 『서도현』 명패가 붙은 우편함에 실용음악 잡지가 꽂혀 있다. 정면 엘리베이터로 4층 402호에 올라갈 수 있다."),
+    ], false);
+  }
+  {
+    const { map, reach, used } = buildMapContext(project, FH_MAP.dohyunHome, { x: 19, y: 20 });
+
+    placePropOnObject(project, map, reach, used, "fh_exp_dohyun_turntable", "서도현의 LP 턴테이블과 악보", { x: 2, y: 3 }, [
+      textAtBottom(),
+      ifCond(
+        swOff(FH_EXP_SW.dohyunStudioDemo),
+        [
+          setSw(FH_EXP_SW.dohyunStudioDemo, true),
+          playSe(hooks.audio.seHeart),
+          ...hooks.narrate("방음 부스와 LP 턴테이블이 갖춰진 도현 선배의 홈스튜디오 방이다!\n책상 위 오선지에 『불꽃놀이 밤의 코러스 — 시우와 함께 무대에 오를 날을 위해』라는 어쿠스틱 편곡 메모가 적혀 있다."),
+          ...hooks.addAffection("dohyun", 3),
+          ...hooks.addStat("sense", 1),
+          hooks.toastMsg("서도현의 홈스튜디오 미공개 악보 발견!", "서도현 호감도 +3 · 센스 +1", "unlock"),
+        ],
+        hooks.narrate("재즈 LP 음반들과 어쿠스틱 작곡 노트가 정돈된 102동 402호 도현 선배의 음악 작업실 겸 침실이다."),
+      ),
+    ]);
+
+    placePropOnObject(project, map, reach, used, "fh_exp_dohyun_living", "402호 거실 테이블 메모", { x: 10, y: 13 }, [
+      textAtBottom(),
+      ...hooks.narrate("차분한 월넛 톤 마루가 깔린 402호 거실 탁자 위에 『시우 놀러 오면 냉장고 탄산수 꺼내 마셔 — 도현』 메모가 놓여 있다."),
+    ], false);
+  }
+
+  // ── 8-D. 한빛아파트 201동 로비 (`fh_apt_201`) & 504호 한유나네 집 (`fh_yuna_home`) ──
+  {
+    const { map, reach, used } = buildMapContext(project, FH_MAP.apt201, { x: 8, y: 10 });
+    placePropOnObject(project, map, reach, used, "fh_exp_apt201_mail", "201동 세대 우편함", { x: 3, y: 3 }, [
+      textAtBottom(),
+      ...hooks.narrate("【한빛아파트 201동 타워 우편함】 504호 『한유나』 가족 우편함이 깔끔하게 정돈되어 있다. 엘리베이터를 타면 5층 504호 유나네 집으로 올라간다."),
+    ], false);
+  }
+  {
+    const { map, reach, used } = buildMapContext(project, FH_MAP.yunaHome, { x: 19, y: 20 });
+
+    placeAmbientNpc(project, map, reach, used, {
+      id: "fh_amb_yuna_mom",
+      name: "504호 유나 어머님",
+      hint: { x: 15, y: 13 },
+      textureKey: "tex_oprn_charset_modern_city2",
+      characterIndex: 7,
+      facing: "down",
+      commands: [
+        textAtBottom(),
+        ...ambientSay(hooks, "504호 유나 어머님", "어머나, 네가 유나가 매일 저녁 식탁마다 칭찬하던 101동 301호 전학생 시우구나! 유나가 축제 준비하느라 책상에 기획안을 펴 놓고 갔단다. 베란다에서 강변 불꽃공원도 잘 보이니 편히 보고 가렴~"),
+      ],
+    });
+
+    placePropOnObject(project, map, reach, used, "fh_exp_yuna_binder", "한유나의 축제 기획 바인더", { x: 9, y: 3 }, [
+      textAtBottom(),
+      ifCond(
+        swOff(FH_EXP_SW.yunaRoomBinder),
+        [
+          setSw(FH_EXP_SW.yunaRoomBinder, true),
+          playSe(hooks.audio.seHeart),
+          ...hooks.narrate("햇살 가득한 유나의 방 책상 위에 색색의 인덱스 탭이 붙은 『한빛제 D-DAY 타임테이블 바인더』가 놓여 있다.\n마지막 페이지 여백에 작고 반듯한 글씨로 『금요일 밤 8시, 강변 첫 불꽃이 터질 때 시우 옆에 있기』라고 적혀 있다!"),
+          ...hooks.addAffection("yuna", 3),
+          ...hooks.addStat("empathy", 1),
+          hooks.toastMsg("유나의 비밀 D-DAY 메모 발견!", "한유나 호감도 +3 · 배려 +1", "unlock"),
+        ],
+        hooks.narrate("반듯한 글씨로 한빛제 운영 동선과 체크리스트가 정리된 유나의 책상이다."),
+      ),
+    ]);
+
+    placePropOnObject(project, map, reach, used, "fh_exp_yuna_veranda", "504호 강변 전망 베란다", { x: 9, y: 20 }, [
+      textAtBottom(),
+      ...hooks.narrate("201동 504호 남향 통베란다 창문 너머로 동쪽 한빛 강변 불꽃공원 무대까지 시원하게 트여 보인다!"),
     ], false);
   }
 

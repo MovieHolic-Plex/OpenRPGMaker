@@ -34,6 +34,7 @@ import { lawnTile } from "@/project/modernCityBoard";
 import { modernCityPaletteFromTileset } from "@/project/modernCityStreetComposer";
 import { paintRiversidePromenade } from "@/project/startRoutePaint";
 import type { Command, Dir, EventPageMovement, GameEvent, GameMap, Project, TilesetDef, Trigger } from "@/project/types";
+import { buildKoreanApartmentComplexAndUnits } from "./festivalHeartApartment";
 
 export const FH_MAP = {
   campusPlaza: "fh_campus_plaza",
@@ -42,8 +43,15 @@ export const FH_MAP = {
   rooftop: "fh_rooftop",
   gym: "fh_gym",
   downtown: "fh_downtown",
+  aptComplex: "fh_apt_complex",
+  guardhouse: "fh_guardhouse",
   apartment: "fh_apartment",
   siwooHome: "fh_siwoo_home",
+  minjaeHome: "fh_minjae_home",
+  apt102: "fh_apt_102",
+  dohyunHome: "fh_dohyun_home",
+  apt201: "fh_apt_201",
+  yunaHome: "fh_yuna_home",
   cafe: "fh_cafe",
   konbini: "fh_konbini",
   arcade: "fh_arcade",
@@ -796,24 +804,6 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
   konbiniBuilt.map.lowerTiles[10 * konbiniBuilt.map.width + 12] = 457;
   konbiniBuilt.map.lowerTiles[9 * konbiniBuilt.map.width + 14] = 457;
 
-  const apartmentBuilt = buildModernInterior(
-    project,
-    FH_MAP.apartment,
-    "한빛 아파트 101동 (1층 로비 · 101·102호)",
-    MODERN_CITY_ID,
-    "old-apartment",
-    1,
-    "cc0-bgm-rtp-qui-001",
-  );
-  const siwooHomeBuilt = buildModernInterior(
-    project,
-    FH_MAP.siwooHome,
-    "한빛 아파트 301호 (한시우네 집)",
-    MODERN_CITY_ID,
-    "family-house",
-    1,
-    "cc0-bgm-rtp-qui-001",
-  );
   const arcadeBuilt = buildModernInterior(
     project,
     FH_MAP.arcade,
@@ -860,7 +850,7 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
     "cc0-bgm-rtp-twn-001",
   );
 
-  // ── E. 한빛역 앞 번화가 & 아파트 거리 (7채 전 건물 + 지하철 입구 100% 진입!) ──
+  // ── E. 한빛역 앞 번화가 (6채 상가 전 건물 + 지하철 입구 + 북동쪽 『한빛 그린빌 아파트 단지』 진입 대로 100% 개방!) ──
   createBlankThemedMap(project, FH_MAP.downtown, "한빛역 앞 번화가", MODERN_CITY_ID, 48, 36, 17, "cc0-bgm-rtp-twn-001");
   const downtownData = execMapTool(project, "compose_modern_city_street", {
     mapId: FH_MAP.downtown,
@@ -870,44 +860,50 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
     traffic: false,
     replace: true,
   });
+  // 정통 한국 아파트 단지(`fh_apt_complex`) + 관리사무소 + 3개 동 엘리베이터 로비 + 4개 세대(301·102·402·504호) 생성!
+  const krApt = buildKoreanApartmentComplexAndUnits(project);
   const downtownMap = project.maps[FH_MAP.downtown]!;
   // 주의: compose_modern_city_street가 project.maps를 새 참조로 복제하므로 모든 실내 맵은 최신 참조를 꺼내 출구·계단을 연결한다!
   const latestCafeMap = project.maps[FH_MAP.cafe]!;
   const latestKonbiniMap = project.maps[FH_MAP.konbini]!;
-  const latestApartmentMap = project.maps[FH_MAP.apartment]!;
-  const latestSiwooHomeMap = project.maps[FH_MAP.siwooHome]!;
   const latestArcadeMap = project.maps[FH_MAP.arcade]!;
   const latestPharmacyMap = project.maps[FH_MAP.pharmacy]!;
   const latestStationeryMap = project.maps[FH_MAP.stationery]!;
   const latestBunsikMap = project.maps[FH_MAP.bunsik]!;
   const latestStationMap = project.maps[FH_MAP.station]!;
 
-  // 한빛 아파트 101동 1층 복도 북벽 돌계단(`stairs-up-wall-stone` @(27..29, 12..13)) ↔ 301호 한시우네 집 현관 왕복 연결!
-  const aptStairTrigger = nearestPassable(project, latestApartmentMap, { x: 28, y: 14 }, { reachable: apartmentBuilt.reach });
-  const aptStairLanding = nearestPassable(
-    project,
-    latestApartmentMap,
-    { x: aptStairTrigger.x, y: aptStairTrigger.y + 1 },
-    { reachable: apartmentBuilt.reach, reserved: new Set([`${aptStairTrigger.x},${aptStairTrigger.y}`]) },
-  );
-  latestApartmentMap.events.push(
-    makeTransferEvent("fh_tr_apt_to_siwoo", "3층 301호(한시우네 집)로 올라가기", aptStairTrigger, FH_MAP.siwooHome, siwooHomeBuilt.entry, "up", "playerTouch", true),
-  );
-  siwooHomeBuilt.exitCells.forEach((ex, idx) => {
-    const suffix = idx === 0 ? "" : `_${idx + 1}`;
-    latestSiwooHomeMap.events.push(
-      makeTransferEvent(`fh_tr_siwoo_to_apt${suffix}`, "1층 아파트 복도로 내려가기", ex, FH_MAP.apartment, aptStairLanding, "down", "playerTouch", false),
-    );
-  });
   downtownMap.bgm = { mode: "custom", resourceId: "cc0-bgm-rtp-twn-001" };
   const cityTsDowntown = project.tilesets[MODERN_CITY_ID]!;
+  const cityPalDowntown = modernCityPaletteFromTileset(cityTsDowntown);
 
   // 1) 번화가에 있던 차가운 업무·숙박 빌딩(`서울호텔`·`병원`·`중앙은행`·중복 `편의점 2`)을
-  //    고교 생활권에 자연스럽게 어울리는 실제 한국 동네 건물 5채(아케이드·약국·한빛아파트 101동·문구화방·한빛분식)로 교체!
-  //    (기존 카페 '커피공방' @(0,5) 과 '우리마트' @(5,6) 은 그대로 유지!)
+  //    고교 생활권 한국 상가 4채(아케이드·약국·문구화방·한빛분식)로 교체하고,
+  //    북동쪽(x=40..46, y=0..10)에는 상가 한 칸짜리 가짜 건물이 아닌 **『한빛 그린빌 아파트 단지』 정문으로 이어지는 은행나무 진입 산책로**를 연다!
   const arcadeLot = replaceCityBuildingLot(cityTsDowntown, downtownMap, { x: 10, y: 0, w: 7, h: 11 }, 11, "mc-bld-kr-pcnorae", 11);
   const pharmacyLot = replaceCityBuildingLot(cityTsDowntown, downtownMap, { x: 33, y: 0, w: 7, h: 11 }, 11, "mc-bld-kr-pharmacy", 34);
-  const apartmentLot = replaceCityBuildingLot(cityTsDowntown, downtownMap, { x: 40, y: 0, w: 6, h: 11 }, 11, "mc-bld-kr-apt-corridor-A", 40);
+  // 약국 지붕 뒤쪽(x=33, y=0..3)에 생울타리(tile 24) 경계를 세워 북쪽 학교 차도(x=19..31, y=0)와 아파트 단지 진입로(x=41..44)가 지붕 뒤 잔디로 섞이지 않게 분리하고,
+  // 보도 줄(y=11, x=41..44)도 깨끗하게 비워 메인 보도에서 북동쪽 은행나무 단지 진입로로 곧장 걸어 올라가게 한다!
+  for (let y = 0; y <= 3; y += 1) {
+    downtownMap.lowerTiles[y * downtownMap.width + 33] = 24;
+  }
+  for (let y = 0; y <= 11; y += 1) {
+    for (let x = 40; x <= 46; x += 1) {
+      const idx = y * downtownMap.width + x;
+      downtownMap.upperTiles[idx] = -1;
+      if (downtownMap.upperOverlayTiles) downtownMap.upperOverlayTiles[idx] = -1;
+      if (y === 11) {
+        downtownMap.lowerTiles[idx] = 7;
+      } else if (x >= 41 && x <= 44) {
+        downtownMap.lowerTiles[idx] = (x + y) % 2 === 0 ? 20 : 21;
+      } else if (x === 40 && y <= 9) {
+        downtownMap.lowerTiles[idx] = 24;
+      } else {
+        downtownMap.lowerTiles[idx] = y >= 10 ? 7 : lawnTile(cityPalDowntown, x, y);
+      }
+    }
+  }
+  stampStructureKit(cityTsDowntown, downtownMap, "mc-ul-tree-ginkgo-golden", 45, 2);
+  stampStructureKit(cityTsDowntown, downtownMap, "mc-ul-tree-ginkgo-golden", 45, 6);
   const stationeryLot = replaceCityBuildingLot(cityTsDowntown, downtownMap, { x: 33, y: 25, w: 7, h: 9 }, 34, "mc-bld-kr-stationery", 34);
   const bunsikLot = replaceCityBuildingLot(cityTsDowntown, downtownMap, { x: 41, y: 28, w: 7, h: 6 }, 34, "mc-bld-kr-bunsik", 41);
 
@@ -952,9 +948,45 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
   linkStreetBuildingDoors(downtownMap, latestKonbiniMap, FH_MAP.downtown, FH_MAP.konbini, "konbini", "우리마트 들어가기", [konbiniDoor], [konbiniDoorAccess], konbiniBuilt.entry, konbiniBuilt.exitCells);
   linkStreetBuildingDoors(downtownMap, latestArcadeMap, FH_MAP.downtown, FH_MAP.arcade, "arcade", "한빛 아케이드 들어가기", arcadeLot.doors, arcadeLot.access, arcadeBuilt.entry, arcadeBuilt.exitCells);
   linkStreetBuildingDoors(downtownMap, latestPharmacyMap, FH_MAP.downtown, FH_MAP.pharmacy, "pharmacy", "한빛 약국 들어가기", pharmacyLot.doors, pharmacyLot.access, pharmacyBuilt.entry, pharmacyBuilt.exitCells);
-  linkStreetBuildingDoors(downtownMap, latestApartmentMap, FH_MAP.downtown, FH_MAP.apartment, "apartment", "한빛 아파트 101동 들어가기", apartmentLot.doors, apartmentLot.access, apartmentBuilt.entry, apartmentBuilt.exitCells);
   linkStreetBuildingDoors(downtownMap, latestStationeryMap, FH_MAP.downtown, FH_MAP.stationery, "stationery", "한빛 문구 · 화방 들어가기", stationeryLot.doors, stationeryLot.access, stationeryBuilt.entry, stationeryBuilt.exitCells);
   linkStreetBuildingDoors(downtownMap, latestBunsikMap, FH_MAP.downtown, FH_MAP.bunsik, "bunsik", "학교앞 '한빛분식' 들어가기", bunsikLot.doors, bunsikLot.access, bunsikBuilt.entry, bunsikBuilt.exitCells);
+
+  // 번화가 북동쪽 아파트 단지 진입 대로 (`x=41..44, y=0`) ↔ 『한빛 그린빌 아파트 단지』 정문(`y=33`) 왕복 연결!
+  const aptAvenueStrip: GridPoint[] = [
+    { x: 41, y: 0 },
+    { x: 42, y: 0 },
+    { x: 43, y: 0 },
+    { x: 44, y: 0 },
+  ];
+  aptAvenueStrip.forEach((pt, idx) => {
+    downtownMap.events.push(
+      makeTransferEvent(
+        idx === 0 ? "fh_tr_dt_to_apt_complex" : `fh_tr_dt_to_apt_complex_${pt.x}`,
+        "한빛 그린빌 아파트 단지로",
+        pt,
+        FH_MAP.aptComplex,
+        krApt.complexEntryFromDowntown,
+        "up",
+        "playerTouch",
+        idx === 1,
+      ),
+    );
+  });
+  const latestAptComplexMap = project.maps[FH_MAP.aptComplex]!;
+  krApt.complexSouthStrip.forEach((pt, idx) => {
+    latestAptComplexMap.events.push(
+      makeTransferEvent(
+        idx === 0 ? "fh_tr_apt_complex_to_dt" : `fh_tr_apt_complex_to_dt_${pt.x}`,
+        "한빛역 앞 번화가로",
+        pt,
+        FH_MAP.downtown,
+        { x: 42, y: 2 },
+        "down",
+        "playerTouch",
+        false,
+      ),
+    );
+  });
 
   // 한빛역 지하철 1번 출구 계단(`mc-prop-subway-a` @(15,32), 계단 구멍 `(16,34)`, 앞 보도 `(16,35)`) ↔ `fh_station` 양방향 연결!
   const subwayExits = Array.isArray(downtownData.subwayExits)
@@ -1033,7 +1065,8 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
       konbiniDoorAccess,
       ...arcadeLot.access,
       ...pharmacyLot.access,
-      ...apartmentLot.access,
+      ...aptAvenueStrip,
+      { x: 42, y: 2 },
       ...stationeryLot.access,
       ...bunsikLot.access,
       subwayStep,
@@ -1205,8 +1238,8 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
   const konbiniCounter = pickBlockedProp(latestKonbiniMap, konbiniBuilt.reach, konUsed, { x: 13, y: 10 });
   const konbiniSora = pickUnique(latestKonbiniMap, konbiniBuilt.reach, konUsed, { x: 10, y: 6 });
 
-  // 8) 한시우네 집 (`fh_siwoo_home`) — 한시우 방(`house-kidroom` 10..14, 1..9) 침대 옆 기상 좌표
-  const siwooBedroomWake = nearestPassable(project, latestSiwooHomeMap, { x: 12, y: 5 }, { reachable: siwooHomeBuilt.reach });
+  // 8) 한시우네 집 (`fh_siwoo_home`) — 한시우 방(`x=18..26, y=1..8`) 침대 옆 기상 좌표
+  const siwooBedroomWake = krApt.siwooBedroomWake;
 
   // 9) 강변 불꽃공원 (`fh_riverpark`)
   const rivUsed = new Set<string>([
@@ -1270,10 +1303,10 @@ export function buildFestivalHeartMaps(project: Project): FestivalHeartMapSpots 
     downtownSora,
     downtownMinjae,
     downtownDohyun,
-    apartmentEntry: apartmentBuilt.entry,
-    apartmentExit: apartmentBuilt.exit,
-    siwooHomeEntry: siwooHomeBuilt.entry,
-    siwooHomeExit: siwooHomeBuilt.exit,
+    apartmentEntry: krApt.apartmentEntry,
+    apartmentExit: krApt.apartmentExit,
+    siwooHomeEntry: krApt.siwooHomeEntry,
+    siwooHomeExit: krApt.siwooHomeExit,
     siwooBedroomWake,
     cafeEntry: cafeBuilt.entry,
     cafeExit: cafeBuilt.exit,
