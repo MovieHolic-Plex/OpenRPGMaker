@@ -112,7 +112,11 @@ function enemyThumbnail(record: EnemyRecord, project: Project, size: number): HT
         resolved.sheetUrl,
         { characterIndex: resolved.characterIndex, direction: "down", pattern: 1 },
         scale,
-        { cellWidth: resolved.cellWidth, cellHeight: resolved.cellHeight },
+        {
+          cellWidth: resolved.cellWidth,
+          cellHeight: resolved.cellHeight,
+          ...(resolved.sheetGrid ? { sheetGrid: resolved.sheetGrid } : {}),
+        },
       );
       slot.append(frame, loadProbe(resolved.sheetUrl, slot, `${record.name} 보행 칩셋`));
       return slot;

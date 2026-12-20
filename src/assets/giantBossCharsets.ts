@@ -100,11 +100,15 @@ export const GIANT_BOSS_CHARSET_RESOURCE_IDS: readonly string[] = GIANT_BOSS_CHA
   asset.textureKey,
 ]);
 
+const GIANT_BOSS_CHARSET_BY_KEY = new Map<string, GiantBossCharsetAsset>();
+for (const entry of GIANT_BOSS_CHARSET_ASSETS) {
+  GIANT_BOSS_CHARSET_BY_KEY.set(entry.id, entry);
+  GIANT_BOSS_CHARSET_BY_KEY.set(entry.textureKey, entry);
+}
+
 export function findGiantBossCharsetAsset(idOrTextureKey: string | undefined): GiantBossCharsetAsset | undefined {
   if (!idOrTextureKey) return undefined;
-  return GIANT_BOSS_CHARSET_ASSETS.find(
-    (entry) => entry.id === idOrTextureKey || entry.textureKey === idOrTextureKey,
-  );
+  return GIANT_BOSS_CHARSET_BY_KEY.get(idOrTextureKey);
 }
 
 export function isGiantBossCharsetTextureKey(idOrTextureKey: string | undefined): boolean {
@@ -156,13 +160,16 @@ export const GIANT_BOSS_CHARSET_SEMANTICS: readonly CharsetSemanticEntry[] = [
   ...MULTITILE_SHARD_SEMANTICS,
 ];
 
+const GIANT_BOSS_SEMANTIC_BY_KEY = new Map<string, CharsetSemanticEntry>();
+for (const entry of GIANT_BOSS_CHARSET_SEMANTICS) {
+  GIANT_BOSS_SEMANTIC_BY_KEY.set(`${entry.textureKey}#${entry.characterIndex}`, entry);
+}
+
 export function findGiantBossCharsetSemantic(
   textureKey: string,
   characterIndex: number,
 ): CharsetSemanticEntry | undefined {
-  return GIANT_BOSS_CHARSET_SEMANTICS.find(
-    (entry) => entry.textureKey === textureKey && entry.characterIndex === characterIndex,
-  );
+  return GIANT_BOSS_SEMANTIC_BY_KEY.get(`${textureKey}#${characterIndex}`);
 }
 
 /** UndeadBoss1 슬롯 → 대응 가능한 전투 적 도트 슬러그(`generated-enemy-<slug>`). */
