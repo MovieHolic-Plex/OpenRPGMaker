@@ -2,7 +2,8 @@
 // 현장 커맨드 전투 모드의 「전투 몬스터」·「적 그룹」용 4방향 필드 보행 칩셋 해석 및 캔버스 미리보기(Phaser 비의존).
 
 import { findCharsetAsset } from "@/assets/charsetCatalog";
-import { CHARSET_FRAME_HEIGHT, CHARSET_FRAME_WIDTH } from "@/assets/easyrpgRtp";
+import { resolveCharsetSheetCoords, type CharsetSheetGrid } from "@/assets/charsetFrameCrop";
+import { CHARSET_FRAME_HEIGHT, CHARSET_FRAME_WIDTH, type CharsetDirection } from "@/assets/easyrpgRtp";
 import { resolveAssetResourceUrl } from "@/assets/generatedAssetResourceResolver";
 import {
   findGiantBossCharsetAsset,
@@ -26,6 +27,7 @@ export interface ResolvedEditorFieldChip {
   readonly sheetUrl: string | undefined;
   readonly cellWidth: number;
   readonly cellHeight: number;
+  readonly sheetGrid?: CharsetSheetGrid;
   readonly chipLabel: string;
   readonly sourceBadge: string;
   readonly isGiant: boolean;
@@ -82,7 +84,7 @@ const EDITOR_SLUG_TO_CHARSET: Readonly<Record<string, { textureKey: string; char
 function resolveSheetGeometry(
   project: Project,
   textureKey: string,
-): { sheetUrl: string | undefined; cellWidth: number; cellHeight: number; sheetName: string; isGiant: boolean } {
+): { sheetUrl: string | undefined; cellWidth: number; cellHeight: number; sheetGrid?: CharsetSheetGrid; sheetName: string; isGiant: boolean } {
   const uploaded = project.assets?.uploaded?.[textureKey];
   if (uploaded?.kind === "charset") {
     return {
@@ -99,6 +101,7 @@ function resolveSheetGeometry(
       sheetUrl: giant.path.startsWith("/") ? giant.path : `/${giant.path}`,
       cellWidth: giant.cellWidth ?? GIANT_BOSS_CELL_WIDTH,
       cellHeight: giant.cellHeight ?? GIANT_BOSS_CELL_HEIGHT,
+      ...(giant.sheetGrid ? { sheetGrid: giant.sheetGrid } : {}),
       sheetName: giant.fileName.replace(/\.png$/i, "") || "UndeadBoss1 (3×3)",
       isGiant: true,
     };
@@ -136,6 +139,7 @@ export function resolveEditorEnemyFieldChip(project: Project, record: EnemyRecor
       sheetUrl: geom.sheetUrl,
       cellWidth: geom.cellWidth,
       cellHeight: geom.cellHeight,
+      ...(geom.sheetGrid ? { sheetGrid: geom.sheetGrid } : {}),
       chipLabel: `${geom.sheetName} #${idx}`,
       sourceBadge: "직접 지정 걷기 칩",
       isGiant: geom.isGiant,
@@ -152,8 +156,9 @@ export function resolveEditorEnemyFieldChip(project: Project, record: EnemyRecor
       sheetUrl: geom.sheetUrl,
       cellWidth: geom.cellWidth,
       cellHeight: geom.cellHeight,
-      chipLabel: `${bossMatch.semantic.label} (48×48 거대칩)`,
-      sourceBadge: "자동 매칭 · 3×3 거대 보스칩",
+      ...(geom.sheetGrid ? { sheetGrid: geom.sheetGrid } : {}),
+      chipLabel: `${bossMatch.semantic.label} (${geom.cellWidth}×${geom.cellHeight} 거대칩)`,
+      sourceBadge: "자동 매칭 · 거대 보스칩",
       isGiant: true,
     };
   }
@@ -372,22 +377,16 @@ export function renderEnemyFieldChipStage(record: EnemyRecord): { element: HTMLE
         return;
       }
 
-      // 정규 3×4 (4열×2행 캐릭터 블록 = 12×8 그리드): rowOrder = 상(0), 우(1), 하(2), 좌(3)
-      const blockCol = (resolved.characterIndex % 4) * 3;
-      const blockRow = Math.floor(resolved.characterIndex / 4) * 4;
+      // 정규 12×8 시트 및 단독 $single(3×1·3×2·3×4) 시트 통합 좌표 해석
       const cw = resolved.cellWidth;
       const ch = resolved.cellHeight;
-      const dirs: readonly { rowOff: number }[] = [
-        { rowOff: 2 },
-        { rowOff: 3 },
-        { rowOff: 1 },
-        { rowOff: 0 },
-      ];
-      const scale = resolved.isGiant ? 1.5 : 2;
-      dirs.forEach((d, i) => {
+      const dirs: readonly CharsetDirection[] = ["down", "left", "right", "up"];
+      const scale = resolved.isGiant ? Math.min(1.5, 68 / Math.max(1, cw), 86 / Math.max(1, ch)) : 2;
+      dirs.forEach((direction, i) => {
         const slotCenterX = 36 + i * 72;
-        const sx = (blockCol + 1) * cw;
-        const sy = (blockRow + d.rowOff) * ch;
+        const coords = resolveCharsetSheetCoords({ characterIndex: resolved.characterIndex, direction, pattern: 1 }, resolved.sheetGrid);
+        const sx = coords.column * cw;
+        const sy = coords.row * ch;
         const dw = Math.round(cw * scale);
         const dh = Math.round(ch * scale);
         // 발밑 그림자 타원

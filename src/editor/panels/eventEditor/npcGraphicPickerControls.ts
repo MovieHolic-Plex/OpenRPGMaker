@@ -214,7 +214,9 @@ function applyResourceThumbnail(icon: HTMLElement, asset: CharsetPickerAsset, ro
   const cellW = asset.cellWidth ?? CHARSET_FRAME_WIDTH;
   const cellH = asset.cellHeight ?? CHARSET_FRAME_HEIGHT;
   const fit = Math.min(1, CHARSET_FRAME_WIDTH / cellW, CHARSET_FRAME_HEIGHT / cellH);
-  const cellSize = asset.cellWidth || asset.cellHeight ? { cellWidth: cellW, cellHeight: cellH } : undefined;
+  const cellSize = asset.cellWidth || asset.cellHeight || asset.sheetGrid
+    ? { cellWidth: cellW, cellHeight: cellH, ...(asset.sheetGrid ? { sheetGrid: asset.sheetGrid } : {}) }
+    : undefined;
   applyCharsetFrameCropWhenVisible(icon, asset.path, RESOURCE_THUMB_SELECTION, fit, root, cellSize);
 }
 
@@ -223,7 +225,7 @@ function charsetResourceLabel(asset: CharsetPickerAsset): string {
 }
 
 function humanizeCharsetFileName(name: string): string {
-  const trimmed = name.replace(/^\*/u, "").trim();
+  const trimmed = name.replace(/^[*$]/u, "").trim();
   const bossNumbered = /^UndeadBoss(\d+)$/u.exec(trimmed);
   if (bossNumbered) return `거대 언데드 보스 ${bossNumbered[1]} (3×3)`;
   const fantasyBossNumbered = /^FantasyBoss(\d+)$/u.exec(trimmed);

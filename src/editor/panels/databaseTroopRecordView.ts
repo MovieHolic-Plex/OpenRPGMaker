@@ -28,6 +28,7 @@ import { DEFAULT_TEAM_SWAP_COST } from "@/battle/battleTeams";
 import { TEAM_SWAP_COST_LABELS, isTeamSwapCost } from "@/project/battleTeamModel";
 import { resourcePickerControl } from "@/editor/panels/databaseResourcePickerDialog";
 import { battleBackdropPreviewUrl, battleSceneryField, customPickerResourceId, nextBattleScenery } from "@/editor/panels/battleSceneryPicker";
+import { resolveCharsetSheetCoords } from "@/assets/charsetFrameCrop";
 import { extractKeyedCharsetCell, resolveEditorEnemyFieldChip } from "@/editor/panels/databaseEnemyFieldChipPreview";
 import { battleMethodOf, BATTLE_METHOD_LABELS, isFieldBattleMode } from "@/project/battleMethod";
 import { requestDatabaseModalClose } from "@/editor/panels/databaseModal";
@@ -894,14 +895,16 @@ function renderFieldChipOnTroopCanvas(canvas: HTMLCanvasElement, enemy: EnemyRec
       ctx.drawImage(source, Math.round((canvas.width - dw) / 2), Math.round((canvas.height - dh) / 2), dw, dh);
       return;
     }
-    // 우측(아군 방향, rowOff = 1) 프레임 표시
-    const blockCol = (resolved.characterIndex % 4) * 3;
-    const blockRow = Math.floor(resolved.characterIndex / 4) * 4;
+    // 우측(아군 방향) 프레임 표시 — 12×8 및 단독 $single 시트 공용
     const cw = resolved.cellWidth;
     const ch = resolved.cellHeight;
-    const sx = (blockCol + 1) * cw;
-    const sy = (blockRow + 1) * ch;
-    const scale = resolved.isGiant ? 1.4 : 1.9;
+    const coords = resolveCharsetSheetCoords(
+      { characterIndex: resolved.characterIndex, direction: "right", pattern: 1 },
+      resolved.sheetGrid,
+    );
+    const sx = coords.column * cw;
+    const sy = coords.row * ch;
+    const scale = resolved.isGiant ? Math.min(1.4, (canvas.width - 8) / Math.max(1, cw), (canvas.height - 8) / Math.max(1, ch)) : 1.9;
     const dw = Math.round(cw * scale);
     const dh = Math.round(ch * scale);
     if (sx + cw <= img.naturalWidth && sy + ch <= img.naturalHeight) {
