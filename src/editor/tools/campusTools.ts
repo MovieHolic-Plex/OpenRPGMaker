@@ -2,6 +2,7 @@
 // 배치는 구성기 src/project/campusComposer.ts 가 짠다(계획 → 건물 → 길 → 소품, 씨앗마다 다른 교정). 이 도구는 그 결과를 맵에 쓰고,
 // 문 칸은 막힘·접근칸은 걸을 수 있음·시작 칸에서 모든 접근칸에 닿는지를 엔진 통행(isPassable)으로 다시 확인한다. 실패하면 맵을 바꾸지 않는다.
 import { isCampusTilesetDef } from "@/ai/campusPolicy";
+import { handInteriorMapAllExits, type InteriorExitSide } from "@/editor/handInterior/exits";
 import { applyComposerPlacements } from "@/project/composerPlacements";
 import { isPassable } from "@/project/collision";
 import { setLayerTileAt } from "@/project/mapLayers";
@@ -212,15 +213,22 @@ function uniqueEventId(project: Project, base: string): string {
   while (used.has(id)) id = `${base}_${n++}`;
   return id;
 }
-/** 실내 맵 맨 아래 줄 출입구 틈(걸음 칸 덩이) — 덩이 수와 칸. */
-function interiorExit(project: Project, map: GameMap): { runs: number; cells: Cell[] } {
+/** 실내 맵 외벽 출입구 틈(남쪽 우선, 없으면 서·동·북 4방향) — 덩이 수와 칸. */
+function interiorExit(project: Project, map: GameMap): { runs: number; cells: Cell[]; side: InteriorExitSide } {
   const y = map.height - 1; const runs: Cell[][] = [];
   for (let x = 0; x < map.width; x++) {
     if (!isPassable(project, map, x, y)) continue;
     const last = runs[runs.length - 1];
     if (last && last[last.length - 1]!.x === x - 1) last.push({ x, y }); else runs.push([{ x, y }]);
   }
-  return { runs: runs.length, cells: runs.length === 1 ? runs[0]! : [] };
+  if (runs.length > 0) return { runs: runs.length, cells: runs.length === 1 ? runs[0]! : [], side: "south" };
+  const all = handInteriorMapAllExits(project, map).filter((s) => (s.cells?.length ?? 0) > 0);
+  const first = all[0];
+  return {
+    runs: all.length,
+    cells: all.length === 1 ? [...(first?.cells ?? [])] : [],
+    side: first?.side ?? "south",
+  };
 }
 
 
@@ -268,14 +276,21 @@ function linkEntrance(draft: Project, outer: GameMap, interiorId: string, fronts
   for (let y = 0; y < interior.height; y++) for (let x = 0; x < interior.width; x++) if (isPassable(draft, interior, x, y)) walk++;
   const mid = exit.cells[Math.floor(exit.cells.length / 2)]!;
   const exitSet = new Set(exit.cells.map((c) => `${c.x},${c.y}`));
-  const inLanding = [{ x: mid.x, y: mid.y - 1 }, ...exit.cells.map((c) => ({ x: c.x, y: c.y - 1 })), ...exit.cells.map((c) => ({ x: c.x, y: c.y - 2 }))]
-    .find((c) => inside(interior, c) && isPassable(draft, interior, c.x, c.y) && !exitSet.has(`${c.x},${c.y}`) && !eventAt(interior, c) && reachable(draft, interior, c).size * 2 >= walk);
-  if (!inLanding) throw new ToolError("실내 출입구 틈 바로 위(두 칸까지)가 막혔거나 방 안으로 이어지지 않는다 — 현관 안쪽 칸을 비운다", { code: "no-interior-landing", mapId: interiorId });
+  const [dx, dy, enterDir] = exit.side === "north" ? [0, 1, "down" as const]
+    : exit.side === "west" ? [1, 0, "right" as const]
+    : exit.side === "east" ? [-1, 0, "left" as const]
+    : [0, -1, "up" as const];
+  const inLanding = [
+    { x: mid.x + dx, y: mid.y + dy },
+    ...exit.cells.map((c) => ({ x: c.x + dx, y: c.y + dy })),
+    ...exit.cells.map((c) => ({ x: c.x + dx * 2, y: c.y + dy * 2 })),
+  ].find((c) => inside(interior, c) && isPassable(draft, interior, c.x, c.y) && !exitSet.has(`${c.x},${c.y}`) && !eventAt(interior, c) && reachable(draft, interior, c).size * 2 >= walk);
+  if (!inLanding) throw new ToolError("실내 출입구 틈 바로 안쪽(두 칸까지)이 막혔거나 방 안으로 이어지지 않는다 — 현관 안쪽 칸을 비운다", { code: "no-interior-landing", mapId: interiorId });
   // 여기부터 변경 — 위 검증이 모두 통과했다.
   if (olds.length) outer.events = (outer.events ?? []).filter((e) => !olds.includes(e));
   if (taken.length) interior.events = (interior.events ?? []).filter((e) => !taken.includes(e));
   const enter: string[] = [], leave: string[] = [];
-  for (const c of fronts) { const id = uniqueEventId(draft, `ev_mc_enter_${interiorId.replace(/[^a-z0-9]+/gi, "_")}`); enter.push(id); outer.events = [...(outer.events ?? []), gateEvent(id, `${interior.name} 들어가기`, c, { mapId: interiorId, ...inLanding, direction: "up" })]; }
+  for (const c of fronts) { const id = uniqueEventId(draft, `ev_mc_enter_${interiorId.replace(/[^a-z0-9]+/gi, "_")}`); enter.push(id); outer.events = [...(outer.events ?? []), gateEvent(id, `${interior.name} 들어가기`, c, { mapId: interiorId, ...inLanding, direction: enterDir })]; }
   for (const c of exit.cells) { const id = uniqueEventId(draft, `ev_mc_exit_${interiorId.replace(/[^a-z0-9]+/gi, "_")}`); leave.push(id); interior.events = [...(interior.events ?? []), gateEvent(id, `${outer.name} 로 나가기`, c, { mapId, ...outLanding, direction: "down" })]; }
   const node = extractTreeNode(draft.mapTree, interiorId as MapId);
   if (node && !insertTreeNode(draft.mapTree, node, mapId as MapId)) insertTreeNode(draft.mapTree, node, "");

@@ -1436,17 +1436,17 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
           swOff(FH_EXP_SW.aptNeighborSikhye),
           [
             setSw(FH_EXP_SW.aptNeighborSikhye, true),
-            ...ambientSay(hooks, "101동 동대표 아주머니", "어머, 3층 301호 새로 이사 온 시우 학생이지? 어머니한테 자랑 많이 들었어~ 한빛고 축제 준비위원 맡았다며? 친구들이랑 간식 사 먹으라고 응원 용돈 챙겨 줄게!"),
+            ...ambientSay(hooks, "동대표 아주머니", "어머, 3층 301호 새로 이사 온 시우 학생이지? 어머니한테 자랑 많이 들었어~ 한빛고 축제 준비위원 맡았다며? 친구들이랑 간식 사 먹으라고 응원 용돈 챙겨 줄게!"),
             ...gainMoney(hooks, 1500, "101동 동대표 아주머니의 응원 용돈!"),
             ...hooks.addStat("empathy", 1),
           ],
-          ambientSay(hooks, "101동 동대표 아주머니", "옆 동 102동 402호엔 기타 잘 치는 도현이가 살고, 201동 504호엔 유나가 산단다. 한빛고 에이스들이 다 우리 단지에 모였네!"),
+          ambientSay(hooks, "동대표 아주머니", "옆 동 102동 402호엔 기타 잘 치는 도현이가 살고, 201동 504호엔 유나가 산단다. 한빛고 에이스들이 다 우리 단지에 모였네!"),
         ),
       ],
     });
 
     // (4) 102호 현관 앞 새벽배송 보냉백
-    placePropOnObject(project, map, reach, used, "fh_exp_apt_dawn_bag", "102호 새벽배송 보냉백", { x: 16, y: 13 }, [
+    placePropOnObject(project, map, reach, used, "fh_exp_apt_dawn_bag", "새벽배송 보냉백", { x: 16, y: 13 }, [
       textAtBottom(),
       ...hooks.narrate("102호 강민재네 방화문 옆에 새벽배송 보냉 가방이 놓여 있다. 단백질 보충제와 축구부 간식 상자인 모양이다!"),
     ], false);
@@ -1571,9 +1571,9 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
     ], false);
   }
 
-  // ── 8-B. 한빛아파트 101동 102호 · 강민재네 집 (`fh_minjae_home` 24×22) ────────
+  // ── 8-B. 한빛아파트 101동 102호 · 강민재네 집 (`fh_minjae_home` 24×22 서쪽 현관 진입!) ────────
   {
-    const { map, reach, used } = buildMapContext(project, FH_MAP.minjaeHome, { x: 19, y: 20 });
+    const { map, reach, used } = buildMapContext(project, FH_MAP.minjaeHome, { x: 2, y: 13 });
 
     placeAmbientNpc(project, map, reach, used, {
       id: "fh_amb_minjae_mom",
@@ -1603,7 +1603,7 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       ),
     ]);
 
-    placePropOnObject(project, map, reach, used, "fh_exp_minjae_veranda", "102호 1층 정원 베란다", { x: 2, y: 20 }, [
+    placePropOnObject(project, map, reach, used, "fh_exp_minjae_veranda", "1층 정원 베란다", { x: 2, y: 20 }, [
       textAtBottom(),
       ...hooks.narrate("1층 세대 특유의 아늑한 화단 조망이 보이는 102호 남향 베란다다. 민재 어머님이 가꾸시는 허브 화분들이 싱그럽다."),
     ], false);

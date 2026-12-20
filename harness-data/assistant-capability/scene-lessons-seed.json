@@ -1723,6 +1723,27 @@
     "scene-transfer-off-door",
     "scene-action-on-empty-air"
    ]
+  },
+  {
+   "id": "four-way-interior-windows-and-side-entrances",
+   "label": "실내 동·서·남 외벽 유리창·사선 채광(edgewindow) 및 동↔서 현관 옆문(sidedoor) 공간 연속성",
+   "port": 19598,
+   "lessons": [
+    "side-and-south-wall-windows-with-floor-sunbeams",
+    "no-outdoor-window-on-indoor-veranda-partition",
+    "east-to-west-exterior-sidedoor-continuity"
+   ],
+   "prompt": "현대 아파트 1층 공동현관 홀과 그 오른쪽(동쪽) 방화문으로 바로 이어지는 102호 세대 두 맵을 `modern_city` 실내로 지어 줘. 창문을 북쪽 벽에만 걸지 말고 서쪽 외벽(`mci-window-side-w`), 동쪽 외벽(`mci-window-side-e`), 남향 베란다의 실제 남쪽 외벽(`mci-window-south`)에 유리창과 바닥 채광을 배치해 줘(남향 베란다의 거실 쪽 실내 칸막이에는 절대 바깥 창문을 걸지 마). 그리고 1층 홀의 오른쪽(동쪽 외벽 3줄 틈 `mci-sidedoor-steel`) 방화문으로 걸어 나가면 102호의 왼쪽(서쪽 외벽 3줄 틈 `mci-sidedoor-steel` + 세로 유리 중문 `mci-sidedoor-glass`) 현관으로 자연스럽게 들어서도록 동↔서 출입 방향을 일치시켜 줘.",
+   "requirements": [
+    "1F lobby has a working East outer doorway with mci-sidedoor-steel connected bidirectionally to Unit 102's West outer entrance with mci-sidedoor-steel (entering faces right, exiting back to lobby faces left)",
+    "Unit 102 uses mci-sidedoor-glass on a vertical partition and places mci-window-south along the actual south exterior wall (y=H-1) with zero outdoor windows on indoor partition walls",
+    "West (mci-window-side-w) and East (mci-window-side-e) side windows are placed on solid outer walls with walkable floor sunbeams and 100% BFS floor reachability"
+   ],
+   "lint0": [
+    "scene-transfer-pair",
+    "scene-transfer-off-door",
+    "scene-action-on-empty-air"
+   ]
   }
  ]
 }

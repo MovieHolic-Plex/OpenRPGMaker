@@ -27,7 +27,7 @@ export function effectiveSpec(tileset: TilesetDef | undefined): HandInteriorSpec
   return { ...base, objects: merged as HandInteriorSpec["objects"] };
 }
 
-const RULE: Record<string, string> = { floor: "f", wall: "w", hang: "h", flat: "d", door: "door", sidedoor: "sidedoor" };
+const RULE: Record<string, string> = { floor: "f", wall: "w", hang: "h", flat: "d", door: "door", sidedoor: "sidedoor", edgewindow: "ew" };
 const entry = (S: HandInteriorSpec, id: string): string | undefined => {
   const o = S.objects[id]; if (!o) return undefined;
   const up = Math.round((o.up ?? 0) / 16);

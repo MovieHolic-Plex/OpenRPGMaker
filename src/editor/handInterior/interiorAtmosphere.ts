@@ -177,10 +177,12 @@ function classifyFixtureLight(
   id: string,
   ko: string,
   use: readonly string[] | undefined,
+  kind: string | undefined,
+  facing: string | undefined,
   tilesetId: string,
   idx: number,
   defaultColor: string,
-): { radius: number; intensity: number; color: string; flicker: boolean; dyOffset: number } | null {
+): { radius: number; intensity: number; color: string; flicker: boolean; dxOffset?: number; dyOffset: number } | null {
   const text = `${id} ${ko}`;
   if (FIRE_RE.test(text)) {
     return { radius: 4.8, intensity: 0.90, color: "#ff9e44", flicker: true, dyOffset: 0.4 };
@@ -199,18 +201,21 @@ function classifyFixtureLight(
   if (FLAME_RE.test(text)) {
     return { radius: 3.8, intensity: 0.80, color: "#ffcb72", flicker: true, dyOffset: 0.2 };
   }
-  if (LAMP_RE.test(text) || (use ?? []).includes("light")) {
-    return { radius: 3.6, intensity: 0.72, color: defaultColor, flicker: false, dyOffset: 0.2 };
-  }
-  if (WINDOW_RE.test(text)) {
+  if (WINDOW_RE.test(text) || kind === "edgewindow") {
     const isNight = tilesetId === "gothic_manor" || tilesetId === "cyberpunk_city" || tilesetId === "occult_zombie";
+    const dxOffset = kind === "edgewindow" ? (facing === "W" ? 1.4 : facing === "E" ? -1.4 : 0) : 0;
+    const dyOffset = kind === "edgewindow" ? (facing === "S" ? -1.2 : 0.4) : 1.4;
     return {
-      radius: 3.2,
-      intensity: isNight ? 0.46 : 0.42,
+      radius: 3.4,
+      intensity: isNight ? 0.46 : 0.44,
       color: isNight ? "#9cbdff" : "#fff5d8",
       flicker: false,
-      dyOffset: 1.4,
+      dxOffset,
+      dyOffset,
     };
+  }
+  if (LAMP_RE.test(text) || (use ?? []).includes("light")) {
+    return { radius: 3.6, intensity: 0.72, color: defaultColor, flicker: false, dyOffset: 0.2 };
   }
   return null;
 }
@@ -241,10 +246,10 @@ export function applyInteriorAtmosphere(
     if (sources.length >= 16) break;
     const def = spec.objects[obj.id];
     if (!def) continue;
-    const fx = classifyFixtureLight(obj.id, def.ko ?? "", def.use, tilesetId, idx, mood.defaultFixtureColor);
+    const fx = classifyFixtureLight(obj.id, def.ko ?? "", def.use, def.kind, def.facing, tilesetId, idx, mood.defaultFixtureColor);
     if (!fx) continue;
     idx += 1;
-    const cx = Math.min(map.width - 1, Math.max(0, Math.round(obj.x + (Math.max(1, def.w) - 1) * 0.5)));
+    const cx = Math.min(map.width - 1, Math.max(0, Math.round(obj.x + (Math.max(1, def.w) - 1) * 0.5 + (fx.dxOffset ?? 0))));
     const cy = Math.min(map.height - 1, Math.max(0, Math.round(obj.y + Math.max(0, def.h - 1) * 0.5 + fx.dyOffset)));
     if (tooClose(cx, cy, 2.0)) continue;
     sources.push({
