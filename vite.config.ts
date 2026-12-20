@@ -360,10 +360,10 @@ export default defineConfig(({ mode }) => {
         return [...new Set(roots)];
       })(),
     },
-    // E2E 실행 중에는 HMR 도 파일 감시도 끈다. `watch: null` 이면 chokidar 자체가 안 뜨므로
-    // 다른 에이전트가 `src/` 를 저장해도 모듈 무효화·리로드가 발생하지 않는다.
+    // E2E·vite-node CLI 실행 중에는 HMR 도 파일 감시도 끈다. `watch: null` 이면 chokidar 자체가 안 뜨므로
+    // 다른 에이전트가 `src/` 를 저장해도 모듈 무효화·리로드가 발생하지 않고, vite-node 단발 스크립트가 EMFILE 로 멈추지 않는다.
     hmr: freezeDevServer() ? false : undefined,
-    watch: freezeDevServer()
+    watch: freezeDevServer() || process.argv.some((arg) => arg.includes("vite-node"))
       ? null
       : {
           // tiledata·harness-data/object-gate·verify-shots 는 그림 작업 자료(추적 파일 수만 개)라 소스가 import 하지 않는다. 감시하면
@@ -373,6 +373,7 @@ export default defineConfig(({ mode }) => {
           ignored: [
             "**/.omo/**", "**/output/**", "**/tmp/**", "**/test-results/**",
             "**/tiledata/**", "**/harness-data/object-gate/**", "**/verify-shots/**", "**/.worktrees/**",
+            "**/public/**", "**/scripts/css-winners/**", "**/qa-runs/**",
           ],
         },
     // 상대 baseUrl(/api/ai)을 쓰는 클라이언트는 Authorization 을 보내지 않고

@@ -1099,7 +1099,7 @@ function renderEvents<TImage extends RenderedTileImage, TSprite extends Rendered
     const authoredPattern = view.page?.graphic.pattern;
     const pattern = overrideFrame ?? authoredPattern;
     const spriteTexture = withDerivedFieldFoe(scene, resolveEventSpriteTexture(store.getCurrent(), sprite.id, pattern), view.page?.graphic);
-    if (!spriteTexture) scene.missingResources.add(sprite.id);
+    if (!spriteTexture && sprite.id) scene.missingResources.add(sprite.id);
     if (spriteTexture?.texture.startsWith("kit:")) {
       ensureTilesetKitTexture(scene as unknown as Phaser.Scene, project, spriteTexture.texture);
     }

@@ -14,10 +14,11 @@ import type { TilesetDef } from "@/project/types";
 export type TileLayerHome = "lower" | "upper" | "both";
 
 export function tilesetHasLayerClassification(tileset: TilesetDef): boolean {
+  const priority = Array.isArray(tileset?.priority) ? tileset.priority : [];
   return isCustomTileset(tileset)
-    ? tileset.priority.length >= tileset.count
+    ? priority.length >= tileset.count
       || tileset.tileGroups?.some((group) => group.defaultLayer === "upper") === true
-    : tileset.priority.includes("upper");
+    : priority.includes("upper");
 }
 
 const kitUpperOnlyCache = new WeakMap<TilesetDef, ReadonlySet<number>>();
