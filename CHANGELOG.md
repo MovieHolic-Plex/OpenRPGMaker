@@ -6,6 +6,17 @@
 
 <!-- releases -->
 
+## 0.658.1 — 2026-12-20
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **multitile** — add Phase 3 +1,000 pure-unique 4-dir multi-tile entities (1,500 total across 6 pillar shards) (`ce2ccb5`)
+
+</details>
+
 ## 0.658.0 — 2026-12-20
 
 ### 주요 변경
