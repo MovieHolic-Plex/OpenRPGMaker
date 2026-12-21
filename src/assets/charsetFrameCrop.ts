@@ -1,9 +1,11 @@
 import {
+  CHARSET_DIRECTIONS,
   CHARSET_FRAME_HEIGHT,
   CHARSET_FRAME_WIDTH,
   CHARSET_SHEET_COLUMNS,
   CHARSET_SHEET_ROWS,
-  charsetFrameSource,
+  charsetFrameIndex,
+  type CharsetDirection,
   type CharsetFrameSelection,
 } from "@/assets/easyrpgRtp";
 import { applyTransparentColorKeyBackground } from "@/assets/transparentColorKeyBackground";
@@ -22,10 +24,69 @@ import { applyTransparentColorKeyBackground } from "@/assets/transparentColorKey
  * 보이는 칸만 시트를 읽고 색상 키를 뺀다. 같은 경로의 칸은 `transparentColorKeyDataUrl` 캐시를 공유한다.
  * 테스트 DOM 은 관찰자가 없거나 전부 교차로 알려 주므로 바로 그린다.
  */
+export type CharsetSheetGrid = {
+  /** 시트 전체 가로 셀 수 (표준 8인 시트 = 12, 단독 $single 시트 = 3). */
+  readonly columns: number;
+  /** 시트 전체 세로 셀 수 (표준 8인 시트 = 8, 단독 $single 시트 = 1 | 2 | 4). */
+  readonly rows: number;
+  /** 방향별 물리 행 인덱스(0-based). 생략 시 rows=1→0, rows=2→right/down:0·left/up:1, rows=4→RM2000 표준. */
+  readonly directionRows?: Readonly<Record<CharsetDirection, number>>;
+};
+
 export type CharsetCellDimensions = {
   readonly cellWidth?: number;
   readonly cellHeight?: number;
+  readonly sheetGrid?: CharsetSheetGrid;
 };
+
+/**
+ * 표준 8인(12×8) 시트와 단독 `$single`(3×1·3×2·3×4) 멀티타일 시트 모두에서
+ * 논리 선택(`characterIndex`, `direction`, `pattern`)을 실제 시트의 물리 `(column, row)` 셀 좌표로 해석한다.
+ */
+export function resolveCharsetSheetCoords(
+  selection: CharsetFrameSelection,
+  sheetGrid?: CharsetSheetGrid,
+): { readonly column: number; readonly row: number; readonly columns: number; readonly rows: number } {
+  if (!sheetGrid) {
+    const frameIndex = charsetFrameIndex(selection);
+    return {
+      column: frameIndex % CHARSET_SHEET_COLUMNS,
+      row: Math.floor(frameIndex / CHARSET_SHEET_COLUMNS),
+      columns: CHARSET_SHEET_COLUMNS,
+      rows: CHARSET_SHEET_ROWS,
+    };
+  }
+  const columns = Math.max(1, Math.trunc(sheetGrid.columns));
+  const rows = Math.max(1, Math.trunc(sheetGrid.rows));
+  const pattern = Math.max(0, Math.min(2, Math.trunc(selection.pattern)));
+
+  // 단독($single) 시트: 가로 3칸 이내(3×1 정면 · 3×2 좌우 · 3×4 전방향)
+  if (columns <= 3) {
+    const col = pattern % columns;
+    const explicitRow = sheetGrid.directionRows?.[selection.direction];
+    let row: number;
+    if (typeof explicitRow === "number" && Number.isFinite(explicitRow)) {
+      row = Math.max(0, Math.min(rows - 1, Math.trunc(explicitRow)));
+    } else if (rows === 1) {
+      row = 0;
+    } else if (rows === 2) {
+      row = selection.direction === "left" || selection.direction === "up" ? 1 : 0;
+    } else {
+      const dirIdx = CHARSET_DIRECTIONS.indexOf(selection.direction);
+      row = Math.max(0, Math.min(rows - 1, dirIdx >= 0 ? dirIdx : 0));
+    }
+    return { column: col, row, columns, rows };
+  }
+
+  // 비표준 다중 슬롯 시트 폴백
+  const frameIndex = charsetFrameIndex(selection);
+  return {
+    column: Math.min(columns - 1, frameIndex % CHARSET_SHEET_COLUMNS),
+    row: Math.min(rows - 1, Math.floor(frameIndex / CHARSET_SHEET_COLUMNS)),
+    columns,
+    rows,
+  };
+}
 
 export function applyCharsetFrameCropWhenVisible(
   target: HTMLElement,
@@ -72,16 +133,17 @@ export function applyCharsetFrameCrop(
 ): void {
   const cellW = cellSize?.cellWidth ?? CHARSET_FRAME_WIDTH;
   const cellH = cellSize?.cellHeight ?? CHARSET_FRAME_HEIGHT;
+  const coords = resolveCharsetSheetCoords(selection, cellSize?.sheetGrid);
   target.style.boxSizing = "content-box";
   target.style.backgroundClip = "padding-box";
   target.style.backgroundRepeat = "no-repeat";
   target.style.width = `${cellW * scale}px`;
   target.style.height = `${cellH * scale}px`;
   applyTransparentColorKeyBackground(target, imagePath);
-  target.style.backgroundSize = `${CHARSET_SHEET_COLUMNS * cellW * scale}px ${
-    CHARSET_SHEET_ROWS * cellH * scale
+  target.style.backgroundSize = `${coords.columns * cellW * scale}px ${
+    coords.rows * cellH * scale
   }px`;
-  target.style.backgroundPosition = charsetFrameCropPosition(selection, scale, cellSize);
+  target.style.backgroundPosition = `-${coords.column * cellW * scale}px -${coords.row * cellH * scale}px`;
 }
 
 /** 같은 시트의 다른 프레임 배경 위치 — 걷기 애니메이션 CSS 변수에 넣는 값. */
@@ -90,8 +152,8 @@ export function charsetFrameCropPosition(
   scale = 1,
   cellSize?: CharsetCellDimensions,
 ): string {
-  const source = charsetFrameSource(selection);
-  const ratioX = (cellSize?.cellWidth ?? CHARSET_FRAME_WIDTH) / CHARSET_FRAME_WIDTH;
-  const ratioY = (cellSize?.cellHeight ?? CHARSET_FRAME_HEIGHT) / CHARSET_FRAME_HEIGHT;
-  return `-${source.x * ratioX * scale}px -${source.y * ratioY * scale}px`;
+  const cellW = cellSize?.cellWidth ?? CHARSET_FRAME_WIDTH;
+  const cellH = cellSize?.cellHeight ?? CHARSET_FRAME_HEIGHT;
+  const coords = resolveCharsetSheetCoords(selection, cellSize?.sheetGrid);
+  return `-${coords.column * cellW * scale}px -${coords.row * cellH * scale}px`;
 }

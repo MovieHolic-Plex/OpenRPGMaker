@@ -1,0 +1,48 @@
+{
+  "_doc": "Ground Decal Sunlit Daylight locked palette (29 colors, crisp 16-bit RPG daylight chroma with warm-to-cool hue-shifting and zero muddy gray shadows). Strictly for sunlit outdoor ground decals (meadow 8, village road 6, desert 2). Dark/moody/urban/dungeon decals MUST use ground-decals-base28.json or ground-decals.json.",
+  "ramps": {
+    "lush_grass": [
+      "#1f5c28",
+      "#2d7a2e",
+      "#449c36",
+      "#66be44",
+      "#92d85a"
+    ],
+    "rich_timber_soil": [
+      "#5c301c",
+      "#824826",
+      "#aa6634",
+      "#ce8a4a",
+      "#e6b06c"
+    ],
+    "garden_stone": [
+      "#5c5652",
+      "#787068",
+      "#968d80",
+      "#b4aa9a",
+      "#cfc5b4"
+    ],
+    "clear_sky_water": [
+      "#205694",
+      "#3278be",
+      "#54a2e0",
+      "#88ccf4"
+    ],
+    "crisp_blossom": [
+      "#c84478",
+      "#f078a4",
+      "#ffb8d2",
+      "#8c5ec8",
+      "#fff6e2"
+    ],
+    "autumn_gold_red": [
+      "#b83222",
+      "#e45c26",
+      "#f49828",
+      "#f8c83c"
+    ],
+    "iron_nail": [
+      "#403048"
+    ]
+  }
+}

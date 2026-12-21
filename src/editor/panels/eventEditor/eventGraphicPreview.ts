@@ -341,7 +341,13 @@ type CharsetPreviewStyle = {
 function applyCharsetPreviewStyle(style: CharsetPreviewStyle): void {
   const { target, asset, selection, frameIndex, scale, animate } = style;
   const cellSize: CharsetCellDimensions | undefined =
-    asset.cellWidth || asset.cellHeight ? { cellWidth: asset.cellWidth, cellHeight: asset.cellHeight } : undefined;
+    asset.cellWidth || asset.cellHeight || asset.sheetGrid
+      ? {
+          cellWidth: asset.cellWidth,
+          cellHeight: asset.cellHeight,
+          ...(asset.sheetGrid ? { sheetGrid: asset.sheetGrid } : {}),
+        }
+      : undefined;
   target.dataset.slot = String(selection.characterIndex);
   target.dataset.direction = selection.direction;
   target.dataset.pattern = String(frameIndex);

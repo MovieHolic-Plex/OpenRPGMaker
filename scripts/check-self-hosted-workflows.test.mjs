@@ -82,6 +82,16 @@ test("desktop-release uses trusted triggers, cleans mdc2 workspace, verifies pub
   assert.ok(publish >= 0);
   assert.match(publishJob.steps[publish].run, /if \[\[ -n "\$bad" \]\]; then[\s\S]*exit 1[\s\S]*-F draft=false/);
   assert.match(publishJob.steps[publish].run, /mac\(\$v\)/);
+  assert.match(
+    publishJob.steps[publish].run,
+    /-X PATCH "repos\/\$GITHUB_REPOSITORY\/releases\/\$id"[\s\S]*?-f tag_name="\$TAG" -F "body=@\$mac_notes"/,
+    "draft release body PATCH must pass -f tag_name=\"$TAG\" so GitHub does not turn it into untagged-<hex>",
+  );
+  assert.match(
+    publishJob.steps[publish].run,
+    /-X PATCH "repos\/\$GITHUB_REPOSITORY\/releases\/\$id"[\s\S]*?-f tag_name="\$TAG" -F draft=false/,
+    "publish PATCH must explicitly pin -f tag_name=\"$TAG\"",
+  );
 });
 
 test("every self-hosted mdc2 job with actions/checkout clears $GITHUB_WORKSPACE beforehand to prevent sparse-checkout leakage", () => {

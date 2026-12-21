@@ -182,20 +182,35 @@ export function autotileNeighborMask(
   return mask;
 }
 
-/** 그룹이 이웃을 세고 모양을 바꾸는 레이어. 생략 = lower. */
+/** 그룹이 이웃을 세고 모양을 바꾸는 2분류 레이어(UI 호환용). 생략·lowerOverlay = lower. */
 export function autotileGroupLayer(group: AutotileGroup): "lower" | "upper" {
   return group.layer === "upper" ? "upper" : "lower";
 }
 
+/** 그룹이 기록되는 실제 4층 번호(1=lowerTiles, 2=lowerOverlayTiles, 3=upperTiles). */
+export function autotileGroupLayerNo(group: AutotileGroup): TileLayerNo {
+  if (group.layer === "upper") return 3;
+  if (group.layer === "lowerOverlay") return 2;
+  return 1;
+}
+
 /**
  * 그룹의 레이어를 엔진이 읽는 `lowerTiles` 자리에 둔 뷰. 같은 배열을 가리키므로 엔진이 쓰면 맵이 제자리에서 바뀐다.
- * upper 그룹(바닥 위에 겹치는 투명 오토타일)도 엔진을 그대로 쓰게 하는 한 줄짜리 어댑터다.
+ * lowerOverlay(2층 투명 알파 엣지 지형)와 upper(3층 울타리/균열) 모두 엔진을 그대로 쓰게 하는 어댑터다.
  */
 export function autotileGroupLayerView(
-  map: { readonly width: number; readonly height: number; readonly lowerTiles: number[]; readonly upperTiles: number[] },
+  map: { readonly width: number; readonly height: number; readonly lowerTiles: number[]; readonly upperTiles: number[]; readonly lowerOverlayTiles?: number[] },
   group: AutotileGroup,
 ): AutotileMapView {
-  return autotileGroupLayer(group) === "upper" ? { width: map.width, height: map.height, lowerTiles: map.upperTiles } : map;
+  if (group.layer === "upper") return { width: map.width, height: map.height, lowerTiles: map.upperTiles };
+  if (group.layer === "lowerOverlay") {
+    return {
+      width: map.width,
+      height: map.height,
+      lowerTiles: map.lowerOverlayTiles ?? new Array<number>(map.width * map.height).fill(-1),
+    };
+  }
+  return map;
 }
 
 // 비트마스크에 매핑된 변형 타일. 없으면 undefined.
@@ -258,10 +273,15 @@ export function autotileVariantForMask(group: AutotileGroup, mask: number, x?: n
   const lookupMask = isClockwiseVariantMap(group) ? engineMaskToClockwise(mask) : mask;
   if (lookupMask === 255 && x !== undefined && y !== undefined) {
     const int0 = group.interiorVariants?.[0];
-    if (int0 && int0.length === 16) {
-      const px = ((x % 4) + 4) % 4;
-      const py = ((y % 4) + 4) % 4;
-      const hit = int0[py * 4 + px];
+    if (int0 && int0.length > 0) {
+      let hit: number | undefined;
+      if (group.interiorMode === "hash") {
+        hit = int0[cellHash(x, y) % int0.length];
+      } else if (int0.length === 16) {
+        const px = ((x % 4) + 4) % 4;
+        const py = ((y % 4) + 4) % 4;
+        hit = int0[py * 4 + px];
+      }
       if (typeof hit === "number") return hit;
     }
   }
@@ -375,18 +395,23 @@ function isFullMap(map: AutotileMapView): map is AutotileMapView & GameMap {
  * (2026-09-25 MV 팩 헤드리스 실측). 바뀐 칸 수를 돌려준다.
  */
 export function shapeAllAutotileGroupsAround(
-  map: { readonly width: number; readonly height: number; readonly lowerTiles: number[]; readonly upperTiles: number[] },
+  map: { readonly width: number; readonly height: number; readonly lowerTiles: number[]; readonly upperTiles: number[]; readonly lowerOverlayTiles?: number[] },
   groups: readonly AutotileGroup[],
   points: readonly AutotilePoint[],
   canWrite?: (x: number, y: number) => boolean,
 ): number {
   if (points.length === 0) return 0;
   const lowerBefore = map.lowerTiles.slice();
+  const overlayBefore = map.lowerOverlayTiles?.slice();
   const upperBefore = map.upperTiles.slice();
   for (const group of groups) shapeAutotileGroupAround(autotileGroupLayerView(map, group), group, points, canWrite);
   let changed = 0;
   for (let index = 0; index < lowerBefore.length; index += 1) {
-    if (lowerBefore[index] !== map.lowerTiles[index] || upperBefore[index] !== map.upperTiles[index]) changed += 1;
+    if (
+      lowerBefore[index] !== map.lowerTiles[index] ||
+      upperBefore[index] !== map.upperTiles[index] ||
+      (overlayBefore !== undefined && overlayBefore[index] !== map.lowerOverlayTiles?.[index])
+    ) changed += 1;
   }
   return changed;
 }

@@ -6,6 +6,79 @@
 
 <!-- releases -->
 
+## 0.658.1 — 2026-12-20
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **multitile** — add Phase 3 +1,000 pure-unique 4-dir multi-tile entities (1,500 total across 6 pillar shards) (`ce2ccb5`)
+
+</details>
+
+## 0.658.0 — 2026-12-20
+
+### 주요 변경
+
+- **multitile** — add $single 3x4 engine support & bundle 500 unique 4-dir multi-tile entities (2x2..12x12) (`39b7674`)
+- **charsets** — bundle 4,112 Astra 6.3 Medium characters, mecha, animals & monsters (514 RM2000 sheets) (`a093c32`)
+- **charsets** — upgrade all 200 FantasyPeople1~25 with char-gen-v3 Astra 6.3 medium & update docs (`685831f`)
+- **release** — fall back to GraphQL when GitHub REST omits recent draft releases (#5734) (`5acb136`)
+- **release** — select highest semver published tag as baseline when older draft publishes later (#5737) (`e16d668`)
+
+### 기능
+
+- **multitile** — add $single 3x4 engine support & bundle 500 unique 4-dir multi-tile entities (2x2..12x12) (`39b7674`)
+- **charsets** — bundle 4,112 Astra 6.3 Medium characters, mecha, animals & monsters (514 RM2000 sheets) (`a093c32`)
+- **charsets** — upgrade all 200 FantasyPeople1~25 with char-gen-v3 Astra 6.3 medium & update docs (`685831f`)
+
+### 수정
+
+- **multitile** — forward sheetGrid to frame-command/DB thumbnails, index O(1) lookups, and update giantBossCharsets test for  sheets (`07c42b6`)
+- **release** — fall back to GraphQL when GitHub REST omits recent draft releases (#5734) (`5acb136`)
+- **release** — select highest semver published tag as baseline when older draft publishes later (#5737) (`e16d668`)
+- **release** — preserve tag_name when patching draft release notes before publish (#6009) (`d33217f`)
+- **harness** — register ASTRA_MASTER_CHARSET_ASSETS in charset-actor catalog_sources (`7ff6f5e`)
+
+## 0.657.0 — 2026-12-18
+
+### 주요 변경
+
+- **terrain** — Track C promote 244 edge-verified autotile pools across 21 worlds to aperiodic interiorMode=hash (`acdbaa9`)
+- **terrain** — Track B organic free-pixel groundPatches (12 seamless 64x64 surfaces, curved paths & clearings) (`5024353`)
+- **terrain** — Track A macro groundTintZones layer (10 presets, 8 biomes, cached CanvasTexture) (`339d473`)
+- **decals** — expand free-pixel ground decals to 300 across 8 biomes (2-profile locked palettes) (`fa4bbe7`)
+- **terrain** — B-Option hybrid free-pixel groundDecals layer + 36-decal atlas + aperiodic interior hash (`48987d5`)
+
+### 기능
+
+- **terrain** — Track C promote 244 edge-verified autotile pools across 21 worlds to aperiodic interiorMode=hash (`acdbaa9`)
+- **terrain** — Track B organic free-pixel groundPatches (12 seamless 64x64 surfaces, curved paths & clearings) (`5024353`)
+- **terrain** — Track A macro groundTintZones layer (10 presets, 8 biomes, cached CanvasTexture) (`339d473`)
+- **decals** — expand free-pixel ground decals to 300 across 8 biomes (2-profile locked palettes) (`fa4bbe7`)
+- **terrain** — B-Option hybrid free-pixel groundDecals layer + 36-decal atlas + aperiodic interior hash (`48987d5`)
+- **terrain** — lowerOverlay alpha-edge 47-blob engine + 60 transparent floor packs (Option A) (`491464d`)
+- **terrain** — 3-track combinatorial wall architecture (120 transparent overlays + 170 H=2 world bays + auto-composer, 4,112+ wall designs) (`c477043`)
+
+### 수정
+
+- **terrain** — allow lowerOverlay autotile layer, rebake tileset digests/views, and resolve PR #6015 review findings (`d6aaa04`)
+- **terrain** — calibrate figure-ground contrast across 25 walkable alpha-edge floor packs (`b66d136`)
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **ground-decals** — add Sunlit-29 daylight palette and re-author 16 outdoor decals (`2b8d9fc`)
+- **ground-decals** — unify all remaining 28 ground decals under Base-28+Focal-8 palette (`33b41f6`)
+- **ground-decals** — lock Base-28+Focal-6 palettes and re-author 8 dungeon decals (`725cfad`)
+- **terrain** — re-author 8 dungeon decals in vibrant fable-city palette (fix drab gothic-manor tones) (`762da92`)
+- **terrain** — re-author all 36 ground decals with gpt-6.3-astra medium + object-gen-v2 & pixel-dot-authoring skills (`a6b04eb`)
+
+</details>
+
 ## 0.656.0 — 2026-12-17
 
 ### 주요 변경

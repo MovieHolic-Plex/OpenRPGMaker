@@ -97,6 +97,7 @@ import {
   LPC_WOODEN_FURNITURE_TILESET_TEXTURE_KEY,
 } from "@/project/defaults/constants";
 import { CHARSET_ASSETS } from "@/assets/charsetCatalog";
+import { resolveCharsetSheetCoords, type CharsetSheetGrid } from "@/assets/charsetFrameCrop";
 import { actor1PoseSheetsForIndex } from "@/assets/actorPosesCharsets";
 import { GIANT_BOSS_CHARSET_ASSETS } from "@/assets/giantBossCharsets";
 import { GIANT_AIRSHIP_CHARSET_ASSETS } from "@/assets/giantAirshipCharsets";
@@ -895,7 +896,8 @@ function registerEasyRpgCharsetTextures(scene: Phaser.Scene, usedTextures: Reado
     }
     const cellW = "cellWidth" in asset && typeof asset.cellWidth === "number" ? asset.cellWidth : CHARSET_FRAME_WIDTH;
     const cellH = "cellHeight" in asset && typeof asset.cellHeight === "number" ? asset.cellHeight : CHARSET_FRAME_HEIGHT;
-    registerCharsetTextureFrames(texture, cellW, cellH);
+    const sheetGrid = "sheetGrid" in asset ? (asset.sheetGrid as CharsetSheetGrid | undefined) : undefined;
+    registerCharsetTextureFrames(texture, cellW, cellH, sheetGrid);
   }
 }
 
@@ -1930,15 +1932,17 @@ function registerCharsetTextureFrames(
   texture: Phaser.Textures.Texture,
   cellWidth: number = CHARSET_FRAME_WIDTH,
   cellHeight: number = CHARSET_FRAME_HEIGHT,
+  sheetGrid?: CharsetSheetGrid,
 ): void {
   for (let frameIndex = 0; frameIndex < CHARSET_FRAME_COUNT; frameIndex += 1) {
-    const column = frameIndex % CHARSET_SHEET_COLUMNS;
-    const row = Math.floor(frameIndex / CHARSET_SHEET_COLUMNS);
+    const coords = sheetGrid
+      ? resolveCharsetSheetCoords(decodeCharsetFrameIndex(frameIndex), sheetGrid)
+      : { column: frameIndex % CHARSET_SHEET_COLUMNS, row: Math.floor(frameIndex / CHARSET_SHEET_COLUMNS) };
     texture.add(
       frameIndex,
       0,
-      column * cellWidth,
-      row * cellHeight,
+      coords.column * cellWidth,
+      coords.row * cellHeight,
       cellWidth,
       cellHeight
     );

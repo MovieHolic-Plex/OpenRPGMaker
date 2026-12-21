@@ -692,11 +692,15 @@ function initialSelection(page: EventPage, assets: readonly CharsetPickerAsset[]
 }
 
 function assetCellOptions(asset: CharsetPickerAsset): { readonly cellSize?: CharsetCellDimensions; readonly fit: number } {
-  if (!asset.cellWidth && !asset.cellHeight) return { fit: 1 };
+  if (!asset.cellWidth && !asset.cellHeight && !asset.sheetGrid) return { fit: 1 };
   const cellW = asset.cellWidth ?? CHARSET_FRAME_WIDTH;
   const cellH = asset.cellHeight ?? CHARSET_FRAME_HEIGHT;
   return {
-    cellSize: { cellWidth: cellW, cellHeight: cellH },
+    cellSize: {
+      cellWidth: cellW,
+      cellHeight: cellH,
+      ...(asset.sheetGrid ? { sheetGrid: asset.sheetGrid } : {}),
+    },
     fit: Math.min(1, CHARSET_FRAME_WIDTH / cellW, CHARSET_FRAME_HEIGHT / cellH),
   };
 }

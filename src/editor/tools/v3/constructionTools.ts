@@ -21,7 +21,7 @@ import {
   resolveWorldWaterAutotile,
 } from "@/project/worldTerrainPacks";
 import { worldmapAutoTile, worldmapEraseTile, worldmapMaterialGroup } from '@/project/worldmapAutoBrush';
-import { autotileGroupLayer, shapeAllAutotileGroupsAround } from "@/project/defaults/autotileEngine";
+import { autotileGroupLayer, autotileGroupLayerNo, shapeAllAutotileGroupsAround } from "@/project/defaults/autotileEngine";
 import { isPassable, tilePassability } from "@/project/collision";
 import { roleCapabilities } from "@/project/tileRoles";
 import { tileMetaLocked, tileMetaOrigin } from "@/project/tilesetPalette";
@@ -771,14 +771,15 @@ function directExpandedTerrainGroup(
       || (def.aliases ?? []).some((a) => a.toLowerCase() === rawLower || a.toLowerCase().replace(/[\s_]+/g, "-") === norm)
     );
   };
-  // Pass 1: exact normalized match across all eligible kinds (prevents e.g. "오아시스 모자이크 안뜰" matching "오아시스" water)
+  const presentGroupIds = new Set(groups.map((g) => g.id));
+  // Pass 1: exact normalized match across all eligible kinds (scoped to active tileset groups!)
   let firstFuzzy: TileGroupMetadata | undefined;
   const candidatesFor = (kind: "road" | "water" | "biome" | "fence" | "track") => {
-    if (kind === "road") return [resolveModernRoadCondition(material), resolveWorldRoadAutotile(material)];
-    if (kind === "water") return [resolveWorldWaterAutotile(material), resolveModernWaterAutotile(material)];
-    if (kind === "biome") return [resolveWorldBiomeAutotile(material), resolveModernBiomeAutotile(material)];
-    if (kind === "fence") return [resolveWorldFenceAutotile(material), resolveModernFenceAutotile(material)];
-    return [resolveWorldTrackAutotile(material), resolveModernTrackAutotile(material)];
+    if (kind === "road") return [resolveModernRoadCondition(material), resolveWorldRoadAutotile(material, undefined, presentGroupIds)];
+    if (kind === "water") return [resolveWorldWaterAutotile(material, undefined, presentGroupIds), resolveModernWaterAutotile(material)];
+    if (kind === "biome") return [resolveWorldBiomeAutotile(material, undefined, presentGroupIds), resolveModernBiomeAutotile(material)];
+    if (kind === "fence") return [resolveWorldFenceAutotile(material, undefined, presentGroupIds), resolveModernFenceAutotile(material)];
+    return [resolveWorldTrackAutotile(material, undefined, presentGroupIds), resolveModernTrackAutotile(material)];
   };
   for (const kind of kinds) {
     for (const def of candidatesFor(kind)) {
@@ -850,11 +851,13 @@ const layPath: ToolDefinition = {
     const inLockRegion = (x: number, y: number): boolean =>
       !lockActive || (x >= lock!.x && y >= lock!.y && x < lock!.x + lock!.width && y < lock!.y + lock!.height);
     const painted: Point[] = [];
-    const upperPath = autotileGroupLayer(autotile) === "upper";
+    const pathLayerNo = autotileGroupLayerNo(autotile);
     for (const cell of repair.cells) {
       if (!inMapBounds(map, cell.x, cell.y) || !inLockRegion(cell.x, cell.y)) continue;
-      if (upperPath) {
+      if (pathLayerNo === 3) {
         setUpper(map, cell.x, cell.y, body);
+      } else if (pathLayerNo === 2) {
+        setLayerTileAt(map, 2, cell.y * map.width + cell.x, body);
       } else {
         paintRoadGround(map, tileset, cell.x, cell.y, worldmapAuto ? worldmapAutoTile(map, tileset, body, cell.x, cell.y, repair.cells) : body);
       }
@@ -871,7 +874,7 @@ const layPath: ToolDefinition = {
       failWithExample("경로가 전부 맵 밖(또는 선택 영역 밖)입니다 — points 좌표를 안으로 고치세요", PATH_EXAMPLE);
     }
     const reshaped = worldmapAuto ? shapeAllAutotileGroupsAround(map, autotileGroupsForTileset(tileset), painted, inLockRegion)
-      : resolveAutotile(autotile, painted, upperPath ? autotileLayerView(map, 3) : map, (x, y) => inLockRegion(x, y) && mask(x, y) !== "structure");
+      : resolveAutotile(autotile, painted, pathLayerNo === 1 ? map : autotileLayerView(map, pathLayerNo), (x, y) => inLockRegion(x, y) && mask(x, y) !== "structure");
     const warnings = roadRepairWarnings(repair);
     return withSoftConfirm({
       summary: `${map.name}에 '${group.name}' 길 ${painted.length}칸 — 자연도 ${naturalnessLabel(naturalness)}, 오토타일 재계산 ${reshaped}칸(inner corner 포함).`
@@ -1226,8 +1229,8 @@ const fillRegion: ToolDefinition = {
       : expandedGroup ? { group: expandedGroup, softConfirm: undefined }
       : requireMaterialGroup(tileset, args.material, shapeExample, { preferRoles: ["water", "terrain", "road"], requireAutotileGroup: true });
     const autotile = autotileGroupForVocab(tileset, group);
-    // 겹침 오토타일(울타리·주차선)은 3층이 집이다 — layer 를 안 주면 거기에 깐다(바닥을 지우지 않는다).
-    const layerNo: TileLayerNo = args.layer === undefined && autotile && autotileGroupLayer(autotile) === "upper" ? 3 : parsedLayer;
+    // 겹침 오토타일: upper(울타리·주차선)는 3층, lowerOverlay(투명 알파 엣지 지형)는 2층에 깐다(1층 바닥을 지우지 않는다).
+    const layerNo: TileLayerNo = args.layer === undefined && autotile ? autotileGroupLayerNo(autotile) : parsedLayer;
     assertFillRegionGroup(tileset, group, autotile);
     const body = fillBodyTile(group, autotile);
     if (body === null) {
