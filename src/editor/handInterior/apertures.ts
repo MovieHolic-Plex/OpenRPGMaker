@@ -1,4 +1,4 @@
-// 실내 4방향 개구부 도트 확장 키트 — 서·동·남 외벽 단면 유리창 + 바닥 사선 채광(edgewindow) & 현대 세로벽 옆문(sidedoor).
+// 실내 4방향 개구부 도트 확장 키트 — 서·동·남 외벽 단면 유리창 + 3칸 바닥 사선 채광(edgewindow) & 현대 세로벽 옆문(sidedoor).
 //
 // 왜 별도 roomkit_16_* 이식 시트로 두나:
 //  - 번들 시트(public/assets/*-chipset.png)의 기존 칸 번호·화소를 1바이트도 건드리지 않고(object-gate 기준선 불변),
@@ -9,10 +9,9 @@ import { roomKitBase } from "@/project/roomKit";
 import type { TileAiMetadata, TilesetDef } from "@/project/types";
 import type { SpecObject } from "./builder";
 
-export const APERTURE_ASSET_ID = "roomkit_16_4daa53f4_1sy";
+export const APERTURE_ASSET_ID = "roomkit_16_28e5b8d6_2oa";
 
-export const APERTURE_DATA_URL =
-  "data:image/png;base64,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";
+export const APERTURE_DATA_URL = "data:image/png;base64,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";
 
 export const APERTURE_OBJECT_IDS = new Set([
   "mci-window-side-w",
@@ -30,33 +29,39 @@ const SOLID = { up: false, down: false, left: false, right: false } as const;
 type TileSlotKind = "wallFrame" | "floorFlat" | "doorOver";
 
 const SLOT_DEFS: readonly { readonly kind: TileSlotKind; readonly label: string }[] = [
-  { kind: "wallFrame", label: "서벽 단면 유리창(상)" }, // 0
-  { kind: "wallFrame", label: "서벽 단면 유리창(하)" }, // 1
-  { kind: "floorFlat", label: "서창 사선 햇살(좌상)" }, // 2
-  { kind: "floorFlat", label: "서창 사선 햇살(우상)" }, // 3
-  { kind: "floorFlat", label: "서창 사선 햇살(좌하)" }, // 4
-  { kind: "floorFlat", label: "서창 사선 햇살(우하)" }, // 5
-  { kind: "wallFrame", label: "동벽 단면 유리창(상)" }, // 6
-  { kind: "wallFrame", label: "동벽 단면 유리창(하)" }, // 7
-  { kind: "floorFlat", label: "동창 사선 햇살(좌상)" }, // 8
-  { kind: "floorFlat", label: "동창 사선 햇살(우상)" }, // 9
-  { kind: "floorFlat", label: "동창 사선 햇살(좌하)" }, // 10
-  { kind: "floorFlat", label: "동창 사선 햇살(우하)" }, // 11
-  { kind: "wallFrame", label: "남벽 단면 유리창(좌)" }, // 12
-  { kind: "wallFrame", label: "남벽 단면 유리창(우)" }, // 13
-  { kind: "floorFlat", label: "남창 바닥 채광(좌)" },   // 14
-  { kind: "floorFlat", label: "남창 바닥 채광(우)" },   // 15
-  { kind: "doorOver", label: "세로벽 원목 옆문(상인방)" }, // 16
-  { kind: "doorOver", label: "세로벽 원목 옆문(문짝)" },   // 17
-  { kind: "floorFlat", label: "세로벽 원목 옆문(문턱)" },  // 18
-  { kind: "doorOver", label: "세로벽 유리 옆문(상인방)" }, // 19
-  { kind: "doorOver", label: "세로벽 유리 옆문(유리문짝)" }, // 20
-  { kind: "floorFlat", label: "세로벽 유리 옆문(레일)" },  // 21
-  { kind: "doorOver", label: "세로벽 방화 옆문(상인방)" }, // 22
-  { kind: "doorOver", label: "세로벽 방화 옆문(철문짝)" }, // 23
-  { kind: "floorFlat", label: "세로벽 방화 옆문(문턱)" },  // 24
-  { kind: "floorFlat", label: "측면 현관 도어매트(상)" },  // 25
-  { kind: "floorFlat", label: "측면 현관 도어매트(하)" },  // 26
+  { kind: "wallFrame", label: "서벽 단면 유리창(상)" },    // 0
+  { kind: "wallFrame", label: "서벽 단면 유리창(하)" },    // 1
+  { kind: "floorFlat", label: "서창 사선 햇살(상1)" },     // 2
+  { kind: "floorFlat", label: "서창 사선 햇살(상2)" },     // 3
+  { kind: "floorFlat", label: "서창 사선 햇살(상3)" },     // 4
+  { kind: "floorFlat", label: "서창 사선 햇살(하1)" },     // 5
+  { kind: "floorFlat", label: "서창 사선 햇살(하2)" },     // 6
+  { kind: "floorFlat", label: "서창 사선 햇살(하3)" },     // 7
+  { kind: "wallFrame", label: "동벽 단면 유리창(상)" },    // 8
+  { kind: "wallFrame", label: "동벽 단면 유리창(하)" },    // 9
+  { kind: "floorFlat", label: "동창 사선 햇살(상3)" },     // 10
+  { kind: "floorFlat", label: "동창 사선 햇살(상2)" },     // 11
+  { kind: "floorFlat", label: "동창 사선 햇살(상1)" },     // 12
+  { kind: "floorFlat", label: "동창 사선 햇살(하3)" },     // 13
+  { kind: "floorFlat", label: "동창 사선 햇살(하2)" },     // 14
+  { kind: "floorFlat", label: "동창 사선 햇살(하1)" },     // 15
+  { kind: "wallFrame", label: "남벽 단면 유리창(좌)" },    // 16
+  { kind: "wallFrame", label: "남벽 단면 유리창(우)" },    // 17
+  { kind: "floorFlat", label: "남창 바닥 채광(원좌)" },    // 18
+  { kind: "floorFlat", label: "남창 바닥 채광(원우)" },    // 19
+  { kind: "floorFlat", label: "남창 바닥 채광(근좌)" },    // 20
+  { kind: "floorFlat", label: "남창 바닥 채광(근우)" },    // 21
+  { kind: "doorOver", label: "세로벽 원목 옆문(상인방)" }, // 22
+  { kind: "doorOver", label: "세로벽 원목 옆문(문짝)" },   // 23
+  { kind: "floorFlat", label: "세로벽 원목 옆문(문턱)" },  // 24
+  { kind: "doorOver", label: "세로벽 유리 옆문(상인방)" }, // 25
+  { kind: "doorOver", label: "세로벽 유리 옆문(유리문짝)" }, // 26
+  { kind: "floorFlat", label: "세로벽 유리 옆문(레일)" },  // 27
+  { kind: "doorOver", label: "세로벽 방화 옆문(상인방)" }, // 28
+  { kind: "doorOver", label: "세로벽 방화 옆문(철문짝)" }, // 29
+  { kind: "floorFlat", label: "세로벽 방화 옆문(문턱)" },  // 30
+  { kind: "floorFlat", label: "측면 현관 도어매트(상)" },  // 31
+  { kind: "floorFlat", label: "측면 현관 도어매트(하)" },  // 32
 ];
 
 type ProjectLike = {
@@ -75,7 +80,7 @@ export function ensureInteriorApertures(project: ProjectLike, tilesetId: string)
       name: "실내 4방향 창문·채광·세로 옆문 부품",
       kind: "tileset",
       dataUrl: APERTURE_DATA_URL,
-      meta: { tileSize: 16, width: 256, height: 32 },
+      meta: { tileSize: 16, width: 256, height: 48 },
     };
   }
 
@@ -133,7 +138,7 @@ export function ensureInteriorApertures(project: ProjectLike, tilesetId: string)
       if (tileset.tileMeta) {
         tileset.tileMeta[id] = {
           label: slot.label,
-          description: "창문 바닥 채광 또는 세로 옆문 문턱·매트(통행 가능)",
+          description: "창문 바닥 사선 채광 또는 세로 옆문 문턱·매트(통행 가능)",
           source: "user",
           role: "floor",
           passage: "passable",
@@ -165,7 +170,7 @@ export function apertureSpecObjects(tileset: Pick<TilesetDef, "tileGrafts"> | un
       w: 1,
       h: 2,
       up: 0,
-      desc: "서쪽 벽 단면('#')에 매립된 이중창 새시와 실내 바닥으로 드리우는 사선 햇살. 서쪽 막힌 벽 칸 (x, y)에 두며 바로 오른쪽 두 칸이 실내 바닥이어야 한다.",
+      desc: "서쪽 벽 단면('#')에 매립된 이중창 새시와 실내 바닥 3칸 깊이로 드리우는 창살 사선 햇살. 서쪽 막힌 벽 칸 (x, y)에 두며 바로 오른쪽 두 칸이 실내 바닥이어야 한다.",
       tags: ["창문", "서쪽", "측면창", "채광", "햇살"],
       place: "서쪽 외벽('#', x=0 등) 세로 2칸",
       use: ["light"],
@@ -174,8 +179,10 @@ export function apertureSpecObjects(tileset: Pick<TilesetDef, "tileGrafts"> | un
         [0, 1, b + 1, 3],
         [1, 0, b + 2, 2],
         [2, 0, b + 3, 2],
-        [1, 1, b + 4, 2],
-        [2, 1, b + 5, 2],
+        [3, 0, b + 4, 2],
+        [1, 1, b + 5, 2],
+        [2, 1, b + 6, 2],
+        [3, 1, b + 7, 2],
       ],
     },
     "mci-window-side-e": {
@@ -187,17 +194,19 @@ export function apertureSpecObjects(tileset: Pick<TilesetDef, "tileGrafts"> | un
       w: 1,
       h: 2,
       up: 0,
-      desc: "동쪽 벽 단면('#')에 매립된 이중창 새시와 실내 바닥으로 드리우는 사선 햇살. 동쪽 막힌 벽 칸 (x, y)에 두며 바로 왼쪽 두 칸이 실내 바닥이어야 한다.",
+      desc: "동쪽 벽 단면('#')에 매립된 이중창 새시와 실내 바닥 3칸 깊이로 드리우는 창살 사선 햇살. 동쪽 막힌 벽 칸 (x, y)에 두며 바로 왼쪽 두 칸이 실내 바닥이어야 한다.",
       tags: ["창문", "동쪽", "측면창", "채광", "햇살"],
       place: "동쪽 외벽('#', x=W-1 등) 세로 2칸",
       use: ["light"],
       cells: [
-        [0, 0, b + 6, 3],
-        [0, 1, b + 7, 3],
-        [-2, 0, b + 8, 2],
-        [-1, 0, b + 9, 2],
-        [-2, 1, b + 10, 2],
-        [-1, 1, b + 11, 2],
+        [0, 0, b + 8, 3],
+        [0, 1, b + 9, 3],
+        [-3, 0, b + 10, 2],
+        [-2, 0, b + 11, 2],
+        [-1, 0, b + 12, 2],
+        [-3, 1, b + 13, 2],
+        [-2, 1, b + 14, 2],
+        [-1, 1, b + 15, 2],
       ],
     },
     "mci-window-south": {
@@ -209,15 +218,17 @@ export function apertureSpecObjects(tileset: Pick<TilesetDef, "tileGrafts"> | un
       w: 2,
       h: 1,
       up: 0,
-      desc: "남쪽 외벽 단면('#', 베란다·거실 남벽)에 매립된 2칸 폭 이중창 새시와 바닥 창가 채광. 남쪽 막힌 벽 칸 (x, y)에 두며 바로 위 두 칸이 실내 바닥이어야 한다.",
+      desc: "남쪽 외벽 단면('#', 베란다·거실 남벽)에 매립된 2칸 폭 이중창 새시와 실내로 2칸 깊게 비치는 창가 햇살. 남쪽 막힌 벽 칸 (x, y)에 두며 바로 위 두 칸이 실내 바닥이어야 한다.",
       tags: ["창문", "남향", "남쪽", "베란다", "채광"],
       place: "남쪽 외벽('#', y=H-1 등) 가로 2칸",
       use: ["light"],
       cells: [
-        [0, 0, b + 12, 3],
-        [1, 0, b + 13, 3],
-        [0, -1, b + 14, 2],
-        [1, -1, b + 15, 2],
+        [0, 0, b + 16, 3],
+        [1, 0, b + 17, 3],
+        [0, -2, b + 18, 2],
+        [1, -2, b + 19, 2],
+        [0, -1, b + 20, 2],
+        [1, -1, b + 21, 2],
       ],
     },
     "mci-sidedoor-wood": {
@@ -233,9 +244,9 @@ export function apertureSpecObjects(tileset: Pick<TilesetDef, "tileGrafts"> | un
       place: "세로 벽 3줄 틈의 통로 칸(셋째 줄)",
       use: ["travel"],
       cells: [
-        [0, -2, b + 16, 3],
-        [0, -1, b + 17, 3],
-        [0, 0, b + 18, 2],
+        [0, -2, b + 22, 3],
+        [0, -1, b + 23, 3],
+        [0, 0, b + 24, 2],
       ],
     },
     "mci-sidedoor-glass": {
@@ -251,9 +262,9 @@ export function apertureSpecObjects(tileset: Pick<TilesetDef, "tileGrafts"> | un
       place: "세로 벽 3줄 틈의 통로 칸(셋째 줄)",
       use: ["travel"],
       cells: [
-        [0, -2, b + 19, 3],
-        [0, -1, b + 20, 3],
-        [0, 0, b + 21, 2],
+        [0, -2, b + 25, 3],
+        [0, -1, b + 26, 3],
+        [0, 0, b + 27, 2],
       ],
     },
     "mci-sidedoor-steel": {
@@ -269,9 +280,9 @@ export function apertureSpecObjects(tileset: Pick<TilesetDef, "tileGrafts"> | un
       place: "서·동 외벽 또는 세로 벽 3줄 틈의 통로 칸(셋째 줄)",
       use: ["travel"],
       cells: [
-        [0, -2, b + 22, 3],
-        [0, -1, b + 23, 3],
-        [0, 0, b + 24, 2],
+        [0, -2, b + 28, 3],
+        [0, -1, b + 29, 3],
+        [0, 0, b + 30, 2],
       ],
     },
     "mci-doormat-v": {
@@ -287,8 +298,8 @@ export function apertureSpecObjects(tileset: Pick<TilesetDef, "tileGrafts"> | un
       place: "서·동 출입구 바로 안쪽 바닥",
       use: ["walk"],
       cells: [
-        [0, 0, b + 25, 2],
-        [0, 1, b + 26, 2],
+        [0, 0, b + 31, 2],
+        [0, 1, b + 32, 2],
       ],
     },
   };
