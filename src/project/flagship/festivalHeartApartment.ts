@@ -393,7 +393,7 @@ export function buildKoreanApartmentComplexAndUnits(project: Project): BuiltKore
   );
   stampCityKit2L(ts, project.maps[FH_APT_MAP.guardhouse]!, "mo2k-c20-parcel-doorstep", 12, 7);
 
-  // ── 2. 101동 1층 공동현관 · 엘리베이터 홀 (`fh_apartment`, 22×15, 남쪽 주현관 + 동쪽 102호 방화 옆문!) ──
+  // ── 2. 101동 1층 공동현관 · 엘리베이터 홀 (`fh_apartment`, 22×15, 남쪽 주현관 + 우측 1층 복도 102호 현관문!) ──
   const apt101LobbyMeta = buildCustomKoreanInterior(
     project,
     FH_APT_MAP.apartment,
@@ -401,27 +401,27 @@ export function buildKoreanApartmentComplexAndUnits(project: Project): BuiltKore
     {
       plan: [
         "######################",
-        "#.............#......#",
-        "#.............#......#",
-        "#.............#......#",
         "#....................#",
         "#....................#",
         "#....................#",
         "#....................#",
         "#....................#",
-        "#.............###..###",
-        "#.............#.......",
-        "#.............#.......",
-        "#.............#.......",
-        "#.............#......#",
+        "#....................#",
+        "#....................#",
+        "#..............#######",
+        "#....................#",
+        "#.....................",
+        "#.....................",
+        "#.....................",
+        "#....................#",
         "#######..#############",
       ],
       floor: "mci-stone-lobby",
       wall: "mci-wall-lobby",
       objects: [
         { id: "mci-notice-board", x: 1, y: 1 },
-        { id: "elev-floor-led", x: 8, y: 1 },
-        { id: "elev-hall-lantern", x: 11, y: 1 },
+        { id: "elev-floor-led", x: 9, y: 1 },
+        { id: "elev-hall-lantern", x: 12, y: 1 },
         { id: "mci-wall-clock", x: 16, y: 1 },
         { id: "mci-window-side-w", x: 0, y: 6 },
         { id: "mci-window-side-w", x: 0, y: 9 },
@@ -430,10 +430,9 @@ export function buildKoreanApartmentComplexAndUnits(project: Project): BuiltKore
         { id: "mci-mailboxes", x: 2, y: 3 },
         { id: "mci-mailboxes", x: 4, y: 3 },
         // (6..7, 3) 은 5프레임 무인 택배함(`fh_iprop_parcel_locker`) 자리로 비워 둔다!
-        { id: "mci-elevator", x: 9, y: 3 },
-        { id: "mci-elevator", x: 12, y: 3 },
-        { id: "stairs-up-wall-stone", x: 17, y: 3 },
-        { id: "mci-door-steel", x: 17, y: 9 },
+        { id: "mci-elevator", x: 10, y: 3 },
+        { id: "mci-elevator", x: 13, y: 3 },
+        { id: "stairs-up-wall-stone", x: 18, y: 3 },
         { id: "mci-sidedoor-steel", x: 21, y: 12 },
         { id: "home-monstera", x: 1, y: 12 },
         { id: "home-monstera", x: 12, y: 12 },
@@ -441,7 +440,7 @@ export function buildKoreanApartmentComplexAndUnits(project: Project): BuiltKore
     },
     "cc0-bgm-rtp-qui-001",
   );
-  stampCityKit2L(ts, project.maps[FH_APT_MAP.apartment]!, "mo2k-c20-parcel-doorstep", 15, 12);
+  stampCityKit2L(ts, project.maps[FH_APT_MAP.apartment]!, "mo2k-c20-parcel-doorstep", 16, 12);
 
   // ── 3. 101동 301호 · 한시우네 집 (`fh_siwoo_home`, 28×24 정통 한국 3-Bay + 남향 통베란다!) ──
   const siwooHomeMeta = buildCustomKoreanInterior(
@@ -468,7 +467,7 @@ export function buildKoreanApartmentComplexAndUnits(project: Project): BuiltKore
         "#..........................#",
         "#..........................#",
         "#..........................#",
-        "#####..######..########..###",
+        "########..#############..###",
         "#..................#.......#",
         "#..................#.......#",
         "#..................#.......#",
@@ -502,7 +501,7 @@ export function buildKoreanApartmentComplexAndUnits(project: Project): BuiltKore
         { id: "mci-toilet", x: 14, y: 3 },
         { id: "home-ofuro", x: 14, y: 5 },
         { id: "home-bath-stool", x: 11, y: 6 },
-        { id: "mci-door-toilet", x: 13, y: 9 },
+        { id: "mci-door-wood-single", x: 13, y: 9 },
 
         // (C) 한시우의 방 (x=18..26, y=1..8) — cg-siwoo-home-morning.png 와 좌측 침대·옷장·동쪽 측면창 햇살·우측 노트북 책상 1:1 일치!
         { id: "mci-wall-clock", x: 21, y: 1 },
@@ -536,9 +535,8 @@ export function buildKoreanApartmentComplexAndUnits(project: Project): BuiltKore
         { id: "home-dining-set", x: 22, y: 15 },
         { id: "mci-chair-wood-w", x: 24, y: 15 },
 
-        // (F) 남향 통베란다 & 다용도 세탁실 (x=1..18, y=19..22) — 실제 남쪽 외벽(y=23) 4연속 남향 유리창 + 서창!
-        { id: "mci-door-glass", x: 5, y: 18 },
-        { id: "mci-door-glass", x: 13, y: 18 },
+        // (F) 남향 통베란다 & 다용도 세탁실 (x=1..18, y=19..22) — 실제 남쪽 외벽(y=23) 4연속 남향 유리창 + 서창 + 가정용 슬라이딩 유리 분합문!
+        { id: "mci-door-veranda", x: 8, y: 18 },
         { id: "mci-window-side-w", x: 0, y: 21 },
         { id: "mci-window-south", x: 2, y: 23 },
         { id: "mci-window-south", x: 6, y: 23 },
@@ -547,8 +545,8 @@ export function buildKoreanApartmentComplexAndUnits(project: Project): BuiltKore
         { id: "home-washing-machine", x: 17, y: 21 },
         { id: "home-laundry-basket", x: 15, y: 22 },
 
-        // (G) 301호 현관 & 3연동 유리 중문 (x=20..26, y=19..23)
-        { id: "mci-door-glass", x: 23, y: 18 },
+        // (G) 301호 현관 & 가정용 슬라이딩 유리 중문 (x=20..26, y=19..23)
+        { id: "mci-door-veranda", x: 23, y: 18 },
         { id: "home-shoe-cabinet", x: 20, y: 21 },
         { id: "home-umbrella-stand", x: 26, y: 21 },
         { id: "home-genkan-shoes", x: 20, y: 22 },
@@ -583,7 +581,7 @@ export function buildKoreanApartmentComplexAndUnits(project: Project): BuiltKore
         ".......................#",
         "#....#.................#",
         "#....#.................#",
-        "########..######..######",
+        "##############..########",
         "#......................#",
         "#......................#",
         "#......................#",
@@ -615,7 +613,7 @@ export function buildKoreanApartmentComplexAndUnits(project: Project): BuiltKore
         { id: "home-vanity-sink", x: 14, y: 3 },
         { id: "mci-toilet", x: 18, y: 3 },
         { id: "home-ofuro", x: 20, y: 5 },
-        { id: "mci-door-toilet", x: 17, y: 8 },
+        { id: "mci-door-wood-single", x: 17, y: 8 },
 
         // 서쪽 현관 전실 (x=0..4, y=9..15) & 세로 유리 중문(x=5)
         { id: "mci-sidedoor-steel", x: 0, y: 13 },
@@ -636,8 +634,7 @@ export function buildKoreanApartmentComplexAndUnits(project: Project): BuiltKore
         { id: "home-dining-set", x: 19, y: 14 },
 
         // 전폭 남향 1층 정원 베란다 (x=1..22, y=17..20)
-        { id: "mci-door-glass", x: 8, y: 16 },
-        { id: "mci-door-glass", x: 16, y: 16 },
+        { id: "mci-door-veranda", x: 14, y: 16 },
         { id: "mci-window-side-w", x: 0, y: 19 },
         { id: "mci-window-south", x: 3, y: 21 },
         { id: "mci-window-south", x: 11, y: 21 },
@@ -745,7 +742,7 @@ export function buildKoreanApartmentComplexAndUnits(project: Project): BuiltKore
         { id: "home-vanity-sink", x: 14, y: 3 },
         { id: "mci-toilet", x: 18, y: 3 },
         { id: "home-ofuro", x: 20, y: 5 },
-        { id: "mci-door-toilet", x: 17, y: 8 },
+        { id: "mci-door-wood-single", x: 17, y: 8 },
 
         // 월넛 거실 & 주방 (x=1..22, y=9..15)
         { id: "home-wall-ac", x: 7, y: 9 },
@@ -762,12 +759,12 @@ export function buildKoreanApartmentComplexAndUnits(project: Project): BuiltKore
         { id: "mci-window-side-w", x: 0, y: 4 },
         { id: "mci-window-side-w", x: 0, y: 13 },
         { id: "mci-window-side-e", x: 23, y: 13 },
-        { id: "mci-door-glass", x: 4, y: 16 },
+        { id: "mci-door-veranda", x: 4, y: 16 },
         { id: "mci-window-south", x: 3, y: 21 },
         { id: "mci-window-south", x: 8, y: 21 },
         { id: "mci-window-south", x: 12, y: 21 },
         { id: "home-washing-machine", x: 14, y: 19 },
-        { id: "mci-door-glass", x: 18, y: 16 },
+        { id: "mci-door-veranda", x: 18, y: 16 },
         { id: "home-shoe-cabinet", x: 21, y: 19 },
       ],
     },
@@ -870,7 +867,7 @@ export function buildKoreanApartmentComplexAndUnits(project: Project): BuiltKore
         { id: "home-vanity-sink", x: 14, y: 3 },
         { id: "mci-toilet", x: 18, y: 3 },
         { id: "home-ofuro", x: 20, y: 5 },
-        { id: "mci-door-toilet", x: 17, y: 8 },
+        { id: "mci-door-wood-single", x: 17, y: 8 },
 
         // 거실 & 다이닝 주방 (x=1..22, y=9..15)
         { id: "home-wall-ac", x: 7, y: 9 },
@@ -887,12 +884,12 @@ export function buildKoreanApartmentComplexAndUnits(project: Project): BuiltKore
         { id: "mci-window-side-w", x: 0, y: 4 },
         { id: "mci-window-side-w", x: 0, y: 13 },
         { id: "mci-window-side-e", x: 23, y: 13 },
-        { id: "mci-door-glass", x: 4, y: 16 },
+        { id: "mci-door-veranda", x: 4, y: 16 },
         { id: "mci-window-south", x: 3, y: 21 },
         { id: "mci-window-south", x: 8, y: 21 },
         { id: "mci-window-south", x: 12, y: 21 },
         { id: "home-washing-machine", x: 14, y: 19 },
-        { id: "mci-door-glass", x: 18, y: 16 },
+        { id: "mci-door-veranda", x: 18, y: 16 },
         { id: "home-shoe-cabinet", x: 21, y: 19 },
       ],
     },
@@ -1052,10 +1049,10 @@ export function buildKoreanApartmentComplexAndUnits(project: Project): BuiltKore
 
   // (B) 101동 1층 엘리베이터(1·2호기) & 비상계단 ↔ 3층 301호(한시우네 집) 왕복 연결!
   const apt101ElevTriggers: AptGridPoint[] = [
-    { x: 9, y: 3 },
     { x: 10, y: 3 },
-    { x: 12, y: 3 },
+    { x: 11, y: 3 },
     { x: 13, y: 3 },
+    { x: 14, y: 3 },
   ];
   apt101ElevTriggers.forEach((pt, idx) => {
     latestApt101.events.push(
@@ -1073,7 +1070,7 @@ export function buildKoreanApartmentComplexAndUnits(project: Project): BuiltKore
       ),
     );
   });
-  for (const sx of [17, 18, 19]) {
+  for (const sx of [18, 19, 20]) {
     latestApt101.events.push(
       makeAptTransferEvent(
         `fh_tr_apt_stair_siwoo_${sx}`,
@@ -1087,7 +1084,7 @@ export function buildKoreanApartmentComplexAndUnits(project: Project): BuiltKore
       ),
     );
   }
-  const apt101ElevLanding: AptGridPoint = { x: 10, y: 4 };
+  const apt101ElevLanding: AptGridPoint = { x: 11, y: 4 };
   siwooHomeMeta.exitCells.forEach((ex, idx) => {
     const suffix = idx === 0 ? "" : `_${idx + 1}`;
     latestSiwoo.events.push(

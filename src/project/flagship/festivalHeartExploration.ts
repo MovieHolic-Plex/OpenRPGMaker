@@ -1365,6 +1365,17 @@ export function installFestivalHeartExploration(project: Project, hooks: Explora
       textAtBottom(),
       ...hooks.narrate("부재중 대형 택배와 어린이 놀이터 분실물(축구공, 우산)이 호수별 이름표와 함께 가지런히 정리되어 있다."),
     ], false);
+    // mci-rack 좌측 칸(10,3)이 ★ 타일이라 캐릭터가 선반 안으로 파고들지 않게 동일 조사 이벤트로 막는다.
+    const guardRackEv = map.events.find((e) => e.id === "fh_exp_guard_storage");
+    if (guardRackEv) {
+      map.events.push({
+        ...guardRackEv,
+        id: "fh_exp_guard_storage_l",
+        x: 10,
+        y: 3,
+        pages: (guardRackEv.pages ?? []).map((pg) => ({ ...pg, id: "fh_exp_guard_storage_l_p1" })),
+      });
+    }
   }
 
   // 7-C. 한빛아파트 101동 1층 공동현관 · 엘리베이터 홀 (`fh_apartment` 22×15)

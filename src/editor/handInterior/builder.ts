@@ -10,7 +10,7 @@
 //  문(door, jp_city): 가로 칸막이의 1칸 틈 (x,y) 에 단다 — 틈 칸 = 인방 ★, 그 아래 벽면 높이 두 줄 = 열린 문틀(윗줄 ★ · 아랫줄 2층). 통로는 막지 않는다.
 //  옆문(sidedoor): 세로 칸막이 3줄 틈의 통로 칸 (x,y) 에 단다 — 위 두 칸(칸막이 끝 벽면) ★ + 통로 칸 2층.
 import { isTatamiFloor, layTatami } from "./tatami";
-import { apertureSpecObjects } from "./apertures";
+import { APERTURE_SIDEDOOR_IDS, apertureSpecObjects } from "./apertures";
 import spec from "@/assets/handInteriorSpec.json" with { type: "json" };
 import jpSpec from "@/assets/jpInteriorSpec.json" with { type: "json" };
 import wizardingSpec from "@/assets/wizardingRoomSpec.json" with { type: "json" };
@@ -312,7 +312,7 @@ export function floorLayX(fd: { readonly cols: number; readonly lay?: string }, 
 }
 
 /** 1층(구조) — build_tileset.py structure() 와 같다. */
-export function handInteriorStructure(input: Pick<HandInteriorInput, "plan" | "floor" | "wall" | "zones" | "ceiling" | "passages">, issues: HandInteriorIssue[] = [], S: HandInteriorSpec = HAND_INTERIOR_SPEC): { W: number; H: number; lower: number[] } {
+export function handInteriorStructure(input: Pick<HandInteriorInput, "plan" | "floor" | "wall" | "zones" | "ceiling" | "passages" | "objects">, issues: HandInteriorIssue[] = [], S: HandInteriorSpec = HAND_INTERIOR_SPEC): { W: number; H: number; lower: number[] } {
   const { W, H, g, face, top, inn } = analyseHandInteriorPlan(input.plan);
   // 천장을 주지 않으면 벽면이 정한다(모습 표 looks.edge — 돌벽 방에 나무 벽 윗면이 서지 않게), 없으면 default.
   const ceiling = input.ceiling ?? (S.looks?.edge?.[input.wall] && S.ceilings[S.looks.edge[input.wall]!] ? S.looks.edge[input.wall]! : "default");
@@ -332,7 +332,10 @@ export function handInteriorStructure(input: Pick<HandInteriorInput, "plan" | "f
   };
   const lower: number[] = [];
   const autoPass = autoOuterEdgePassages(input.plan);
-  const pass = new Set([...(input.passages ?? []), ...autoPass].map((p) => p.y * W + p.x));
+  const sideDoorPass = (input.objects ?? [])
+    .filter((o) => APERTURE_SIDEDOOR_IDS.has(o.id))
+    .flatMap((o) => [{ x: o.x, y: o.y - 2 }, { x: o.x, y: o.y - 1 }]);
+  const pass = new Set([...(input.passages ?? []), ...autoPass, ...sideDoorPass].map((p) => p.y * W + p.x));
   for (let cy = 0; cy < H; cy++) for (let cx = 0; cx < W; cx++) {
     const { f, w } = mat(cx, cy);
     const west = inn(cx - 1, cy) ? 0 : 1;
