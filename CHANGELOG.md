@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.659.0 — 2026-12-21
+
+### 주요 변경
+
+- **romance,festival-heart** — VN camera/endings, seamless map borders, 50+ CG AI standard & 52 anime CGs (#6018) (`d6d5d74`)
+
+### 기능
+
+- **romance,festival-heart** — VN camera/endings, seamless map borders, 50+ CG AI standard & 52 anime CGs (#6018) (`d6d5d74`)
+
 ## 0.658.1 — 2026-12-20
 
 <details>
