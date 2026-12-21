@@ -206,24 +206,25 @@ function classifyFixtureLight(
     const windowDir: "N" | "W" | "E" | "S" = kind === "edgewindow"
       ? (facing === "W" ? "W" : facing === "E" ? "E" : "S")
       : "N";
-    // 단일 좌측 태양광(광원 = 왼쪽 고정): 서·북·남 창문은 오른쪽(+X)으로 직사 햇살이 깊게 드리우고,
-    // 오른쪽(동쪽) 벽 창문은 역방향 직사광 없이 창턱 주변에만 은은한 하늘 반사광을 남긴다.
-    if (windowDir === "E") {
+    // 방식 A (Stardew Valley / Chrono Trigger 표준 — 좌상↖ → 우하↘ 45° 평행 태양광, azimuth 315°):
+    // 북벽('N')과 서벽('W') 창문은 45° 우하향(↘) 바닥 패치 위치에 따뜻한 주 채광을 드리우고,
+    // 동벽('E')과 남벽('S') 창문은 위로 역주행하는 빛줄기 없이 창턱 주변에 은은한 반사 잔광만 남긴다.
+    if (windowDir === "E" || windowDir === "S") {
       return {
-        radius: isNight ? 2.0 : 2.3,
-        intensity: isNight ? 0.28 : 0.38,
-        color: isNight ? "#8aaeff" : "#dcebff",
+        radius: isNight ? 2.0 : (windowDir === "S" ? 2.5 : 2.2),
+        intensity: isNight ? 0.28 : (windowDir === "S" ? 0.44 : 0.35),
+        color: isNight ? "#8aaeff" : (windowDir === "S" ? "#fff1cc" : "#dcebff"),
         flicker: false,
-        dxOffset: -0.6,
-        dyOffset: 0.35,
+        dxOffset: windowDir === "E" ? -0.55 : 0.15,
+        dyOffset: windowDir === "S" ? -0.55 : 0.35,
         windowDir,
       };
     }
-    const dxOffset = windowDir === "W" ? 2.0 : windowDir === "N" ? 1.15 : 0.95;
-    const dyOffset = windowDir === "S" ? -1.45 : windowDir === "N" ? 1.85 : 0.65;
+    const dxOffset = windowDir === "W" ? 1.65 : 1.35;
+    const dyOffset = windowDir === "W" ? 1.55 : 2.35;
     return {
-      radius: isNight ? 3.6 : 4.9,
-      intensity: isNight ? 0.58 : 0.95,
+      radius: isNight ? 3.6 : 4.8,
+      intensity: isNight ? 0.58 : 0.94,
       color: isNight ? "#9cbdff" : "#ffeab0",
       flicker: false,
       dxOffset,

@@ -1735,11 +1735,11 @@
     "east-to-west-exterior-sidedoor-continuity",
     "residential-veranda-and-bathroom-doors-not-commercial"
    ],
-   "prompt": "현대 아파트 1층 공동현관 홀과 그 오른쪽(동쪽) 방화문으로 바로 이어지는 102호 세대 두 맵을 `modern_city` 실내로 지어 줘. 창문을 북쪽 벽에만 걸지 말고 서쪽 외벽(`mci-window-side-w`), 동쪽 외벽(`mci-window-side-e`), 남향 베란다의 실제 남쪽 외벽(`mci-window-south`)에 유리창을 달아 창문마다 따뜻한 빛줄기가 실내 바닥으로 스며드는 낮 채광(`modern_daylight`)이 느껴지게 해 줘(남향 베란다의 거실 쪽 실내 칸막이에는 절대 바깥 창문을 걸지 마). 가정집 거실↔베란다 분합문은 상업용 자동문(`mci-door-glass`) 중복 대신 가정용 슬라이딩 유리 분합문(`mci-door-veranda`) 1조로, 가정집 욕실 문은 공중화장실 표지판 문(`mci-door-toilet`) 대신 `mci-door-wood-single` 로 달고, 1층 홀 오른쪽(`mci-sidedoor-steel`) 방화문으로 나가면 102호 왼쪽(`mci-sidedoor-steel` + 개방형 세로 유리 중문 `mci-sidedoor-glass`) 현관으로 자연스럽게 들어서도록 동↔서 출입 방향을 일치시켜 줘.",
+   "prompt": "현대 아파트 1층 공동현관 홀과 그 오른쪽(동쪽) 방화문으로 바로 이어지는 102호 세대 두 맵을 `modern_city` 실내로 지어 줘. 창문을 북쪽 벽에만 걸지 말고 서쪽 외벽(`mci-window-side-w`), 동쪽 외벽(`mci-window-side-e`), 남향 베란다의 실제 남쪽 외벽(`mci-window-south`)에 유리창을 달아 좌상→우하 45° 평행 햇살과 바닥 창살 패치가 실내 바닥에 아늑하게 맺히는 낮 채광(`modern_daylight`, 남·동창은 역방향 빛줄기 없이 창턱 잔광만)이 느껴지게 해 줘(남향 베란다의 거실 쪽 실내 칸막이에는 절대 바깥 창문을 걸지 마). 가정집 거실↔베란다 분합문은 상업용 자동문(`mci-door-glass`) 중복 대신 가정용 슬라이딩 유리 분합문(`mci-door-veranda`) 1조로, 가정집 욕실 문은 공중화장실 표지판 문(`mci-door-toilet`) 대신 `mci-door-wood-single` 로 달고, 1층 홀 오른쪽(`mci-sidedoor-steel`) 방화문으로 나가면 102호 왼쪽(`mci-sidedoor-steel` + 개방형 세로 유리 중문 `mci-sidedoor-glass`) 현관으로 자연스럽게 들어서도록 동↔서 출입 방향을 일치시켜 줘.",
    "requirements": [
     "1F lobby has a working East outer doorway with mci-sidedoor-steel connected bidirectionally to Unit 102's West outer entrance with mci-sidedoor-steel (entering faces right, exiting back to lobby faces left)",
     "Unit 102 uses open-portal mci-sidedoor-glass on its vertical genkan partition, mci-door-veranda (1 doorway, zero commercial mci-door-glass) on the veranda wall, mci-door-wood-single (zero public-restroom mci-door-toilet) on the home bathroom, and places mci-window-south along the actual south exterior wall (y=H-1) with zero outdoor windows on indoor partition walls",
-    "West (mci-window-side-w), East (mci-window-side-e), South (mci-window-south), and North windows retain defaultLighting modern_daylight (multiply ambient + win-N/W/E/S-* sources) so warm twin-pane window sunbeams visibly stream onto the walkable indoor floor with 100% BFS floor reachability"
+    "West (mci-window-side-w), East (mci-window-side-e), South (mci-window-south), and North windows retain defaultLighting modern_daylight (multiply ambient + win-N/W/E/S-* sources) so top-left to bottom-right 45-degree parallel window-pane floor patches visibly rest on the indoor floor with 100% BFS floor reachability"
    ],
    "lint0": [
     "scene-transfer-pair",

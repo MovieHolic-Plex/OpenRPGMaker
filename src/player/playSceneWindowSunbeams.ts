@@ -1,9 +1,9 @@
 import type Phaser from "phaser";
-import { isPassable } from "@/project/collision";
+import { getTileset, isPassable, tileAt } from "@/project/collision";
 import { ensureLightingState } from "@/project/lightingRules";
 import { store } from "@/project/store";
 import { mapTileSize } from "@/project/tileGeometry";
-import type { GameMap, Project } from "@/project/types";
+import type { GameMap, Project, TilesetDef } from "@/project/types";
 import type { PlaySceneContext } from "./playSceneTypes";
 
 type WindowDir = "N" | "W" | "E" | "S";
@@ -84,7 +84,7 @@ function fillQuad(
   ctx.fill();
 }
 
-function makeRayGradient(
+function makeVeilGradient(
   ctx: CanvasRenderingContext2D,
   x0: number,
   y0: number,
@@ -95,11 +95,41 @@ function makeRayGradient(
 ): CanvasGradient {
   const g = ctx.createLinearGradient(x0, y0, x1, y1);
   g.addColorStop(0, `rgba(${rgb},${peakAlpha.toFixed(4)})`);
-  g.addColorStop(0.22, `rgba(${rgb},${(peakAlpha * 0.72).toFixed(4)})`);
-  g.addColorStop(0.58, `rgba(${rgb},${(peakAlpha * 0.32).toFixed(4)})`);
-  g.addColorStop(0.86, `rgba(${rgb},${(peakAlpha * 0.09).toFixed(4)})`);
+  g.addColorStop(0.42, `rgba(${rgb},${(peakAlpha * 0.72).toFixed(4)})`);
+  g.addColorStop(0.82, `rgba(${rgb},${(peakAlpha * 0.28).toFixed(4)})`);
   g.addColorStop(1, `rgba(${rgb},0)`);
   return g;
+}
+
+function makeFloorPatchGradient(
+  ctx: CanvasRenderingContext2D,
+  x0: number,
+  y0: number,
+  x1: number,
+  y1: number,
+  rgb: string,
+  peakAlpha: number,
+): CanvasGradient {
+  const g = ctx.createLinearGradient(x0, y0, x1, y1);
+  g.addColorStop(0, `rgba(${rgb},${peakAlpha.toFixed(4)})`);
+  g.addColorStop(0.55, `rgba(${rgb},${(peakAlpha * 0.90).toFixed(4)})`);
+  g.addColorStop(1, `rgba(${rgb},${(peakAlpha * 0.74).toFixed(4)})`);
+  return g;
+}
+
+function isBaseFloorCell(tileset: TilesetDef | null, project: Project, map: GameMap, x: number, y: number): boolean {
+  if (tileset) {
+    const base = tileAt(map, x, y).lower;
+    if (base >= 0 && base < tileset.passability.length) {
+      const p = tileset.passability[base];
+      if (p) return Boolean(p.up || p.down || p.left || p.right);
+    }
+  }
+  return isPassable(project, map, x, y);
+}
+
+function lerp(a: number, b: number, t: number): number {
+  return a + (b - a) * t;
 }
 
 function paintWindowSunbeams(
@@ -120,22 +150,34 @@ function paintWindowSunbeams(
   if (!ctx) return [];
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  // 1) Clip strictly to indoor room floor + north wall faces (+ each window's own sash slit)
-  //    so volumetric sunbeams never bleed onto dark '#' ceiling/partition tops or map margins.
-  const passGrid = new Uint8Array(W * H);
+  // 1) 건축 바닥 마스크(가구 아래 바닥 포함, '#' 천장·외벽·세로 칸막이·북벽 입면 제외)
+  const tileset = getTileset(project, map);
+  const floorGrid = new Uint8Array(W * H);
   for (let y = 0; y < H; y += 1) {
     for (let x = 0; x < W; x += 1) {
-      if (isPassable(project, map, x, y)) passGrid[y * W + x] = 1;
+      if (isBaseFloorCell(tileset, project, map, x, y)) floorGrid[y * W + x] = 1;
     }
   }
+
+  const rgbCore = isMoonlight ? "182,212,255" : "255,244,196";
+  const rgbWarm = isMoonlight ? "152,192,255" : "255,233,168";
+  const veilPeak = isMoonlight ? 0.056 : 0.094;
+  const patchPeak = isMoonlight ? 0.125 : 0.215;
+  const patchBloom = isMoonlight ? 0.042 : 0.072;
+  const boxes: BeamBox[] = [];
+
+  // 2) Phase A — 공기 중 은은한 45°(↖→↘) 평행 빛결 베일 + 창턱 잔광 (실내 벽면+바닥 클리핑)
+  //    방식 A (Stardew Valley / Chrono Trigger 표준, azimuth 315°):
+  //    - 북창('N')·서창('W'): 원뿔 확산 없이 폭이 일정한 45° 우하향(↘) 평행 공기 베일
+  //    - 남창('S')·동창('E'): 위(↗)·왼쪽(←)으로 역주행하는 직사 빔 없이 창턱 반사 잔광만 부여
   ctx.save();
   ctx.beginPath();
   for (let y = 0; y < H; y += 1) {
     for (let x = 0; x < W; x += 1) {
-      const floorHere = passGrid[y * W + x] === 1;
+      const floorHere = floorGrid[y * W + x] === 1;
       const wallFaceAboveFloor =
-        (y + 1 < H && passGrid[(y + 1) * W + x] === 1) ||
-        (y + 2 < H && passGrid[(y + 2) * W + x] === 1);
+        (y + 1 < H && floorGrid[(y + 1) * W + x] === 1) ||
+        (y + 2 < H && floorGrid[(y + 2) * W + x] === 1);
       if (floorHere || wallFaceAboveFloor) {
         ctx.rect(x * S, y * S, S, S);
       }
@@ -149,188 +191,248 @@ function paintWindowSunbeams(
   }
   ctx.clip();
 
-  const rgbCore = isMoonlight ? "180,210,255" : "255,244,196";
-  const rgbWarm = isMoonlight ? "150,190,255" : "255,232,164";
-  const peak = isMoonlight ? 0.14 : 0.24;
-  const haloPeak = isMoonlight ? 0.05 : 0.085;
-  const boxes: BeamBox[] = [];
-
   for (const win of windows) {
     if (win.dir === "W") {
-      const ox = (win.x + 0.86) * S;
+      const ox = (win.x + 0.88) * S;
       const oy0 = (win.y + 0.16) * S;
       const oy1 = (win.y + win.span - 0.16) * S;
-      const reachX = 3.55 * S;
-      const slantY = 0.78 * S;
-
-      // Soft glass sill bloom
-      const bloom = ctx.createRadialGradient(ox, (oy0 + oy1) * 0.5, 0, ox, (oy0 + oy1) * 0.5, 1.05 * S);
-      bloom.addColorStop(0, `rgba(${rgbCore},${(peak * 0.78).toFixed(4)})`);
-      bloom.addColorStop(1, `rgba(${rgbCore},0)`);
-      ctx.fillStyle = bloom;
-      ctx.fillRect(ox - 0.35 * S, oy0 - 0.3 * S, 1.45 * S, (oy1 - oy0) + 0.6 * S);
-
-      // Wide outer halo
-      fillQuad(
-        ctx,
-        [
-          [ox, oy0 - 0.08 * S],
-          [ox + reachX, oy0 + slantY - 0.26 * S],
-          [ox + reachX, oy1 + slantY + 0.34 * S],
-          [ox, oy1 + 0.08 * S],
-        ],
-        makeRayGradient(ctx, ox, (oy0 + oy1) * 0.5, ox + reachX, (oy0 + oy1) * 0.5 + slantY, rgbWarm, haloPeak),
-      );
-
-      // Upper & lower window-pane rays separated by center mullion shadow
       const midY = (oy0 + oy1) * 0.5;
+      const dropX = 1.92 * S;
+      const dropY = 1.72 * S;
+
+      // 창틀 바로 안쪽의 은은한 유리 테두리 빛번짐
+      const sillGlow = ctx.createRadialGradient(ox, midY, 0, ox, midY, 0.74 * S);
+      sillGlow.addColorStop(0, `rgba(${rgbCore},${(isMoonlight ? 0.08 : 0.135).toFixed(4)})`);
+      sillGlow.addColorStop(1, `rgba(${rgbCore},0)`);
+      ctx.fillStyle = sillGlow;
+      ctx.fillRect(ox - 0.25 * S, oy0 - 0.18 * S, 0.98 * S, (oy1 - oy0) + 0.36 * S);
+
+      // 수평 손전등 대신 ~45° 우하향(↘)으로 평행하게 떨어지는 공기 빛결 베일 (상·하 2분할)
       const gap = 0.075 * S;
-      for (const [p0, p1, f0, f1] of [
-        [oy0, midY - gap, oy0 + slantY - 0.1 * S, midY + slantY - gap * 1.25],
-        [midY + gap, oy1, midY + slantY + gap * 1.25, oy1 + slantY + 0.16 * S],
+      for (const [p0, p1] of [
+        [oy0, midY - gap],
+        [midY + gap, oy1],
       ] as const) {
         fillQuad(
           ctx,
           [
             [ox, p0],
-            [ox + reachX, f0],
-            [ox + reachX, f1],
+            [ox + dropX, p0 + dropY],
+            [ox + dropX, p1 + dropY],
             [ox, p1],
           ],
-          makeRayGradient(ctx, ox, (p0 + p1) * 0.5, ox + reachX, (f0 + f1) * 0.5, rgbCore, peak),
+          makeVeilGradient(ctx, ox, (p0 + p1) * 0.5, ox + dropX, (p0 + p1) * 0.5 + dropY, rgbWarm, veilPeak),
         );
       }
 
       boxes.push({
         x0: (win.x + 1.0) * tileSize,
-        y0: (win.y + 0.25) * tileSize,
-        dx: 3.1 * tileSize,
-        dy: 0.72 * tileSize,
-        spreadX: 0.25 * tileSize,
+        y0: (win.y + 0.32) * tileSize,
+        dx: 1.78 * tileSize,
+        dy: 1.62 * tileSize,
+        spreadX: 0.22 * tileSize,
         spreadY: (win.span - 0.45) * tileSize,
       });
     } else if (win.dir === "E") {
-      // 단일 좌측 광원(해 = 왼쪽 고정): 오른쪽(동쪽) 벽 창문에서는 왼쪽(←)으로 역류하는 직사 빛줄기를 그리지 않고,
-      // 유리창 바로 안쪽 창턱에만 은은한 하늘 반사광(ambient sky edge glow)을 살짝 남긴다.
-      const ox = (win.x + 0.14) * S;
+      // 동쪽 벽 창문('E'): 왼쪽으로 역주행하는 빛줄기 없이 유리창 안쪽 창턱 하늘 반사광만 남김
+      const ox = (win.x + 0.12) * S;
       const oy0 = (win.y + 0.18) * S;
       const oy1 = (win.y + win.span - 0.18) * S;
       const rgbSky = isMoonlight ? "160,195,255" : "220,238,255";
-      const skyGlow = ctx.createRadialGradient(ox, (oy0 + oy1) * 0.5, 0, ox, (oy0 + oy1) * 0.5, 0.78 * S);
-      skyGlow.addColorStop(0, `rgba(${rgbSky},${(isMoonlight ? 0.055 : 0.095).toFixed(4)})`);
-      skyGlow.addColorStop(0.55, `rgba(${rgbSky},${(isMoonlight ? 0.022 : 0.038).toFixed(4)})`);
+      const skyGlow = ctx.createRadialGradient(ox, (oy0 + oy1) * 0.5, 0, ox, (oy0 + oy1) * 0.5, 0.72 * S);
+      skyGlow.addColorStop(0, `rgba(${rgbSky},${(isMoonlight ? 0.05 : 0.088).toFixed(4)})`);
+      skyGlow.addColorStop(0.55, `rgba(${rgbSky},${(isMoonlight ? 0.02 : 0.034).toFixed(4)})`);
       skyGlow.addColorStop(1, `rgba(${rgbSky},0)`);
       ctx.fillStyle = skyGlow;
-      ctx.fillRect(ox - 0.8 * S, oy0 - 0.2 * S, 1.0 * S, (oy1 - oy0) + 0.4 * S);
+      ctx.fillRect(ox - 0.74 * S, oy0 - 0.18 * S, 0.92 * S, (oy1 - oy0) + 0.36 * S);
     } else if (win.dir === "S") {
-      // 남쪽 창문('S'): 왼쪽 광원 기준 우상향(↗)으로 일관되게 비스듬히 뻗는 햇살
+      // 남쪽 벽 창문('S'): 위(↗)로 중력을 거슬러 역주행하는 빔 없이 창턱 바닥 가장자리에만 부드러운 낮 반사 잔광 부여
+      const ox0 = (win.x + 0.12) * S;
+      const ox1 = (win.x + win.span - 0.12) * S;
+      const oy = (win.y + 0.04) * S;
+      const sillGrad = ctx.createLinearGradient(0, oy, 0, oy - 0.62 * S);
+      sillGrad.addColorStop(0, `rgba(${rgbWarm},${(isMoonlight ? 0.052 : 0.095).toFixed(4)})`);
+      sillGrad.addColorStop(0.52, `rgba(${rgbWarm},${(isMoonlight ? 0.022 : 0.038).toFixed(4)})`);
+      sillGrad.addColorStop(1, `rgba(${rgbWarm},0)`);
+      ctx.fillStyle = sillGrad;
+      ctx.fillRect(ox0, oy - 0.64 * S, ox1 - ox0, 0.68 * S);
+    } else {
+      // 북쪽 벽 창문('N'): 좌상→우하 45°(↘)로 폭 변화 없이 평행하게 내려앉는 공기 빛결 베일
       const ox0 = (win.x + 0.14) * S;
       const ox1 = (win.x + win.span - 0.14) * S;
-      const oy = (win.y + 0.14) * S;
-      const reachY = -2.65 * S;
-      const slantX = 1.12 * S;
+      const oy = (win.y + 0.34) * S;
+      const endY = (win.y + 3.40) * S;
+      const shiftX = 1.56 * S;
 
-      const bloom = ctx.createRadialGradient((ox0 + ox1) * 0.5, oy, 0, (ox0 + ox1) * 0.5, oy, 1.15 * S);
-      bloom.addColorStop(0, `rgba(${rgbCore},${(peak * 0.76).toFixed(4)})`);
-      bloom.addColorStop(1, `rgba(${rgbCore},0)`);
-      ctx.fillStyle = bloom;
-      ctx.fillRect(ox0 - 0.25 * S, oy - 1.15 * S, (ox1 - ox0) + 0.5 * S, 1.45 * S);
+      const panes: readonly (readonly [number, number])[] =
+        win.span >= 2
+          ? [
+              [ox0, (ox0 + ox1) * 0.5 - 0.072 * S],
+              [(ox0 + ox1) * 0.5 + 0.072 * S, ox1],
+            ]
+          : [[ox0, ox1]];
 
-      fillQuad(
-        ctx,
-        [
-          [ox0 - 0.08 * S, oy],
-          [ox1 + 0.08 * S, oy],
-          [ox1 + slantX + 0.3 * S, oy + reachY],
-          [ox0 + slantX - 0.2 * S, oy + reachY],
-        ],
-        makeRayGradient(ctx, (ox0 + ox1) * 0.5, oy, (ox0 + ox1) * 0.5 + slantX, oy + reachY, rgbWarm, haloPeak),
-      );
-
-      const midX = (ox0 + ox1) * 0.5;
-      const gap = 0.075 * S;
-      for (const [p0, p1, f0, f1] of [
-        [ox0, midX - gap, ox0 + slantX - 0.1 * S, midX + slantX - gap * 1.2],
-        [midX + gap, ox1, midX + slantX + gap * 1.2, ox1 + slantX + 0.16 * S],
-      ] as const) {
+      for (const [p0, p1] of panes) {
         fillQuad(
           ctx,
           [
             [p0, oy],
             [p1, oy],
-            [f1, oy + reachY],
-            [f0, oy + reachY],
+            [p1 + shiftX, endY],
+            [p0 + shiftX, endY],
           ],
-          makeRayGradient(ctx, (p0 + p1) * 0.5, oy, (f0 + f1) * 0.5, oy + reachY, rgbCore, peak),
+          makeVeilGradient(ctx, (p0 + p1) * 0.5, oy, (p0 + p1) * 0.5 + shiftX, endY, rgbWarm, veilPeak),
         );
       }
 
       boxes.push({
-        x0: (win.x + 0.2) * tileSize,
-        y0: (win.y - 0.05) * tileSize,
-        dx: 0.98 * tileSize,
-        dy: -2.25 * tileSize,
-        spreadX: (win.span - 0.4) * tileSize,
-        spreadY: 0.2 * tileSize,
+        x0: (win.x + 0.28) * tileSize,
+        y0: (win.y + 0.82) * tileSize,
+        dx: 1.48 * tileSize,
+        dy: 2.38 * tileSize,
+        spreadX: (win.span - 0.35) * tileSize,
+        spreadY: 0.18 * tileSize,
       });
-    } else {
-      // 북쪽 벽 창문('N'): 왼쪽 광원 기준 우하향(↘)으로 일관되게 비스듬히 뻗는 햇살
+    }
+  }
+  ctx.restore();
+
+  // 3) Phase B — 바닥 위에 또렷하게 맺히는 4분할 평행사변형 창살 반사 패치 (오직 건축 바닥 floorGrid === 1 에만 클리핑!)
+  ctx.save();
+  ctx.beginPath();
+  for (let y = 0; y < H; y += 1) {
+    for (let x = 0; x < W; x += 1) {
+      if (floorGrid[y * W + x] === 1) {
+        ctx.rect(x * S, y * S, S, S);
+      }
+    }
+  }
+  ctx.clip();
+
+  for (const win of windows) {
+    if (win.dir === "N") {
       const ox0 = (win.x + 0.14) * S;
       const ox1 = (win.x + win.span - 0.14) * S;
-      const oy = (win.y + 0.32) * S;
-      const reachY = 3.55 * S;
-      const slantX = 1.32 * S;
+      const fy0 = (win.y + 2.18) * S;
+      const fy1 = (win.y + 3.44) * S;
+      const sx0 = 0.68 * S;
+      const sx1 = 1.58 * S;
 
+      // 바닥 패치 둘레의 부드러운 온기 번짐
+      const pad = 0.12 * S;
       fillQuad(
         ctx,
         [
-          [ox0 - 0.06 * S, oy],
-          [ox1 + 0.06 * S, oy],
-          [ox1 + slantX + 0.32 * S, oy + reachY],
-          [ox0 + slantX - 0.18 * S, oy + reachY],
+          [ox0 + sx0 - pad, fy0 - pad * 0.7],
+          [ox1 + sx0 + pad, fy0 - pad * 0.7],
+          [ox1 + sx1 + pad, fy1 + pad * 0.7],
+          [ox0 + sx1 - pad, fy1 + pad * 0.7],
         ],
-        makeRayGradient(ctx, (ox0 + ox1) * 0.5, oy, (ox0 + ox1) * 0.5 + slantX, oy + reachY, rgbWarm, haloPeak * 0.92),
+        `rgba(${rgbWarm},${patchBloom.toFixed(4)})`,
       );
 
-      if (win.span >= 2) {
-        const midX = (ox0 + ox1) * 0.5;
-        const gap = 0.07 * S;
-        for (const [p0, p1, f0, f1] of [
-          [ox0, midX - gap, ox0 + slantX - 0.1 * S, midX + slantX - gap * 1.2],
-          [midX + gap, ox1, midX + slantX + gap * 1.2, ox1 + slantX + 0.15 * S],
-        ] as const) {
+      // 십자(+) 창살 그림자로 나뉜 2×2(또는 1×2) 평행사변형 바닥 채광 패치
+      const cols: readonly (readonly [number, number])[] =
+        win.span >= 2
+          ? [
+              [ox0, (ox0 + ox1) * 0.5 - 0.075 * S],
+              [(ox0 + ox1) * 0.5 + 0.075 * S, ox1],
+            ]
+          : [[ox0, ox1]];
+      const rows: readonly (readonly [number, number])[] = [
+        [0, 0.445],
+        [0.555, 1],
+      ];
+      const grad = makeFloorPatchGradient(
+        ctx,
+        (ox0 + ox1) * 0.5 + sx0,
+        fy0,
+        (ox0 + ox1) * 0.5 + sx1,
+        fy1,
+        rgbCore,
+        patchPeak,
+      );
+      for (const [c0, c1] of cols) {
+        for (const [t0, t1] of rows) {
+          const yA = lerp(fy0, fy1, t0);
+          const yB = lerp(fy0, fy1, t1);
+          const sA = lerp(sx0, sx1, t0);
+          const sB = lerp(sx0, sx1, t1);
           fillQuad(
             ctx,
             [
-              [p0, oy],
-              [p1, oy],
-              [f1, oy + reachY],
-              [f0, oy + reachY],
+              [c0 + sA, yA],
+              [c1 + sA, yA],
+              [c1 + sB, yB],
+              [c0 + sB, yB],
             ],
-            makeRayGradient(ctx, (p0 + p1) * 0.5, oy, (f0 + f1) * 0.5, oy + reachY, rgbCore, peak * 0.88),
+            grad,
           );
         }
-      } else {
-        fillQuad(
-          ctx,
-          [
-            [ox0, oy],
-            [ox1, oy],
-            [ox1 + slantX + 0.14 * S, oy + reachY],
-            [ox0 + slantX - 0.1 * S, oy + reachY],
-          ],
-          makeRayGradient(ctx, (ox0 + ox1) * 0.5, oy, (ox0 + ox1) * 0.5 + slantX, oy + reachY, rgbCore, peak * 0.88),
-        );
       }
+    } else if (win.dir === "W") {
+      const ox = (win.x + 0.88) * S;
+      const oy0 = (win.y + 0.16) * S;
+      const oy1 = (win.y + win.span - 0.16) * S;
+      const px0 = ox + 0.40 * S;
+      const px1 = ox + 1.92 * S;
+      const dy0 = 0.36 * S;
+      const dy1 = 1.72 * S;
 
-      boxes.push({
-        x0: (win.x + 0.2) * tileSize,
-        y0: (win.y + 0.6) * tileSize,
-        dx: 1.18 * tileSize,
-        dy: 2.8 * tileSize,
-        spreadX: (win.span - 0.35) * tileSize,
-        spreadY: 0.2 * tileSize,
-      });
+      // 바닥 패치 둘레의 부드러운 온기 번짐
+      const pad = 0.11 * S;
+      fillQuad(
+        ctx,
+        [
+          [px0 - pad * 0.7, oy0 + dy0 - pad],
+          [px1 + pad * 0.7, oy0 + dy1 - pad],
+          [px1 + pad * 0.7, oy1 + dy1 + pad],
+          [px0 - pad * 0.7, oy1 + dy0 + pad],
+        ],
+        `rgba(${rgbWarm},${patchBloom.toFixed(4)})`,
+      );
+
+      // 십자(+) 창살 그림자로 나뉜 2×2 평행사변형 바닥 채광 패치 (45° 우하향 ↘)
+      const midY = (oy0 + oy1) * 0.5;
+      const gapY = 0.078 * S;
+      const panesY: readonly (readonly [number, number])[] =
+        win.span >= 2
+          ? [
+              [oy0, midY - gapY],
+              [midY + gapY, oy1],
+            ]
+          : [[oy0, oy1]];
+      const colsT: readonly (readonly [number, number])[] = [
+        [0, 0.445],
+        [0.555, 1],
+      ];
+      const grad = makeFloorPatchGradient(
+        ctx,
+        px0,
+        midY + dy0,
+        px1,
+        midY + dy1,
+        rgbCore,
+        patchPeak,
+      );
+      for (const [py0, py1] of panesY) {
+        for (const [t0, t1] of colsT) {
+          const xA = lerp(px0, px1, t0);
+          const xB = lerp(px0, px1, t1);
+          const dA = lerp(dy0, dy1, t0);
+          const dB = lerp(dy0, dy1, t1);
+          fillQuad(
+            ctx,
+            [
+              [xA, py0 + dA],
+              [xB, py0 + dB],
+              [xB, py1 + dB],
+              [xA, py1 + dA],
+            ],
+            grad,
+          );
+        }
+      }
     }
   }
 
