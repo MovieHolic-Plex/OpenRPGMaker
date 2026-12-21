@@ -206,11 +206,24 @@ function classifyFixtureLight(
     const windowDir: "N" | "W" | "E" | "S" = kind === "edgewindow"
       ? (facing === "W" ? "W" : facing === "E" ? "E" : "S")
       : "N";
-    const dxOffset = windowDir === "W" ? 1.8 : windowDir === "E" ? -1.8 : 0.25;
-    const dyOffset = windowDir === "S" ? -1.45 : windowDir === "N" ? 1.85 : 0.55;
+    // 단일 좌측 태양광(광원 = 왼쪽 고정): 서·북·남 창문은 오른쪽(+X)으로 직사 햇살이 깊게 드리우고,
+    // 오른쪽(동쪽) 벽 창문은 역방향 직사광 없이 창턱 주변에만 은은한 하늘 반사광을 남긴다.
+    if (windowDir === "E") {
+      return {
+        radius: isNight ? 2.0 : 2.3,
+        intensity: isNight ? 0.28 : 0.38,
+        color: isNight ? "#8aaeff" : "#dcebff",
+        flicker: false,
+        dxOffset: -0.6,
+        dyOffset: 0.35,
+        windowDir,
+      };
+    }
+    const dxOffset = windowDir === "W" ? 2.0 : windowDir === "N" ? 1.15 : 0.95;
+    const dyOffset = windowDir === "S" ? -1.45 : windowDir === "N" ? 1.85 : 0.65;
     return {
-      radius: isNight ? 3.6 : 4.8,
-      intensity: isNight ? 0.58 : 0.94,
+      radius: isNight ? 3.6 : 4.9,
+      intensity: isNight ? 0.58 : 0.95,
       color: isNight ? "#9cbdff" : "#ffeab0",
       flicker: false,
       dxOffset,

@@ -210,61 +210,25 @@ function paintWindowSunbeams(
         spreadY: (win.span - 0.45) * tileSize,
       });
     } else if (win.dir === "E") {
+      // 단일 좌측 광원(해 = 왼쪽 고정): 오른쪽(동쪽) 벽 창문에서는 왼쪽(←)으로 역류하는 직사 빛줄기를 그리지 않고,
+      // 유리창 바로 안쪽 창턱에만 은은한 하늘 반사광(ambient sky edge glow)을 살짝 남긴다.
       const ox = (win.x + 0.14) * S;
-      const oy0 = (win.y + 0.16) * S;
-      const oy1 = (win.y + win.span - 0.16) * S;
-      const reachX = -3.55 * S;
-      const slantY = 0.78 * S;
-
-      const bloom = ctx.createRadialGradient(ox, (oy0 + oy1) * 0.5, 0, ox, (oy0 + oy1) * 0.5, 1.05 * S);
-      bloom.addColorStop(0, `rgba(${rgbCore},${(peak * 0.78).toFixed(4)})`);
-      bloom.addColorStop(1, `rgba(${rgbCore},0)`);
-      ctx.fillStyle = bloom;
-      ctx.fillRect(ox - 1.1 * S, oy0 - 0.3 * S, 1.45 * S, (oy1 - oy0) + 0.6 * S);
-
-      fillQuad(
-        ctx,
-        [
-          [ox, oy0 - 0.08 * S],
-          [ox + reachX, oy0 + slantY - 0.26 * S],
-          [ox + reachX, oy1 + slantY + 0.34 * S],
-          [ox, oy1 + 0.08 * S],
-        ],
-        makeRayGradient(ctx, ox, (oy0 + oy1) * 0.5, ox + reachX, (oy0 + oy1) * 0.5 + slantY, rgbWarm, haloPeak),
-      );
-
-      const midY = (oy0 + oy1) * 0.5;
-      const gap = 0.075 * S;
-      for (const [p0, p1, f0, f1] of [
-        [oy0, midY - gap, oy0 + slantY - 0.1 * S, midY + slantY - gap * 1.25],
-        [midY + gap, oy1, midY + slantY + gap * 1.25, oy1 + slantY + 0.16 * S],
-      ] as const) {
-        fillQuad(
-          ctx,
-          [
-            [ox, p0],
-            [ox + reachX, f0],
-            [ox + reachX, f1],
-            [ox, p1],
-          ],
-          makeRayGradient(ctx, ox, (p0 + p1) * 0.5, ox + reachX, (f0 + f1) * 0.5, rgbCore, peak),
-        );
-      }
-
-      boxes.push({
-        x0: (win.x - 0.05) * tileSize,
-        y0: (win.y + 0.25) * tileSize,
-        dx: -3.1 * tileSize,
-        dy: 0.72 * tileSize,
-        spreadX: 0.25 * tileSize,
-        spreadY: (win.span - 0.45) * tileSize,
-      });
+      const oy0 = (win.y + 0.18) * S;
+      const oy1 = (win.y + win.span - 0.18) * S;
+      const rgbSky = isMoonlight ? "160,195,255" : "220,238,255";
+      const skyGlow = ctx.createRadialGradient(ox, (oy0 + oy1) * 0.5, 0, ox, (oy0 + oy1) * 0.5, 0.78 * S);
+      skyGlow.addColorStop(0, `rgba(${rgbSky},${(isMoonlight ? 0.055 : 0.095).toFixed(4)})`);
+      skyGlow.addColorStop(0.55, `rgba(${rgbSky},${(isMoonlight ? 0.022 : 0.038).toFixed(4)})`);
+      skyGlow.addColorStop(1, `rgba(${rgbSky},0)`);
+      ctx.fillStyle = skyGlow;
+      ctx.fillRect(ox - 0.8 * S, oy0 - 0.2 * S, 1.0 * S, (oy1 - oy0) + 0.4 * S);
     } else if (win.dir === "S") {
+      // 남쪽 창문('S'): 왼쪽 광원 기준 우상향(↗)으로 일관되게 비스듬히 뻗는 햇살
       const ox0 = (win.x + 0.14) * S;
       const ox1 = (win.x + win.span - 0.14) * S;
       const oy = (win.y + 0.14) * S;
       const reachY = -2.65 * S;
-      const slantX = 0.34 * S;
+      const slantX = 1.12 * S;
 
       const bloom = ctx.createRadialGradient((ox0 + ox1) * 0.5, oy, 0, (ox0 + ox1) * 0.5, oy, 1.15 * S);
       bloom.addColorStop(0, `rgba(${rgbCore},${(peak * 0.76).toFixed(4)})`);
@@ -277,8 +241,8 @@ function paintWindowSunbeams(
         [
           [ox0 - 0.08 * S, oy],
           [ox1 + 0.08 * S, oy],
-          [ox1 + slantX + 0.28 * S, oy + reachY],
-          [ox0 + slantX - 0.22 * S, oy + reachY],
+          [ox1 + slantX + 0.3 * S, oy + reachY],
+          [ox0 + slantX - 0.2 * S, oy + reachY],
         ],
         makeRayGradient(ctx, (ox0 + ox1) * 0.5, oy, (ox0 + ox1) * 0.5 + slantX, oy + reachY, rgbWarm, haloPeak),
       );
@@ -286,8 +250,8 @@ function paintWindowSunbeams(
       const midX = (ox0 + ox1) * 0.5;
       const gap = 0.075 * S;
       for (const [p0, p1, f0, f1] of [
-        [ox0, midX - gap, ox0 + slantX - 0.12 * S, midX + slantX - gap * 1.2],
-        [midX + gap, ox1, midX + slantX + gap * 1.2, ox1 + slantX + 0.14 * S],
+        [ox0, midX - gap, ox0 + slantX - 0.1 * S, midX + slantX - gap * 1.2],
+        [midX + gap, ox1, midX + slantX + gap * 1.2, ox1 + slantX + 0.16 * S],
       ] as const) {
         fillQuad(
           ctx,
@@ -304,18 +268,18 @@ function paintWindowSunbeams(
       boxes.push({
         x0: (win.x + 0.2) * tileSize,
         y0: (win.y - 0.05) * tileSize,
-        dx: 0.3 * tileSize,
+        dx: 0.98 * tileSize,
         dy: -2.25 * tileSize,
         spreadX: (win.span - 0.4) * tileSize,
         spreadY: 0.2 * tileSize,
       });
     } else {
-      // North wall window ('N'): streams diagonally down the wall face and 2.5 tiles across the indoor floor
+      // 북쪽 벽 창문('N'): 왼쪽 광원 기준 우하향(↘)으로 일관되게 비스듬히 뻗는 햇살
       const ox0 = (win.x + 0.14) * S;
       const ox1 = (win.x + win.span - 0.14) * S;
       const oy = (win.y + 0.32) * S;
       const reachY = 3.55 * S;
-      const slantX = 0.72 * S;
+      const slantX = 1.32 * S;
 
       fillQuad(
         ctx,
@@ -362,7 +326,7 @@ function paintWindowSunbeams(
       boxes.push({
         x0: (win.x + 0.2) * tileSize,
         y0: (win.y + 0.6) * tileSize,
-        dx: 0.65 * tileSize,
+        dx: 1.18 * tileSize,
         dy: 2.8 * tileSize,
         spreadX: (win.span - 0.35) * tileSize,
         spreadY: 0.2 * tileSize,
