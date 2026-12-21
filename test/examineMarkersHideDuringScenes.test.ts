@@ -4,13 +4,21 @@ import { describe, expect, it, vi } from "vitest";
 // 실제 syncExamineMarkers 를 부르고, 맵 이벤트 뷰 하나(가까이 반짝임이 있는 사람)만 흉내 낸다.
 vi.mock("@/project/runtimeEventState", () => ({
   runtimeEventViewById: () => undefined,
-  runtimeEventViewsForMap: () => [{
-    event: { id: "ev_lead", pages: [] },
-    page: { nearSparkle: { radius: 3 } },
-    sprite: { key: "lead" },
-    trigger: { kind: "action" },
-    bodyRect: { left: 6, right: 6, top: 4, bottom: 4 },
-  }],
+  runtimeEventViewsForMap: () => [
+    {
+      event: { id: "ev_lead", pages: [] },
+      page: { nearSparkle: { radius: 3 } },
+      sprite: { key: "lead" },
+      trigger: { kind: "action" },
+      bodyRect: { left: 6, right: 6, top: 4, bottom: 4 },
+    },
+    {
+      event: { id: "ev_elevator_touch", pages: [] },
+      page: { nearSparkle: { radius: 4 } },
+      trigger: { kind: "playerTouch" },
+      bodyRect: { left: 5, right: 5, top: 5, bottom: 5 },
+    },
+  ],
 }));
 vi.mock("@/project/store", () => ({ store: { getCurrent: () => ({ system: {}, maps: {} }) } }));
 

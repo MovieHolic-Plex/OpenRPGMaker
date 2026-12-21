@@ -78,7 +78,7 @@ const OPENING_WRITE_TOOLS: ReadonlySet<string> = new Set([
   "place_opening_charset_actor", "set_opening_caption", "generate_opening_image",
 ]);
 const TITLE_WRITE_TOOLS: ReadonlySet<string> = new Set(["set_title_screen", "generate_title_art"]);
-const ENDING_WRITE_TOOLS: ReadonlySet<string> = new Set(["define_ending", "add_ending_scene", "set_deadline_ending"]);
+const ENDING_WRITE_TOOLS: ReadonlySet<string> = new Set(["define_ending", "compose_ending", "add_ending_scene", "set_deadline_ending"]);
 const FLAG_WRITE_TOOLS: ReadonlySet<string> = new Set(["declare_story_flag", "manage_flag_slot", "set_switch", "set_variable"]);
 const TIME_WRITE_TOOLS: ReadonlySet<string> = new Set(["configure_time_system", "set_time_limit"]);
 

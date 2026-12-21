@@ -21,6 +21,8 @@ import { repairCapOf } from "../turn/session";
 import { findingBody, findingKey, findingLine, tagged, type Finding } from "./finding";
 import { findingEn, refNames, type RefNames } from "./findingEn";
 import { endsAtMvp } from "./blueprintScale";
+import { isRomanceCheckTarget } from "@/qa/gameCheck/romance";
+import { listGallerySlots } from "@/project/vnExtras";
 import { jsonEqual } from "@/util/structuralJson";
 
 /** 안 바뀌어도 정상인 도구 — 설정(이미 기본값일 수 있다) 및 프로젝트 파일을 바꾸지 않는 스토어 조회·제안 카드 도구. */
@@ -441,6 +443,21 @@ export function bespokeArtProblems(project: Project, session: V2Session, canGene
       `이 게임에 핵심 장면용 전용 일러스트 CG가 한 장도 없다 — generate_art{target:"cg", prompt:<핵심 사건·회상·대면 장면>${refHint}} 로 1장 이상 생성해 이벤트 picture 명령에 연결한다${keepOpeningNote}.`,
       { variant: "event-cg" },
     ));
+  } else if (isRomanceCheckTarget(project, task) && !accepted("cg")) {
+    const galleryCgCount = listGallerySlots(project).length;
+    const uploadedCgCount = Object.values(uploaded).filter(
+      (asset) => asset && (asset.kind === "picture" || asset.kind === "backdrop") && !asset.id.startsWith("appearance-"),
+    ).length;
+    const romanceCgCount = Math.max(galleryCgCount, uploadedCgCount);
+    if (romanceCgCount < 50) {
+      const refHint = isUploaded(titleBg) ? `, referenceResourceId:${JSON.stringify(titleBg)}` : "";
+      out.push(tagged(
+        "ship",
+        "art-generation",
+        `연애 시뮬레이션 게임의 고유 CG가 ${romanceCgCount}장뿐이다(최소 50장 이상 필수) — generate_art{target:"cg", prompt:<일상·단계별 데이트·선물·갈등/화해·고백·엔딩 장면>${refHint}} 로 50장 이상 제작해 각 이벤트의 showPicture(recordInGallery:true) 및 멀티엔딩 시퀀스에 연결한다.`,
+        { variant: "romance-cg-quota" },
+      ));
+    }
   }
 
   return out;

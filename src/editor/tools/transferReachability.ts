@@ -17,7 +17,7 @@ import { readMap } from "@/project/lazyTilesetRead";
 import type { GameEvent, GameMap, Project } from "@/project/types";
 import { readOnlyProjectView, readOnlyTilesetsView } from "./changeset";
 import { inMapBounds, type Point } from "./mapHelpers";
-import { handInteriorMapExits } from '@/editor/handInterior/exits';
+import { handInteriorMapAllExits } from '@/editor/handInterior/exits';
 import { ToolError } from './types';
 
 const NON_EDGE_RADIUS = 8;
@@ -41,9 +41,11 @@ export function assertDoorExitWidths(project: Project, a: GameMap, gateA: Point,
       return 1;
     }
     if (map.tilesetId !== 'atlas_biome_interior' && !(map.tilesetId === 'jp_city' && map.climate?.mode === 'indoor')) return undefined;
-    if (gate.y !== map.height - 1) return undefined;
-    const span = handInteriorMapExits(roProject, map).find(s => gate.x >= s.x && gate.x < s.x + s.width);
-    return span && span.width < map.width ? span.width : undefined;
+    const onEdge = gate.y === map.height - 1 || gate.y === 0 || gate.x === 0 || gate.x === map.width - 1;
+    if (!onEdge) return undefined;
+    const span = handInteriorMapAllExits(roProject, map).find(s => s.cells?.some(c => c.x === gate.x && c.y === gate.y));
+    const maxEdge = (span?.side === 'west' || span?.side === 'east') ? map.height : map.width;
+    return span && span.width < maxEdge ? span.width : undefined;
   };
   const wa = width(a, gateA, doorA), wb = width(b, gateB, doorB);
   // 1칸 문 ↔ 2칸 실내 출구(또는 2칸 대형 건물 문 ↔ 1칸 실내 출구)는 1칸 차이 이내로 허용한다(실내 출구 쪽은 create_transfer_pair 가 틈 전 칸으로 발판을 넓힌다).

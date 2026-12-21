@@ -187,4 +187,38 @@ describe("counterActionTarget", () => {
       expect(findActionEventAcrossCounter(scene, project, 2, 2, { x: 0, y: -1 })).toBeUndefined();
     }
   });
+
+  it("skips inert empty-command transparent action markers so they never swallow Z or shadow real targets", () => {
+    const inertMarker: GameEvent = {
+      id: "cutscene_actor_hidden",
+      name: "퇴장한 컷신 배우",
+      x: 2,
+      y: 2,
+      trigger: { kind: "action" },
+      commands: [],
+      pages: [
+        {
+          id: "p1",
+          name: "퇴장",
+          conditions: [],
+          graphic: { transparent: true },
+          trigger: { kind: "action" },
+          priority: "below",
+          movement: { type: "fixed", speed: 3, frequency: 3 },
+          commands: [],
+        },
+      ],
+    };
+    const realProp = npcEvent("real_prop", 2, 2, {
+      graphic: {},
+      commands: [{ kind: "text", body: "실제 기물 설명" }],
+    });
+    const { project, map, session } = buildWorld([inertMarker, realProp], [], []);
+    const scene = { map, session, eventPositions: {} };
+
+    expect(findActionableEventAt(scene, project, 2, 2)?.event.id).toBe("real_prop");
+
+    const inertOnly = buildWorld([inertMarker], [], []);
+    expect(findActionableEventAt({ map: inertOnly.map, session: inertOnly.session, eventPositions: {} }, inertOnly.project, 2, 2)).toBeUndefined();
+  });
 });

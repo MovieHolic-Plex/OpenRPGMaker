@@ -1613,6 +1613,139 @@
     "scene-event-name-dev-note",
     "scene-transfer-pair"
    ]
+  },
+  {
+   "id": "romance-single-canonical-schedule-and-dday-gather",
+   "label": "연애 시뮬 단일 정규 스케줄 NPC·가을 달력·D-DAY 전원 집합",
+   "port": 19593,
+   "lessons": [
+    "npc-schedule-no-clone",
+    "time-system-start-season",
+    "dday-schedule-gather",
+    "transfer-live-map-ref"
+   ],
+   "prompt": "가을 불꽃축제를 준비하는 학교 부실·교정 광장·강변공원 3개 맵을 서로 왕복 문으로 연결해 줘. 시간 체계는 가을(startSeason: 'fall') 7일 주기로 켜고, 히로인 NPC는 정적 복제본을 만들지 말고 단일 이벤트에 시간표(schedule)만 달아 아침엔 부실, 노을엔 교정, 7일차(dayRange: [7, 7])엔 강변공원으로 자동 이동하게 만들어 줘. 시간 슬롯 전환 시에는 검은 페이드 커튼 뒤에서 시간을 바꿔 NPC가 눈앞에서 뿅 사라지지 않게 해 줘.",
+   "requirements": [
+    "Each romance NPC exists as exactly one canonical event with schedule entries and zero static duplicate clones across maps",
+    "system.timeSystem.startSeason is 'fall' and schedule includes a dayRange [7, 7] gathering entry at the finale map",
+    "All three maps have verified bidirectional transfer doors attached to live map objects",
+    "Time slot advancement uses fadeOut before setTime so scheduled NPCs relocate behind the fade curtain"
+   ],
+   "lint0": [
+    "scene-transfer-pair",
+    "scene-event-name-dev-note"
+   ]
+  },
+  {
+   "id": "modern-prop-hotspots-on-real-objects",
+   "label": "허공 조사 금지 — 실물 기물 스탬프 후 막힌 기물 타일 위 직접 배치",
+   "port": 19594,
+   "lessons": [
+    "prop-hotspot-on-blocked-tile",
+    "stamp-real-gacha-and-notice-board",
+    "scene-action-on-empty-air-zero"
+   ],
+   "prompt": "현대 번화가 광장 맵을 만들고, 보도 옆에 실제 4열 캡슐 뽑기 기계(mo2k-c13-gacha-row-4)와 안내 게시판, 분수대를 배치해 줘. 각 기물 조사(action) 이벤트는 빈 바닥이나 잔디 위 허공에 놓지 말고 반드시 실제 막힌 기물 타일(upperTiles >= 0, !isPassable) 위에 priority 'same' 으로 올려, 플레이어가 기물 정면 한 칸 앞에서 실물을 마주 보고 뽑기·안내판·분수대 소원 빌기를 상호작용하게 만들어 줘.",
+   "requirements": [
+    "Every graphic-less action prop hotspot sits on a blocked visible upper prop tile (upperTiles >= 0, !isPassable) with a reachable adjacent standing tile",
+    "Zero scene-action-on-empty-air warnings in lintScenePolish",
+    "Interactive gacha machine, notice board, and fountain props are visibly stamped on the map before attaching events"
+   ],
+   "lint0": [
+    "scene-action-on-empty-air",
+    "scene-event-name-dev-note"
+   ]
+  },
+  {
+   "id": "animated-fountains-and-active-exploration",
+   "label": "애니메이션 분수·연못 + 5프레임 인터랙티브 프롭·연쇄 암호·오버행 매몰 금지",
+   "port": 19595,
+   "lessons": [
+    "animated-fountain-and-water-kits",
+    "interactive-prop-strips-and-combination-lock",
+    "no-npc-on-upper-overhang",
+    "no-inert-empty-action-blocking"
+   ],
+   "prompt": "현대 번화가 공원과 학교 복도 2개 맵을 이어 만들어 줘. 번화가 공원에는 정지 분수 대신 12프레임 애니메이션 분수대(7737..7750)와 헤엄치는 비단잉어 연못(mc-ul-water-park-koi-pond), 펄럭이는 축제 깃발(mc-ul-street-banner-flag), 5프레임 인형 뽑기 크레인(iprop:modern-claw-machine + actionGauge)을 배치하고, 학교 복도에는 4자리 다이얼 암호(combinationLock)를 풀면 문이 실제로 열리는 5프레임 비밀 사물함(iprop:modern-lockers)을 놓아 줘. 모든 NPC와 스케줄 좌표는 upperTiles < 0 인 열린 바닥에 세워 가구·기계 뒤에 파묻히지 않게 해 줘.",
+   "requirements": [
+    "Downtown fountain uses live animated tiles (animationStrips) and pond/banners animate at runtime",
+    "Interactive props use iprop:modern-claw-machine and iprop:modern-lockers with fx:prop:<id> playback and actionGauge/combinationLock",
+    "All NPC positions and schedule coordinates sit on clear passable floor (upperTiles < 0)",
+    "Zero scene-actor-under-furniture and zero scene-action-on-empty-air warnings"
+   ],
+   "lint0": [
+    "scene-actor-under-furniture",
+    "scene-action-on-empty-air"
+   ]
+  },
+  {
+   "id": "all-buildings-enterable-and-cg-background-cohesion",
+   "label": "전 건물·전 호실 100% 출입 개방 + 정통 한국 아파트 단지·엘리베이터·3-Bay 남향 베란다 세대 + CG↔맵 배경 일치",
+   "port": 19596,
+   "lessons": [
+    "every-exterior-building-and-room-enterable",
+    "korean-apartment-complex-elevator-and-3bay-veranda-unit",
+    "no-japanese-kotatsu-in-korean-apartment",
+    "contextual-indoor-prop-placement",
+    "cg-matches-actual-tilemap-room-and-time"
+   ],
+   "prompt": "현대 한국 동네 번화가와 이어진 『한빛 그린빌 아파트 단지』 및 오락실 실내를 만들어 줘. 일본식 목조 코타츠 연립(old-apartment)이나 2층 단독주택(family-house)은 절대 쓰지 말고, 야외 단지에는 101동·201동 고층 아파트와 관리사무소·정문 경비초소·차단기·중앙 고무매트 어린이 놀이터·분리수거장·택배 탑차를 배치해 단지의 모든 동과 관리사무소에 100% 걸어 들어갈 수 있게 해 줘. 각 동 문을 열면 화강석 1층 공동현관·엘리베이터 홀(우편함·무인택배함 iprop:modern-parcel-locker 2x2·엘리베이터 mci-elevator·1층 세대 방화문)이 나오고, 엘리베이터를 타면 단층 한국형 3-Bay 아파트 세대(현관 3연동 중문 mci-door-glass → 오크 마루 거실 소파·스마트TV → 슬라이딩 유리문 너머 남향 통베란다·드럼세탁기 → 시스템 주방·식탁 → 주인공 방·안방·타일 욕실 전 호실 개방)로 이어져야 해. 오락실 내부에는 인형뽑기 크레인(iprop:modern-claw-machine)을 두고, 주인공 방 책상 이벤트 CG는 실제 타일맵 방의 가구 배치·창밖 아파트 단지 풍경과 일치해야 해.",
+   "requirements": [
+    "100% of exterior buildings in both downtown and the Korean apartment complex (all dongs + management office) have working bidirectional doors",
+    "Korean apartment complex includes guard booth/boom gate, rubber-mat playground, recycling shed, and parcel truck",
+    "Each dong enters a granite 1F elevator lobby (mailboxes, indoor parcel locker 2x2, mci-elevator) that rides up to a flat Korean 3-Bay unit with genkan middle glass door, oak living room (sofa+TV, zero kotatsu/tatami/2F house stairs), south tiled veranda with laundry utility, kitchen, bedrooms, and bathroom",
+    "Event CGs match the actual room architecture and time of day"
+   ],
+   "lint0": [
+    "scene-transfer-pair",
+    "scene-transfer-off-door",
+    "scene-action-on-empty-air",
+    "scene-boss-sprite-small"
+   ]
+  },
+  {
+   "id": "no-elevator-or-prop-proximity-arrows-and-sparkles",
+   "label": "엘리베이터·출입문·가구·NPC 접근 시 노란 ▼ 화살표·반짝이(nearSparkle) 공해 금지",
+   "port": 19597,
+   "lessons": [
+    "field-guides-off-for-clean-pixel-stage",
+    "no-near-sparkle-on-elevators-doors-or-visible-props",
+    "clean-bottom-facing-prompt-only"
+   ],
+   "prompt": "아파트 1층 엘리베이터 로비(무인택배함·관리인 NPC·엘리베이터)와 301호 세대 거실(소파·TV·냉장고 조사 이벤트) 두 맵을 엘리베이터 왕복 이동으로 이어 만들어 줘. 엘리베이터나 문, 택배함, 가구, NPC 근처에 다가갔을 때 머리 위에 노란 ▼ 화살표나 반짝반짝거리는 파티클(nearSparkle)이 절대 뜨지 않게 깨끗하게 만들고, 바로 앞 칸에 마주 섰을 때 하단 상호작용 안내만 뜨게 해 줘.",
+   "requirements": [
+    "project.system.fieldGuides is 'off' so zero floating yellow ▼ markers or objective arrows appear on the map",
+    "Zero events on either map carry page.nearSparkle or page.glow on elevators, doors, visible furniture, interactive props, or NPCs",
+    "Approaching the elevator, parcel locker, NPC, and living-room furniture in the shipped player produces 0 examineMarkers and 0 sparkle bursts while keeping the facing action prompt working"
+   ],
+   "lint0": [
+    "scene-transfer-pair",
+    "scene-transfer-off-door",
+    "scene-action-on-empty-air"
+   ]
+  },
+  {
+   "id": "four-way-interior-windows-and-side-entrances",
+   "label": "실내 동·서·남 외벽 유리창·사선 채광(edgewindow) 및 동↔서 현관 옆문(sidedoor) 공간 연속성",
+   "port": 19598,
+   "lessons": [
+    "side-and-south-wall-windows-with-floor-sunbeams",
+    "volumetric-daylight-sunbeams-and-indoor-contrast",
+    "no-outdoor-window-on-indoor-veranda-partition",
+    "east-to-west-exterior-sidedoor-continuity",
+    "residential-veranda-and-bathroom-doors-not-commercial"
+   ],
+   "prompt": "현대 아파트 1층 공동현관 홀과 그 오른쪽(동쪽) 방화문으로 바로 이어지는 102호 세대 두 맵을 `modern_city` 실내로 지어 줘. 창문을 북쪽 벽에만 걸지 말고 서쪽 외벽(`mci-window-side-w`), 동쪽 외벽(`mci-window-side-e`), 남향 베란다의 실제 남쪽 외벽(`mci-window-south`)에 유리창을 달아 좌상→우하 45° 평행 햇살과 바닥 창살 패치가 실내 바닥에 아늑하게 맺히는 낮 채광(`modern_daylight`, 남·동창은 역방향 빛줄기 없이 창턱 잔광만)이 느껴지게 해 줘(남향 베란다의 거실 쪽 실내 칸막이에는 절대 바깥 창문을 걸지 마). 가정집 거실↔베란다 분합문은 상업용 자동문(`mci-door-glass`) 중복 대신 가정용 슬라이딩 유리 분합문(`mci-door-veranda`) 1조로, 가정집 욕실 문은 공중화장실 표지판 문(`mci-door-toilet`) 대신 `mci-door-wood-single` 로 달고, 1층 홀 오른쪽(`mci-sidedoor-steel`) 방화문으로 나가면 102호 왼쪽(`mci-sidedoor-steel` + 개방형 세로 유리 중문 `mci-sidedoor-glass`) 현관으로 자연스럽게 들어서도록 동↔서 출입 방향을 일치시켜 줘.",
+   "requirements": [
+    "1F lobby has a working East outer doorway with mci-sidedoor-steel connected bidirectionally to Unit 102's West outer entrance with mci-sidedoor-steel (entering faces right, exiting back to lobby faces left)",
+    "Unit 102 uses open-portal mci-sidedoor-glass on its vertical genkan partition, mci-door-veranda (1 doorway, zero commercial mci-door-glass) on the veranda wall, mci-door-wood-single (zero public-restroom mci-door-toilet) on the home bathroom, and places mci-window-south along the actual south exterior wall (y=H-1) with zero outdoor windows on indoor partition walls",
+    "West (mci-window-side-w), East (mci-window-side-e), South (mci-window-south), and North windows retain defaultLighting modern_daylight (multiply ambient + win-N/W/E/S-* sources) so top-left to bottom-right 45-degree parallel window-pane floor patches visibly rest on the indoor floor with 100% BFS floor reachability"
+   ],
+   "lint0": [
+    "scene-transfer-pair",
+    "scene-transfer-off-door",
+    "scene-action-on-empty-air"
+   ]
   }
  ]
 }

@@ -35,7 +35,8 @@ import { isUntouchedMap } from "@/project/projectBlankness";
 import type { Command, GameEvent, GameMap, Project, TilesetDef } from "@/project/types";
 import { workshopHandObjects } from "@/project/workshopTiles";
 import { referenceOwner } from "@/project/tilesetReferences";
-import { handInteriorPlanExits } from '@/editor/handInterior/exits';
+import { APERTURE_ASSET_ID, APERTURE_OBJECT_IDS, apertureSpecObjects, ensureInteriorApertures } from "@/editor/handInterior/apertures";
+import { handInteriorPlanAllExits } from '@/editor/handInterior/exits';
 import { activeToolLockRegion } from "./types";
 import { describeEraDriftWarning } from "@/project/mapSettingIntent";
 import { withComposedRooms } from '@/editor/handInterior/rooms';
@@ -220,6 +221,8 @@ function tilesetFor(project: Project, tilesetId: string): TilesetDef | undefined
   }
   return tileset;
 }
+const APERTURE_CATALOG_TILESETS: ReadonlySet<string> = new Set([MODERN_CITY_INTERIOR_TILESET_ID, CAMPUS_INTERIOR_TILESET_ID, JP_INTERIOR_TILESET_ID]);
+const APERTURE_PREVIEW_OBJECTS = apertureSpecObjects({ tileGrafts: [{ sourceChipset: APERTURE_ASSET_ID, sourceTile: 0, targetTile: 0 }] });
 function specFor(project: Project, tilesetId: string): HandInteriorSpec {
   const tileset = tilesetFor(project, tilesetId);
   const base = roomSpecOf(tileset) ?? HAND_INTERIOR_SPECS[tilesetId]!;
@@ -227,7 +230,10 @@ function specFor(project: Project, tilesetId: string): HandInteriorSpec {
   const kits = indoorKitHandObjects(tileset, normBase);
   const workshop = workshopHandObjects(tileset);
   const merged = upgradeIndoorSpecObjects(tileset, normBase, kits as unknown as Record<string, (typeof normBase)[string]>);
-  return { ...base, objects: { ...merged, ...workshop } as HandInteriorSpec["objects"] };
+  const apertures = Object.keys(apertureSpecObjects(tileset)).length
+    ? apertureSpecObjects(tileset)
+    : (APERTURE_CATALOG_TILESETS.has(tilesetId) ? APERTURE_PREVIEW_OBJECTS : {});
+  return { ...base, objects: { ...merged, ...apertures, ...workshop } as HandInteriorSpec["objects"] };
 }
 function catalogSpecFor(project: Project, tilesetId: string): HandInteriorSpec {
   return withoutRetiredInteriorObjects(specFor(project, tilesetId), tilesetFor(project, tilesetId), tilesetId);
@@ -1042,10 +1048,12 @@ export const BUILD_HAND_INTERIOR_ROOM_TOOL: ToolDefinition = {
     }
     if (!Array.isArray(args.plan) || !args.plan.length) throw new ToolError("plan(평면 글자) 또는 rooms(방 사각형 목록) 중 하나를 준다", { code: "plan-missing" });
     const exits = Array.isArray(args.plan) && args.plan.every(row => typeof row === 'string')
-      ? handInteriorPlanExits(args.plan as string[]) : [];
-    const exitWidth = (args.exitWidth as number | undefined) ?? (picked?.c.exit.width === 0 ? 0 : (args.noAutoDoormat === true && exits.length === 0 ? 0 : 1));
-    const mismatch = exitWidth === 0 ? undefined : exits.find(exit => exit.width !== exitWidth);
-    if (mismatch) throw new ToolError(`남쪽 출구 (${mismatch.x},${mismatch.y})가 가로 ${mismatch.width}칸으로 열려 있지만 문 폭은 ${exitWidth}칸입니다. 마지막 줄의 '.' 틈을 ${exitWidth}칸으로 고치세요. start는 통행 검사 출발점이며 출구 폭을 정하지 않습니다. 한 칸 문을 두 칸 출구에 연결하지 않습니다.`, { code: 'interior-exit-width', x: mismatch.x, y: mismatch.y });
+      ? handInteriorPlanAllExits(args.plan as string[]) : [];
+    const southExits = exits.filter((e) => e.side === 'south');
+    const checkedExits = southExits.length > 0 ? southExits : exits;
+    const exitWidth = (args.exitWidth as number | undefined) ?? (picked?.c.exit.width === 0 ? 0 : (args.noAutoDoormat === true && checkedExits.length === 0 ? 0 : 1));
+    const mismatch = exitWidth === 0 ? undefined : checkedExits.find(exit => exit.width !== exitWidth);
+    if (mismatch) throw new ToolError(`${mismatch.side === 'west' ? '서쪽' : mismatch.side === 'east' ? '동쪽' : mismatch.side === 'north' ? '북쪽' : '남쪽'} 출구 (${mismatch.x},${mismatch.y})가 ${mismatch.width}칸으로 열려 있지만 문 폭은 ${exitWidth}칸입니다. 외벽의 '.' 출입구 통로 폭을 ${exitWidth}칸으로 고치세요. start는 통행 검사 출발점이며 출구 폭을 정하지 않습니다. 한 칸 문을 두 칸 출구에 연결하지 않습니다.`, { code: 'interior-exit-width', x: mismatch.x, y: mismatch.y });
     const tileset = ensureInteriorTileset(draft, tilesetId);
     if (!tileset) throw new ToolError(`타일셋 ${tilesetId} 이 없다`, { code: "tileset-not-found" });
     const shape = handInteriorShapeFromPlan((args as unknown as HandInteriorInput).plan ?? []);
@@ -1069,8 +1077,12 @@ export const BUILD_HAND_INTERIOR_ROOM_TOOL: ToolDefinition = {
       const f = furnishRooms(input, restRooms, composed, tilesetId, tileset, spec, picked.c.styleVariant ?? "A", picked.personal);
       input = f.input; furnished = f.perRoom;
     }
+    if ((input.objects ?? []).some((o) => APERTURE_OBJECT_IDS.has(o.id))) {
+      ensureInteriorApertures(draft, tilesetId);
+    }
+    const liveSpec = specFor(draft, tilesetId);
     let built;
-    try { built = buildHandInteriorLayers(input, tileset, spec); }
+    try { built = buildHandInteriorLayers(input, tileset, liveSpec); }
     catch (error) {
       if (error instanceof HandInteriorError) throw new ToolError(error.message, { code: error.code });
       throw error;

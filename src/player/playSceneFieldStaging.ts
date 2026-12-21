@@ -1067,6 +1067,9 @@ export function syncExamineMarkers(scene: PlaySceneContext, now: number): void {
     const objective = new Set(objectiveMarkerStates.get(scene)?.parts.keys() ?? []);
     const want = new Map<string, { x: number; y: number; person: boolean }>();
     for (const view of runtimeEventViewsForMap(project, map, scene.session, scene.eventPositions)) {
+      // 이동 문·엘리베이터·발판(playerTouch·eventTouch·autorun·parallel)은 조사(action) 대상이 아니므로 머리 위 ▼ 표식을 절대 띄우지 않는다.
+      const triggerKind = typeof view.trigger === "string" ? view.trigger : view.trigger?.kind;
+      if (triggerKind && triggerKind !== "action") continue;
       // 다 본 대상(「더는 볼 것이 없다」 페이지)은 띄우지 않는다 — 목표가 가리켜도.
       if (spentPage(view.event, view.page)) continue;
       const near = view.page?.nearSparkle;

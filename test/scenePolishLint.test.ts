@@ -309,15 +309,15 @@ describe("scenePolishLint", () => {
       return lintScenePolish(project).filter((i) => i.code === "romance-few-cg-scenes").map((i) => i.code);
     }
 
-    it("연애 게임에 갤러리 CG 가 2장이면 경고한다", () => {
-      expect(codesFor({ mode: "lock", cg: 2 })).toEqual(["romance-few-cg-scenes"]);
+    it("연애 게임에 갤러리 CG 가 12장이면 경고한다", () => {
+      expect(codesFor({ mode: "lock", cg: 12 })).toEqual(["romance-few-cg-scenes"]);
     });
-    it("경계: 4장은 경고하고 5장은 조용하다", () => {
-      expect(codesFor({ mode: "lock", cg: 4 })).toEqual(["romance-few-cg-scenes"]);
-      expect(codesFor({ mode: "lock", cg: 5 })).toEqual([]);
+    it("경계: 49장은 경고하고 50장은 조용하다", () => {
+      expect(codesFor({ mode: "lock", cg: 49 })).toEqual(["romance-few-cg-scenes"]);
+      expect(codesFor({ mode: "lock", cg: 50 })).toEqual([]);
     });
-    it("같은 그림을 다섯 번 띄워도 한 장으로 센다", () => {
-      expect(codesFor({ mode: "lock", cg: 5, sameResource: true })).toEqual(["romance-few-cg-scenes"]);
+    it("같은 그림을 오십 번 띄워도 한 장으로 센다", () => {
+      expect(codesFor({ mode: "lock", cg: 50, sameResource: true })).toEqual(["romance-few-cg-scenes"]);
     });
     it("인터뷰 주 장르가 연애인 경로도 경고한다", () => {
       expect(codesFor({ mode: "interview", cg: 1 })).toEqual(["romance-few-cg-scenes"]);
@@ -378,6 +378,41 @@ describe("transferPairDoorCell", () => {
       const result = runTool(ctx, "create_transfer_pair", { a: { mapId: out.id, x: 5, y: 6, doorAt: { x: 5, y: 5 } }, b: { mapId: inn.id, x: 10, y: 14 }, trigger: "front" });
       expect(result.ok, result.summary).toBe(true);
       expect((result.data as { gateA: unknown }).gateA).toEqual({ x: 5, y: 6 });
+    });
+  });
+
+  describe("scene-action-on-empty-air", () => {
+    it("그림 없는 기물 조사 이벤트가 빈 바닥(허공)에 놓이면 잡고, 실제 위층 기물 칸 위에 두면 조용하다", () => {
+      const { project, out, door } = setup();
+      const emptyAction = {
+        id: "ev_gacha_air",
+        name: "캡슐 뽑기",
+        x: 8,
+        y: 8,
+        trigger: { kind: "action" },
+        pages: [{
+          id: "p1",
+          name: "캡슐 뽑기",
+          conditions: [],
+          graphic: {},
+          trigger: { kind: "action" },
+          priority: "below",
+          movement: { type: "fixed", speed: 3, frequency: 3 },
+          commands: [{ kind: "text", body: "500원 캡슐 뽑기!" }],
+        }],
+      } as unknown as GameEvent;
+      out.events.push(emptyAction);
+      const airCodes = () => lintScenePolish(project).filter((i) => i.code === "scene-action-on-empty-air");
+      expect(airCodes().map((i) => i.eventId)).toEqual(["ev_gacha_air"]);
+      // 실제 위층 기물 타일(door)이 찍힌 (5,5) 위로 옮기면 경고가 사라진다.
+      emptyAction.x = 5;
+      emptyAction.y = 5;
+      expect(airCodes()).toEqual([]);
+      // 또는 자체 스프라이트를 달면 허공 조사가 아니다.
+      emptyAction.x = 8;
+      emptyAction.y = 8;
+      emptyAction.pages[0]!.graphic = { sprite: { type: "bundled", id: "Actor1" } } as EventPage["graphic"];
+      expect(airCodes()).toEqual([]);
     });
   });
 });

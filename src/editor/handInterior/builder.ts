@@ -10,6 +10,7 @@
 //  문(door, jp_city): 가로 칸막이의 1칸 틈 (x,y) 에 단다 — 틈 칸 = 인방 ★, 그 아래 벽면 높이 두 줄 = 열린 문틀(윗줄 ★ · 아랫줄 2층). 통로는 막지 않는다.
 //  옆문(sidedoor): 세로 칸막이 3줄 틈의 통로 칸 (x,y) 에 단다 — 위 두 칸(칸막이 끝 벽면) ★ + 통로 칸 2층.
 import { isTatamiFloor, layTatami } from "./tatami";
+import { APERTURE_SIDEDOOR_IDS, apertureSpecObjects } from "./apertures";
 import spec from "@/assets/handInteriorSpec.json" with { type: "json" };
 import jpSpec from "@/assets/jpInteriorSpec.json" with { type: "json" };
 import wizardingSpec from "@/assets/wizardingRoomSpec.json" with { type: "json" };
@@ -50,8 +51,8 @@ export function surfaceRowOf(id: string, d: { readonly surfaceRow?: number; read
 }
 
 type SpecCell = readonly [number, number, number, number];
-interface SpecObject {
-  readonly ko: string; readonly category: string; readonly category_ko: string; readonly kind: "floor" | "wall" | "hang" | "flat" | "door" | "sidedoor";
+export interface SpecObject {
+  readonly ko: string; readonly category: string; readonly category_ko: string; readonly kind: "floor" | "wall" | "hang" | "flat" | "door" | "sidedoor" | "edgewindow";
   readonly w: number; readonly h: number; readonly up: number; readonly cells: readonly SpecCell[];
   readonly surface?: readonly number[]; readonly animated?: boolean; readonly stairs?: "up" | "down";
   /** 윗면(상판)이 그려진 줄 dy. 없으면 0..h-1 줄. 원탁·협탁처럼 dy 0 이 받침대인 가구는 -1 — 탁상 물건이 받침대 칸에 오면 상판 칸으로 올린다
@@ -156,11 +157,16 @@ export const HAND_INTERIOR_SPECS: Readonly<Record<string, HandInteriorSpec>> = {
  * 타일셋의 방 짓기 역할표(roomKit). 칩셋 id 가 아니라 타일셋 정의를 보므로 스토어 사본(id 가 store_… 로 바뀐 것)도 짓는다.
  * roomKit 이 없는 옛 저장본의 번들 칩셋은 id 로 찾는다.
  */
-export function roomSpecOf(tileset: Pick<TilesetDef, "id" | "roomKit"> | undefined): HandInteriorSpec | undefined {
+export function roomSpecOf(tileset: Pick<TilesetDef, "id" | "roomKit" | "tileGrafts"> | undefined): HandInteriorSpec | undefined {
   if (!tileset) return undefined;
   const kit = tileset.roomKit;
-  if (kit?.spec && typeof kit.spec === "object") return kit.spec as HandInteriorSpec;
-  return HAND_INTERIOR_SPECS[kit?.builtin ?? tileset.id];
+  const base = kit?.spec && typeof kit.spec === "object"
+    ? (kit.spec as HandInteriorSpec)
+    : HAND_INTERIOR_SPECS[kit?.builtin ?? tileset.id];
+  if (!base) return undefined;
+  const extra = apertureSpecObjects(tileset);
+  if (!Object.keys(extra).length) return base;
+  return { ...base, objects: { ...base.objects, ...extra } };
 }
 
 export interface HandInteriorZone { readonly x0: number; readonly y0: number; readonly x1: number; readonly y1: number; readonly floor?: string; readonly wall?: string }
@@ -253,6 +259,46 @@ export function analyseHandInteriorPlan(plan: readonly string[]): HandInteriorPl
 }
 
 /**
+ * 북·서·동 외벽에 뚫은 출입구 틈을 자동으로 걸을 수 있는 바닥 통로(passages)로 바꾼다.
+ * - 북벽(y=0): 좌우가 '#'로 감싸인 1~4칸 폭 틈이고 아래(y=1, y=2)까지 실내로 이어지면 y=0..1 두 줄 벽면을 바닥으로 연다.
+ * - 서벽(x=0)·동벽(x=W-1): 위아래가 '#'로 감싸인 1~2줄 높이 틈이면(3~4줄 틈은 셋째 줄부터 이미 isFloor 이고 위 두 줄은 sidedoor 자리)
+ *   안쪽 칸(x=1 또는 W-2)이 바닥일 때 외벽 칸을 바닥으로 연다.
+ */
+export function autoOuterEdgePassages(plan: readonly string[]): { x: number; y: number }[] {
+  const { W, H, g, isFloor } = analyseHandInteriorPlan(plan);
+  const out: { x: number; y: number }[] = [];
+  if (H >= 4 && W >= 3) {
+    for (let x = 1; x < W - 1;) {
+      if (!g[0]![x] || !g[1]?.[x] || !g[2]?.[x]) { x++; continue; }
+      const x0 = x++;
+      while (x < W - 1 && g[0]![x] && g[1]?.[x] && g[2]?.[x]) x++;
+      const w = x - x0;
+      if (w <= 4 && !g[0]![x0 - 1] && !g[0]![x]) {
+        for (let cx = x0; cx < x; cx++) {
+          out.push({ x: cx, y: 0 }, { x: cx, y: 1 });
+        }
+      }
+    }
+  }
+  if (W >= 3 && H >= 3) {
+    for (const [edgeX, inX] of [[0, 1], [W - 1, W - 2]] as const) {
+      for (let y = 1; y < H - 1;) {
+        if (!g[y]![edgeX]) { y++; continue; }
+        const y0 = y++;
+        while (y < H - 1 && g[y]![edgeX]) y++;
+        const h = y - y0;
+        if (h <= 2 && !g[y0 - 1]![edgeX] && !g[y]![edgeX]) {
+          for (let cy = y0; cy < y; cy++) {
+            if (isFloor(inX, cy)) out.push({ x: edgeX, y: cy });
+          }
+        }
+      }
+    }
+  }
+  return out;
+}
+
+/**
  * 바닥 칸 (x,y) 가 쓸 무늬 열. lay "rowShift" 면 줄마다 무늬를 가로로 민다 — 한 판을 바둑판처럼 반복하면
  * 넓은 빈 바닥에서 같은 무늬가 같은 자리에 줄 서 보인다(2026-10-07 일본 마루). 가로로만 이어지는 무늬(널 마루)여야 한다.
  * 미는 칸 수 = murmur3 fmix32(y+1) % cols. 처음 쓴 (y+1)*40503 % 65521 은 거의 등차수열이라 반복이 사선 격자로 옮겨 갔을 뿐이었다(관문 11회차).
@@ -266,7 +312,7 @@ export function floorLayX(fd: { readonly cols: number; readonly lay?: string }, 
 }
 
 /** 1층(구조) — build_tileset.py structure() 와 같다. */
-export function handInteriorStructure(input: Pick<HandInteriorInput, "plan" | "floor" | "wall" | "zones" | "ceiling" | "passages">, issues: HandInteriorIssue[] = [], S: HandInteriorSpec = HAND_INTERIOR_SPEC): { W: number; H: number; lower: number[] } {
+export function handInteriorStructure(input: Pick<HandInteriorInput, "plan" | "floor" | "wall" | "zones" | "ceiling" | "passages" | "objects">, issues: HandInteriorIssue[] = [], S: HandInteriorSpec = HAND_INTERIOR_SPEC): { W: number; H: number; lower: number[] } {
   const { W, H, g, face, top, inn } = analyseHandInteriorPlan(input.plan);
   // 천장을 주지 않으면 벽면이 정한다(모습 표 looks.edge — 돌벽 방에 나무 벽 윗면이 서지 않게), 없으면 default.
   const ceiling = input.ceiling ?? (S.looks?.edge?.[input.wall] && S.ceilings[S.looks.edge[input.wall]!] ? S.looks.edge[input.wall]! : "default");
@@ -285,7 +331,11 @@ export function handInteriorStructure(input: Pick<HandInteriorInput, "plan" | "f
     return { f, w };
   };
   const lower: number[] = [];
-  const pass = new Set((input.passages ?? []).map((p) => p.y * W + p.x));
+  const autoPass = autoOuterEdgePassages(input.plan);
+  const sideDoorPass = (input.objects ?? [])
+    .filter((o) => APERTURE_SIDEDOOR_IDS.has(o.id))
+    .flatMap((o) => [{ x: o.x, y: o.y - 2 }, { x: o.x, y: o.y - 1 }]);
+  const pass = new Set([...(input.passages ?? []), ...autoPass, ...sideDoorPass].map((p) => p.y * W + p.x));
   for (let cy = 0; cy < H; cy++) for (let cx = 0; cx < W; cx++) {
     const { f, w } = mat(cx, cy);
     const west = inn(cx - 1, cy) ? 0 : 1;
@@ -365,7 +415,7 @@ export function isFlushTravelPiece(d: Pick<SpecObject, "kind" | "use" | "up" | "
   return d.kind === "wall" && !!d.use?.includes("travel") && d.h === 1 && Math.ceil(d.up / 16) + d.h <= 2;
 }
 
-interface Entry { key: number; order: number; tile: number; layer: 2 | 3; label: string; /** 단 윗면 — 같은 칸의 다른 바닥 무늬(마법진·단 앞 턱)는 3층으로 올려 단 위에 얹는다 */ base?: true; /** 줄 자동 타일(깔개·난간) — 단 위로 올리지 않는다(예배당 깔개 끝이 서쪽 계단 단에 닿는 예제 그대로) */ line?: true; /** 이 조각이 속한 실내 오브젝트 배치 후보 번호(기물 편집용 structurePlacements 생성). */ placementIdx?: number }
+interface Entry { key: number; order: number; tile: number; layer: 2 | 3; label: string; /** 단 윗면 — 같은 칸의 다른 바닥 무늬(마법진·단 앞 턱)는 3층으로 올려 단 위에 얹는다 */ base?: true; /** 줄 자동 타일(깔개·난간) — 단 위로 올리지 않는다(예배당 깔개 끝이 서쪽 계단 단에 닿는 예제 그대로) */ line?: true; /** 창가 사선 채광 — 같은 칸에 명시적 러그·매트가 있으면 양보하고 flat-stacked 경고를 내지 않는다 */ sunbeam?: true; /** 이 조각이 속한 실내 오브젝트 배치 후보 번호(기물 편집용 structurePlacements 생성). */ placementIdx?: number }
 
 interface InteriorKitLookup {
   readonly byId: ReadonlyMap<string, SectionStructureKitDef>;
@@ -418,8 +468,10 @@ function resolveInteriorObjectKit(
 function applyCellStack(entries: readonly Entry[]): { l2: number; l3: number; l4: number } {
   const sorted = [...entries].sort((a, b) => a.key - b.key || a.order - b.order);
   const base = sorted.filter((e) => e.base);
-  const lifted = base.length ? sorted.filter((e) => e.layer === 2 && !e.base && !e.line) : [];
-  const flats = base.length ? sorted.filter((e) => e.layer === 2 && !lifted.includes(e)) : sorted.filter((e) => e.layer === 2);
+  const lifted = base.length ? sorted.filter((e) => e.layer === 2 && !e.base && !e.line && !e.sunbeam) : [];
+  const rawFlats = base.length ? sorted.filter((e) => e.layer === 2 && !lifted.includes(e)) : sorted.filter((e) => e.layer === 2);
+  const explicitFlats = rawFlats.filter((e) => !e.sunbeam);
+  const flats = explicitFlats.length ? explicitFlats : rawFlats;
   const rest = [...lifted, ...sorted.filter((e) => e.layer === 3)];
   const keep = rest.slice(-2);
   return {
@@ -563,6 +615,9 @@ export function buildHandInteriorLayers(input: HandInteriorInput, tileset?: Tile
   const { W, H, lower } = handInteriorStructure(input, issues, S);
   const A = analyseHandInteriorPlan(input.plan);
   if (W < 3 || W > 120 || H > 120) throw new HandInteriorError(`맵 크기 ${W}×${H} — 3~120 칸`, "invalid-plan");
+  const autoPass = autoOuterEdgePassages(input.plan);
+  const effectivePassSet = new Set([...(input.passages ?? []), ...autoPass].map((p) => p.y * W + p.x));
+  const isWalkFloor = (x: number, y: number) => A.isFloor(x, y) || (A.inn(x, y) && effectivePassSet.has(y * W + x));
   const per = new Map<number, Entry[]>();
   const goodsAt = new Map<number, { tile: number; label: string }>();
   const surfaceCells = new Set<number>();
@@ -630,7 +685,7 @@ export function buildHandInteriorLayers(input: HandInteriorInput, tileset?: Tile
     // 이미 등록된 주 가구(wall/floor/table)는 뒤이어 온 hang 이 덮어쓰지 않고 먼저 등록된 쪽을 유지한다.
     if (!had || (had.kind === "hang" && cur.kind !== "hang")) visualClaim.set(i, cur);
   };
-  const drawKey = (kind: SpecObject["kind"], y: number, h: number) => (kind === "hang" ? y * 16 : kind === "flat" ? -1 : kind === "door" ? (y + 3) * 16 : kind === "sidedoor" ? (y + 1) * 16 : (y + h) * 16);
+  const drawKey = (kind: SpecObject["kind"], y: number, h: number) => (kind === "hang" ? y * 16 : kind === "flat" ? -1 : kind === "door" ? (y + 3) * 16 : (kind === "sidedoor" || kind === "edgewindow") ? (y + 1) * 16 : (y + h) * 16);
 
   // "dining 1x3" / "dais 5x2 wood" 처럼 크기를 이름에 넣은 id 는 탁자·단 자동 타일로 푼다(예제 정답 배열의 표기).
   const tables: HandInteriorTable[] = [...(input.tables ?? [])];
@@ -741,10 +796,29 @@ export function buildHandInteriorLayers(input: HandInteriorInput, tileset?: Tile
       const ok = fitsSpan(dw) || (dw > 1 && fitsSpan(1));
       if (!ok) issues.push({ severity: "error", code: "door-not-in-gap", message: `${label} 문은 가로 칸막이('#' 줄)의 ${dw}칸 틈 칸에 단다 — 좌우가 '#', 틈 위가 북쪽 방, 틈 아래 두 줄(벽면 높이)이 바닥이어야 한다. 세로 칸막이 3줄 틈에는 옆문(sidedoor 종류)을 통로 칸에 단다`, x: o.x, y: o.y });
     } else if (d.kind === "sidedoor") {
-      // 세로 칸막이('#' 열)의 3줄 틈 통로 칸: 좌우가 실내, 위 두 칸이 칸막이 끝 벽면(윗줄·아랫줄), 그 위가 막힌 칸.
-      const ok = A.isFloor(o.x, o.y) && A.inn(o.x - 1, o.y) && A.inn(o.x + 1, o.y)
+      // 세로 칸막이('#' 열) 또는 서·동 외벽(x=0, x=W-1)의 3줄 틈 통로 칸: 위 두 칸이 벽면(윗줄·아랫줄), 그 위가 막힌 칸.
+      const sideConnected = (A.inn(o.x - 1, o.y) && A.inn(o.x + 1, o.y))
+        || (o.x === 0 && A.inn(1, o.y))
+        || (o.x === W - 1 && A.inn(W - 2, o.y));
+      const ok = A.isFloor(o.x, o.y) && sideConnected
         && A.face[o.y - 1]?.[o.x] === 2 && A.face[o.y - 2]?.[o.x] === 1 && !A.inn(o.x, o.y - 3);
-      if (!ok) issues.push({ severity: "error", code: "sidedoor-not-in-gap", message: `${label} 옆문은 세로 칸막이('#' 열)의 3줄 틈 중 통로 칸(셋째 줄)에 단다 — 좌우가 실내, 바로 위 두 칸이 칸막이 끝 벽면이어야 한다`, x: o.x, y: o.y });
+      if (!ok) issues.push({ severity: "error", code: "sidedoor-not-in-gap", message: `${label} 옆문은 세로 칸막이 또는 서·동 외벽('#' 열)의 3줄 틈 중 통로 칸(셋째 줄)에 단다 — 바로 위 두 칸이 벽면이어야 한다`, x: o.x, y: o.y });
+    } else if (d.kind === "edgewindow") {
+      // 서·동·남 외벽 단면('#')에 매립되는 유리창 새시 + 실내 바닥 채광
+      const facing = d.facing ?? "S";
+      const ok = facing === "W"
+        ? (!A.inn(o.x, o.y) && !A.inn(o.x, o.y + 1) && isWalkFloor(o.x + 1, o.y) && isWalkFloor(o.x + 1, o.y + 1))
+        : facing === "E"
+          ? (!A.inn(o.x, o.y) && !A.inn(o.x, o.y + 1) && isWalkFloor(o.x - 1, o.y) && isWalkFloor(o.x - 1, o.y + 1))
+          : (!A.inn(o.x, o.y) && !A.inn(o.x + 1, o.y) && isWalkFloor(o.x, o.y - 1) && isWalkFloor(o.x + 1, o.y - 1));
+      if (!ok) {
+        const hint = facing === "W"
+          ? "서쪽 막힌 벽 칸('#', 예: x=0)에 두며 바로 오른쪽 두 칸(x+1, y..y+1)이 실내 바닥이어야 한다"
+          : facing === "E"
+            ? "동쪽 막힌 벽 칸('#', 예: x=W-1)에 두며 바로 왼쪽 두 칸(x-1, y..y+1)이 실내 바닥이어야 한다"
+            : "남쪽 막힌 벽 칸('#', 예: y=H-1)에 두며 바로 위 두 칸(x..x+1, y-1)이 실내 바닥이어야 한다";
+        issues.push({ severity: "error", code: "edgewindow-not-on-wall", message: `${label} 측면·남측 창문 위치 오류 — ${hint}`, x: o.x, y: o.y });
+      }
     } else if (d.stairs === "down") {
       for (let dy = 0; dy < Math.max(1, d.h); dy++) for (let dx = 0; dx < d.w; dx++) {
         const x = o.x + dx, y = o.y + dy;
@@ -760,7 +834,7 @@ export function buildHandInteriorLayers(input: HandInteriorInput, tileset?: Tile
     const visualMeta = checkVisual ? { label, kind: d.kind, origIdx, isSeat: isStandaloneSeat(o.id, d), isTable: isTableLike(o.id, d), up: d.up ?? 0 } : undefined;
     const objVisualSeen = checkVisual ? new Set<number>() : undefined;
     let placementIdx: number | undefined;
-    if (tileset && d.kind !== "door" && d.kind !== "sidedoor") {
+    if (tileset && d.kind !== "door" && d.kind !== "sidedoor" && d.kind !== "edgewindow") {
       const matched = resolveInteriorObjectKit(tileset, o.id, d);
       if (matched) {
         const rect = { x: o.x + matched.minX, y: o.y + matched.minY - lift, w: matched.w, h: matched.h };
@@ -779,7 +853,8 @@ export function buildHandInteriorLayers(input: HandInteriorInput, tileset?: Tile
     }
     for (const [dx, dy, tile, layer] of d.cells) {
       const cx = o.x + dx, cy = o.y + dy - lift;
-      push(cx, cy, { key, tile, layer: layer as 2 | 3, label, ...(placementIdx !== undefined ? { placementIdx } : {}) });
+      if (d.kind === "edgewindow" && layer === 2 && !isWalkFloor(cx, cy)) continue;
+      push(cx, cy, { key, tile, layer: layer as 2 | 3, label, ...(d.kind === "edgewindow" && layer === 2 ? { sunbeam: true } : {}), ...(placementIdx !== undefined ? { placementIdx } : {}) });
       if (visualMeta && objVisualSeen && inBounds(cx, cy)) {
         const ci = cy * W + cx;
         if (!objVisualSeen.has(ci)) {
@@ -881,11 +956,14 @@ export function buildHandInteriorLayers(input: HandInteriorInput, tileset?: Tile
     // 단 위 바닥 무늬(마법진·별 봉인·단 앞 턱·오르는 계단)는 3층 맨 아래로 올려 단 윗면 위에 얹는다 — stamp_object 가 평평한 키트를 3층에 찍는 것과 같다.
     // (2026-10-22 폴른 스타 시험: 조수가 단 위에 마법진을 두면 「맨 나중 것만 남는다」로 단이나 마법진이 지워졌다.)
     const base = es.filter((e) => e.base);
-    const lifted = base.length ? es.filter((e) => e.layer === 2 && !e.base && !e.line) : [];
-    const flats = base.length ? es.filter((e) => e.layer === 2 && !lifted.includes(e)) : es.filter((e) => e.layer === 2), rest = [...lifted, ...es.filter((e) => e.layer === 3)];
+    const lifted = base.length ? es.filter((e) => e.layer === 2 && !e.base && !e.line && !e.sunbeam) : [];
+    const rawFlats = base.length ? es.filter((e) => e.layer === 2 && !lifted.includes(e)) : es.filter((e) => e.layer === 2);
+    const explicitFlats = rawFlats.filter((e) => !e.sunbeam);
+    const flats = explicitFlats.length ? explicitFlats : rawFlats;
+    const rest = [...lifted, ...es.filter((e) => e.layer === 3)];
     if (flats.length) {
       L2[i] = flats[flats.length - 1]!.tile;
-      if (flats.length > 1) issues.push({ severity: "warning", code: "flat-stacked", message: `(${i % W},${Math.floor(i / W)}) 바닥 무늬 ${flats.map((e) => e.label).join(" · ")} — 맨 나중 것만 남는다`, x: i % W, y: Math.floor(i / W) });
+      if (explicitFlats.length > 1) issues.push({ severity: "warning", code: "flat-stacked", message: `(${i % W},${Math.floor(i / W)}) 바닥 무늬 ${explicitFlats.map((e) => e.label).join(" · ")} — 맨 나중 것만 남는다`, x: i % W, y: Math.floor(i / W) });
     }
     const keep = rest.slice(-2);
     if (rest.length > 2) issues.push({ severity: "warning", code: "too-many-layers", message: `(${i % W},${Math.floor(i / W)}) 에 조각 ${rest.length}개 — 앞(남쪽) 두 개만 남는다: ${rest.slice(0, -2).map((e) => e.label).join(" · ")} 버림`, x: i % W, y: Math.floor(i / W) });
@@ -897,10 +975,14 @@ export function buildHandInteriorLayers(input: HandInteriorInput, tileset?: Tile
     else L4[i] = g.tile;
   }
 
-  // start cells + BFS on the resulting passage
-  const southStart = Array.from({ length: W }, (_, x) => ({ x, y: H - 1 })).filter((c) => A.isFloor(c.x, c.y));
+  // start cells + BFS on the resulting passage (4방향 외벽 출입구 + 계단·엘리베이터 탈 자리 모두 허용)
+  const southStart = Array.from({ length: W }, (_, x) => ({ x, y: H - 1 })).filter((c) => isWalkFloor(c.x, c.y));
+  const northStart = Array.from({ length: W }, (_, x) => ({ x, y: 0 })).filter((c) => isWalkFloor(c.x, c.y));
+  const westStart = Array.from({ length: Math.max(0, H - 2) }, (_, k) => ({ x: 0, y: k + 1 })).filter((c) => isWalkFloor(c.x, c.y));
+  const eastStart = Array.from({ length: Math.max(0, H - 2) }, (_, k) => ({ x: W - 1, y: k + 1 })).filter((c) => isWalkFloor(c.x, c.y));
+  const edgeStart = [...southStart, ...northStart, ...westStart, ...eastStart];
   const travelStart = landings.map((l) => ({ x: l.i % W, y: Math.floor(l.i / W) }));
-  const start = input.start?.length ? input.start.map((s) => ({ x: s.x, y: s.y })) : (southStart.length ? southStart : travelStart);
+  const start = input.start?.length ? input.start.map((s) => ({ x: s.x, y: s.y })) : (edgeStart.length ? edgeStart : travelStart);
   let reachable = 0;
   const unreachedFloor: { x: number; y: number }[] = [];
   let floorCells = 0;

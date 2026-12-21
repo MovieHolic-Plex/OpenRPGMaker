@@ -1,6 +1,7 @@
 import { renderRainBuffer, WEATHER_MAX_PARTICLES } from "./weather/rainBuffer";
 import { resolveMapWeather } from "@/player/weather/weatherModel";
 import { syncAtmosphere } from "./playSceneAtmosphere";
+import { syncWindowSunbeams } from "./playSceneWindowSunbeams";
 import { getAudioEngine } from "@/player/audio";
 import type Phaser from "phaser";
 import { ensureFogTexture, FOG_BAKE_ROWS_PER_FRAME } from "@/player/weather/fogTexture";
@@ -155,6 +156,7 @@ export function syncWeatherLayer(scene: PlaySceneContext): void {
   audio.weather.update(displayed, scene.weatherClockMs ?? 0, audio.isUnlocked());
   renderWeather(scene, displayed);
   syncAtmosphere(scene);
+  syncWindowSunbeams(scene);
 }
 
 export function weatherKindFromSession(session: PlaySessionLike): WeatherParams["kind"] {

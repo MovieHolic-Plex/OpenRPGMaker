@@ -38,6 +38,7 @@
 //  - scene-river-diagonal-seam              물(강·호수) 타일이 직교 연결 없이 대각선으로만 맞닿아 계단 이음새가 생긴다
 //  - scene-ending-duplicate-epilogue        맵 이벤트가 이미 showPicture+대사로 에필로그를 연출하고 triggerEnding 을 부르는데 endings[].epilogue 도 비어 있지 않아 이중 재생된다
 //  - scene-event-name-dev-note              조사(action) 이벤트의 event.name 에 개발 메모(—·TODO·긴 id)가 남아 하단 «Z 조사 · …» 안내가 잘리거나 그대로 노출된다
+//  - scene-action-on-empty-air              그림 없는 기물 조사(action) 이벤트가 아무 위층 기물도 없는 빈 통행 바닥(허공) 위에 놓여 있다 — 실물 기물 키트를 스탬프하고 막힌 기물 타일 위에 배치
 //  - scene-portrait-mode-mixed              흉상(bust)·전신(full) 게임에 48×48 네모 얼굴(face)이 섞였거나, 필드에서 흉상이 있는 화자가 전투 이벤트(battleEventPages)에서 무초상으로 말한다
 
 import { nestedCommandLists } from "../authoredCommandIndex";
@@ -1286,6 +1287,29 @@ function checkActorUnderFurniture(project: Project, issues: LintIssue[]): void {
         message: `인물 ${event.id} 가 (${event.x},${event.y}) 의 위층 가구(지나갈 수 없는 칸, 인물보다 앞에 그려짐) 위에 서 있다 — 등받이·탁자가 얼굴을 덮는다. 가구 옆 빈 바닥 칸에 세운다. 앉힌 것이면 책상 아래쪽(화면 쪽) 의자에 위를 보고 세우고 그 쪽을 priority \"above\"(의자 위에 그림)로 둔다 — 같은 층이면 등받이가 머리를 가로지른다. 일어설 때 스위치로 같은 층 쌍둥이 쪽으로 바꾼다.`,
       });
     }
+    // 시간표(schedule)에 적힌 이동 좌표도 같이 검사한다 — 밤 번화가 뽑기 기계 뒤 오버행처럼
+    // 스케줄 칸이 위층 가구·기계 위에 떨어져 NPC가 기물 속에 반쯤 묻히는 사고를 막는다(festival-heart R14).
+    for (const event of map.events ?? []) {
+      const sched = (event as { schedule?: ReadonlyArray<{ at?: { mapId?: string; x?: number; y?: number } }> }).schedule;
+      if (!Array.isArray(sched) || sched.length === 0) continue;
+      if (!pagesOf(event).some((p) => visibleGraphic(p))) continue;
+      for (const entry of sched) {
+        const at = entry?.at;
+        if (!at || typeof at.mapId !== "string" || typeof at.x !== "number" || typeof at.y !== "number") continue;
+        const targetMap = project.maps[at.mapId];
+        const targetTs = targetMap ? project.tilesets?.[targetMap.tilesetId] : undefined;
+        const targetUpper = (targetMap as { upperTiles?: readonly number[] } | undefined)?.upperTiles;
+        if (!targetMap || !targetTs || !targetUpper) continue;
+        const tile = targetUpper[at.y * targetMap.width + at.x];
+        if (tile === undefined || tile < 0 || targetTs.priority?.[tile] !== "upper") continue;
+        const tags = targetTs.tileMeta?.[tile]?.tags ?? [];
+        if (isPassable(project, targetMap, at.x, at.y) && tags.some((tag) => /stair/i.test(tag) || tag.includes("계단") || tag.includes("사다리") || /^foot-dy:/.test(tag))) continue;
+        issues.push({
+          severity: "warning", code: "scene-actor-under-furniture", mapId: targetMap.id, eventId: event.id, x: at.x, y: at.y,
+          message: `인물 ${event.id} 의 시간표 좌표 (${targetMap.id} ${at.x},${at.y}) 가 위층 기물·오버행 위에 겹친다 — NPC 가 기물 뒤로 숨어 투명 오브젝트처럼 보인다. upperTiles < 0 인 열린 바닥 칸으로 옮긴다.`,
+        });
+      }
+    }
   }
 }
 
@@ -1762,7 +1786,7 @@ const PICTURE_FADE_MIN_OPACITY = 200;
  * 갤러리에 기록되는 CG 만 센다 — 엔딩 카드나 타이틀 그림은 세지 않는다. 하한 5장은 린트가 경고하는 선이고 목표는 8장 이상이다.
  * 아직 초안인 프로젝트(엔딩이 없고 이벤트가 열 개 미만)에는 알리지 않는다.
  */
-const ROMANCE_MIN_CG_SCENES = 5;
+const ROMANCE_MIN_CG_SCENES = 50;
 const ROMANCE_CG_LINT_MIN_EVENTS = 10;
 function checkRomanceFewCgScenes(project: Project, issues: LintIssue[]): void {
   if (!usesRelationshipMenu(project)) return;
@@ -1772,7 +1796,7 @@ function checkRomanceFewCgScenes(project: Project, issues: LintIssue[]): void {
   if (cg >= ROMANCE_MIN_CG_SCENES) return;
   issues.push({
     severity: "warning", code: "romance-few-cg-scenes",
-    message: `연애 게임인데 갤러리에 기록되는 CG 장면이 ${cg}장뿐이다(린트 하한 ${ROMANCE_MIN_CG_SCENES}장, 목표 8장 이상). 첫 만남·함께하는 순간·고백·엔딩마다 한 장씩 화면 가득 그림(showPicture, recordInGallery:true, 페이드 인 뒤 대사)을 넣는다 — 인물 일관성은 기존 고해상 초상화를 참고 이미지로 쓴다. skill game-scene-polish 58번.`,
+    message: `연애 시뮬레이션 게임인데 갤러리에 기록되는 고유 CG 장면이 ${cg}장뿐이다(최소 기준 ${ROMANCE_MIN_CG_SCENES}장 이상). 오프닝·일상·공략 인물별 단계별 데이트·선물·갈등/화해·고백·멀티엔딩·쿠키 컷마다 고유 16:9 그림(showPicture, recordInGallery:true, 페이드 인 뒤 대사)을 50장 이상 배치한다 — 인물 일관성은 기존 고해상 초상화·선행 CG를 참고 이미지로 고정한다. skill game-scene-polish 58번.`,
   });
 }
 
@@ -1976,6 +2000,60 @@ function checkInteractiveEventDevName(project: Project, issues: LintIssue[]): vo
         x: host.x,
         y: host.y,
         message: `조사 이벤트 ${host.id} 의 이름("${name}")에 개발 메모나 과도한 길이(${name.length}자)가 들어 있다 — 하단 «Z 조사 · …» 안내에 그대로 노출돼 잘린다. 2~10자 한국어 명칭으로 바꾼다.`,
+      });
+    }
+  }
+}
+
+/**
+ * 그림(sprite/appearance/tileId/interactive prop)이 없는 기물 조사(action) 이벤트가
+ * 아무 위층 기물도 없는 빈 통행 바닥(허공) 위에 놓이면 플레이어가 허공에 말을 걸거나
+ * 뽑기 기계·게시판 없이 맨땅을 조사하는 어색한 장면이 된다(festival-heart R12 사용자 지적).
+ */
+function checkActionOnEmptyAir(project: Project, issues: LintIssue[]): void {
+  for (const map of Object.values(project.maps)) {
+    for (const host of map.events ?? []) {
+      const pages = pagesOf(host);
+      if (pages.length === 0) continue;
+      // 어느 페이지라도 자체 스프라이트/외형/타일/상호작용 기물 그림이 있으면 허공 조사 대상이 아니다.
+      const hasOwnVisual = pages.some((pg) => {
+        if (visibleGraphic(pg)) return true;
+        const g = pg.graphic as { tileId?: number } | undefined;
+        if (typeof g?.tileId === "number" && g.tileId >= 0) return true;
+        const inter = pg.interaction as { propId?: string; kind?: string } | undefined;
+        if (inter?.propId || inter?.kind === "prop") return true;
+        return false;
+      });
+      if (hasOwnVisual) continue;
+
+      let hasTalkOrShopAction = false;
+      let hasTransfer = false;
+      for (const pg of pages) {
+        const trigger = pg.trigger?.kind ?? host.trigger?.kind ?? "action";
+        if (trigger !== "action") continue;
+        for (const cmd of walk(pg.commands)) {
+          if (cmd.kind === "transfer") hasTransfer = true;
+          if (cmd.kind === "text" || cmd.kind === "choices" || (cmd.kind === "m2Command" && cmd.commandId === "m2-092-shop-processing")) {
+            hasTalkOrShopAction = true;
+          }
+        }
+      }
+      if (!hasTalkOrShopAction || hasTransfer) continue;
+      if (host.x < 0 || host.y < 0 || host.x >= map.width || host.y >= map.height) continue;
+      const idx = host.y * map.width + host.x;
+      const upper = map.upperTiles[idx] ?? -1;
+      const upperOv = map.upperOverlayTiles?.[idx] ?? -1;
+      const lowerOv = map.lowerOverlayTiles?.[idx] ?? -1;
+      if (upper >= 0 || upperOv >= 0 || lowerOv >= 0) continue;
+      if (!isPassable(project, map, host.x, host.y)) continue;
+      issues.push({
+        severity: "warning",
+        code: "scene-action-on-empty-air",
+        mapId: map.id,
+        eventId: host.id,
+        x: host.x,
+        y: host.y,
+        message: `조사 이벤트 ${host.id}("${host.name || host.id}")가 (${host.x},${host.y})의 아무 기물도 없는 빈 바닥(허공) 위에 놓여 있다 — 플레이어가 허공을 향해 말을 거는 어색한 장면이 된다. 해당 기물 키트를 스탬프한 뒤 실제 막힌 기물 타일(upperTiles >= 0, !isPassable) 위에 직접 배치한다.`,
       });
     }
   }
@@ -2197,6 +2275,7 @@ export function lintScenePolish(project: Project): LintIssue[] {
   guard(checkEndingDuplicateEpilogue);
   guard(checkEndingCardsDistinct);
   guard(checkInteractiveEventDevName);
+  guard(checkActionOnEmptyAir);
   guard(checkBossFootprintScale);
   guard(checkPuzzleSingleState);
   guard((p, out) => checkSceneStaging(p, out)); // 인물 연출: 화자 부재·먼 대화·서로 안 봄(sceneStagingLint.ts)

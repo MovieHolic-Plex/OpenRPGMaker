@@ -391,8 +391,9 @@ function composeSchool(b: Board, rng: () => number, want: readonly string[]): { 
     b.fill("dirt-line", { x: fx0 + 1, y: fy1 - 1, w: fx1 - fx0 - 1, h: 1 }, "field");
     b.fill("dirt-line", { x: fx0 + 1, y: Math.floor((fy0 + fy1) / 2), w: fx1 - fx0 - 1, h: 1 }, "field");
     const cx = Math.floor((fx0 + fx1) / 2) - 1;
-    b.prop("mc-soccer-goal", cx, fy0 + 1, 0, ["field"]);
-    b.prop("mc-soccer-goal", cx, fy1 - 2, 0, ["field"]);
+    // 세로 폭이 좁은 운동장(48×36 등)에서 골대 2개가 중앙선 위로 겹쳐 보이지 않게 북측 1개만 배치하고, 세로가 12칸 이상 넓을 때만 남측 골대를 둔다.
+    b.prop("mc-soccer-goal", cx, fy0, 0, ["field"]);
+    if (fy1 - fy0 >= 12) b.prop("mc-soccer-goal", cx, fy1 - 2, 0, ["field"]);
     // 스탠드: 운동장과 통로 사이 잔디 띠
     const standX = playEast ? fx0 - 5 : fx1 + 1;
     for (let yy = fy0 + 1; yy + 2 <= fy1; yy += 4) b.prop("mc-bleachers", standX, yy, 0);

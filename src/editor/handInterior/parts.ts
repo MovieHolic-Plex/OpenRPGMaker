@@ -98,7 +98,7 @@ export function searchParts(query: string, category = "", spec: HandInteriorSpec
   return { ids, hits, tokens, allMatch: all.length, partial: scored.length - all.length };
 }
 
-export type RoomGroupKind = "floor" | "wall" | "hang" | "flat" | "door" | "sidedoor" | "table" | "line" | "dais";
+export type RoomGroupKind = "floor" | "wall" | "hang" | "flat" | "door" | "sidedoor" | "edgewindow" | "table" | "line" | "dais";
 export interface RoomPart { readonly id: string; readonly ko: string; readonly w?: number; readonly h?: number; readonly rooms: number; readonly count: number; readonly desc?: string }
 export interface RoomResult {
   readonly key: string; readonly ko: string; readonly mode: "room" | "building";

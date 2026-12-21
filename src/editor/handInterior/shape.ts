@@ -31,15 +31,36 @@ function shapeOf(width: number, height: number, inner: (x: number, y: number) =>
   // 벽면: 막힌 칸 바로 아래 두 줄. 바닥 = 실내 칸 중 벽면이 아닌 칸(analyseHandInteriorPlan 과 같은 규칙).
   const face = (x: number, y: number) => isInner(x, y) && (!isInner(x, y - 1) || (isInner(x, y - 1) && !isInner(x, y - 2)));
   const isFloor = (x: number, y: number) => isInner(x, y) && !face(x, y);
+  // 서·동 외벽의 1~2줄 틈은 autoOuterEdgePassages 가 바닥으로 열고, 3~4줄 틈은 셋째 줄부터(isFloor)가 실제 통로다(위 두 줄은 sidedoor 벽면).
+  const narrowSidePassage = new Set<number>();
+  if (width >= 3 && height >= 3) {
+    for (const [edgeX, inX] of [[0, 1], [width - 1, width - 2]] as const) {
+      for (let y = 1; y < height - 1;) {
+        if (!isInner(edgeX, y)) { y++; continue; }
+        const y0 = y++;
+        while (y < height - 1 && isInner(edgeX, y)) y++;
+        if (y - y0 <= 2 && !isInner(edgeX, y0 - 1) && !isInner(edgeX, y)) {
+          for (let cy = y0; cy < y; cy++) if (isFloor(inX, cy)) narrowSidePassage.add(cy * width + edgeX);
+        }
+      }
+    }
+  }
   const openings: HandInteriorPoint[] = [];
   for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
     if (!isInner(x, y)) continue;
-    if (y === 0 || y === height - 1 || x === 0 || x === width - 1) openings.push({ x, y });
+    if (y === height - 1) {
+      if (isFloor(x, y)) openings.push({ x, y });
+    } else if (y === 0) {
+      if (x > 0 && x < width - 1 && isInner(x, 1) && isInner(x, 2)) openings.push({ x, y });
+    } else if (x === 0 || x === width - 1) {
+      if (isFloor(x, y) || narrowSidePassage.has(y * width + x)) openings.push({ x, y });
+    }
   }
+  const onBorder = (x: number, y: number) => y === 0 || y === height - 1 || x === 0 || x === width - 1;
   const isOpening = new Set(openings.map((p) => p.y * width + p.x));
   let minX = width, minY = height, maxX = -1, maxY = -1, innerCells = 0;
   for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
-    if (!isInner(x, y) || isOpening.has(y * width + x)) continue;
+    if (!isInner(x, y) || onBorder(x, y)) continue;
     innerCells += 1;
     minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
   }
@@ -82,8 +103,8 @@ export function handInteriorShapeFromMap(map: GameMap): HandInteriorShape | null
 export function nearestOpening(shape: HandInteriorShape, from: HandInteriorPoint): HandInteriorPoint | null {
   let best: HandInteriorPoint | null = null, bestScore = Infinity;
   for (const o of shape.openings) {
-    // 맨 아래 줄 틈을 먼저 — 3/4 시점 실내의 정석 출입구다.
-    const score = Math.abs(o.x - from.x) + Math.abs(o.y - from.y) + (o.y === shape.height - 1 ? 0 : 1000);
+    // 거리가 비슷할 때만 남쪽 출구를 우선하고, 서·동·북 출구 근처에 놓인 문은 그쪽 출구에 붙인다.
+    const score = Math.abs(o.x - from.x) + Math.abs(o.y - from.y) + (o.y === shape.height - 1 ? 0 : 8);
     if (score < bestScore) { best = o; bestScore = score; }
   }
   if (!best) return null;

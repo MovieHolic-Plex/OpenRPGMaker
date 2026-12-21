@@ -1,0 +1,330 @@
+// 실내 4방향 개구부 도트 확장 키트 — 서·동·남 외벽 단면 유리창 + 3칸 바닥 사선 채광(edgewindow), 3/4 개방형 세로 옆문(sidedoor) & 가정용 슬라이딩 유리 분합문(door).
+//
+// 왜 별도 roomkit_16_* 이식 시트로 두나:
+//  - 번들 시트(public/assets/*-chipset.png)의 기존 칸 번호·화소를 1바이트도 건드리지 않고(object-gate 기준선 불변),
+//  - roomKit(src/project/roomKit.ts)과 동일한 `roomkit_16_<해시>_<길이>` 업로드 타일셋 + `tileset.tileGrafts` 경로로
+//    에디터 캔버스·플레이어 런타임·미리보기 썸네일·독립 실행 내보내기 전 경로에서 동일하게 렌더링된다.
+import { rowAlignedTileCount } from "@/assets/tileGrafts";
+import { roomKitBase } from "@/project/roomKit";
+import type { TileAiMetadata, TilesetDef } from "@/project/types";
+import type { SpecObject } from "./builder";
+
+export const APERTURE_ASSET_ID = "roomkit_16_0885b14e_22a";
+
+export const APERTURE_DATA_URL = "data:image/png;base64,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";
+
+export const APERTURE_SIDEDOOR_IDS = new Set([
+  "mci-sidedoor-wood",
+  "mci-sidedoor-glass",
+  "mci-sidedoor-steel",
+]);
+
+export const APERTURE_OBJECT_IDS = new Set([
+  "mci-window-side-w",
+  "mci-window-side-e",
+  "mci-window-south",
+  "mci-sidedoor-wood",
+  "mci-sidedoor-glass",
+  "mci-sidedoor-steel",
+  "mci-doormat-v",
+  "mci-door-veranda",
+]);
+
+const PASS = { up: true, down: true, left: true, right: true } as const;
+const SOLID = { up: false, down: false, left: false, right: false } as const;
+
+type TileSlotKind = "wallFrame" | "floorFlat" | "doorOver";
+
+const SLOT_DEFS: readonly { readonly kind: TileSlotKind; readonly label: string }[] = [
+  { kind: "wallFrame", label: "서벽 단면 유리창(상)" },          // 0
+  { kind: "wallFrame", label: "서벽 단면 유리창(하)" },          // 1
+  { kind: "floorFlat", label: "서창 사선 햇살(상1)" },           // 2
+  { kind: "floorFlat", label: "서창 사선 햇살(상2)" },           // 3
+  { kind: "floorFlat", label: "서창 사선 햇살(상3)" },           // 4
+  { kind: "floorFlat", label: "서창 사선 햇살(하1)" },           // 5
+  { kind: "floorFlat", label: "서창 사선 햇살(하2)" },           // 6
+  { kind: "floorFlat", label: "서창 사선 햇살(하3)" },           // 7
+  { kind: "wallFrame", label: "동벽 단면 유리창(상)" },          // 8
+  { kind: "wallFrame", label: "동벽 단면 유리창(하)" },          // 9
+  { kind: "floorFlat", label: "동창 사선 햇살(상3)" },           // 10
+  { kind: "floorFlat", label: "동창 사선 햇살(상2)" },           // 11
+  { kind: "floorFlat", label: "동창 사선 햇살(상1)" },           // 12
+  { kind: "floorFlat", label: "동창 사선 햇살(하3)" },           // 13
+  { kind: "floorFlat", label: "동창 사선 햇살(하2)" },           // 14
+  { kind: "floorFlat", label: "동창 사선 햇살(하1)" },           // 15
+  { kind: "wallFrame", label: "남벽 단면 유리창(좌)" },          // 16
+  { kind: "wallFrame", label: "남벽 단면 유리창(우)" },          // 17
+  { kind: "floorFlat", label: "남창 바닥 채광(원좌)" },          // 18
+  { kind: "floorFlat", label: "남창 바닥 채광(원우)" },          // 19
+  { kind: "floorFlat", label: "남창 바닥 채광(근좌)" },          // 20
+  { kind: "floorFlat", label: "남창 바닥 채광(근우)" },          // 21
+  { kind: "wallFrame", label: "세로벽 원목 옆문(북문설주)" },    // 22
+  { kind: "wallFrame", label: "세로벽 원목 옆문(열린문끝)" },    // 23
+  { kind: "floorFlat", label: "세로벽 원목 옆문(문턱·남문설주)" }, // 24
+  { kind: "wallFrame", label: "세로벽 유리 옆문(북문설주)" },    // 25
+  { kind: "wallFrame", label: "세로벽 유리 옆문(포켓유리끝)" },  // 26
+  { kind: "floorFlat", label: "세로벽 유리 옆문(레일·남문설주)" }, // 27
+  { kind: "wallFrame", label: "세로벽 방화 옆문(북문설주)" },    // 28
+  { kind: "wallFrame", label: "세로벽 방화 옆문(도어락문끝)" },  // 29
+  { kind: "floorFlat", label: "세로벽 방화 옆문(문턱·남문설주)" }, // 30
+  { kind: "floorFlat", label: "측면 현관 도어매트(상)" },        // 31
+  { kind: "floorFlat", label: "측면 현관 도어매트(하)" },        // 32
+  { kind: "doorOver", label: "가정용 유리 분합문(상인방좌)" },   // 33
+  { kind: "doorOver", label: "가정용 유리 분합문(상인방우)" },   // 34
+  { kind: "doorOver", label: "가정용 유리 분합문(좌창짝)" },     // 35
+  { kind: "doorOver", label: "가정용 유리 분합문(우창짝)" },     // 36
+  { kind: "floorFlat", label: "가정용 유리 분합문(하단레일좌)" }, // 37
+  { kind: "floorFlat", label: "가정용 유리 분합문(하단레일우)" }, // 38
+];
+
+type ProjectLike = {
+  tilesets: Record<string, TilesetDef>;
+  assets?: { uploaded: Record<string, unknown> };
+};
+
+/** 프로젝트의 16px 실내 타일셋에 4방향 창문·사선 채광·세로 옆문·가정용 분합문 타일을 멱등 이식한다. */
+export function ensureInteriorApertures(project: ProjectLike, tilesetId: string): number | undefined {
+  const tileset = project.tilesets[tilesetId];
+  if (!tileset || tileset.tileSize !== 16) return undefined;
+
+  if (project.assets && !project.assets.uploaded[APERTURE_ASSET_ID]) {
+    project.assets.uploaded[APERTURE_ASSET_ID] = {
+      id: APERTURE_ASSET_ID,
+      name: "실내 4방향 창문·채광·개방형 옆문·분합문 부품",
+      kind: "tileset",
+      dataUrl: APERTURE_DATA_URL,
+      meta: { tileSize: 16, width: 256, height: 48 },
+    };
+  }
+
+  const existing = tileset.tileGrafts?.find((g) => g.sourceChipset === APERTURE_ASSET_ID && g.sourceTile === 0);
+  if (existing) return existing.targetTile;
+
+  const base = roomKitBase(tileset);
+  const totalCount = rowAlignedTileCount(base + SLOT_DEFS.length, tileset.tilesPerRow);
+  while (tileset.passability.length < totalCount) tileset.passability.push({ ...PASS });
+  while (tileset.priority.length < totalCount) tileset.priority.push("lower");
+  while (tileset.terrain.length < totalCount) tileset.terrain.push(0);
+  if (tileset.tileMeta) {
+    while (tileset.tileMeta.length < totalCount) {
+      tileset.tileMeta.push({ label: "개구부 이식 예비 칸", description: "", source: "user" } as TileAiMetadata);
+    }
+  }
+
+  const nextGrafts = [...(tileset.tileGrafts ?? [])];
+  SLOT_DEFS.forEach((slot, i) => {
+    const id = base + i;
+    nextGrafts.push({ sourceChipset: APERTURE_ASSET_ID, sourceTile: i, targetTile: id });
+    if (slot.kind === "wallFrame") {
+      tileset.passability[id] = { ...SOLID };
+      tileset.priority[id] = "lower";
+      if (tileset.tileMeta) {
+        tileset.tileMeta[id] = {
+          label: slot.label,
+          description: "외벽 단면 유리창 새시 또는 세로 옆문 북쪽 문설주(통행 막힘, 인물 뒤 정렬)",
+          source: "user",
+          role: "wall",
+          passage: "solid",
+          defaultLayer: "upper",
+          tags: i >= 22 ? ["door", "sidedoor", "aperture"] : ["window", "aperture"],
+          userLocked: true,
+        };
+      }
+    } else if (slot.kind === "doorOver") {
+      tileset.passability[id] = { ...PASS };
+      tileset.priority[id] = "upper";
+      if (tileset.tileMeta) {
+        tileset.tileMeta[id] = {
+          label: slot.label,
+          description: "가로 칸막이 2칸 틈에 다는 가정용 슬라이딩 유리 분합문·중문 상부(★)",
+          source: "user",
+          role: "door",
+          passage: "star",
+          defaultLayer: "upper",
+          tags: ["door", "veranda", "aperture"],
+          userLocked: true,
+        };
+      }
+    } else {
+      tileset.passability[id] = { ...PASS };
+      tileset.priority[id] = "lower";
+      if (tileset.tileMeta) {
+        tileset.tileMeta[id] = {
+          label: slot.label,
+          description: "창문 바닥 사선 채광 또는 문턱·슬라이딩 레일·도어매트(통행 가능)",
+          source: "user",
+          role: "floor",
+          passage: "passable",
+          defaultLayer: "lower",
+          tags: ["sunbeam", "sill", "aperture"],
+          userLocked: true,
+        };
+      }
+    }
+  });
+
+  tileset.tileGrafts = nextGrafts;
+  tileset.count = Math.max(tileset.count, totalCount);
+  return base;
+}
+
+/** 타일셋에 개구부 이식이 설치되어 있으면 해당 타일 번호로 바인딩된 SpecObject 사전을 돌려준다. */
+export function apertureSpecObjects(tileset: Pick<TilesetDef, "tileGrafts"> | undefined): Record<string, SpecObject> {
+  const first = tileset?.tileGrafts?.find((g) => g.sourceChipset === APERTURE_ASSET_ID && g.sourceTile === 0);
+  if (!first) return {};
+  const b = first.targetTile;
+  return {
+    "mci-window-side-w": {
+      ko: "서쪽 벽 유리창·채광",
+      category: "window",
+      category_ko: "창문",
+      kind: "edgewindow",
+      facing: "W",
+      w: 1,
+      h: 2,
+      up: 0,
+      desc: "서쪽 벽 단면('#')에 매립된 이중창 새시와 실내 바닥 3칸 깊이로 드리우는 창살 사선 햇살. 서쪽 막힌 벽 칸 (x, y)에 두며 바로 오른쪽 두 칸이 실내 바닥이어야 한다.",
+      tags: ["창문", "서쪽", "측면창", "채광", "햇살"],
+      place: "서쪽 외벽('#', x=0 등) 세로 2칸",
+      use: ["light"],
+      cells: [
+        [0, 0, b + 0, 3],
+        [0, 1, b + 1, 3],
+        [1, 0, b + 2, 2],
+        [1, 1, b + 5, 2],
+      ],
+    },
+    "mci-window-side-e": {
+      ko: "동쪽 벽 유리창(간접 채광)",
+      category: "window",
+      category_ko: "창문",
+      kind: "edgewindow",
+      facing: "E",
+      w: 1,
+      h: 2,
+      up: 0,
+      desc: "동쪽 벽 단면('#')에 매립된 이중창 새시와 창턱 주변 은은한 하늘 반사광(좌측 고정 태양광과 충돌하는 역방향 직사 빛줄기 없음). 동쪽 막힌 벽 칸 (x, y)에 두며 바로 왼쪽 두 칸이 실내 바닥이어야 한다.",
+      tags: ["창문", "동쪽", "측면창", "채광"],
+      place: "동쪽 외벽('#', x=W-1 등) 세로 2칸",
+      use: ["light"],
+      cells: [
+        [0, 0, b + 8, 3],
+        [0, 1, b + 9, 3],
+        [-1, 0, b + 12, 2],
+        [-1, 1, b + 15, 2],
+      ],
+    },
+    "mci-window-south": {
+      ko: "남쪽 벽 유리창·채광",
+      category: "window",
+      category_ko: "창문",
+      kind: "edgewindow",
+      facing: "S",
+      w: 2,
+      h: 1,
+      up: 0,
+      desc: "남쪽 외벽 단면('#', 베란다·거실 남벽)에 매립된 2칸 폭 이중창 새시와 실내로 2칸 깊게 비치는 창가 햇살. 남쪽 막힌 벽 칸 (x, y)에 두며 바로 위 두 칸이 실내 바닥이어야 한다.",
+      tags: ["창문", "남향", "남쪽", "베란다", "채광"],
+      place: "남쪽 외벽('#', y=H-1 등) 가로 2칸",
+      use: ["light"],
+      cells: [
+        [0, 0, b + 16, 3],
+        [1, 0, b + 17, 3],
+        [0, -1, b + 20, 2],
+        [1, -1, b + 21, 2],
+      ],
+    },
+    "mci-sidedoor-wood": {
+      ko: "세로벽 원목 옆문(개방 통로)",
+      category: "door",
+      category_ko: "문",
+      kind: "sidedoor",
+      w: 1,
+      h: 0,
+      up: 0,
+      desc: "세로 칸막이 또는 서·동 외벽 3줄 틈의 통로 칸(셋째 줄)에 다는 동서 개방형 원목 옆문 문설주와 바닥 문턱.",
+      tags: ["문", "옆문", "원목", "방문", "세로벽"],
+      place: "세로 벽 3줄 틈의 통로 칸(셋째 줄)",
+      use: ["travel"],
+      cells: [
+        [0, -2, b + 22, 3],
+        [0, -1, b + 23, 3],
+        [0, 0, b + 24, 2],
+      ],
+    },
+    "mci-sidedoor-glass": {
+      ko: "세로벽 포켓 슬라이딩 유리 옆문(개방 통로)",
+      category: "door",
+      category_ko: "문",
+      kind: "sidedoor",
+      w: 1,
+      h: 0,
+      up: 0,
+      desc: "세로 칸막이 또는 서·동 외벽 3줄 틈의 통로 칸(셋째 줄)에 다는 동서 개방형 포켓 슬라이딩 유리 중문과 바닥 2줄 레일.",
+      tags: ["문", "옆문", "유리문", "미닫이", "중문", "사무실"],
+      place: "세로 벽 3줄 틈의 통로 칸(셋째 줄)",
+      use: ["travel"],
+      cells: [
+        [0, -2, b + 25, 3],
+        [0, -1, b + 26, 3],
+        [0, 0, b + 27, 2],
+      ],
+    },
+    "mci-sidedoor-steel": {
+      ko: "세로벽 현관·방화 옆문(개방 통로)",
+      category: "door",
+      category_ko: "문",
+      kind: "sidedoor",
+      w: 1,
+      h: 0,
+      up: 0,
+      desc: "서·동 외벽 세대 현관 출입구나 세로 방화 구획 3줄 틈의 통로 칸(셋째 줄)에 다는 동서 개방형 도어락 스틸 방화 옆문.",
+      tags: ["문", "옆문", "현관문", "방화문", "아파트"],
+      place: "서·동 외벽 또는 세로 벽 3줄 틈의 통로 칸(셋째 줄)",
+      use: ["travel"],
+      cells: [
+        [0, -2, b + 28, 3],
+        [0, -1, b + 29, 3],
+        [0, 0, b + 30, 2],
+      ],
+    },
+    "mci-doormat-v": {
+      ko: "측면 현관 도어매트",
+      category: "door",
+      category_ko: "문",
+      kind: "flat",
+      w: 1,
+      h: 2,
+      up: 0,
+      desc: "서쪽·동쪽 현관 출입구 안쪽 바닥에 까는 세로형 도어매트.",
+      tags: ["현관", "매트", "출입구"],
+      place: "서·동 출입구 바로 안쪽 바닥",
+      use: ["walk"],
+      cells: [
+        [0, 0, b + 31, 2],
+        [0, 1, b + 32, 2],
+      ],
+    },
+    "mci-door-veranda": {
+      ko: "가정용 슬라이딩 유리 분합문·중문(열림)",
+      category: "door",
+      category_ko: "문",
+      kind: "door",
+      w: 2,
+      h: 0,
+      up: 0,
+      desc: "아파트 거실↔남향 베란다 분합문이나 현관 유리 중문 자리(가로 칸막이 2칸 틈)에 다는 아이보리·원목 몰딩 가정용 슬라이딩 유리문(상업용 적외선 센서 없음).",
+      tags: ["문", "분합문", "베란다", "중문", "아파트", "집", "미닫이"],
+      place: "가로 칸막이('#' 줄)의 2칸 틈",
+      use: ["travel"],
+      cells: [
+        [0, 0, b + 33, 3],
+        [1, 0, b + 34, 3],
+        [0, 1, b + 35, 3],
+        [1, 1, b + 36, 3],
+        [0, 2, b + 37, 2],
+        [1, 2, b + 38, 2],
+      ],
+    },
+  };
+}

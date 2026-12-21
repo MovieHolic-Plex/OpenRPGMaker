@@ -1,5 +1,6 @@
 import { validateEndingContinueTo, validateEndingPresentation } from "@/project/io/shapeDatabaseFields";
-import type { EndingPresentation } from "@/project/cinematicSettings";
+import type { CinematicSequence, EndingPresentation } from "@/project/cinematicSettings";
+import { compileDirectorShots, DIRECTOR_SHOT_SCHEMA } from "./openingDirectorTools";
 import { BEAT_KIND_INFERRED_WARNING, canonicalizeSayBeatAliases, compileCutscene, CutsceneValidationError, SAY_BEAT_ALIAS_WARNING, withoutEndingBeats, type CutsceneBeat } from "@/editor/cutscene";
 import { collectEndingWarnings } from "@/project/endings";
 import { blueprintEndingId } from "@/project/gameBlueprint";
@@ -513,4 +514,148 @@ function parseEpilogue(project: Project, value: unknown, warnings: string[] = []
   return beats;
 }
 
-export const ENDING_TOOLS: readonly ToolDefinition[] = [defineEnding, setDeadlineEnding, listEndings];
+const composeEnding: ToolDefinition = {
+  name: "compose_ending",
+  description:
+    "Compose a cinema-grade multi-cut ending sequence (plus optional post-credits stinger) for an authored ending in ONE call — same full directing engine as compose_opening (editorial/anime lyric ED with vertical CJK glyph-fade serif & cameraFocus, 60 motion templates, live map-tour memory sweep, living-still, or freeform template:'custom' layers). " +
+    "Attaches presentation.sequence (and optional presentation.afterCredits) to the target ending while preserving its conditions, priority, epilogue, and untouched presentation fields.",
+  mode: "write",
+  parameters: {
+    type: "object",
+    additionalProperties: false,
+    properties: {
+      endingId: { type: "string", description: "Target ending id (defined via define_ending, or pass name to create it on the fly)." },
+      name: { type: "string", description: "Optional ending name (required only if endingId does not exist yet)." },
+      shots: { type: "array", items: DIRECTOR_SHOT_SCHEMA, minItems: 1, maxItems: 10, description: "Ordered list of 2–8 ending sequence shots (aftermath CG, memory montage, live map-tour, silent breathing cut, editorial lyric typography)." },
+      afterCreditsShots: { type: "array", items: DIRECTOR_SHOT_SCHEMA, minItems: 1, maxItems: 3, description: "Optional 1–3 post-credits stinger ('쿠키 컷') shots played right after credits finish." },
+      width: { type: "integer", description: "Optional stage width 64..1920 (defaults to project playResolution)." },
+      height: { type: "integer", description: "Optional stage height 64..1920 (defaults to project playResolution)." },
+      pixelGrid: {
+        type: "object",
+        additionalProperties: false,
+        properties: { width: { type: "integer" }, height: { type: "integer" } },
+        required: ["width", "height"],
+        description: "Optional retro integer pixel-art raster; omit for smooth full-color CGs.",
+      },
+      upscale: { type: "string", enum: ["smooth", "nearest"], description: "Stage scaling mode." },
+      bpm: { type: "integer", description: "Music tempo for beat-aligned cuts (default 76 BPM for emotional ending pacing)." },
+      musicResourceId: { type: "string", description: "Ending BGM resource id played continuously from sequence through credits and stinger." },
+      letterbox: { type: "number", description: "Top/bottom cinematic bar ratio 0..0.2 (default 0 for full-bleed anime ED framing)." },
+      vignette: { type: "number", description: "Optional cinema vignette strength 0..1." },
+      grain: { type: "number", description: "Optional subtle film grain strength 0..0.35." },
+      backgroundResourceId: { type: "string", description: "Optional final CG/backdrop shown behind credits and the final clear card." },
+      credits: { type: "string", maxLength: 20000, description: "Optional credits roll text (newlines preserved)." },
+      badge: { type: "string", maxLength: 40 },
+      kicker: { type: "string", maxLength: 40 },
+      finalTitle: { type: "string", maxLength: 40 },
+      summary: { type: "string", maxLength: 240 },
+      tone: { type: "string", enum: ["warm", "dark"] },
+      portraits: { type: "string", enum: ["auto", "none"] },
+      textSide: { type: "string", enum: ["center", "left", "right"] },
+      particles: { type: "string", enum: ["petals", "none"] },
+      skipEpilogueCard: { type: "boolean", description: "If true, flow straight from sequence into credits without a duplicate static epilogue card." },
+    },
+    required: ["endingId", "shots"],
+  },
+  invalidArgsExample: {
+    endingId: "ending_true",
+    letterbox: 0,
+    shots: [
+      { template: "key-cg", resourceId: "ending_cg_1", beats: 5, cameraFocus: { from: { x: 0.55, y: 0.42, zoom: 1.18 }, to: { x: 0.5, y: 0.5, zoom: 1.03 } }, editorialText: { lines: ["긴 밤이 지나고", "다시 찾아온 아침"], writingMode: "auto", tone: "ivory", anchor: { x: 0.1, y: 0.18 } } },
+    ],
+  },
+  run(draft, args): ToolExecResult {
+    const endingId = cleanId(args.endingId);
+    draft.endings ??= [];
+    let idx = draft.endings.findIndex((e) => e.id === endingId);
+    if (idx < 0) {
+      if (typeof args.name !== "string" || !args.name.trim()) {
+        throw new ToolError(`엔딩 '${endingId}' 이 없습니다. define_ending 으로 먼저 만들거나 name 을 함께 넘기세요.`, { code: "ending-not-found" });
+      }
+      draft.endings.push({ id: endingId, name: cleanName(args.name), conditions: [], priority: 0 });
+      idx = draft.endings.length - 1;
+    }
+    const target = draft.endings[idx]!;
+    const rawShots = args.shots as Parameters<typeof compileDirectorShots>[1];
+    const compiled = compileDirectorShots(draft, rawShots, {
+      ...args,
+      bpm: typeof args.bpm === "number" ? args.bpm : 76,
+    }, { defaultLetterbox: 0 });
+
+    const resourceIds = collectResourceIds(draft);
+    const prevPres = target.presentation ?? {};
+    let musicResourceId = prevPres.musicResourceId;
+    if (typeof args.musicResourceId === "string" && args.musicResourceId.trim()) {
+      const m = args.musicResourceId.trim();
+      if (!resourceIds.has(m)) throw new ToolError(`엔딩 음악 '${m}' 을 찾을 수 없습니다.`, { code: "resource-not-found" });
+      musicResourceId = m;
+    }
+    let backgroundResourceId = prevPres.backgroundResourceId;
+    if (typeof args.backgroundResourceId === "string" && args.backgroundResourceId.trim()) {
+      const bg = args.backgroundResourceId.trim();
+      if (!resourceIds.has(bg)) throw new ToolError(`엔딩 배경 '${bg}' 을 찾을 수 없습니다.`, { code: "resource-not-found" });
+      backgroundResourceId = bg;
+    }
+
+    const sequence: CinematicSequence = {
+      enabled: true,
+      skippable: true,
+      ...(musicResourceId ? { musicResourceId } : {}),
+      scenes: compiled.scenes,
+    };
+
+    let afterCredits = prevPres.afterCredits;
+    if (Array.isArray(args.afterCreditsShots) && args.afterCreditsShots.length > 0) {
+      const stingerCompiled = compileDirectorShots(draft, args.afterCreditsShots as Parameters<typeof compileDirectorShots>[1], {
+        ...args,
+        bpm: typeof args.bpm === "number" ? args.bpm : 76,
+      }, { defaultLetterbox: 0 });
+      afterCredits = {
+        enabled: true,
+        skippable: true,
+        scenes: stingerCompiled.scenes,
+      };
+    }
+
+    const nextPres: EndingPresentation = {
+      ...prevPres,
+      ...(musicResourceId ? { musicResourceId } : {}),
+      ...(backgroundResourceId ? { backgroundResourceId } : {}),
+      ...(typeof args.credits === "string" && args.credits.trim() ? { credits: args.credits.replace(/(?:\\r)?\\n/gu, "\n") } : {}),
+      ...(typeof args.badge === "string" && args.badge.trim() ? { badge: args.badge.trim() } : {}),
+      ...(typeof args.kicker === "string" && args.kicker.trim() ? { kicker: args.kicker.trim() } : {}),
+      ...(typeof args.finalTitle === "string" && args.finalTitle.trim() ? { finalTitle: args.finalTitle.trim() } : {}),
+      ...(typeof args.summary === "string" && args.summary.trim() ? { summary: args.summary.trim() } : {}),
+      ...(args.tone === "warm" || args.tone === "dark" ? { tone: args.tone } : {}),
+      ...(args.portraits === "auto" || args.portraits === "none" ? { portraits: args.portraits } : {}),
+      ...(args.textSide === "center" || args.textSide === "left" || args.textSide === "right" ? { textSide: args.textSide } : {}),
+      ...(args.particles === "petals" || args.particles === "none" ? { particles: args.particles } : {}),
+      ...(typeof args.skipEpilogueCard === "boolean" ? { skipEpilogueCard: args.skipEpilogueCard } : {}),
+      sequence,
+      ...(afterCredits ? { afterCredits } : {}),
+    };
+
+    try { validateEndingPresentation(nextPres); } catch (error) { throw new ToolError(String(error), { code: "invalid-args" }); }
+    draft.endings[idx] = {
+      ...target,
+      ...(typeof args.name === "string" && args.name.trim() ? { name: cleanName(args.name) } : {}),
+      presentation: structuredClone(nextPres),
+    };
+
+    const totalSec = (compiled.totalDurationMs / 1000).toFixed(1);
+    const stingerCount = afterCredits?.scenes.length ?? 0;
+    return {
+      summary: `엔딩 '${endingId}' 시네마틱 시퀀스 ${compiled.scenes.length}샷(${totalSec}초 · ${compiled.stage.width}×${compiled.stage.height})${stingerCount > 0 ? ` + 쿠키 ${stingerCount}샷` : ""}을 조립했습니다.`,
+      data: {
+        endingId,
+        stageSize: { width: compiled.stage.width, height: compiled.stage.height },
+        shots: compiled.scenes.map((s) => ({ id: s.id, durationMs: s.durationMs })),
+        totalDurationMs: compiled.totalDurationMs,
+        afterCreditsShots: stingerCount,
+        musicResourceId: musicResourceId ?? null,
+      },
+    };
+  },
+};
+
+export const ENDING_TOOLS: readonly ToolDefinition[] = [defineEnding, composeEnding, setDeadlineEnding, listEndings];
