@@ -12,7 +12,7 @@ import { pathToFileURL } from "node:url";
 import { load } from "js-yaml";
 
 const DIR = ".github/workflows";
-const HOSTED = /^(?:ubuntu|macos|windows)-[a-z0-9][a-z0-9._-]*$/i;
+const HOSTED = /^(?:ubuntu|macos|windows|openci)-[a-z0-9][a-z0-9._-]*$/i;
 const REPOSITORY = String.raw`github\.repository`;
 const HEAD_REPOSITORY = String.raw`github\.event\.pull_request\.head\.repo\.full_name`;
 
