@@ -76,7 +76,7 @@ jobs:
       - name: 시스템 도구 (AppImage FUSE·xvfb)
         run: |
           sudo apt-get update
-          sudo apt-get install -y libfuse2t64 xvfb
+          sudo apt-get install -y libfuse2t64 fuse3 xvfb
           # ubuntu 24.04 는 비특권 user namespace 를 막아 AppImage 안 Chromium 이 뜨지 못한다.
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
       - run: npm ci
